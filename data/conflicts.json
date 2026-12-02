@@ -9,42 +9,38 @@
     "what": "Full-scale invasion, now a grinding war of attrition",
     "when": "Started Feb 24, 2022 — day 1,650+ and still going",
     "how": "Daily drone, missile and artillery strikes along a front over 1,100 km long",
-    "current": "Ukraine has stepped up deep strikes, saying it damaged five Russian aircraft at the Savasleyka airfield, while Russia responded with a fresh ballistic‑missile barrage on Kyiv. Both sides continue to exchange attacks with no cease‑fire in place, and diplomatic tensions remain high, highlighted by Kremlin accusations that Ukraine is trying to widen the war to the Mediterranean and Baltic seas.",
+    "current": "Russian attacks have killed six in Ukraine's Kyiv region and one in Zaporizhia, with Ukraine launching hundreds of drones at targets in Russia in response. The Ukrainian strikes came a day after Russian missile assaults on Kyiv killed at least five people and wounded 58. NATO ministers have warned that the war in Ukraine could spread across the globe.",
     "sources": [
       {
-        "label": "Al Jazeera: Ukraine attacks Russian military base, says five planes struck",
-        "url": "https://www.aljazeera.com/news/2026/11/26/ukraine-attacks-russian-military-base-says-five-planes-struck"
+        "label": "Al Jazeera: Russian attacks kill six in Ukraine’s Kyiv region, one in Zaporizhia",
+        "url": "https://www.aljazeera.com/where/ukraine"
       },
       {
-        "label": "Arab News: Ukraine says it struck a major Russian air base, damaging five planes",
-        "url": "https://www.arabnews.com/world/ukraine-says-it-struck-a-major-russian-air-base-damaging-five-planes-3014040"
+        "label": "Al Jazeera: Russia says more than 850 drones shot down in ‘massive’ Ukrainian attack",
+        "url": "https://www.aljazeera.com/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack"
       },
       {
-        "label": "BBC News: Five Russian military jets hit in airfield strike, says Ukraine",
-        "url": "https://www.bbc.com/news/war-in-ukraine"
-      },
-      {
-        "label": "DW: Ukraine: Poland to set up no‑fly zone near Ukraine border",
-        "url": "https://www.dw.com/en/ukraine-poland-to-set-up-no-fly-zone-near-ukraine-border/live-80047122?maca=en-rss-en-all-1573-rdf"
+        "label": "The Washington Post: Rubio warns of a growing risk of war in Ukraine spreading to other countries",
+        "url": "https://www.washingtonpost.com/world/2026/12/02/rubio-warns-growing-risk-war-ukraine-spreading-other-countries"
       }
     ],
-    "confidence": "high",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-02T02:40:29+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-02T14:39:57+00:00",
     "perspective": {
-      "dominant_frame": "Tier‑1 outlets (Al Jazeera, BBC) focus on the concrete military exchanges – Ukraine’s deep strike on Savasleyka and Russia’s missile barrage on Kyiv. Tier‑3 outlets (The Hindu, DW, Arab News) add geopolitical context, highlighting Kremlin accusations of Ukraine widening the war and regional security steps such as Poland’s planned no‑fly zone.",
-      "divergence": "moderate"
+      "dominant_frame": "The conflict is being framed as a potentially escalating war that could spread across the globe, with NATO ministers warning of the risks and Ukraine launching drone strikes against Russian targets. Tier 1 sources such as Al Jazeera and The Washington Post are emphasizing the dangers of the conflict, while Tier 3 sources are providing regional perspective and on-the-ground detail.",
+      "divergence": "low"
     },
     "escalation": {
       "score": 80,
-      "note": "Continued high‑intensity strikes on both sides, e.g., airfield attack and Kyiv missile barrage",
-      "updated": "2026-12-02T02:40:29+00:00"
+      "note": "Russian attacks kill six in Ukraine's Kyiv region",
+      "updated": "2026-12-02T14:39:57+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:40:29+00:00",
+        "checked_at": "2026-12-02T14:39:57+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -67,8 +63,8 @@
         "note": "Standing status, last verified 7 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-11-28T13:47:54+00:00",
-    "latest_source_domain": "arabnews.com"
+    "latest_source_time": "2026-12-02T13:17:06+00:00",
+    "latest_source_domain": "washingtonpost.com"
   },
   {
     "id": "gaza",
@@ -80,38 +76,38 @@
     "what": "War technically under ceasefire, but violence continues",
     "when": "War since Oct 7, 2023; ceasefire since Oct 10, 2025",
     "how": "Over 1,300 people killed since the \"ceasefire\" began; disarmament and reconstruction stalled",
-    "current": "Israeli attacks on Gaza continue despite a ceasefire in place since October 2025, killing at least eight Palestinians, including a senior education official and his wife. The Gaza Health Ministry reports over 1,600 Palestinians killed and 6,000 wounded in Israeli attacks since the ceasefire took effect. Winter rains are also threatening the lives of Palestinians in Gaza, with over 1,000 shelter sites at risk of flooding.",
+    "current": "Israeli attacks continue in Gaza despite a ceasefire agreement in effect since October 2025, with at least 1,705 people killed since then. The UK has urged the entry of more aid into Gaza. A winter storm has worsened the humanitarian situation, with tens of thousands of tents flooded and a risk of meningitis outbreak. Gaza's Civil Defence reports a worsening humanitarian situation due to the low-pressure weather system.",
     "sources": [
       {
-        "label": "Al Jazeera: Israeli attacks on Gaza kill senior education official, seven other people",
-        "url": "https://www.aljazeera.com/news/2026/11/26/israeli-attacks-on-gaza-kill-senior-education-official-seven-other-people"
+        "label": "Al Jazeera: Israeli attacks kill four in Gaza as UK urges entry of more aid",
+        "url": "https://www.aljazeera.com/news/2026/12/1/israeli-attacks-kill-five-in-gaza-as-uk-urges-entry-of-more-aid"
       },
       {
-        "label": "Al Jazeera: Israeli ‘direct hit ‘on Doctors Without Borders Gaza clinic kills 2 staff",
-        "url": "https://aljazeera.com/news/2026/11/28/israeli-strike-on-doctors-without-borders-clinic-in-gaza-kills-two-staff"
+        "label": "Middle East Eye: Tens of thousands of tents flooded in Gaza by intense rainfall",
+        "url": "https://www.middleeasteye.net/news/tens-thousands-tents-flooded-gaza-intense-rainfall"
       },
       {
-        "label": "Al Jazeera: Why are winter rains forcing Palestinians in Gaza to flee again?",
-        "url": "https://www.aljazeera.com/amp/news/2026/11/26/why-are-winter-rains-forcing-palestinians-in-gaza-to-flee-again"
+        "label": "Al Jazeera: Gaza storm live: Enclave facing worsening humanitarian situation",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/2/gaza-storm-live-enclave-facing-worsening-humanitarian-situation"
       }
     ],
     "confidence": "low",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:40:53+00:00",
+    "updated": "2026-12-02T14:40:22+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in Gaza is framed as a ongoing humanitarian crisis, with Israeli attacks continuing despite a ceasefire in place. Al Jazeera and other regional specialists emphasize the devastating impact of the attacks on Palestinian civilians, while also highlighting the threat of winter rains to their lives.",
-      "divergence": "low"
+      "dominant_frame": "The conflict is framed as an ongoing humanitarian crisis, with Israeli attacks continuing despite a ceasefire agreement. Tier 1 sources like BBC and Al Jazeera report on the violence and its impact on civilians, while Tier 3 sources like Middle East Eye provide on-the-ground perspective and detail.",
+      "divergence": "moderate"
     },
     "escalation": {
       "score": 85,
       "note": "Israeli attacks continue",
-      "updated": "2026-12-02T02:40:53+00:00"
+      "updated": "2026-12-02T14:40:22+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:40:53+00:00",
+        "checked_at": "2026-12-02T14:40:22+00:00",
         "state": "yes",
         "violations": true,
         "carried": true,
@@ -134,8 +130,8 @@
         "note": "Standing status, last verified 7 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-11-28T03:45:58+00:00",
-    "latest_source_domain": "aljazeera.com"
+    "latest_source_time": "2026-12-02T12:00:00+00:00",
+    "latest_source_domain": "middleeasteye.net"
   },
   {
     "id": "iran",
@@ -147,38 +143,38 @@
     "what": "A leadership-shattering war, now in an uneasy pause",
     "when": "12-day war June 2025; \"Operation Epic Fury\" Feb 28, 2026",
     "how": "US-Israeli strikes killed Iran’s Supreme Leader; his son succeeded him; Hormuz still shut",
-    "current": "The conflict between the US and Iran continues with no progress in talks, according to Tehran. The IRGC claims three more tankers have hit mines in the Strait of Hormuz. A gas facility in Saudi Arabia was hit by a drone attack, claimed by Yemen's Houthis. The US and Israel have been involved in airstrikes targeting top leaders and nuclear and military sites in Iran.",
+    "current": "The conflict between the US and Iran continues to escalate, with recent exchanges of fire and drone strikes. Iranian Foreign Minister Abbas Araghchi has denied Tehran's involvement in a drone strike that killed two Italian technicians and injured a Kuwaiti and a Pakistani national. The US has kept its options open regarding Iran, with President Trump warning Tehran against 'testing' the naval blockade.",
     "sources": [
       {
-        "label": "Al Jazeera: Iran war live: Tehran says no progress in US talks; Yemen’s Ras Isa hit",
-        "url": "https://www.aljazeera.com/news/liveblog/2026/11/30/iran-war-live-tehran-says-no-progress-in-us-talks-yemens-ras-isa-hit"
+        "label": "Al Jazeera: Iran war live",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/11/27/iran-war-live-irans-araghchi-calls-deadly-kuwait-attack-suspicious"
       },
       {
-        "label": "AP News: Trump says he and Israeli opposition leader on ‘same wavelength’ on Iran",
-        "url": "https://apnews.com/article/trump-israel-eisenkot-iran-858cc414150f2b9197cdc28c7e804a08"
+        "label": "BBC News: Two Italians killed in strike in Kuwait",
+        "url": "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o"
       },
       {
-        "label": "The Washington Post: Iran used Elon Musk’s Starlink internet satellite system to attack U.S.",
-        "url": "https://www.washingtonpost.com/national-security/2026/11/28/iran-used-elon-musks-starlink-internet-satellite-system-attack-us"
+        "label": "Gulf News: Middle East conflict",
+        "url": "https://gulfnews.com/amp/story/world%2Fmena%2Fmiddle-east-conflict-saudi-arabia-intercepts-missiles-and-drones-as-trump-keeps-iran-options-open-1.500761343"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:41:21+00:00",
+    "updated": "2026-12-02T14:41:20+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is being framed as an ongoing war between the US and Iran, with both sides engaging in airstrikes and other attacks. Tier 1 sources such as Al Jazeera and AP News are reporting on the latest developments, while Tier 3 sources such as The Washington Post are providing analysis and context.",
+      "dominant_frame": "The Western media, such as BBC and Al Jazeera, are framing the conflict as an escalation of violence between the US and Iran, while regional specialists like Gulf News are focusing on the impact of the conflict on the Middle East region.",
       "divergence": "moderate"
     },
     "escalation": {
       "score": 75,
-      "note": "Drone attack on gas facility",
-      "updated": "2026-12-02T02:41:21+00:00"
+      "note": "Recent exchanges of fire",
+      "updated": "2026-12-02T14:41:20+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:41:21+00:00",
+        "checked_at": "2026-12-02T14:41:20+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -188,8 +184,8 @@
         "note": "Informal standoff with intermittent attacks; no formal ceasefire reported. Left unconfirmed on purpose."
       }
     ],
-    "latest_source_time": "2026-12-02T00:29:05+00:00",
-    "latest_source_domain": "washingtonpost.com"
+    "latest_source_time": "2026-11-27T07:46:11+00:00",
+    "latest_source_domain": "gulfnews.com"
   },
   {
     "id": "sudan",
@@ -201,38 +197,38 @@
     "what": "Civil war hardening into a formal partition",
     "when": "Since April 15, 2023, now in its 4th year",
     "how": "RSF controls Darfur and the west; army holds the center, north and east",
-    "current": "The conflict in Sudan continues to escalate, with drone attacks and fighting reported in various regions. The Sudanese army has repelled an attack by the RSF and SPLM-N in Blue Nile, while the UN has warned of a risk of famine in 13 areas of North Darfur and South Kordofan. Over 383,000 people have fled the Kordofan region in the last year, amid ongoing war.",
+    "current": "The war in Sudan between the army and the paramilitary Rapid Support Forces (RSF) has escalated, with recent drone attacks and fighting in Blue Nile State. The UAE has withdrawn from the Quad group set up to end the war, citing a lack of agreement on its priorities, including an immediate ceasefire. The conflict has displaced over 13 million people and killed tens of thousands since it began in April 2023.",
     "sources": [
       {
-        "label": "Al Jazeera: Overnight RSF drone attacks kill 19 in Sudan",
-        "url": "https://aljazeera.com/news/2026/11/25/overnight-rsf-drone-attacks-kill-19-in-sudan"
+        "label": "Al Jazeera: UAE withdraws from Quad group set up to end war in Sudan",
+        "url": "https://www.aljazeera.com/news/2026/12/2/uae-withdraws-from-quad-group-set-up-to-end-war-in-sudan"
       },
       {
-        "label": "UN News: Staying with Sudan, where more than 383,000 people have fled the Kordofan region",
-        "url": "https://news.un.org/en/audio/2026/11/1168889"
+        "label": "Arab News: Drone attack in southeast Sudan kills 14: medical source",
+        "url": "https://www.arabnews.com/middle-east/drone-attack-in-southeast-sudan-kills-14-medical-source-3014010"
       },
       {
-        "label": "Sudan Tribune: Sudanese army says it repelled RSF, SPLM-N attack in Blue Nile",
-        "url": "https://sudantribune.com/article/321850"
+        "label": "Africanews: Sudan's security forces disperse cost-of-living protests in Port Sudan",
+        "url": "https://www.africanews.com/2026/12/01/sudans-security-forces-disperse-cost-of-living-protests-in-port-sudan"
       }
     ],
-    "confidence": "medium",
+    "confidence": "low",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:42:07+00:00",
+    "updated": "2026-12-02T14:42:02+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in Sudan is being framed as an escalating war, with both Tier 1 and Tier 3 sources reporting on the ongoing fighting and humanitarian crisis. The UN and other international organizations are warning of a risk of famine and displacement.",
-      "divergence": "low"
+      "dominant_frame": "The conflict in Sudan is being framed as a war between the army and the paramilitary Rapid Support Forces (RSF), with the UAE's withdrawal from the Quad group being seen as a significant development. Tier 1 sources such as Al Jazeera and Arab News are reporting on the escalation of the conflict, while Tier 3 sources such as Africanews are providing regional perspective.",
+      "divergence": "moderate"
     },
     "escalation": {
       "score": 85,
-      "note": "Ongoing fighting and drone attacks",
-      "updated": "2026-12-02T02:42:07+00:00"
+      "note": "Drone attacks and fighting in Blue Nile State",
+      "updated": "2026-12-02T14:42:02+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:42:07+00:00",
+        "checked_at": "2026-12-02T14:42:02+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -255,8 +251,8 @@
         "note": "Standing status, last verified 7 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-01T18:35:36+00:00",
-    "latest_source_domain": "sudantribune.com"
+    "latest_source_time": "2026-12-02T10:38:33+00:00",
+    "latest_source_domain": "allafrica.com"
   },
   {
     "id": "mali",
@@ -268,38 +264,38 @@
     "what": "Jihadist fuel blockade and insurgency threatening the junta",
     "when": "Blockade of the capital began around September 2025",
     "how": "Fuel convoys attacked, schools and businesses paralyzed; blockade has since eased somewhat",
-    "current": "The conflict in the Sahel region continues with armed groups using drones to attack military targets, including a recent attack in Gao. The US is trying to regain influence in the region, but its efforts are hindered by growing dissatisfaction with Western military interventions. Al-Qaeda's branches in Mali and Somalia are still active, with the Sahel branch showing pragmatism by joining forces with nationalist Tuareg separatists.",
+    "current": "The conflict in the Sahel region continues to escalate, with armed groups regularly attacking security forces in Mali and Niger. The use of drones by insurgents has become a significant concern, with the African insurgents using off-the-shelf drones to attack military targets. The US is trying to regain influence in the region, but its efforts are being hindered by the growing dissatisfaction with Western military interventions.",
     "sources": [
       {
         "label": "Al Jazeera: Can the US regain influence in the Sahel?",
-        "url": "https://www.aljazeera.com/amp/news/2026/11/29/can-the-us-regain-influence-in-the-sahel"
+        "url": "https://www.aljazeera.com/news/2026/11/29/can-the-us-regain-influence-in-the-sahel"
       },
       {
         "label": "Japan Times: African insurgents take war to the skies with off-the-shelf drones",
         "url": "https://www.japantimes.co.jp/news/2026/11/26/world/africa-insurgents-war-drones"
       },
       {
-        "label": "BBC News: Has global jihadism failed, or is it simply changing shape?",
-        "url": "https://www.bbc.co.uk/news/articles/cmx2x4e0n5jro"
+        "label": "BBC: Has global jihadism failed, or is it simply changing shape?",
+        "url": "https://www.bbc.com/news/articles/cmx2x4e0n5jro"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:42:44+00:00",
+    "updated": "2026-12-02T14:42:30+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in the Sahel region is framed as a complex and evolving situation, with armed groups using new tactics such as drones, and the US trying to regain influence. Tier 1 sources such as Al Jazeera and BBC News emphasize the challenges faced by Western military interventions, while Tier 3 sources such as Japan Times provide regional perspective on the conflict.",
+      "dominant_frame": "The conflict in the Sahel region is being framed as a growing security concern, with armed groups using new tactics such as drones to attack military targets. Western countries, including the US, are trying to regain influence in the region, but their efforts are being hindered by growing dissatisfaction with their military interventions.",
       "divergence": "low"
     },
     "escalation": {
       "score": 79,
       "note": "Drone attacks continue",
-      "updated": "2026-12-02T02:42:44+00:00"
+      "updated": "2026-12-02T14:42:30+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:42:44+00:00",
+        "checked_at": "2026-12-02T14:42:30+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -309,8 +305,8 @@
         "note": "Not verified from recent sources; left unconfirmed."
       }
     ],
-    "latest_source_time": "2026-12-01T14:00:00+00:00",
-    "latest_source_domain": "unhcr.org"
+    "latest_source_time": "2026-12-01T22:01:56+00:00",
+    "latest_source_domain": "crisisgroup.org"
   },
   {
     "id": "myanmar",
@@ -322,38 +318,38 @@
     "what": "Civil war following the 2021 coup, now with a civilian facade",
     "when": "Coup Feb 1, 2021; Min Aung Hlaing elected president April 3, 2026",
     "how": "Junta-backed party swept a sham election; war with resistance forces continues in the borderlands",
-    "current": "Myanmar has been in turmoil since the army seized power from the elected government of Aung San Suu Kyi on Feb. 1, 2021, triggering widespread popular opposition. The latest air attacks have resulted in dozens of reported killings, with monitoring group ACLED stating that more than 100,000 people have been killed on all sides. Villages have been burned and ground offensives have been carried out by the military on areas it is unable to control, including territories controlled by the NUG and ethnic armed organisations.",
+    "current": "Myanmar has been in turmoil since the army seized power from the elected government of Aung San Suu Kyi on Feb. 1, 2021, triggering widespread popular opposition. Dozens of people have been killed in recent air attacks, including at a wedding venue and school. The conflict has resulted in over 100,000 people killed on all sides, according to monitoring group ACLED. The International Court of Justice recently found Myanmar guilty of committing genocide against its Rohingya minority.",
     "sources": [
       {
         "label": "Al Jazeera: Dozens reported killed in series of Myanmar air attacks",
         "url": "https://www.aljazeera.com/amp/news/2026/11/28/dozens-reported-killed-in-series-of-myanmar-air-attacks"
       },
       {
-        "label": "Dawn: 30 die in Myanmar strikes; three-day toll rises to 60",
-        "url": "https://www.dawn.com/news/2047815/30-die-in-myanmar-strikes-three-day-toll-rises-to-60"
-      },
-      {
         "label": "BBC News: Myanmar: Dozens killed in military strikes on wedding venue and school",
         "url": "http://www.bbc.co.uk/news/articles/cm752q30q5leo"
+      },
+      {
+        "label": "AP News: Myanmar opposition groups report more than 70 killed in military airstrikes",
+        "url": "https://apnews.com/article/airstrikes-myanmar-military-school-wedding-civil-war-e4d4d09af55efd4dda796f193ec01cea"
       }
     ],
-    "confidence": "medium",
+    "confidence": "high",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:43:08+00:00",
+    "updated": "2026-12-02T14:42:53+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in Myanmar is being framed as a brutal civil war with widespread violence and mass-casualty incidents, with both Tier 1 and Tier 3 sources emphasizing the severity of the situation.",
+      "dominant_frame": "The conflict in Myanmar is being framed as a brutal civil war with widespread human rights abuses, including airstrikes on civilian targets. Tier 1 sources, such as BBC News and Al Jazeera, are emphasizing the high number of casualties and the International Court of Justice's genocide ruling. Tier 3 sources, such as Arab News and Gulf News, are providing on-the-ground detail and perspective from the region.",
       "divergence": "low"
     },
     "escalation": {
       "score": 75,
-      "note": "Dozens killed in air attacks",
-      "updated": "2026-12-02T02:43:08+00:00"
+      "note": "Airstrikes kill dozens",
+      "updated": "2026-12-02T14:42:53+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:43:08+00:00",
+        "checked_at": "2026-12-02T14:42:53+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -389,40 +385,36 @@
     "what": "Maduro captured in a US raid, transition still in limbo",
     "when": "Raid on Jan 3, 2026; still no election date set",
     "how": "Acting president installed with US backing; opposition leader repeatedly blocked from returning",
-    "current": "Venezuela’s interim government, led by Delcy Rodríguez, has announced December pardons for jailed protesters and is moving to repeal a law that bars opposition figures from holding office. Tier‑1 reports say the United States has taken control of Venezuela’s oil revenues, appointing the trader Vitol to manage sales. Meanwhile, crypto trading has surged as citizens turn to digital dollars.",
+    "current": "Venezuela is set to repeal a law that bans opposition figures from office, as announced by the interim government headed by Delcy Rodriguez. The country has been run by an interim government since Nicolas Maduro's abduction by US forces in January. The US has significant leverage over Venezuela's finances and oil revenue. Hunger is expected to worsen in several countries, including Venezuela, due to conflict and soaring fuel costs.",
     "sources": [
       {
-        "label": "AP News: Venezuela's Delcy Rodríguez announces December pardons for protestors",
-        "url": "https://apnews.com/article/venezuela-political-prisoners-pardon-rodriguez-machado-10aa01b8ce96a76814fdc2947d2ddc44"
-      },
-      {
-        "label": "The Star: Delcy Rodríguez says Venezuela will issue pardons in December for protest participants",
-        "url": "https://www.thestar.com/news/world/americas/delcy-rodr-guez-says-venezuela-will-issue-pardons-in-december-for-protest-participants/article_4dd9306f-9a62-5774-9459-579964a2e10d.html"
-      },
-      {
-        "label": "Al Jazeera: Venezuela’s interim president announces pardons for jailed protesters",
-        "url": "https://www.aljazeera.com/news/2026/12/2/venezuelas-interim-president-announces-pardons-for-jailed-protesters"
+        "label": "Al Jazeera: Venezuela to repeal law that bans opposition figures from office",
+        "url": "https://www.aljazeera.com/news/2026/11/27/venezuela-to-repeal-law-that-bans-opposition-figures-from-office"
       },
       {
         "label": "Middle East Eye: US lobbied Iraq and Venezuela to exit Opec, sparking Saudi intervention",
         "url": "https://www.middleeasteye.net/news/us-lobbied-iraq-and-venezuela-exit-opec-sparking-saudi-intervention"
+      },
+      {
+        "label": "BBC News: Venezuela to scrap law that bars opposition from public office",
+        "url": "https://www.bbc.co.uk/news/articles/c58j4pw9xjrlo"
       }
     ],
-    "confidence": "high",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-02T02:44:06+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-02T14:43:22+00:00",
     "perspective": {
-      "dominant_frame": "Tier‑1 outlets (AP, The Star) frame the situation as a political transition driven by U.S. pressure, highlighting the pardons and upcoming legal reforms. Tier‑3 outlets (Al Jazeera, Middle East Eye) add emphasis on structural changes and U.S. economic control over oil revenues, but the overall narrative is consistent.",
+      "dominant_frame": "The conflict in Venezuela is being framed as a complex issue with multiple factors at play, including the repeal of a law banning opposition figures from office and the country's economic struggles. Tier 1 sources such as Al Jazeera and BBC News are focusing on the political developments, while Tier 3 sources like Middle East Eye are highlighting the regional implications.",
       "divergence": "low"
     },
     "escalation": {
       "score": 75,
-      "note": "No new kinetic incidents; only political reforms and economic shifts reported.",
-      "updated": "2026-12-02T02:44:06+00:00"
+      "note": "Conflict and hunger worsen",
+      "updated": "2026-12-02T14:43:22+00:00"
     },
     "indicators": [],
-    "latest_source_time": "2026-12-02T00:42:53+00:00",
-    "latest_source_domain": "aljazeera.com"
+    "latest_source_time": "2026-12-02T06:00:00+00:00",
+    "latest_source_domain": "amnesty.org"
   },
   {
     "id": "drc",
@@ -434,38 +426,38 @@
     "what": "Peace deals signed, but M23 still controls the ground",
     "when": "Washington and Doha deals signed mid-2025; conflict decades old",
     "how": "M23 still controls Goma and Bukavu despite the agreements",
-    "current": "The conflict in the Democratic Republic of Congo has intensified, with the Front for the Refoundation of the Nation (FRN) rebels advancing towards key cities and displacing thousands of people. The FRN, led by former president Joseph Kabila, has accused government forces of abandoning civilians and exposing them to violence. The Ebola outbreak in the region has also worsened, with over 12,000 cases reported and more than 6,000 deaths.",
+    "current": "The conflict in the Democratic Republic of Congo continues to escalate, with fighting disrupting efforts to contain the country's worst Ebola outbreak. The CRP, led by Thomas Lubanga, is one of over 100 armed groups in the eastern DRC, and despite declaring a unilateral ceasefire in May, fighting has persisted. Ebola cases have surpassed 12,000, and health workers have been forced to evacuate due to the violence.",
     "sources": [
       {
-        "label": "BBC News: DR Congo conflict",
-        "url": "https://www.bbc.com/news/articles/cwm2j720yjeko"
+        "label": "Al Jazeera: DR Congo Ebola cases surpass 12,000 as fighting disrupts response in east",
+        "url": "https://www.aljazeera.com/news/2026/11/26/dr-congo-ebola-cases-surpass-12000-as-fighting-disrupts-response-in-east"
       },
       {
-        "label": "Al Jazeera: Rebranded M23 group unleashes new wave of violence",
-        "url": "https://www.aljazeera.com/video/inside-story/2026/11/29/rebranded-m23-group-unleashes-new-wave-of-violence-in-dr-congo"
+        "label": "AP News: Eastern Congo fighting forces health workers to evacuate during Ebola crisis",
+        "url": "https://apnews.com/article/ebola-congo-who-fighting-rebels-evacuation-ff1890d63ca7f3c3a8beeb127727e5cd"
       },
       {
-        "label": "The Washington Post: Rebel leader Kabila accuses Congo of attacks on rebels",
-        "url": "https://www.washingtonpost.com/world/2026/12/01/congo-kabila-m23-uvira-frn-rwanda/bf470cae-edb7-11f1-9a60-dca748881cec_story.html"
+        "label": "Africanews: DR Congo: At least 44 dead in attack by Islamic State-linked gunmen",
+        "url": "https://www.africanews.com/country/democratic-republic-of-congo"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:44:33+00:00",
+    "updated": "2026-12-02T14:44:28+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in the Democratic Republic of Congo is being framed as a worsening humanitarian crisis, with the FRN rebels advancing and the government forces struggling to respond. Tier 1 sources such as the BBC and The Washington Post are emphasizing the displacement of thousands of people and the worsening Ebola outbreak, while Tier 3 sources such as Al Jazeera are highlighting the political and military aspects of the conflict.",
-      "divergence": "moderate"
+      "dominant_frame": "The conflict in the DRC is being framed as a humanitarian crisis, with the Ebola outbreak and violence against civilians being major concerns. Tier 1 sources such as Al Jazeera and AP News are emphasizing the disruption of Ebola response efforts, while Tier 3 sources like Africanews are highlighting the attacks by Islamic State-linked gunmen.",
+      "divergence": "low"
     },
     "escalation": {
       "score": 80,
-      "note": "Rebels advance towards key cities.",
-      "updated": "2026-12-02T02:44:33+00:00"
+      "note": "Fighting continues despite ceasefire declaration.",
+      "updated": "2026-12-02T14:44:28+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:44:33+00:00",
+        "checked_at": "2026-12-02T14:44:28+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -475,8 +467,8 @@
         "note": "Doha framework signed, but fighting continues and recent reporting does not say whether a ceasefire is in force."
       }
     ],
-    "latest_source_time": "2026-12-01T18:52:00+00:00",
-    "latest_source_domain": "washingtonpost.com"
+    "latest_source_time": "2026-12-01T10:28:46+00:00",
+    "latest_source_domain": "africanews.com"
   },
   {
     "id": "taiwan",
@@ -488,35 +480,35 @@
     "what": "Escalating military pressure just short of open conflict",
     "when": "Ongoing, intensified through 2026",
     "how": "Record Chinese aircraft and ship incursions into Taiwan’s air defense zone",
-    "current": "China has increased its military activity around Taiwan, with 33 Chinese military aircraft and eight naval vessels tracked by Taiwan's Defence Ministry. The surge in activity comes after Taiwan's local elections, which saw the governing party make gains. China has insisted on 'reunification' with Taiwan, while Taiwan's government has rejected Beijing's sovereignty claims. Tensions remain high in the Taiwan Strait, with both sides engaging in a war of words.",
+    "current": "China has increased its military activity around Taiwan, with 33 Chinese military aircraft and eight naval vessels tracked by Taiwan's Defence Ministry between Friday and Saturday. The surge in activity comes after Taiwan's governing party made gains in local elections. China has insisted on 'reunification' with Taiwan, while Taiwan's ruling party has rejected China's sovereignty claims.",
     "sources": [
       {
         "label": "Al Jazeera: China insists on ‘reunification’ after Taiwan governing party’s poll gains",
         "url": "https://www.aljazeera.com/news/2026/11/29/china-insists-on-reunification-after-taiwan-governing-partys-poll-gains"
       },
       {
-        "label": "The Hindu: China's Defence Ministry urges Japan to stop 'stirring up' South China Sea disputes",
-        "url": "https://www.thehindu.com/news/international/chinas-defence-ministry-urges-japan-to-stop-stirring-up-south-china-sea-disputes/article71747672.ece"
+        "label": "BBC News: Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty",
+        "url": "https://www.bbc.co.uk/news/articles/c58j4mw1ndwyo"
       },
       {
-        "label": "Council on Foreign Relations: Why Taiwan’s Local Elections Matter for Deterring China",
-        "url": "https://www.cfr.org/articles/why-taiwans-local-elections-matter-for-deterring-china"
+        "label": "The Japan Times: America’s Taiwan strategy hinges on friendly Philippine politics",
+        "url": "https://www.japantimes.co.jp/news/2026/12/02/asia-pacific/politics/america-taiwan-philippine-politics"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:45:28+00:00",
+    "updated": "2026-12-02T14:44:57+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is being framed as a tense standoff between China and Taiwan, with China increasing its military activity and Taiwan rejecting Beijing's sovereignty claims. Tier 1 sources such as Al Jazeera and The Hindu are reporting on the surge in Chinese military activity, while Tier 3 sources such as the Council on Foreign Relations are analyzing the implications of the local elections for deterring China.",
-      "divergence": "low"
+      "dominant_frame": "The conflict is being framed as a territorial dispute between China and Taiwan, with China insisting on reunification and Taiwan rejecting China's sovereignty claims. Tier 1 sources such as Al Jazeera and BBC News are reporting on the surge in Chinese military activity, while Tier 3 sources such as The Japan Times are providing context on the regional implications.",
+      "divergence": "moderate"
     },
     "escalation": {
-      "score": 50,
+      "score": 54,
       "note": "China's increased military activity",
-      "updated": "2026-12-02T02:45:28+00:00"
+      "updated": "2026-12-02T14:44:57+00:00"
     },
-    "latest_source_time": "2026-12-01T01:00:13+00:00",
-    "latest_source_domain": "scmp.com"
+    "latest_source_time": "2026-12-02T02:00:00+00:00",
+    "latest_source_domain": "japantimes.co.jp"
   },
   {
     "id": "korea",
@@ -528,35 +520,35 @@
     "what": "Nuclear and missile buildup, with no active dialogue",
     "when": "Continuous missile testing through 2026",
     "how": "Repeated launches; Pyongyang calls Seoul a \"hostile enemy state\"",
-    "current": "Tensions remain high on the Korean peninsula, with North Korea expanding its uranium enrichment facility and South Korea defending its anti-piracy unit's deployment. North Korean leader Kim Jong-un has pledged to deploy and expand the country's tactical nuclear arsenal. Recent events have included the launch of an ICBM by North Korea and the scrambling of fighter jets by South Korea.",
+    "current": "North Korea's Kim Jong Un has vowed to build more nuclear weapons, citing threats from the US and South Korea. Kim's statement comes after he ignored an overture from Trump. Meanwhile, Kim has visited China to strengthen strategic ties, and Iran has warned South Korea against expanding its naval presence in the Gulf.",
     "sources": [
       {
-        "label": "South China Morning Post: Korean peninsula",
-        "url": "https://www.scmp.com/topics/korean-peninsula-0"
+        "label": "The Hindu: North Korea's Kim vows to build more nuclear weapons after ignoring Trump's overture",
+        "url": "https://www.thehindu.com/news/international/north-koreas-kim-vows-to-build-more-nuclear-weapons-after-ignoring-trumps-overture/article71745171.ece"
       },
       {
-        "label": "Arab News: Middle East conflict",
-        "url": "https://www.arabnews.com/tag/middle-east-conflict"
+        "label": "CTV News: Kim Jong Un to visit China at the invitation of President Xi Jinping",
+        "url": "https://www.ctvnews.ca/world/article/kim-jong-un-to-visit-china-at-the-invitation-of-president-xi-jinping"
       },
       {
-        "label": "BBC News: In pictures: Falklands conflict",
-        "url": "http://news.bbc.co.uk/2/shared/spl/hi/pop_ups/07/in_pictures_falklands_conflict/html/1.stm"
+        "label": "Arab News: Iran warns on Gulf military presence as South Korea readies expanded naval role",
+        "url": "https://www.arabnews.com/middle-east/iran-warns-on-gulf-military-presence-as-south-korea-readies-expanded-naval-role-3014216"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:46:08+00:00",
+    "updated": "2026-12-02T14:45:22+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is being framed as a tense and escalating situation, with a focus on North Korea's nuclear arsenal and military actions. Tier 1 sources such as the South China Morning Post are emphasizing the potential risks and consequences of the conflict, while Tier 3 sources such as Arab News are providing regional perspective and context.",
-      "divergence": "low"
+      "dominant_frame": "The conflict on the Korean peninsula is being framed as a nuclear threat, with North Korea's Kim Jong Un vowing to build more nuclear weapons. Tier 1 sources such as The Hindu and CTV News are focusing on Kim's statement and his visit to China, while Tier 3 sources such as Arab News are highlighting the regional implications of South Korea's expanded naval presence.",
+      "divergence": "moderate"
     },
     "escalation": {
       "score": 59,
-      "note": "North Korea expands uranium enrichment",
-      "updated": "2026-12-02T02:46:08+00:00"
+      "note": "Kim's vow to build more nuclear weapons",
+      "updated": "2026-12-02T14:45:22+00:00"
     },
-    "latest_source_time": "2026-11-28T19:13:13+00:00",
-    "latest_source_domain": "arabnews.com"
+    "latest_source_time": "2026-12-02T09:53:22+00:00",
+    "latest_source_domain": "dw.com"
   },
   {
     "id": "scs",
@@ -568,32 +560,32 @@
     "what": "Maritime and territorial dispute over reefs and shoals",
     "when": "Ongoing, flaring repeatedly through 2026",
     "how": "Water-cannon incidents and blocked resupply runs near Scarborough Shoal",
-    "current": "The South China Sea conflict remains elevated, with China deploying advanced drones and conducting combat exercises in the Pacific Ocean. The US has imposed sanctions on China over human rights concerns and militarization of the South China Sea. Tensions between China and other claimant countries, including the Philippines and Vietnam, continue to rise.",
+    "current": "The South China Sea conflict remains elevated with ongoing tensions between China and other claimant countries. A Philippine resupply vessel was hit by a Chinese coastguard water canon blast in March 2024, causing injuries to multiple crew members. Recently, the PLA conducted anti-submarine ship patrols in the Gulf of Tonkin with the Vietnam navy. The US has imposed sanctions on China over human rights concerns and militarization of the South China Sea.",
     "sources": [
       {
-        "label": "South China Morning Post: China deploys advanced WZ-7 drone for first time near Scarborough Shoal",
-        "url": "https://www.scmp.com/topics/uavs-unmanned-aerial-vehicles"
+        "label": "South China Morning Post: Philippine resupply vessel hit by Chinese coastguard",
+        "url": "https://www.scmp.com/topics/national-institute-south-china-sea-studies"
       },
       {
-        "label": "South China Morning Post: The Zunyi Type 055 destroyer conducts combat exercises in the Pacific Ocean",
+        "label": "South China Morning Post: PLA anti-submarine ships conduct South China Sea patrol with Vietnam navy",
         "url": "https://scmp.com/news/china/military"
       },
       {
-        "label": "South China Morning Post: US sanctions on China",
-        "url": "https://www.scmp.com/topics/us-sanctions-china"
+        "label": "Asia Times: China's floating-bridge drills don't test a full Taiwan assault",
+        "url": "https://asiatimes.com/2026/11/chinas-floating-bridge-drills-dont-test-a-full-taiwan-assault"
       }
     ],
     "confidence": "low",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:46:30+00:00",
+    "updated": "2026-12-02T14:45:52+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is framed as a territorial dispute with rising tensions between China and other claimant countries, as well as the US. Tier 1 sources emphasize the militarization of the South China Sea, while Tier 3 sources highlight the regional implications and China's growing military presence.",
+      "dominant_frame": "The conflict is framed as a ongoing territorial dispute with multiple countries involved, including China, the Philippines, and Vietnam. Tier 1 sources focus on the US sanctions and China's militarization, while Tier 3 sources provide more regional perspective and detail.",
       "divergence": "moderate"
     },
     "escalation": {
       "score": 45,
-      "note": "China deploys advanced drone",
-      "updated": "2026-12-02T02:46:30+00:00"
+      "note": "PLA patrols with Vietnam navy",
+      "updated": "2026-12-02T14:45:52+00:00"
     },
     "latest_source_time": "2026-12-01T14:00:14+00:00",
     "latest_source_domain": "scmp.com"
@@ -608,38 +600,38 @@
     "what": "Their worst clash in decades, now a fragile truce",
     "when": "Crisis April–May 2025; ceasefire since May 10, 2025",
     "how": "Missile, drone and artillery exchange; US-mediated ceasefire holds, dispute unresolved",
-    "current": "The conflict in Kashmir continues with reports of refugees in difficult circumstances and ongoing structural changes. According to Arab News, GCC economies show resilience amid conflict disruption. The situation remains tense, with various sources reporting on the conflict's impact on the region.",
+    "current": "The conflict in Kashmir continues with reports of militant attacks and security force operations. India has declared victory over local militants, but rebels are adapting to the tougher security response. Pakistan has seen a decline in terrorist attacks, but quadcopter attacks have increased. The dispute between India and Pakistan has also extended to Netflix, with both countries asking the platform to block each other's content.",
     "sources": [
       {
-        "label": "DAWN.COM: Azad Kashmir saga",
-        "url": "https://www.dawn.com/authors/10698/zahid-hussain"
+        "label": "Al Jazeera: Last local militant: India declares victory but Kashmir’s rebels adapt",
+        "url": "https://www.aljazeera.com/news/2026/11/28/last-local-militant-india-declares-victory-but-kashmirs-rebels-adapt"
       },
       {
-        "label": "Arab News: GCC economies show resilience amid conflict disruption: PwC",
-        "url": "https://www.arabnews.com/business/gcc-economies-show-resilience-amid-conflict-disruption-pwc-3013970"
+        "label": "BBC: Jo Bachay Hain Sang Samait Lo: Pakistan asks Netflix to block Indian content in tit-for-tat move",
+        "url": "https://www.bbc.com/news/articles/c9n70e4g3r7yo"
       },
       {
-        "label": "ICRC Audiovisual archives: Indo-Pakistan Conflict. Jammu and Kashmir. Poonch. Refugees in particulary difficult circumstances.",
-        "url": "https://avarchives.icrc.org/Picture/62315"
+        "label": "Dawn: Pakistan sees 12pc decline in terrorist attacks in November, but KP posts increase by same margin: PICSS",
+        "url": "https://www.dawn.com/news/2048342/pakistan-sees-12pc-decline-in-terrorist-attacks-in-november-but-kp-posts-increase-by-same-margin-picss"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:46:53+00:00",
+    "updated": "2026-12-02T14:46:49+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in Kashmir is being framed as an ongoing and complex issue, with various sources reporting on its impact on the region and the resilience of GCC economies. Tier 1 sources are not prominent in the current search results, while Tier 3 sources provide regional perspective and on-the-ground detail.",
-      "divergence": "moderate"
+      "dominant_frame": "The conflict in Kashmir is being framed as a ongoing security issue, with India declaring victory over local militants, but rebels adapting to the tougher security response. Regional specialists, such as Al Jazeera and Dawn, are highlighting the human toll of the conflict and the impact on civilians.",
+      "divergence": "low"
     },
     "escalation": {
       "score": 35,
-      "note": "Ongoing conflict",
-      "updated": "2026-12-02T02:46:53+00:00"
+      "note": "Quadcopter attacks increased.",
+      "updated": "2026-12-02T14:46:49+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:46:53+00:00",
+        "checked_at": "2026-12-02T14:46:49+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -649,8 +641,8 @@
         "note": "Not verified from recent sources; left unconfirmed."
       }
     ],
-    "latest_source_time": "2026-11-28T19:13:13+00:00",
-    "latest_source_domain": "arabnews.com"
+    "latest_source_time": "2026-12-01T12:50:48+00:00",
+    "latest_source_domain": "dawn.com"
   },
   {
     "id": "caucasus",
@@ -662,35 +654,35 @@
     "what": "Preliminary peace signed, but a final treaty remains unsigned",
     "when": "Framework signed Aug 8, 2025; still unresolved in 2026",
     "how": "Azerbaijan wants an Armenian constitutional change before signing a final deal",
-    "current": "The conflict in the Caucasus region continues with Armenia between Russia and Turkey in a shifting South Caucasus. Turkey and Azerbaijan have built close commercial ties, and Russia's peacekeepers left Nagorno-Karabakh in 2024. The US has ended restrictions on Azerbaijan over its conflict with Armenia.",
+    "current": "The conflict in the Caucasus region continues with reports of human rights violations and escalating tensions. According to Amnesty International, there has been near-total impunity for such violations in Georgia over the past two years. Meanwhile, food agencies warn that conflict and hunger are colliding in Sudan and Yemen, with shipping disruptions in the Red Sea, Black Sea, and Strait of Hormuz threatening the lifeline of imported food and fuel.",
     "sources": [
       {
-        "label": "Asia Times: Armenia between Russia and Turkey in a shifting South Caucasus",
-        "url": "https://asiatimes.com/2026/11/armenia-between-russia-and-turkey-in-a-shifting-south-caucasus"
+        "label": "Amnesty International: Georgia: Near-total impunity after two years of human rights violations",
+        "url": "https://www.amnesty.org/en/latest"
       },
       {
-        "label": "AP News: Trump ends restrictions on Azerbaijan over its conflict with Armenia",
-        "url": "https://apnews.com/article/trump-azerbaijan-sanctions-waiver-armenia-282d707c04ea7499829ec9a11a18fb62"
+        "label": "AP News: Food agencies say conflict and hunger collide in Sudan and Yemen",
+        "url": "https://apnews.com/article/un-hunger-famine-food-war-sudan-yemen-819ca5f619621b6f3b7ca8ba66b65762"
       },
       {
-        "label": "Al Jazeera: Dozens reported killed in series of Myanmar air attacks",
-        "url": "https://www.aljazeera.com/amp/news/2026/11/28/dozens-reported-killed-in-series-of-myanmar-air-attacks"
+        "label": "Al Jazeera: Famine expect to rise due to global conflict, El Nino, warns UN",
+        "url": "https://www.aljazeera.com/amp/news/2026/11/27/famine-expect-to-rise-due-to-global-conflict-el-nino-warns-un"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:47:18+00:00",
+    "updated": "2026-12-02T14:47:22+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is framed as a complex geopolitical issue with multiple players involved, including Russia, Turkey, and the US. Tier 1 sources focus on the diplomatic aspects, while Tier 3 sources provide more regional context.",
-      "divergence": "moderate"
+      "dominant_frame": "The conflict is being framed as a humanitarian crisis, with a focus on human rights violations and the impact of conflict on food security. Tier 1 sources such as Amnesty International and AP News emphasize the need for accountability and aid, while Tier 3 sources like Al Jazeera highlight the regional implications of the conflict.",
+      "divergence": "low"
     },
     "escalation": {
       "score": 35,
-      "note": "No new major violence reported",
-      "updated": "2026-12-02T02:47:18+00:00"
+      "note": "No new major incidents reported",
+      "updated": "2026-12-02T14:47:22+00:00"
     },
-    "latest_source_time": "2026-12-01T14:58:35+00:00",
-    "latest_source_domain": "apnews.com"
+    "latest_source_time": "2026-12-02T08:02:38+00:00",
+    "latest_source_domain": "arabnews.com"
   },
   {
     "id": "thaicambodia",
@@ -702,38 +694,38 @@
     "what": "Long-running border dispute that turned into open war twice in 2025",
     "when": "5-day clash July 2025; worse fighting Dec 7–27, 2025",
     "how": "Artillery, tanks, drones and jets; 100+ killed before the latest ceasefire",
-    "current": "The Thai-Cambodia border conflict remains a concern, with tensions still high after the cancellation of the 2001 maritime MOU and the escalation of the dispute with a fuel blockade and diplomatic criticism. There have been no recent updates on the situation, but the conflict is still being closely watched. The United Nations has emphasized the need for a just and sustainable peace in the region.",
+    "current": "The Thai-Cambodia border conflict remains a concern, with recent events escalating tensions. The cancellation of the 2001 maritime MOU and fuel blockade have affected humanitarian aid operations. There is no recent update on the ceasefire status.",
     "sources": [
       {
-        "label": "United Nations: Security Council",
+        "label": "DW: Thai court upholds Thaksin Shinawatra's acquittal in royal insult case",
+        "url": "https://amp.dw.com/en/thai-court-upholds-thaksin-shinawatras-acquittal-in-royal-insult-case/a-80113181"
+      },
+      {
+        "label": "UN: Security Council",
         "url": "https://main.un.org/securitycouncil/sites/default/files/2026/27th%20Supplement%282024%29_web.pdf"
       },
       {
-        "label": "South China Morning Post: Myanmar’s Asean exit talk: a pariah pushes back",
-        "url": "https://www.scmp.com/week-asia/politics/article/3376067/myanmars-asean-exit-talk-pariah-pushes-back"
-      },
-      {
-        "label": "The Star: UN says it believes Israel may have committed crimes against humanity in Lebanon",
-        "url": "https://www.thestar.com/news/world/un-says-it-believes-israel-may-have-committed-crimes-against-humanity-in-lebanon/article_0fc82690-3e0f-53d6-aafc-17bb8c0f92f9.html"
+        "label": "HRW: ICC Promote, Protect International Justice",
+        "url": "https://www.hrw.org/news/2026/11/26/icc-promote-protect-international-justice"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-02T02:47:50+00:00",
+    "updated": "2026-12-02T14:47:43+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is being framed as a concern for regional stability, with the United Nations emphasizing the need for a just and sustainable peace. Tier 1 sources such as the United Nations and Tier 3 sources such as the South China Morning Post are reporting on the situation, with a focus on the cancellation of the 2001 maritime MOU and the escalation of the dispute.",
+      "dominant_frame": "The conflict is being framed as a concern for humanitarian aid operations and a need for a just and sustainable peace. Tier 1 sources emphasize the cancellation of the 2001 maritime MOU and fuel blockade, while Tier 3 sources provide regional perspective.",
       "divergence": "low"
     },
     "escalation": {
       "score": 79,
-      "note": "No new violence reported",
-      "updated": "2026-12-02T02:47:50+00:00"
+      "note": "Tensions remain high",
+      "updated": "2026-12-02T14:47:43+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:47:50+00:00",
+        "checked_at": "2026-12-02T14:47:43+00:00",
         "state": "yes",
         "violations": true,
         "carried": true,
@@ -756,8 +748,8 @@
         "note": "Standing status, last verified 7 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-01T23:00:00+00:00",
-    "latest_source_domain": "aljazeera.com"
+    "latest_source_time": "2026-12-02T08:03:23+00:00",
+    "latest_source_domain": "amp.dw.com"
   },
   {
     "id": "horn",
@@ -769,38 +761,38 @@
     "what": "Troop buildups and real border clashes amid fears of wider war",
     "when": "Tensions escalated sharply from early 2026; clashes in August",
     "how": "Ethiopian troops clashed with Tigrayan forces near the Eritrea-Sudan border triangle",
-    "current": "Eritrea has accused Ethiopia of using maritime diplomacy to conceal territorial ambitions in the Horn of Africa, while Ethiopian Prime Minister Abiy Ahmed replied that Eritrea should stop arming Ethiopia's enemies and that Addis Ababa seeks Red Sea access through dialogue. The diplomatic spat is occurring alongside a worsening humanitarian crisis in Tigray, where about one million people are displaced and nearly four million need aid.",
+    "current": "The Horn of Africa conflict continues to escalate, with Eritrea accusing Ethiopia of using maritime diplomacy to mask its territorial ambitions. Sudan has rejected Ethiopia's initiative to host peace talks, citing a lack of regional and international consensus. Chinese diplomats are stepping up peace efforts in the region, while the African Union is warning of gaps in protection for migrant children.",
     "sources": [
       {
         "label": "allAfrica.com: Eritrea Accuses Ethiopia of Using Maritime Diplomacy to 'Camouflage Its Irredentist Ambitions'",
         "url": "https://allafrica.com/stories/202611270280.html"
       },
       {
-        "label": "allAfrica.com: Ethiopia: 'Stop Arming Ethiopia's Enemies' - Abiy Tells Eritrea, Says Addis Abeba Seeks Red Sea Access Through Dialogue",
-        "url": "https://allafrica.com/stories/202611270071.html"
+        "label": "allAfrica.com: Sudan Rejects Ethiopia's Initiative to Host Peace Talks",
+        "url": "https://allafrica.com/stories/202611260053.html"
       },
       {
-        "label": "allAfrica.com: Eritrea: Tigray - One Million Displaced and Nearly Four Million in Need of Aid As Tensions With Eritrea Grow",
-        "url": "https://allafrica.com/stories/202611260091.html"
+        "label": "South China Morning Post: Chinese diplomats step up peace efforts in Middle East and Horn of Africa",
+        "url": "https://www.scmp.com/news/china/diplomacy/article/3376240/chinese-diplomats-step-peace-efforts-middle-east-and-horn-africa"
       }
     ],
     "confidence": "low",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-02T02:48:27+00:00",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-02T14:48:12+00:00",
     "perspective": {
-      "dominant_frame": "Regional outlets portray the dispute as a sharp diplomatic escalation, with Eritrea accusing Ethiopia of using maritime diplomacy to hide territorial ambitions and Ethiopia counter‑accusing Eritrea of arming its enemies while stressing dialogue for Red Sea access. The coverage also links the tension to a worsening humanitarian crisis in Tigray, where millions need assistance.",
-      "divergence": "low"
+      "dominant_frame": "The conflict in the Horn of Africa is being framed as a complex and escalating situation, with multiple countries involved and various interests at play. Tier 1 sources such as allAfrica.com and Tier 3 sources such as the South China Morning Post are reporting on the situation, with a focus on the diplomatic efforts and the humanitarian impact.",
+      "divergence": "moderate"
     },
     "escalation": {
       "score": 70,
-      "note": "Eritrea's accusation and Ethiopia's rebuttal on 26‑27 Nov signal continued diplomatic tension.",
-      "updated": "2026-12-02T02:48:27+00:00"
+      "note": "Eritrea accused Ethiopia of territorial ambitions",
+      "updated": "2026-12-02T14:48:12+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-02T02:48:27+00:00",
+        "checked_at": "2026-12-02T14:48:12+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -823,7 +815,7 @@
         "note": "Standing status, last verified 7 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-11-30T06:00:14+00:00",
-    "latest_source_domain": "scmp.com"
+    "latest_source_time": "2026-12-01T22:01:56+00:00",
+    "latest_source_domain": "crisisgroup.org"
   }
 ]
