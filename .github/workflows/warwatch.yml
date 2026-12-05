@@ -1,0 +1,63 @@
+name: War WATCH refresh
+on:
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: 'Probe only: read the site, print what the parser sees, write nothing (use this first)'
+        type: boolean
+        default: true
+
+# Same group as the main refresh and the import: only one job at a time touches data/.
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  warwatch:
+    runs-on: ubuntu-latest
+    # The site asks for a 10 second pause between requests (robots.txt Crawl-delay), so a full read of
+    # every situation and every version takes a while. Situations whose data did not change and that were
+    # read recently are carried over, so a normal week takes a fraction of this.
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+
+      - name: 'Read War WATCH (probe: prints only, writes nothing)'
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.probe }}
+        run: python scripts/warwatch.py --probe
+
+      - name: Read War WATCH
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        # The model keys are optional: they only let two independent free models double-check which sentence
+        # marks the first fighting and which marks a reclassification. Without them the keyword rules decide.
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+        run: python scripts/warwatch.py
+
+      - name: Commit
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/warwatch.json
+          git diff --staged --quiet || \
+            git commit -m "chore: refresh War WATCH reference data $(date -u +%FT%TZ)"
+          git pull --rebase -X ours origin main
+          git push

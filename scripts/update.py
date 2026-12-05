@@ -38,6 +38,7 @@ from datetime import date, datetime, timezone, timedelta
 from urllib.parse import urlparse
 
 import ceasefire_indicator as cfi  # scripts/ceasefire_indicator.py (same folder)
+import warwatch                    # scripts/warwatch.py: War WATCH reference layer (same folder)
 
 TAVILY    = os.environ["TAVILY_API_KEY"]
 GROQ      = os.environ["GROQ_API_KEY"]
@@ -192,7 +193,7 @@ def find_same_day_groups(history, days_back=21):
     cutoff = datetime.now(timezone.utc).date() - timedelta(days=days_back)
     by_key = defaultdict(list)
     for idx, e in enumerate(history):
-        if e.get('source') == 'gemini':
+        if e.get('source') in ('gemini', 'warwatch'):   # War WATCH entries keep their own provenance; never LLM-merged
             continue
         try:
             ed = date.fromisoformat(e.get('date', ''))
@@ -1252,7 +1253,12 @@ def main():
         print(f"Pruned {pruned} cross-day duplicate(s)")
 
     seen = {h["id"] for h in history}
-    searches_per_run = len(conflicts)
+    # Reference-only conflicts (live:false, added by the one-time War WATCH import) are never searched: they have
+    # no news pipeline, and every one of them would cost Tavily credits and Cloudflare neurons for nothing.
+    work = [c for c in conflicts if c.get("live", True) is not False]
+    if len(work) != len(conflicts):
+        print(f"{len(conflicts) - len(work)} reference-only conflict(s) (live:false) are not researched")
+    searches_per_run = len(work)
 
     usage = load_usage()
     now = datetime.now(timezone.utc)
@@ -1281,10 +1287,10 @@ def main():
     ev_time_kept = 0
     researcher_counts = {"A": defaultdict(int), "B": defaultdict(int)}
     run_started = time.monotonic()
-    for i, c in enumerate(conflicts):
+    for i, c in enumerate(work):
         if time.monotonic() - run_started > RUN_SOFT_DEADLINE_S:
             print(f"STOP: time budget of {RUN_SOFT_DEADLINE_S // 60} min reached; the remaining "
-                  f"{len(conflicts) - i} conflict(s) keep their previous data (the job timeout is 30 min)")
+                  f"{len(work) - i} conflict(s) keep their previous data (the job timeout is 30 min)")
             break
         use_adv = (i < advanced_count)
         depth = "advanced" if use_adv else "basic"
@@ -1622,6 +1628,10 @@ def main():
     if pruned2:
         print(f"Post-run cleanup: pruned {pruned2} additional duplicate(s)")
 
+    # War WATCH (Geneva Academy) reference layer: attaches c["reference"], marks events it corroborates,
+    # adds its dated developments. Leaves everything untouched if data/warwatch.json is missing or invalid.
+    history, _ww_stats = warwatch.apply(conflicts, history, dup_fn=_is_duplicate_pair)
+
     history.sort(key=lambda h: h["date"], reverse=True)
     c_changed = save_if_changed("data/conflicts.json", conflicts)
     h_changed = save_if_changed("data/history.json",   history)
@@ -1670,7 +1680,7 @@ def main():
         except (FileNotFoundError, json.JSONDecodeError):
             pass
 
-    print(f"\n{ok}/{len(conflicts)} refreshed; "
+    print(f"\n{ok}/{len(work)} refreshed; "
           f"conflicts {'updated' if c_changed else 'unchanged'}, "
           f"history {'updated' if h_changed else 'unchanged'}")
     print(f"Fuzzy-dedup skips: {skipped_dupes} new event(s) rejected as duplicates")

@@ -108,6 +108,35 @@
   .indicator-meta{font-size:11.5px;color:var(--muted);margin:4px 0 0 18px;line-height:1.5;}
   .indicator-more summary{cursor:pointer;font-size:11.5px;color:var(--muted);margin:4px 0 0 18px;}
   .indicator-evidence{margin:6px 0 0 18px;padding:0;list-style:none;font-size:11.5px;line-height:1.5;color:var(--muted);}
+
+  .ww-block{margin:0 0 16px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;}
+  .ww-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:600;}
+  .ww-head small{font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;}
+  .ww-sub{font-size:11.5px;color:var(--muted);margin:0 0 8px;font-style:italic;line-height:1.5;}
+  .ww-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;}
+  .ww-chip{font-size:11.5px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--card);}
+  .ww-item + .ww-item{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);}
+  .ww-line{font-size:13px;line-height:1.55;color:var(--ink);margin:0;}
+  .ww-meta{font-size:11.5px;color:var(--muted);margin:2px 0 0;line-height:1.5;}
+  .ww-diff{margin:8px 0 0;padding:7px 10px;border-left:3px solid var(--flash);background:var(--card);font-size:12px;line-height:1.5;color:var(--ink);}
+  .ww-more summary{cursor:pointer;font-size:11.5px;color:var(--muted);margin:8px 0 0;}
+  .ww-bg{font-size:12.5px;line-height:1.6;color:var(--ink);margin:6px 0 0;}
+  .ww-credit{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.5;}
+  .ww-credit a,.ww-tag a{color:var(--ink);}
+  .ww-tag{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.5;}
+  .ww-note{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--ink);}
+  .ww-start{margin:8px 0 0;padding:7px 10px;border-left:3px solid var(--war);background:var(--card);font-size:12px;line-height:1.5;color:var(--ink);}
+  .ww-tl{list-style:none;margin:6px 0 0;padding:0;}
+  .ww-tl li{padding:6px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;}
+  .ww-tl li:first-child{border-top:none;}
+  .ww-tl-date{font-weight:600;font-variant-numeric:tabular-nums;margin-right:6px;}
+  .ww-tl-kind{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);background:var(--card);margin-right:6px;}
+  .ww-tl-kind.first{border-color:var(--war);}
+  .ww-tl-kind.reclass{border-color:var(--flash);}
+  .ww-tl-src{display:block;font-size:11px;color:var(--muted);margin-top:2px;}
+  .ww-ver{margin:6px 0 0;padding-left:18px;font-size:12px;line-height:1.6;}
+  .ww-ver a{color:var(--ink);}
+  .dot-key.ref{background:transparent;border:1.5px dashed var(--muted);box-sizing:border-box;}
   .indicator-evidence li{margin:0 0 6px;}
   .indicator-evidence a{color:var(--ink);}
 
@@ -208,7 +237,7 @@
 <body>
 <div class="wrap">
   <h1>Where the world is at war</h1>
-  <p class="sub">Fifteen active wars, high-tension flashpoints and watchlist conflicts, verified against current reporting.</p>
+  <p class="sub" id="sub-text">Active wars, high-tension flashpoints and watchlist conflicts, verified against current reporting.</p>
   <p class="updated" id="updated-text">Loading…</p>
 
   <div class="tabs">
@@ -229,6 +258,7 @@
       <span><span class="dot-key" style="background:var(--war)"></span>Active war</span>
       <span><span class="dot-key" style="background:var(--flash)"></span>Flashpoint</span>
       <span><span class="dot-key" style="background:var(--watch)"></span>Watchlist</span>
+      <span id="legend-ref" style="display:none"><span class="dot-key ref"></span>Dashed: War WATCH reference entry (no live news tracking)</span>
     </div>
     <div class="panel" id="panel">
       <p class="placeholder" id="placeholder">Tap a marker on the map, or pinch / scroll / use the +/− buttons to zoom in first.</p>
@@ -268,6 +298,14 @@
           </div>
           <p class="perspective-subtitle" id="perspective-subtitle"></p>
           <p class="perspective-text" id="perspective-text"></p>
+        </div>
+
+        <div class="ww-block" id="ww-block" style="display:none;">
+          <div class="ww-head">Legal classification <small>&middot; War WATCH, Geneva Academy</small></div>
+          <p class="ww-sub" id="ww-sub"></p>
+          <div class="ww-chips" id="ww-chips"></div>
+          <div id="ww-body"></div>
+          <p class="ww-credit" id="ww-credit"></p>
         </div>
 
         <div class="sources">
@@ -336,6 +374,23 @@
 
   var selectedFilterConflict = null;
   var selectedDateStr = null;
+
+  function updateSubtitle(){
+    var el = document.getElementById('sub-text');
+    if (!el || !Array.isArray(CONFLICTS) || !CONFLICTS.length) return;
+    var n = {war:0, flash:0, watch:0}, ref = 0;
+    CONFLICTS.forEach(function(c){
+      if (c && n[c.tier] !== undefined) n[c.tier]++;
+      if (c && c.live === false) ref++;
+    });
+    var live = CONFLICTS.length - ref;
+    el.textContent = CONFLICTS.length + ' conflicts: ' + n.war + ' active war' + (n.war === 1 ? '' : 's') + ', ' + n.flash + ' flashpoint'
+      + (n.flash === 1 ? '' : 's') + ', ' + n.watch + ' on the watchlist. '
+      + (ref ? live + ' are checked against current reporting twice a day; ' + ref + ' are legal-reference entries from War WATCH (dashed dots) without live tracking.'
+             : 'Verified against current reporting.');
+    var lg = document.getElementById('legend-ref');
+    if (lg) lg.style.display = ref ? 'inline-flex' : 'none';
+  }
 
   function updateUpdatedLine(){
     var el = document.getElementById('updated-text');
@@ -420,8 +475,9 @@
         .attr('r', 7)
         .attr('fill', function(d){ return TIER_META[d.tier].bg; })
         .attr('stroke', '#FFFFFF')
-        .attr('stroke-width', 1.5);
-      groups.append('title').text(function(d){ return d.name; });
+        .attr('stroke-width', 1.5)
+        .attr('stroke-dasharray', function(d){ return d.live === false ? '2.5 2' : null; });
+      groups.append('title').text(function(d){ return d.live === false ? d.name + ' (War WATCH reference entry)' : d.name; });
       groups.on('click', function(event, d){ selectConflict(d.id); });
 
       markerGroupsSel = groups;
@@ -496,6 +552,213 @@
     renderConflictTimeline('map-conflict-history', conflict.name);
     var panel = document.getElementById('panel');
     if (panel) panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  // --- War WATCH (Geneva Academy, CC BY 4.0) reference box. Everything is built with textContent;
+  //     links are only accepted when they point to warwatch.ch. ---
+  function wwUrl(u){ return (typeof u === 'string' && /^https:\/\/(www\.)?warwatch\.ch(\/|$)/i.test(u)) ? u : null; }
+  function wwDate(d){
+    if (!d) return '';
+    var t = new Date(String(d).length === 10 ? d + 'T00:00:00Z' : d);
+    return isNaN(t) ? String(d) : t.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+  }
+  function wwLink(text, url){
+    var safe = wwUrl(url);
+    if (!safe) return document.createTextNode(text);
+    var a = document.createElement('a');
+    a.href = safe; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = text;
+    return a;
+  }
+  function wwTag(e, cls){
+    var cb = Array.isArray(e.corroborated_by) ? e.corroborated_by.filter(function(x){ return x && x.source === 'War WATCH'; })[0] : null;
+    if (e.source !== 'warwatch' && !cb) return null;
+    var p = document.createElement('p');
+    p.className = cls;
+    if (e.source === 'warwatch'){
+      p.appendChild(document.createTextNode('From War WATCH (Geneva Academy), CC BY 4.0 \u00b7 '));
+      p.appendChild(wwLink('source', e.url));
+    } else {
+      var txt = 'Confirmed by War WATCH';
+      if (cb.date && cb.date !== e.date) txt += ' (which dates it ' + wwDate(cb.date) + ')';
+      p.appendChild(document.createTextNode(txt + ' \u00b7 '));
+      p.appendChild(wwLink('source', cb.url));
+    }
+    return p;
+  }
+  var WW_BASIS = {text:'from the page text', heading:'from a section title', data:'from War WATCH data', 'version-diff':'from a change between versions'};
+  var WW_CHECK = {models:'two independent models agree', 'rule+model':'keyword rule and one model agree', rule:'keyword rule only', data:'data'};
+  var WW_TABS = {snapshot:'Snapshot', classification:'Classification', civilian_harm:'Civilian harm', page:'Page'};
+  function wwFmt(e){
+    var d = e && e.date ? String(e.date) : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return '';
+    var t = new Date(d + 'T00:00:00Z');
+    if (isNaN(t)) return d;
+    var s = e.precision === 'day' ? t.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'})
+          : e.precision === 'month' ? t.toLocaleDateString('en-GB', {month:'long', year:'numeric', timeZone:'UTC'})
+          : String(t.getUTCFullYear());
+    return (e.approx ? 'c. ' : '') + s;
+  }
+  function wwP(cls, text){ var p = document.createElement('p'); p.className = cls; p.textContent = text; return p; }
+  function renderReference(conflict){
+    var box = document.getElementById('ww-block');
+    if (!box) return;
+    var ref = conflict.reference;
+    if (!ref || typeof ref !== 'object' || !Array.isArray(ref.conflicts) || !ref.conflicts.length){
+      box.style.display = 'none';
+      return;
+    }
+    var sub = document.getElementById('ww-sub');
+    var tabs = [];
+    if (ref.reviewed_tabs && typeof ref.reviewed_tabs === 'object'){
+      Object.keys(WW_TABS).forEach(function(k){
+        if (ref.reviewed_tabs[k]) tabs.push(WW_TABS[k] + ' ' + wwDate(ref.reviewed_tabs[k]));
+      });
+    }
+    sub.textContent = (ref.reviewed ? 'Last reviewed by War WATCH on ' + wwDate(ref.reviewed) + (tabs.length > 1 ? ' (' + tabs.join(' · ') + ')' : '') + '. ' : 'War WATCH review date not available. ')
+      + (conflict.live === false
+        ? 'This entry exists only because War WATCH lists it; there is no live reporting for it on this page.'
+        : 'It is the reference for classification, parties, start dates and background; for what is happening now, the newest reports above apply.');
+
+    var chips = document.getElementById('ww-chips');
+    chips.innerHTML = '';
+    (Array.isArray(ref.types) ? ref.types : []).forEach(function(t){
+      var c = document.createElement('span');
+      c.className = 'ww-chip';
+      c.textContent = String(t);
+      chips.appendChild(c);
+    });
+    chips.style.display = chips.childNodes.length ? 'flex' : 'none';
+
+    var body = document.getElementById('ww-body');
+    body.innerHTML = '';
+    ref.conflicts.forEach(function(c){
+      var item = document.createElement('div');
+      item.className = 'ww-item';
+      var line = document.createElement('p');
+      line.className = 'ww-line';
+      var st = c.status === 'ended' ? 'Ended' : c.status === 'upcoming' ? 'Upcoming' : 'Ongoing';
+      line.textContent = (c.title || 'Conflict') + ' · ' + st
+        + (c.start ? ' · ' + c.start : '') + (c.status === 'ended' && c.end ? ' · ' + c.end : '');
+      item.appendChild(line);
+      var parts = [];
+      if (Array.isArray(c.state_parties) && c.state_parties.length) parts.push('States: ' + c.state_parties.join(', '));
+      if (Array.isArray(c.non_state_parties) && c.non_state_parties.length){
+        var more = (c.non_state_total || 0) - c.non_state_parties.length;
+        parts.push('Non-state parties: ' + c.non_state_parties.join(', ') + (more > 0 ? ' (+' + more + ' more)' : ''));
+      }
+      if (Array.isArray(c.coalitions) && c.coalitions.length) parts.push('Coalitions: ' + c.coalitions.join(', '));
+      if (Array.isArray(c.types) && c.types.length) parts.unshift(c.types.join(' / '));
+      if (parts.length){
+        var m = document.createElement('p');
+        m.className = 'ww-meta';
+        m.textContent = parts.join(' · ');
+        item.appendChild(m);
+      }
+      body.appendChild(item);
+    });
+
+    var tl = Array.isArray(ref.timeline) ? ref.timeline.filter(function(e){ return e && wwFmt(e); }) : [];
+    var first = tl.filter(function(e){ return e.kind === 'first_hostilities'; })[0];
+    var others = tl.filter(function(e){ return e.kind === 'reclassification' || e.kind === 'escalation'; });
+    if (first && others.length){
+      body.appendChild(wwP('ww-start', 'War WATCH dates the first hostilities to ' + wwFmt(first)
+        + '. Later dates in its timeline mark ' + (others.some(function(e){ return e.kind === 'reclassification'; }) ? 'a change of legal classification' : 'an escalation')
+        + ', not a new start of the fighting.'));
+    }
+
+    (Array.isArray(ref.disagreements) ? ref.disagreements : []).forEach(function(d){
+      if (!d || !d.text) return;
+      body.appendChild(wwP('ww-diff', 'Where this page and War WATCH differ: ' + d.text));
+    });
+
+    var tc = conflict.tier_changed;
+    if (tc && typeof tc === 'object' && tc.to && TIER_META[tc.to]){
+      body.appendChild(wwP('ww-note', 'The dot colour was set from War WATCH on ' + wwDate(tc.on)
+        + (tc.from && TIER_META[tc.from] ? ' (it was: ' + TIER_META[tc.from].label + ')' : '')
+        + (Array.isArray(tc.reasons) && tc.reasons.length ? '. Reason: ' + tc.reasons.slice(0, 3).join('; ') : '') + '.'));
+    }
+
+    if (tl.length){
+      var dt = document.createElement('details');
+      dt.className = 'ww-more';
+      var sm = document.createElement('summary');
+      sm.textContent = 'Timeline from War WATCH (' + tl.length + ' dated milestone' + (tl.length === 1 ? '' : 's') + ')';
+      dt.appendChild(sm);
+      var ul = document.createElement('ul');
+      ul.className = 'ww-tl';
+      tl.forEach(function(e){
+        var li = document.createElement('li');
+        var d = document.createElement('span'); d.className = 'ww-tl-date'; d.textContent = wwFmt(e); li.appendChild(d);
+        var k = document.createElement('span');
+        k.className = 'ww-tl-kind' + (e.kind === 'first_hostilities' ? ' first' : e.kind === 'reclassification' ? ' reclass' : '');
+        k.textContent = e.label || e.kind;
+        li.appendChild(k);
+        var src = document.createElement('span');
+        src.className = 'ww-tl-src';
+        src.textContent = (WW_BASIS[e.basis] || 'War WATCH') + (e.verified && WW_CHECK[e.verified] ? ' · ' + WW_CHECK[e.verified] : '')
+          + (e.quote ? ' · “' + e.quote + '”' : '');
+        li.appendChild(src);
+        ul.appendChild(li);
+      });
+      dt.appendChild(ul);
+      body.appendChild(dt);
+    }
+
+    var vs = Array.isArray(ref.versions) ? ref.versions.filter(function(v){ return v && wwUrl(v.url); }) : [];
+    if (vs.length > 1){
+      var dv = document.createElement('details');
+      dv.className = 'ww-more';
+      var sv = document.createElement('summary');
+      sv.textContent = 'Versions of this situation on War WATCH (' + vs.length + ')';
+      dv.appendChild(sv);
+      var ol = document.createElement('ul');
+      ol.className = 'ww-ver';
+      vs.forEach(function(v){
+        var li = document.createElement('li');
+        li.appendChild(wwLink((v.date ? wwDate(v.date) : 'Version') + (v.latest ? ' (current)' : ''), v.url));
+        if (v.reviewed) li.appendChild(document.createTextNode(' · reviewed ' + wwDate(v.reviewed)));
+        ol.appendChild(li);
+      });
+      dv.appendChild(ol);
+      body.appendChild(dv);
+    }
+
+    if (ref.glance && conflict.live !== false){
+      var dg = document.createElement('details');
+      dg.className = 'ww-more';
+      var sg = document.createElement('summary');
+      sg.textContent = 'Snapshot (War WATCH)';
+      dg.appendChild(sg);
+      dg.appendChild(wwP('ww-bg', ref.glance));
+      body.appendChild(dg);
+    }
+
+    if (ref.background){
+      var det = document.createElement('details');
+      det.className = 'ww-more';
+      var sum = document.createElement('summary');
+      sum.textContent = 'Background (War WATCH)';
+      det.appendChild(sum);
+      det.appendChild(wwP('ww-bg', ref.background));
+      body.appendChild(det);
+    }
+
+    var credit = document.getElementById('ww-credit');
+    credit.innerHTML = '';
+    credit.appendChild(document.createTextNode('Source: Geneva Academy of International Humanitarian Law and Human Rights, '));
+    credit.appendChild(wwLink('War WATCH', ref.url || 'https://warwatch.ch/'));
+    credit.appendChild(document.createTextNode(', warwatch.ch, accessed ' + wwDate(ref.retrieved) + '. Licensed '));
+    var lic = document.createElement('a');
+    lic.href = 'https://creativecommons.org/licenses/by/4.0/'; lic.target = '_blank'; lic.rel = 'noopener noreferrer';
+    lic.textContent = 'CC BY 4.0';
+    credit.appendChild(lic);
+    credit.appendChild(document.createTextNode('.'));
+    (Array.isArray(ref.situations) ? ref.situations : []).forEach(function(s){
+      if (!wwUrl(s.url)) return;
+      credit.appendChild(document.createTextNode(' · '));
+      credit.appendChild(wwLink(s.title || 'situation', s.url));
+    });
+    box.style.display = 'block';
   }
 
   function renderDetail(conflict){
@@ -689,6 +952,8 @@
       pBlock.style.display = 'none';
     }
 
+    renderReference(conflict);
+
     // --- Sources ---
     var srcList = document.getElementById('sources-list');
     srcList.innerHTML = '';
@@ -705,7 +970,12 @@
 
     var prov = document.getElementById('provenance');
     if (prov){
-      if (conflict.verified_by && conflict.updated){
+      if (conflict.live === false){
+        var og = conflict.origin && typeof conflict.origin === 'object' ? conflict.origin : {};
+        prov.textContent = 'Reference entry from War WATCH' + (og.added ? ', added ' + wwDate(og.added) : '')
+          + ' \u00b7 not refreshed by the daily news job'
+          + (og.location ? ' \u00b7 dot position ' + og.location : '');
+      } else if (conflict.verified_by && conflict.updated){
         prov.textContent = 'Verified ' + new Date(conflict.updated).toLocaleString()
           + ' \u00b7 ' + conflict.verified_by
           + ' \u00b7 ' + (conflict.confidence || 'medium') + ' confidence';
@@ -960,6 +1230,8 @@
         descEl.textContent = e.description;
         item.appendChild(descEl);
       }
+      var wwT = wwTag(e, 'ww-tag');
+      if (wwT) item.appendChild(wwT);
 
       container.appendChild(item);
     });
@@ -1122,6 +1394,8 @@
           : 'Auto-detected by the 12-hour refresh job';
         item.appendChild(tag);
       }
+      var wwD = wwTag(e, 'day-item-tag');
+      if (wwD) item.appendChild(wwD);
       wrap.appendChild(item);
     });
 
@@ -1147,6 +1421,7 @@
     WORLD_TOPOLOGY = results[2];
 
     loadHistoryEntries();
+    updateSubtitle();
     updateUpdatedLine();
     renderConflictFilter();
     renderConflictHistory();

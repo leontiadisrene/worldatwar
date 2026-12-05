@@ -1,0 +1,130 @@
+name: War WATCH one-time import
+# Adds the armed conflicts that War WATCH lists to your map, ONCE: merges duplicates of conflicts you already have,
+# sets each dot's colour from War WATCH's classification, and refreshes the "where this page and War WATCH differ" boxes.
+#
+#   1. mode = probe    reads War WATCH's structure and the pages of one situation (default: Ukraine); prints it; writes nothing.
+#   2. mode = preview  reads EVERY situation and version, decides, prints the full report; writes nothing to the repository.
+#   3. mode = apply    applies exactly the preview (type APPLY in 'confirm'); commits the result; refuses to run a second time.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'probe = look only | preview = full report, writes nothing | apply = do it once'
+        type: choice
+        options: [probe, preview, apply]
+        default: probe
+      confirm:
+        description: 'Only for mode=apply: type APPLY'
+        type: string
+        default: ''
+      only:
+        description: 'probe only: read the pages of situations whose title contains this text'
+        type: string
+        default: 'ukraine'
+      tiers:
+        description: 'Which dot colours may be ADDED (comma separated: war,flash,watch)'
+        type: string
+        default: 'war,flash,watch'
+      ended_within_months:
+        description: 'Do not add conflicts that ended more than this many months ago (0 = add all)'
+        type: string
+        default: '36'
+      retier:
+        description: 'Change the dot colour of conflicts you already have to match War WATCH'
+        type: boolean
+        default: true
+      force:
+        description: 'Run apply again although the import already ran (adds only what is still missing)'
+        type: boolean
+        default: false
+      no_judge:
+        description: 'No model checks at all (geography and named parties only; unclear cases go to review)'
+        type: boolean
+        default: false
+
+# Same group as the daily refresh: never two jobs writing data/ at once.
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    # 10 seconds between requests, about two pages per situation and a hundred or more situations.
+    timeout-minutes: 330
+    steps:
+      - name: Refuse apply without the confirmation word
+        if: ${{ inputs.mode == 'apply' && inputs.confirm != 'APPLY' }}
+        run: |
+          echo "mode=apply needs the word APPLY in the 'confirm' box. Nothing was changed."
+          exit 1
+
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+
+      # The preview saves what it read and decided; apply restores it, so what is applied is exactly what you reviewed.
+      - name: Restore / save the preview
+        if: ${{ inputs.mode != 'probe' }}
+        uses: actions/cache@v4
+        with:
+          path: .import-cache
+          key: warwatch-import-${{ github.run_id }}
+          restore-keys: |
+            warwatch-import-
+
+      - name: 'Probe (prints only, writes nothing)'
+        if: ${{ inputs.mode == 'probe' }}
+        env:
+          ONLY: ${{ inputs.only }}
+        run: python scripts/warwatch_import.py probe --only "$ONLY" --limit 2
+
+      - name: Preview / apply
+        if: ${{ inputs.mode != 'probe' }}
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+          MODE: ${{ inputs.mode }}
+          TIERS: ${{ inputs.tiers }}
+          ENDED: ${{ inputs.ended_within_months }}
+          RETIER: ${{ inputs.retier }}
+          FORCE: ${{ inputs.force }}
+          NO_JUDGE: ${{ inputs.no_judge }}
+        run: |
+          set -- "$MODE" --tiers "$TIERS" --ended-within-months "$ENDED"
+          if [ "$RETIER" != "true" ]; then set -- "$@" --no-retier; fi
+          if [ "$FORCE" = "true" ]; then set -- "$@" --force; fi
+          if [ "$NO_JUDGE" = "true" ]; then set -- "$@" --no-judge; fi
+          python scripts/warwatch_import.py "$@"
+
+      - name: Keep the report
+        if: ${{ always() && inputs.mode != 'probe' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: warwatch-import-report
+          path: .import-cache/report.md
+          if-no-files-found: ignore
+
+      - name: Commit the import
+        if: ${{ inputs.mode == 'apply' }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ config/
+          git diff --staged --quiet || \
+            git commit -m "feat: one-time War WATCH import (new conflicts, merged duplicates, dot colours)"
+          git pull --rebase -X ours origin main
+          git push

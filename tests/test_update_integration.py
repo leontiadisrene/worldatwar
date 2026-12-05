@@ -19,6 +19,10 @@ import ceasefire_indicator as cfi  # noqa: E402
 import update  # noqa: E402
 
 
+def copy_of(x):
+    return json.loads(json.dumps(x))
+
+
 def iso_days_ago(n):
     return (datetime.now(timezone.utc) - timedelta(days=n)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -190,6 +194,65 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(c["gaza"]["verified_by"], "gemini-only")
         self.assertEqual(c["gaza"]["indicators"][0]["state"], "unknown")      # one model alone can never make a dot
 
+
+    def test_reference_only_conflicts_are_never_researched_and_stay_untouched(self):
+        with open("data/conflicts.json") as f:
+            conflicts = json.load(f)
+        ref = {"id": "ww_syria", "name": "Syria", "tier": "war", "lat": 35, "lon": 38, "who": "States: Syria", "what": "NIAC", "when": "x",
+               "how": "x", "current": "Reference entry from War WATCH.", "sources": [], "live": False}
+        conflicts.append(copy_of(ref))
+        with open("data/conflicts.json", "w") as f:
+            json.dump(conflicts, f)
+        searched = []
+        orig = update.tavily
+        update.tavily = lambda q, depth="basic": (searched.append(q), orig(q, depth))[1]
+        update.main()
+        self.assertFalse([q for q in searched if "syria" in q.lower()], searched)
+        self.assertEqual(self.load()["ww_syria"], ref)                        # not a single field touched
+        self.assertEqual(len(searched), 3)                                    # only the three live conflicts cost credits
+
+    def _write_war_watch(self, updated="2026-11-04"):
+        os.makedirs("config", exist_ok=True)
+        with open("config/warwatch_map.json", "w") as f:
+            json.dump({"add_events": True, "max_events_per_conflict": 25,
+                       "conflicts": {"ukraine": {"match": [["ukraine"]]}, "gaza": {"match": []}, "taiwan": {"match": []}}}, f)
+        conf = {"id": "c1", "title": "Russia - Ukraine", "types": ["International armed conflict"], "state_parties": ["Russian Federation", "Ukraine"],
+                "non_state_parties": [], "coalitions": [], "ended": False, "future": False, "start_label": "", "end_label": ""}
+        page = {"updated": updated, "updated_tabs": {"classification": updated}, "parser": 2, "fetched": "2026-11-27T01:02:03+00:00",
+                "background": "Background text.", "headings": [], "version_links": [], "glance": None}
+        url = "https://warwatch.ch/situations/russia-ukraine/"
+        lin = {"key": "10", "title": "Russia - Ukraine", "slug": "russia-ukraine", "countries": ["643", "804"], "violations": True,
+               "forthcoming": False, "latest": "10", "fingerprint": "x", "glance": None, "timeline": [],
+               "versions": {"10": {"id": "10", "title": "Russia - Ukraine", "url": url, "version_date": None, "latest": True,
+                                   "conflicts": [conf], "page": page}},
+               "events": [{"date": "2022-02-24", "text": "Russian forces launched a full-scale invasion of Ukraine from several directions.", "heading": "h"}]}
+        with open("data/warwatch.json", "w") as f:
+            json.dump({"meta": {"retrieved": "2026-11-27T01:02:03+00:00", "schema": 2}, "schema": 2, "lineages": {"10": lin}}, f)
+
+    def test_war_watch_layer_end_to_end_and_fail_static(self):
+        self._write_war_watch()
+        update.main()
+        c = self.load()
+        ref = c["ukraine"]["reference"]
+        self.assertEqual((ref["status"], ref["reviewed"], ref["retrieved"]), ("ongoing", "2026-11-04", "2026-11-27"))
+        self.assertNotIn("reference", c["gaza"])                              # explicitly not covered
+        self.assertNotIn("reference", c["taiwan"])
+        self.assertEqual(c["ukraine"]["indicators"][0]["state"], "no")        # ceasefire indicator untouched by War WATCH
+        with open("data/history.json") as f:
+            h1 = json.load(f)
+        ww = [e for e in h1 if e["source"] == "warwatch"]
+        self.assertEqual([(e["date"], e["conflict"]) for e in ww], [("2022-02-24", "Ukraine")])
+        update.main()                                                         # second run: same War WATCH data -> same result
+        with open("data/history.json") as f:
+            h2 = json.load(f)
+        self.assertEqual([e for e in h2 if e["source"] == "warwatch"], ww)
+        self.assertEqual(self.load()["ukraine"]["reference"], ref)
+        with open("data/warwatch.json", "w") as f:                            # corrupt file: previous reference and events stay
+            f.write("{broken")
+        update.main()
+        self.assertEqual(self.load()["ukraine"]["reference"], ref)
+        with open("data/history.json") as f:
+            self.assertEqual([e for e in json.load(f) if e["source"] == "warwatch"], ww)
 
 if __name__ == "__main__":
     unittest.main()

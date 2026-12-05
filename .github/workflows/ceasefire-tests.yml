@@ -24,3 +24,12 @@ jobs:
 
       - name: Run hardening tests (dates, Cloudflare quota fallback, model independence)
         run: python -m unittest tests.test_update_hardening -v
+
+      - name: Run War WATCH tests (parsing, matching, 67% rule for events, fail-static fetch)
+        run: python -m unittest tests.test_warwatch -v
+
+      - name: Run War WATCH timeline tests (first fighting vs reclassification vs escalation)
+        run: python -m unittest tests.test_warwatch_timeline -v
+
+      - name: Run War WATCH import tests (duplicate detection, tiers, one-time lock)
+        run: python -m unittest tests.test_warwatch_import -v

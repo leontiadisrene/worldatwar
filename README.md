@@ -65,6 +65,66 @@ the deployment — no further action is needed.
 
 ---
 
+## War WATCH reference layer (legal classification)
+
+[War WATCH](https://warwatch.ch) (Geneva Academy of International Humanitarian
+Law and Human Rights, licensed **CC BY 4.0**) classifies armed conflicts under
+international humanitarian law, names the parties and publishes a reviewed
+legal background. It is revised periodically, not daily, so it is used as the
+**reference for classification, parties, start dates and background** and never
+as the source for "what happened today". Authority is scoped: War WATCH is
+final for classification, parties, start date and background; for the current
+state and news the newest Tier 1 reporting still wins; where the two disagree
+the page shows both openly.
+
+| Part | What it does |
+|---|---|
+| `.github/workflows/warwatch.yml` | Weekly (Mondays 03:41 UTC) and on demand. Runs `scripts/warwatch.py`, which discovers **every** situation and every dated version of it from War WATCH's own public data (`all-map-data`, `map-data/<year>`, the "other versions" links on each page), groups the versions of one situation into a *lineage*, reads every tab politely (robots.txt crawl delay, honest User-Agent, no site-wide "unchanged" shortcuts) and writes `data/warwatch.json`. **Fail-static**: if the site blocks the runner or its structure changed, nothing is written and the last good file stays in use. |
+| `config/warwatch_map.json` | Which War WATCH lineages belong to which of your conflicts (`match` words, or explicit `lineages` ids). Empty `match` = not covered (Taiwan, Korea, South China Sea are not armed conflicts under IHL). |
+| `scripts/warwatch_timeline.py` | Decides, for every dated statement, whether it is the **first fighting**, a **reclassification** (the legal label changed, e.g. NIAC to IAC), an **escalation** inside an existing conflict, an occupation start/end, or an end. Keyword evidence, version-to-version differences and, when available, two independent free models vote; a disagreement drops the entry rather than guessing. Each entry shows its quote. |
+| `scripts/warwatch_import.py` + `.github/workflows/warwatch-import.yml` | The **one-time import**: adds the conflicts War WATCH lists that you do not have yet, merges duplicates into your existing entry, and re-tiers dots (war / flashpoint / watchlist) from War WATCH's latest status. See below. |
+| `scripts/warwatch_geo.py`, `scripts/warwatch_llm.py` | Helpers: point-in-polygon country lookup on the map's own TopoJSON, and the two-model judges (same free model chain `update.py` already uses; never the same model family twice). |
+| `warwatch.apply()` in `scripts/update.py` | The only writer of `data/conflicts.json` / `history.json`. Adds `reference` to each covered conflict (shown as the **Legal classification (War WATCH)** box with its timeline and versions), marks history events War WATCH corroborates and, if `add_events` is true, adds its day-precise dated developments to the calendar (`source: "warwatch"`). |
+
+**The 67% rule** is kept only for calendar events: two events count as the same
+when the overlap of their meaningful words is at least 67% of the shorter one,
+they share at least four meaningful words and their dates are within three
+days. A match only *marks* your event "Confirmed by War WATCH" (nothing is
+overwritten, no duplicate is added).
+
+**Duplicate detection in the import is not word overlap.** A situation is a
+candidate for one of your conflicts when its countries/parties point at the
+same place (point-in-polygon on the map) or its party names appear in your
+entry. Two independent free models then answer "is this the same real-world
+conflict as one of these entries?"; both must name the same entry. If they
+agree it is merged, if they say "none" it becomes a new conflict, and anything
+else goes to a **needs review** list in the report. Your decisions go into
+`config/warwatch_import_overrides.json`.
+
+**Reference-only dots.** Conflicts created by the import have `"live": false`.
+`update.py` does not search the news for them (this protects the free
+Tavily / Cloudflare quotas); the map shows them with a dashed outline, the
+text says where it came from, and you can switch one to live by deleting that
+flag.
+
+### Using the one-time import (probe, preview, apply)
+
+Open *Actions -> War WATCH one-time import -> Run workflow*.
+
+| Step | mode | What happens |
+|---|---|---|
+| 1 | `probe` (default) | Reads one situation (`only`, default Ukraine) and prints what the parser saw: tabs, review dates, versions, timeline. **Writes nothing.** Check it first. |
+| 2 | `preview` | Reads the whole site (about an hour because of the 10 second crawl delay), judges duplicates and tiers, and publishes the report in the run summary and as the artifact `warwatch-import-report`. **Writes nothing.** |
+| 3 | `apply` + `confirm` = `APPLY` | Applies exactly the plan of the preview, backs up `data/conflicts.json` and `history.json` to `data/warwatch_import_backup/`, commits, and writes the lock `data/warwatch_import.json`. |
+
+The import runs **once**: a second `apply` is refused unless `force` is ticked,
+and a forced run only adds what is still missing. The weekly *War WATCH
+refresh* has a `probe` input (default ticked) for the same dry-run behaviour.
+Situations that ended more than 36 months ago are skipped by default
+(`ended_within_months`).
+
+---
+
 ## Reading the confidence flags
 
 Every conflict panel shows a provenance line beneath its sources:
@@ -95,14 +155,32 @@ evidence.
 
 ├── index.html
 ├── countries-110m.json
+├── config/
+│   ├── ceasefire_baseline.json
+│   ├── warwatch_map.json
+│   └── warwatch_import_overrides.json   (your decisions for the one-time import)
 ├── data/
 │   ├── conflicts.json
-│   └── history.json
+│   ├── history.json
+│   ├── warwatch.json            (written by the War WATCH workflow)
+│   ├── warwatch_import.json     (lock: written once by the import)
+│   └── warwatch_import_backup/  (copies taken before the import)
 ├── scripts/
-│   └── update.py
+│   ├── update.py
+│   ├── ceasefire_indicator.py
+│   ├── warwatch.py              (fetch, lineages, parsing, apply)
+│   ├── warwatch_timeline.py     (first fighting vs reclassification vs escalation)
+│   ├── warwatch_import.py       (one-time import, duplicate detection)
+│   ├── warwatch_geo.py
+│   └── warwatch_llm.py
+├── tests/                       (run by .github/workflows/ceasefire-tests.yml)
 └── .github/
     └── workflows/
-        └── update.yml
+        ├── update.yml
+        ├── warwatch.yml
+        ├── warwatch-import.yml
+        └── ceasefire-tests.yml
+
 ---
 
 ## Running locally

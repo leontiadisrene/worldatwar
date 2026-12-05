@@ -1,0 +1,12 @@
+{
+  "_readme": [
+    "Your decisions for the one-time War WATCH import (scripts/warwatch_import.py). Read on every preview/apply run.",
+    "ignore: War WATCH lineage ids that must NOT be imported (a list of strings).",
+    "link: {\"<lineage id>\": \"<our conflict id>\"} forces that War WATCH situation to merge into that conflict of yours, whatever the models say.",
+    "new: War WATCH lineage ids that must become a NEW conflict even though the models think they match one of yours.",
+    "The preview report lists every situation in the 'needs review' bucket with its lineage id; settle those here, then run apply."
+  ],
+  "ignore": [],
+  "link": {},
+  "new": []
+}

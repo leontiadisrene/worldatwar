@@ -1,0 +1,35 @@
+{
+  "_readme": [
+    "Maps OUR conflict ids to War WATCH situations (warwatch.ch, Geneva Academy, CC BY 4.0). Read by scripts/warwatch.py.",
+    "match: a list of alternatives (OR). Inside one alternative every word must appear in the situation's title / url slug / conflict titles (AND).",
+    "A single word matches the START of a word ('palestin' matches 'Palestinian'; 'mali' does NOT match 'Somalia'). Several words match as a phrase.",
+    "exclude: if any of these appears, the situation is rejected.",
+    "match: [] means War WATCH has no matching situation, so the box is not shown for that conflict. Do not add a loose match just to get a box: a wrong match would put a wrong legal classification on the page.",
+    "After editing, run the 'War WATCH refresh' workflow with probe=true; the log lists, for every conflict below, which War WATCH situation titles matched.",
+    "add_events: true = War WATCH's day-precise 'On 24 February 2022, ...' sentences are added to the history calendar (source 'warwatch') unless one of our own events already says the same (>= 67% word overlap, >= 4 shared words, dates within 3 days) - then OUR event is marked 'Confirmed by War WATCH' instead. false = only mark, never add.",
+    "max_events_per_conflict: newest War WATCH-only events kept per conflict.",
+    "max_events_reference_only: newest War WATCH-only events kept for a conflict that exists only as a War WATCH reference dot (live:false, created by the one-time import). Kept small on purpose.",
+    "lineages (optional, per conflict): explicit War WATCH lineage ids that belong to this conflict, e.g. {\"match\": [], \"lineages\": [\"986\"]}. They beat the fuzzy match words. Use it when several War WATCH situations/versions belong to one conflict.",
+    "refresh_days (optional, per conflict, default 7): how many days a situation is trusted before its pages are fetched again. Unchanged situations are reused, never refetched earlier (the site asks for a crawl delay of 10 seconds)."
+  ],
+  "add_events": true,
+  "max_events_per_conflict": 25,
+  "max_events_reference_only": 6,
+  "conflicts": {
+    "ukraine":      {"match": [["ukraine"]]},
+    "gaza":         {"match": [["israel", "palestin"], ["gaza"]]},
+    "iran":         {"match": [["iran"]]},
+    "sudan":        {"match": [["sudan"]], "exclude": ["south sudan", "ethiopia"]},
+    "mali":         {"match": [["mali"]]},
+    "myanmar":      {"match": [["myanmar"], ["burma"]]},
+    "venezuela":    {"match": [["venezuela"]]},
+    "drc":          {"match": [["democratic", "republic", "congo"], ["dr", "congo"], ["drc"]]},
+    "kashmir":      {"match": [["india", "pakistan"], ["kashmir"]]},
+    "thaicambodia": {"match": [["cambodia", "thailand"]]},
+    "caucasus":     {"match": [], "note": "our conflict is Armenia-Azerbaijan; War WATCH only has Georgia-Russia in the region"},
+    "horn":         {"match": [], "note": "our conflict is Ethiopia-Eritrea; War WATCH has Ethiopia/Somalia situations but no Eritrea-Ethiopia entry"},
+    "taiwan":       {"match": [], "note": "not an armed conflict under IHL"},
+    "korea":        {"match": [], "note": "not an armed conflict under IHL"},
+    "scs":          {"match": [], "note": "not an armed conflict under IHL"}
+  }
+}
