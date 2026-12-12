@@ -65,6 +65,24 @@ the deployment — no further action is needed.
 
 ---
 
+## Escalation score (how the 0-100 bar is built)
+
+The bar is **not** a number the models repeat. Each run:
+
+1. **The models answer a checklist, not a number:** a state (`frozen` / `simmering` / `elevated` / `high` / `critical`, the same bands as before: 0-20, 21-40, 41-60, 61-80, 81-100), a position inside it, and the dated event that justifies it. They are never shown the previous score, so an old guess cannot anchor a new one. An old-style numeric answer is still accepted and read as its band.
+2. **The code measures the site's own event log** (`scripts/escalation.py`): violent days (not articles, so heavily covered wars do not score higher just for being covered), reported deaths parsed from the event text (a lower bound), and recency (a violent day loses half its weight every 7 days). That gives an evidence level.
+3. **The published score is the models' level, limited to a corridor around that evidence:** at most 15 above it and 20 below it. Without any violence a score may still reach 50 (a tense standoff, blockade or collapsed talks is not calm), but no further. Guard rails: a ceasefire in force with no violations and no violent day in 14 days caps at 40; a `watch` dot caps at 45 and a `flash` dot at 75. If the log shows heavy violence on a `watch` dot, the basis line says to check the tier instead of hiding it.
+4. **Two models that disagree by more than one band** are settled by the evidence (the answer closer to it wins), not averaged.
+5. **Every conflict is re-checked on every run**, also those the models skipped, so a stale or inflated score comes down by itself when the violence stops. Moves are gradual (60% of the way, at most 15 points per run).
+6. **The arrow** compares the last 7 days with the conflict's own earlier 2-month rhythm; it only appears when the log is dense enough to know that rhythm.
+7. **The basis line** under the bar says in plain words what the number rests on, and generic notes ("Violence continues") are replaced by the latest recorded violent event.
+
+Look before you trust it: run **Escalation score preview** (Actions tab). It reads the files in the repository, makes no model calls and writes nothing; it prints old score, new score, evidence level, arrow and basis for every conflict. Locally: `python scripts/escalation.py preview` and `python scripts/escalation.py backtest "Thai–Cambodia border" 2025-05-01 2026-12-01 10` (the evidence level over time, to see whether it peaks when the fighting did).
+
+Limits: the evidence is only what the searches found, so counts are used as a corridor, not as the score; death tolls are only counted when the text states a number.
+
+---
+
 ## War WATCH reference layer (legal classification)
 
 [War WATCH](https://warwatch.ch) (Geneva Academy of International Humanitarian

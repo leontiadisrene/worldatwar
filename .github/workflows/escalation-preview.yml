@@ -1,0 +1,34 @@
+name: Escalation score preview
+# Shows, for every conflict, the OLD score next to the NEW evidence-anchored score and why. Reads the files in the
+# repository only: no model calls, no secrets, writes nothing. Run it any time (Actions tab -> Run workflow).
+on:
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: 'Date to evaluate (YYYY-MM-DD); empty = today (UTC)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Preview
+        env:
+          AS_OF: ${{ inputs.as_of }}
+        run: |
+          python scripts/escalation.py preview $AS_OF | tee preview.txt
+          {
+            echo '### Escalation score preview'
+            echo 'old = score on the site now; new = what the evidence-anchored method gives (using the old score as the AI judgement, since no model is called here); E = evidence level from the event log.'
+            echo '```'
+            cat preview.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

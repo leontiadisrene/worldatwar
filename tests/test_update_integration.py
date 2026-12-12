@@ -69,7 +69,7 @@ def fake_model_factory(mode):
             cf = {"status": "unclear", "evidence_ids": []}
         out = {"current": "Test paragraph.", "sources": [{"label": "x", "url": u} for u in urls], "events": [],
                "perspective": {"dominant_frame": "x", "divergence": "low"},
-               "escalation": {"score": 50, "note": "n"}, "confidence": "medium"}
+               "escalation": mode.get("esc", {"score": 50, "note": "n"}), "confidence": "medium"}
         if cf:
             out["ceasefire"] = cf
         return out
@@ -194,6 +194,35 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(c["gaza"]["verified_by"], "gemini-only")
         self.assertEqual(c["gaza"]["indicators"][0]["state"], "unknown")      # one model alone can never make a dot
 
+
+    def test_escalation_checklist_is_turned_into_an_evidence_checked_score(self):
+        """The models answer a checklist (no number); the published score is settled against the site's own events."""
+        self.mode["esc"] = {"state": "high", "position": "mid", "evidence": {"date": "2026-12-01", "what": "strikes"},
+                            "note": "Russian strikes on Kyiv killed 4 on Dec 1"}
+        update.main()
+        c = self.load()
+        for cid in ("gaza", "ukraine", "taiwan"):
+            e = c[cid]["escalation"]
+            self.assertEqual((e["method"], e["ai"], e["state"]), ("evidence-v1", 70, "high"))
+            self.assertLessEqual(e["score"], 50)             # the log has no violent days: a high state cannot stand alone
+            self.assertIn("Kyiv", e["note"])
+            self.assertTrue(e["basis"])
+        self.assertLessEqual(c["taiwan"]["escalation"]["score"], 50)
+
+    def test_a_stale_inflated_score_is_cut_even_when_the_models_skip_that_conflict(self):
+        conflicts = json.load(open("data/conflicts.json"))
+        for c in conflicts:
+            if c["id"] == "taiwan":
+                c["escalation"] = {"score": 79, "note": "No clear resolution in sight", "updated": "2026-11-16T00:00:00+00:00"}
+        json.dump(conflicts, open("data/conflicts.json", "w"))
+        orig = update.tavily
+        update.tavily = lambda q, depth="basic": [] if "taiwan" in q.lower() else orig(q, depth)
+        update.main()
+        e = self.load()["taiwan"]["escalation"]
+        self.assertEqual(e["method"], "evidence-v1")
+        self.assertLessEqual(e["score"], 50)
+        self.assertEqual(e["ai"], 79)                        # the old judgement is kept as the AI part, the evidence limits it
+        self.assertIn("no violent events", e["basis"])
 
     def test_reference_only_conflicts_are_never_researched_and_stay_untouched(self):
         with open("data/conflicts.json") as f:

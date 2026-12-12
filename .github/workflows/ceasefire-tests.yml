@@ -25,6 +25,9 @@ jobs:
       - name: Run hardening tests (dates, Cloudflare quota fallback, model independence)
         run: python -m unittest tests.test_update_hardening -v
 
+      - name: Run escalation tests (evidence-anchored score, corridor, guard rails)
+        run: python -m unittest tests.test_escalation -v
+
       - name: Run War WATCH tests (parsing, matching, 67% rule for events, fail-static fetch)
         run: python -m unittest tests.test_warwatch -v
 

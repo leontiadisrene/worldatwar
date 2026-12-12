@@ -91,6 +91,9 @@
   .escalation-bar-fill{height:100%;transition:width .4s ease;border-radius:4px;}
   .escalation-num{flex:none;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);}
   .escalation-note{font-size:11px;color:var(--muted);margin:0 0 14px;font-style:italic;line-height:1.5;}
+  .escalation-trend{flex:none;min-width:14px;text-align:center;font-weight:700;color:var(--muted);cursor:help;}
+  .escalation-trend.up{color:var(--war);} .escalation-trend.down{color:var(--watch);}
+  .escalation-basis{font-size:11px;color:var(--muted);margin:-10px 0 14px;line-height:1.5;}
 
   .perspective-block{margin:0 0 16px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;}
   .perspective-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:600;}
@@ -281,8 +284,10 @@
           <span class="esc-label">Escalation</span>
           <div class="escalation-bar"><div class="escalation-bar-fill" id="escalation-fill"></div></div>
           <span class="escalation-num" id="escalation-num">0</span>
+          <span class="escalation-trend" id="escalation-trend" style="display:none;"></span>
         </div>
         <p class="escalation-note" id="escalation-note" style="display:none;"></p>
+        <p class="escalation-basis" id="escalation-basis" style="display:none;"></p>
 
         <div class="facts">
           <div class="row"><p class="label">Who</p><p class="value" id="who"></p></div>
@@ -936,9 +941,32 @@
       } else {
         escNote.style.display = 'none';
       }
+      // Direction against this conflict's OWN earlier rhythm (only present when the event log is dense enough to know it)
+      var escTrend = document.getElementById('escalation-trend');
+      var tr = conflict.escalation.trend;
+      if (tr === 'up' || tr === 'down' || tr === 'steady'){
+        escTrend.style.display = '';
+        escTrend.className = 'escalation-trend ' + tr;
+        escTrend.textContent = tr === 'up' ? '\u2191' : tr === 'down' ? '\u2193' : '\u2192';
+        escTrend.title = tr === 'up' ? 'Rising: more violent days in the last 7 days than this conflict\u2019s own recent pattern'
+                       : tr === 'down' ? 'Easing: fewer violent days in the last 7 days than this conflict\u2019s own recent pattern'
+                       : 'Steady against this conflict\u2019s own recent pattern';
+      } else {
+        escTrend.style.display = 'none';
+      }
+      // How the number was reached, in plain words (from the site's own event log)
+      var escBasis = document.getElementById('escalation-basis');
+      if (conflict.escalation.basis){
+        escBasis.style.display = 'block';
+        escBasis.textContent = 'Basis: ' + conflict.escalation.basis + '.';
+      } else {
+        escBasis.style.display = 'none';
+      }
     } else {
       escRow.style.display = 'none';
       escNote.style.display = 'none';
+      document.getElementById('escalation-basis').style.display = 'none';
+      document.getElementById('escalation-trend').style.display = 'none';
     }
 
     // --- Facts ---

@@ -17,7 +17,8 @@ Tier-aware trust layers (Options 1+2):
 
 Perspective + Escalation:
   - perspective: descriptive (framing divergence Tier 1 vs Tier 3), no smoothing
-  - escalation: EWMA + ±12 cap + confidence dampener (smooth_escalation)
+  - escalation: the models fill in a checklist (state + position + the event behind it); scripts/escalation.py
+    builds the published score from it and from the site's own event log (see that file's docstring)
 
 Date guards (event insertion, applied in this order):
   - URL override: correct dates using article URL paths or Tavily metadata
@@ -39,6 +40,7 @@ from urllib.parse import urlparse
 
 import ceasefire_indicator as cfi  # scripts/ceasefire_indicator.py (same folder)
 import warwatch                    # scripts/warwatch.py: War WATCH reference layer (same folder)
+import escalation                  # scripts/escalation.py: evidence-anchored escalation score (same folder)
 
 TAVILY    = os.environ["TAVILY_API_KEY"]
 GROQ      = os.environ["GROQ_API_KEY"]
@@ -580,35 +582,6 @@ def normalize_event_time(ev):
     ev.pop("time_variance_minutes", None)
     return ev
 
-# ---------- escalation smoothing ----------
-def smooth_escalation(raw_score, prev_score, confidence, source_count):
-    """Stabilise the escalation score across runs.
-    - EWMA: 50/50 blend with previous score (when prev exists)
-    - Hard cap: ±12 per run
-    - Confidence dampener: low → 0.5×, medium → 0.75×
-    - Thin-source dampener: <3 sources → 0.7×
-    """
-    try:
-        raw = int(raw_score)
-    except (ValueError, TypeError):
-        return None
-    raw = max(0, min(100, raw))
-
-    # First run for this conflict — seed with the raw score
-    if prev_score is None:
-        return raw
-
-    delta = raw - prev_score
-    delta = max(-12, min(12, delta))
-    if confidence == 'low':
-        delta = round(delta * 0.35)
-    elif confidence == 'medium':
-        delta = round(delta * 0.7)
-    if source_count < 3:
-        delta = round(delta * 0.7)
-
-    return max(0, min(100, prev_score + delta))
-
 # ---------- models ----------
 # Free fallback: Google Gemini, a model family independent of both Cloudflare's
 # Llama (researcher A) and Groq's models (researcher B). It is used only after
@@ -980,8 +953,10 @@ SCHEMA = """{
     "divergence": "low" | "moderate" | "high" | null
   },
   "escalation": {
-    "score": 0,
-    "note": "one short sentence of evidence"
+    "state": "frozen" | "simmering" | "elevated" | "high" | "critical",
+    "position": "low" | "mid" | "high",
+    "evidence": {"date": "YYYY-MM-DD", "what": "the specific event behind the state"},
+    "note": "one short sentence naming the place and the event"
   },
   "ceasefire": {
     "status": "in_force" | "not_in_force" | "unclear" | "not_applicable",
@@ -1060,29 +1035,24 @@ PERSPECTIVE (2-3 sentences — describe framing, do NOT editorialise):
 """
 
 ESCALATION_RULES = """
-ESCALATION SCORE (0-100 integer — be CONSERVATIVE and STABLE):
-Assess how escalated this conflict is RIGHT NOW, relative to its own baseline.
-Anchor the score to observable evidence, not rhetoric:
+ESCALATION CHECKLIST (do NOT give a number — the system turns your answer into a score
+and checks it against the site's own event log):
+Judge how violent this conflict is TODAY, on one ABSOLUTE scale shared by every conflict.
+A ceasefire that is holding is "frozen" or "simmering" however bloody the past was; do not
+carry over an earlier peak. Pick exactly one "state":
 
-  0-20    De-escalated / frozen: ceasefire holding, active talks, no new violence
-  21-40   Simmering: sporadic incidents, negotiations stalled but ongoing
-  41-60   Elevated: recurring violence, failed talks, rising rhetoric
-  61-80   High: sustained offensives, mass displacement, diplomacy collapsed
-  81-100  Critical: full-scale war, regime collapse risk, mass-casualty events
+  frozen     ceasefire holding or conflict dormant, talks active, no new violence
+  simmering  sporadic incidents, negotiations stalled but ongoing, border or sea incidents
+  elevated   recurring violence or a tense standoff: failed talks, blockades, large drills, rising threats
+  high       sustained offensives or daily strikes, mass displacement, diplomacy collapsed
+  critical   full-scale war, mass-casualty events, front lines moving
 
-STABILITY RULES (critical — this is the most important part):
-- If the current situation is substantively UNCHANGED from the previous run,
-  return the SAME score as the previous run provided below.
-- Do NOT adjust the score because minor stories appeared in the news.
-- Do NOT adjust the score based on your own analytical view. Anchor only
-  to what the search results show about concrete events (attacks, talks,
-  casualties, territorial changes, official statements).
-- If the search results are thin or ambiguous, prefer the PREVIOUS SCORE
-  over your own guess.
-- Cite ONE short sentence of evidence in "note" — the specific event or
-  fact driving the score. Keep it under 120 characters.
-- The system will smooth your answer against the previous score before
-  publishing, so do not try to compensate for past runs.
+"position" says where inside that state it sits: "low", "mid" or "high".
+"evidence" MUST name one dated event from the search results above (date + what happened)
+that justifies the state. If the results show no violence in the last 10 days, do not choose
+"high" or "critical"; choose "elevated" only if you can cite the specific standoff or breakdown.
+"note": ONE sentence under 120 characters naming the place and the event. Generic notes such as
+"Violence continues" or "Tensions remain high" are discarded.
 """
 
 EVENT_NEUTRALITY_RULES = """
@@ -1127,8 +1097,6 @@ Return ONLY valid JSON, exactly this shape:
 
 {ESCALATION_RULES}
 
-Previous escalation score (from last run): {previous_escalation if previous_escalation is not None else "none — first run for this conflict"}
-
 {cf_block}
 
 Other rules:
@@ -1169,8 +1137,6 @@ Already recorded (do NOT re-report):
 {PERSPECTIVE_RULES}
 
 {ESCALATION_RULES}
-
-Previous escalation score (from last run): {previous_escalation if previous_escalation is not None else "none"}
 
 Output ONLY JSON in this shape:
 {SCHEMA}
@@ -1287,6 +1253,7 @@ def main():
     ev_time_kept = 0
     researcher_counts = {"A": defaultdict(int), "B": defaultdict(int)}
     run_started = time.monotonic()
+    fresh_escalation = {}    # conflict id -> parsed model checklists of THIS run
     for i, c in enumerate(work):
         if time.monotonic() - run_started > RUN_SOFT_DEADLINE_S:
             print(f"STOP: time budget of {RUN_SOFT_DEADLINE_S // 60} min reached; the remaining "
@@ -1460,29 +1427,20 @@ def main():
                     "divergence": persp.get("divergence") or "low",
                 }
 
-            # --- Escalation (smooth against previous score) ---
-            esc = final.get("escalation")
-            raw_esc = None
-            if isinstance(esc, dict):
-                try:
-                    raw_esc = int(esc.get("score"))
-                except (ValueError, TypeError):
-                    raw_esc = None
-            if raw_esc is not None:
-                smoothed = smooth_escalation(raw_esc, prev_escalation,
-                                             adjusted_conf, len(live))
-                if smoothed is not None:
-                    delta_str = ""
-                    if prev_escalation is not None:
-                        delta = smoothed - prev_escalation
-                        delta_str = f", Δ{delta:+d}"
-                    print(f"  escalation for {c['name']}: {smoothed} "
-                          f"(raw {raw_esc}, prev {prev_escalation if prev_escalation is not None else 'new'}{delta_str})")
-                    c["escalation"] = {
-                        "score": smoothed,
-                        "note": (esc.get("note") or "")[:200],
-                        "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                    }
+            # --- Escalation: keep the models' CHECKLIST answers (state + position + the event behind it).
+            #     The published score is settled after the run, once this run's events are in the log
+            #     (scripts/escalation.py): it is limited to what the site's own events support. ---
+            fresh = []
+            for part in (a, b):
+                got = escalation.parse_checklist(part.get("escalation")) if isinstance(part, dict) else None
+                if got:
+                    fresh.append(got)
+            if not fresh:
+                got = escalation.parse_checklist(final.get("escalation"))
+                if got:
+                    fresh.append(got)
+            if fresh:
+                fresh_escalation[c["id"]] = fresh
 
             ok += 1
 
@@ -1631,6 +1589,14 @@ def main():
     # War WATCH (Geneva Academy) reference layer: attaches c["reference"], marks events it corroborates,
     # adds its dated developments. Leaves everything untouched if data/warwatch.json is missing or invalid.
     history, _ww_stats = warwatch.apply(conflicts, history, dup_fn=_is_duplicate_pair)
+
+    # Escalation scores: re-checked for EVERY conflict that has one (also those the models skipped this run)
+    # against the newest events, so a stale or inflated score cannot linger. Never blocks the run.
+    try:
+        n_esc = escalation.settle_all(conflicts, history, datetime.now(timezone.utc).date(), fresh_escalation)
+        print(f"Escalation scores settled against the event log ({n_esc} changed)")
+    except Exception as e:
+        print(f"WARN escalation settle failed (scores left as they were): {e}")
 
     history.sort(key=lambda h: h["date"], reverse=True)
     c_changed = save_if_changed("data/conflicts.json", conflicts)
