@@ -10,6 +10,7 @@
     "max_events_per_conflict: newest War WATCH-only events kept per conflict.",
     "max_events_reference_only: newest War WATCH-only events kept for a conflict that exists only as a War WATCH reference dot (live:false, created by the one-time import). Kept small on purpose.",
     "lineages (optional, per conflict): explicit War WATCH lineage ids that belong to this conflict, e.g. {\"match\": [], \"lineages\": [\"986\"]}. They beat the fuzzy match words. Use it when several War WATCH situations/versions belong to one conflict.",
+    "exclude_lineages (optional, per conflict): War WATCH lineage ids that must NOT be mapped to this conflict even if the match words fit (e.g. Iraq for Iran).",
     "refresh_days (optional, per conflict, default 7): how many days a situation is trusted before its pages are fetched again. Unchanged situations are reused, never refetched earlier (the site asks for a crawl delay of 10 seconds)."
   ],
   "add_events": true,
@@ -18,7 +19,7 @@
   "conflicts": {
     "ukraine":      {"match": [["ukraine"]]},
     "gaza":         {"match": [["israel", "palestin"], ["gaza"]]},
-    "iran":         {"match": [["iran"]]},
+    "iran":         {"match": [["iran"]], "exclude_lineages": ["590"], "note": "War WATCH's 'Armed conflicts in Iraq' mixes Iran-war incidents with separate conflicts (Islamic State, Turkiye/PKK): it stays its own entry and is listed next to Iran as related, not merged"},
     "sudan":        {"match": [["sudan"]], "exclude": ["south sudan", "ethiopia"]},
     "mali":         {"match": [["mali"]]},
     "myanmar":      {"match": [["myanmar"], ["burma"]]},

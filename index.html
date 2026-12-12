@@ -116,6 +116,7 @@
   .ww-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;}
   .ww-chip{font-size:11.5px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--card);}
   .ww-item + .ww-item{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);}
+  .ww-separate{opacity:.82;}
   .ww-line{font-size:13px;line-height:1.55;color:var(--ink);margin:0;}
   .ww-meta{font-size:11.5px;color:var(--muted);margin:2px 0 0;line-height:1.5;}
   .ww-diff{margin:8px 0 0;padding:7px 10px;border-left:3px solid var(--flash);background:var(--card);font-size:12px;line-height:1.5;color:var(--ink);}
@@ -633,12 +634,14 @@
     body.innerHTML = '';
     ref.conflicts.forEach(function(c){
       var item = document.createElement('div');
-      item.className = 'ww-item';
+      item.className = 'ww-item' + (c.separate ? ' ww-separate' : '');
       var line = document.createElement('p');
       line.className = 'ww-line';
       var st = c.status === 'ended' ? 'Ended' : c.status === 'upcoming' ? 'Upcoming' : 'Ongoing';
       line.textContent = (c.title || 'Conflict') + ' · ' + st
-        + (c.start ? ' · ' + c.start : '') + (c.status === 'ended' && c.end ? ' · ' + c.end : '');
+        + (c.start ? ' · ' + c.start : '') + (c.status === 'ended' && c.end ? ' · ' + c.end : '')
+        + (c.hedged ? ' · the War WATCH data flag still says ongoing' : '')
+        + (c.separate ? ' · a separate conflict on the same War WATCH page, not part of this entry' : '');
       item.appendChild(line);
       var parts = [];
       if (Array.isArray(c.state_parties) && c.state_parties.length) parts.push('States: ' + c.state_parties.join(', '));
@@ -721,6 +724,26 @@
       });
       dv.appendChild(ol);
       body.appendChild(dv);
+    }
+
+    var rl = Array.isArray(ref.related) ? ref.related.filter(function(r){ return r && r.conflict && !r.same_page; }) : [];
+    if (rl.length){
+      var dr = document.createElement('details');
+      dr.className = 'ww-more';
+      var sr = document.createElement('summary');
+      sr.textContent = 'Related War WATCH conflicts, listed here but not merged (' + rl.length + ')';
+      dr.appendChild(sr);
+      var ur = document.createElement('ul');
+      ur.className = 'ww-ver';
+      rl.forEach(function(r){
+        var li = document.createElement('li');
+        li.appendChild(wwUrl(r.url) ? wwLink(r.conflict, r.url) : document.createTextNode(r.conflict));
+        li.appendChild(document.createTextNode(' · ' + (r.status === 'ended' ? 'ended' + (r.end ? ' (' + r.end + ')' : '') : 'ongoing')
+          + (r.why ? ' · ' + r.why : '') + (r.situation && !r.same_page ? ' · War WATCH situation: ' + r.situation : '')));
+        ur.appendChild(li);
+      });
+      dr.appendChild(ur);
+      body.appendChild(dr);
     }
 
     if (ref.glance && conflict.live !== false){

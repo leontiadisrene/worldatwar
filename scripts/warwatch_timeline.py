@@ -42,6 +42,11 @@ _ESCAL = re.compile(r"\b(?:invasion|invaded|full-scale|large-scale|offensive|cou
                     r"renewed (?:fighting|hostilities))\b", re.I)
 _REGAIN = re.compile(r"\b(?:restor\w+ (?:its |their |the )?(?:control|authority|sovereignty)|regain\w* (?:its |their |the )?(?:control|authority)|"
                      r"retook|recaptur\w+|expelled from|withdr[ae]w\w* from)\b", re.I)
+_TRUCE = re.compile(r"\b(?:cease-?fire|truce|armistice|peace (?:agreement|accord|deal|treaty)|(?:brought|bring\w*) (?:the |this )?(?:armed )?conflict to an end)\b", re.I)
+_TRUCE_DONE = re.compile(r"\b(?:signed|agreed|concluded|took effect|entered into (?:force|effect)|came into (?:force|effect)|brokered|announced|"
+                         r"in force)\b|to an end", re.I)
+_TRUCE_NOT = re.compile(r"collaps\w+|broke down|violat\w+|breach\w*|resum\w+|reject\w+|propos\w+|talks|negotiat\w+|calls? for|called for|failed|"
+                        r"suspend\w+", re.I)
 _SINCE = re.compile(r"\bsince(?:\s+(?:early|mid|late|the (?:beginning|start) of))?[ -]*$", re.I)
 _OCC_RX = re.compile(r"\b(?:occup\w+|annex\w+|seized control|took control|captured)\b", re.I)
 _CONFLICTWORD = re.compile(r"conflict|hostilit|fighting|\bwar\b|insurgen|rebel|clash|violence|armed|attack|offensive|operation|"
@@ -142,6 +147,9 @@ def classify_mention(sent, window_before):
     occ = bool(_OCC_RX.search(low))
     if _END_BEFORE.search(window_before):
         return ("occupation_end" if occ else "end"), None
+    if (_TRUCE.search(low) and _TRUCE_DONE.search(low) and not _TRUCE_NOT.search(low)
+            and (window_before.strip().lower() in ("", "on", "in", "by", "from") or _TRUCE.search(window_before))):
+        return "end", None                        # 'On 27 December 2025, a ceasefire agreement was signed' / 'signed a ceasefire on <date>'
     rg = _REGAIN.search(low)                      # 'On 26 April 2025, Russia reported restoring authority over ...'
     if rg and window_before.strip().lower() in ("", "on", "in", "by", "from") \
             and not re.search(r"took control|seized|captured|occupied", low[:rg.start()]):
@@ -166,7 +174,7 @@ def label_for(kind, to_type=None):
     if kind == "reclassification":
         return f"Reclassified as {ABBR[to_type]}" if to_type in ABBR and to_type != OCC else "Legal classification changes"
     return {"first_hostilities": "Hostilities begin", "escalation": "Escalation (not a new conflict)",
-            "occupation_start": "Occupation begins", "occupation_end": "Occupation ends", "end": "Ended",
+            "occupation_start": "Occupation begins", "occupation_end": "Occupation ends", "end": "Ceasefire or end",
             "other": "Dated development"}[kind]
 
 

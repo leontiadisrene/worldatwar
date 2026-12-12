@@ -45,10 +45,21 @@ CACHE_WW = CACHE_DIR + "/warwatch.json"
 CACHE_PLAN = CACHE_DIR + "/plan.json"
 CACHE_REPORT = CACHE_DIR + "/report.md"
 
-PLAN_VERSION = 1
+PLAN_VERSION = 2
 IMPORT_REFRESH_DAYS = 28            # imported situations are re-read about monthly by the weekly job
 DEFAULTS = {"tiers": ["war", "flash", "watch"], "ended_within_months": 36, "retier": True, "max_new": 120}
 TIER_NAMES = {"war": "Active war", "flash": "Flashpoint", "watch": "Watchlist"}
+CAP_NOTE = ("legal status only: War WATCH classifies armed conflicts but does not measure how intense the fighting is, so an entry "
+            "without live reporting is shown as a flashpoint at most (promote it with \"tier\" in the overrides file, or make it live)")
+
+
+def capped(tier):
+    return "flash" if tier == "war" else tier
+
+
+def incomplete(lin):
+    """True when the newest page of a situation could not be read in this run (a dropped connection, say)."""
+    return not w.latest_version(lin).get("page")
 EXIT_DONE, EXIT_TOO_MANY = 3, 4
 
 
@@ -208,7 +219,8 @@ def entry_facts(e):
 def load_overrides(path=OVERRIDES_PATH):
     d = w.load_json(path, {}) or {}
     return {"ignore": {str(x) for x in d.get("ignore") or []}, "new": {str(x) for x in d.get("new") or []},
-            "link": {str(k): str(v) for k, v in (d.get("link") or {}).items()}}
+            "link": {str(k): str(v) for k, v in (d.get("link") or {}).items()},
+            "tier": {str(k): str(v) for k, v in (d.get("tier") or {}).items() if str(v) in TIER_NAMES}}
 
 
 def _place_new(base, taken):
@@ -277,7 +289,7 @@ def build_draft(cid, name, lins, tier, reasons, geo, taken_pos, today, ww_date):
     }
 
 
-def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=print):
+def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=print, history=None):
     """Pure: no file is read or written here. -> plan dict (decisions, targets, skipped, review)."""
     opts = dict(DEFAULTS, **(opts or {}))
     rules = cfg.get("conflicts") or {}
@@ -313,6 +325,9 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
                 d.update(action="link", targets=[tgt], method="override", why=f"set by config/warwatch_import_overrides.json → {tgt}")
             else:
                 d.update(action="skip", why=f"override points to a conflict id that does not exist: {tgt}")
+        elif incomplete(lin) and not by_key.get(k):
+            d.update(action="skip", incomplete=True,
+                     why="its War WATCH page could not be read in this run (network error); run the preview again before it is added")
         elif by_key.get(k):
             d.update(action="link", targets=sorted(by_key[k]), method="config",
                      why="already mapped to our conflict in config/warwatch_map.json: " + ", ".join(sorted(by_key[k])))
@@ -321,8 +336,8 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
             if k not in overrides["new"] and opts["ended_within_months"] and ago is not None and ago >= opts["ended_within_months"]:
                 d["filtered"] = (f"ended {ago} months ago (more than {opts['ended_within_months']} months); "
                                  "raise 'ended_within_months' to include older conflicts")
-            elif k not in overrides["new"] and tier not in opts["tiers"]:
-                d["filtered"] = f"would be a {TIER_NAMES.get(tier, tier)} dot, which this run does not add"
+            elif k not in overrides["new"] and capped(tier) not in opts["tiers"]:
+                d["filtered"] = f"would be a {TIER_NAMES.get(capped(tier), tier)} dot, which this run does not add"
             pending.append(k)             # filtered ones are still checked for duplicates of OUR conflicts; they are only never CREATED
 
     new_items = {}                                   # virtual id -> {"lineages": [...]}
@@ -370,14 +385,33 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
         ks = sorted(linked.get(c["id"], []), key=lambda x: (w._num(x), x))
         if not ks:
             continue
-        tier, reasons = w.derive_tier([lineages[k] for k in ks], today)
+        lins = [lineages[k] for k in ks]
+        reference_only = c.get("live") is False
+        tier_ww, reasons = w.derive_tier(lins, today, parties_text=None if reference_only else w.own_text(c))
+        pins = overrides.get("tier") or {}
+        forced = pins.get(c["id"]) or next((pins[k] for k in ks if k in pins), None)
+        if forced:
+            tier, note = forced, "set by config/warwatch_import_overrides.json"
+        elif any(incomplete(l) for l in lins):
+            tier, note = c.get("tier"), "kept: a War WATCH page for it could not be read in this run"
+        elif reference_only:
+            tier, note = capped(tier_ww), (CAP_NOTE if tier_ww == "war" else None)
+        else:
+            tier, note = w.settle_tier(c.get("tier"), tier_ww, w.recent_violence(history, c["name"], today))
         targets.append({"id": c["id"], "name": c["name"], "new": False, "lineages": ks, "old_tier": c.get("tier"), "tier": tier,
-                        "tier_reasons": reasons, "retier": bool(opts["retier"] and tier and tier != c.get("tier"))})
+                        "tier_ww": tier_ww, "note": note, "tier_reasons": ([note] if note else []) + reasons,
+                        "retier": bool(opts["retier"] and tier and tier != c.get("tier"))})
     dropped = []
     for vid, item in new_items.items():
         lins = [lineages[k] for k in item["lineages"]]
         tier, reasons = w.derive_tier(lins, today)
         forced = bool(set(item["lineages"]) & overrides["new"])
+        pins = overrides.get("tier") or {}
+        pinned = next((pins[k] for k in item["lineages"] if k in pins), None)
+        if pinned:
+            tier, reasons = pinned, ["set by config/warwatch_import_overrides.json"] + reasons
+        elif tier == "war":
+            tier, reasons = "flash", [CAP_NOTE] + reasons
         if tier is None or (tier not in opts["tiers"] and not forced):
             dropped.append((vid, item, f"would be a {TIER_NAMES.get(tier, tier)} dot, which this run does not add"))
             continue
@@ -387,7 +421,7 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
         taken_ids.add(cid)
         draft = build_draft(cid, name, lins, tier, reasons, geo, taken_pos, today, str(ww["meta"]["retrieved"])[:10])
         targets.append({"id": cid, "name": name, "new": True, "lineages": item["lineages"], "old_tier": None, "tier": tier,
-                        "tier_reasons": reasons, "retier": False, "draft": draft, "virtual": vid})
+                        "note": None, "tier_reasons": reasons, "retier": False, "draft": draft, "virtual": vid})
         for d in decisions.values():                      # decisions that merged into this planned conflict now name it
             if d.get("targets") and vid in d["targets"]:
                 d["targets"] = [name if x == vid else x for x in d["targets"]]
@@ -486,6 +520,13 @@ def render_report(plan, conflicts_after, today):
         L.append(f"- **{t['name']}**: {TIER_NAMES.get(t['old_tier'], t['old_tier'])} → **{TIER_NAMES.get(t['tier'], t['tier'])}**: "
                  + "; ".join(t["tier_reasons"][:3]))
     same = [t for t in plan["targets"] if not t["new"] and not t["retier"]]
+    kept = [t for t in same if t.get("note")]
+    if kept:
+        L.append("")
+        L.append("Looked at, not changed (your newest reporting decides the current state; War WATCH decides the legal status):")
+        for t in kept:
+            L.append(f"- **{t['name']}** stays {TIER_NAMES.get(t['tier'], t['tier'])}: {t['note']}")
+    same = [t for t in same if not t.get("note")]
     if same:
         L.append("")
         L.append("Unchanged: " + ", ".join(f"{t['name']} ({TIER_NAMES.get(t['tier'], t['tier'])})" for t in same))
@@ -501,6 +542,8 @@ def render_report(plan, conflicts_after, today):
     new = [t for t in plan["targets"] if t["new"]]
     if not new:
         L.append("None.")
+    else:
+        L.append("Dot colour of these entries: Flashpoint = War WATCH lists it as ongoing, Watchlist = it ended. " + CAP_NOTE[0].upper() + CAP_NOTE[1:] + ".")
     for t in new:
         dr = t["draft"]
         L.append(f"- **{dr['name']}** ({TIER_NAMES.get(t['tier'])}) · {dr['what'].split(' (')[0]} · dot: {dr['origin']['location']} · "
@@ -534,6 +577,15 @@ def render_report(plan, conflicts_after, today):
                 L.append(f"- **{cc['name']}** ({dd['field']}): {dd['text']}")
         if not n:
             L.append("No differences found.")
+        L.append("")
+        L.append("## 7. Related conflicts (listed next to each other, not merged, never counted twice)")
+        n = 0
+        for cc in conflicts_after:
+            for r in (cc.get("reference") or {}).get("related") or []:
+                n += 1
+                L.append(f"- **{cc['name']}** ↔ {r['conflict']} ({r['status']}{', ' + r['end'] if r.get('end') else ''}), situation “{r['situation']}”: {r['why']}")
+        if not n:
+            L.append("None found.")
     return "\n".join(L) + "\n"
 
 
@@ -639,7 +691,7 @@ def run(mode, opts, only=None, limit=None, force=False, no_judge=False, log=prin
         if not ww:
             log("FAILED: the fetched War WATCH data is not valid. Nothing written.")
             return 2
-        plan = make_plan(ww, conflicts, cfg, overrides, geo, None if no_judge else make_same_judge(log), today, opts, log)
+        plan = make_plan(ww, conflicts, cfg, overrides, geo, None if no_judge else make_same_judge(log), today, opts, log, history=history)
     log(f"Plan: {plan['counts']}")
     try:
         after, _, _, _ = apply_plan(plan, conflicts, history, cfg, ww, today, log=lambda *_: None)

@@ -149,7 +149,8 @@ class Plan(unittest.TestCase):
         self.assertEqual((t["kashmir"]["old_tier"], t["kashmir"]["tier"], t["kashmir"]["retier"]), ("flash", "watch", True))
         self.assertFalse(t["ukraine"]["retier"])
         self.assertEqual(t["ww_cyprus_turkey"]["tier"], "flash")
-        self.assertEqual(t["ww_syria"]["tier"], "war")
+        self.assertEqual(t["ww_syria"]["tier"], "flash")                                # reference-only: legal status never makes an "Active war"
+        self.assertIn("does not measure", " ".join(t["ww_syria"]["tier_reasons"]))
         self.assertNotIn("taiwan", t)                                                   # no War WATCH situation: untouched
 
     def test_retier_can_be_switched_off(self):
@@ -160,11 +161,12 @@ class Plan(unittest.TestCase):
         d = by_key(plan(judge_always("none")))
         self.assertIn("219 months", d["750"]["why"])
         self.assertIn("forthcoming", d["770"]["why"])
-        p = plan(judge_always("none"), opts={"tiers": ["war"]})
+        p = plan(judge_always("none"), opts={"tiers": ["watch"]})
         d = by_key(p)
         self.assertEqual(d["710"]["action"], "skip")                                    # a Flashpoint: not requested
         self.assertIn("Flashpoint", d["710"]["why"])
-        self.assertEqual(d["700"]["action"], "new")
+        self.assertEqual(d["700"]["action"], "skip")                                    # ongoing NIAC, capped to a Flashpoint: not requested either
+        self.assertIn("Flashpoint", d["700"]["why"])
 
     def test_an_old_conflict_that_duplicates_yours_is_still_merged_not_just_skipped(self):
         cs = ours()
@@ -194,6 +196,7 @@ class Plan(unittest.TestCase):
         ww = copy.deepcopy(WW)
         lin = w.make_lineage("790", w.group_lineages(w.find_situations(S.payload(extra)))["790"], {"790"})
         ww["lineages"]["790"] = json.loads(json.dumps(lin))
+        ww["lineages"]["790"]["versions"]["790"]["page"] = {"updated": "2026-11-01"}           # a page that was read
         seen = []
 
         def j(items):
@@ -295,7 +298,13 @@ class Run(unittest.TestCase):
         return imp.run(mode, dict(imp.DEFAULTS, **kw.pop("opts", {})), no_judge=kw.pop("no_judge", True), today=TODAY, log=QUIET, **kw)
 
     def snapshot(self):
-        return {f: open(f, "rb").read() for f in ("data/conflicts.json", "data/history.json", "config/warwatch_map.json")}
+        files = ("data/conflicts.json", "data/history.json", "config/warwatch_map.json", "data/warwatch.json")
+        out = {}
+        for f in files:
+            if os.path.exists(f):
+                with open(f, "rb") as fh:
+                    out[f] = fh.read()
+        return out
 
     def test_probe_and_preview_write_nothing_to_the_repository(self):
         before = self.snapshot()
@@ -303,7 +312,6 @@ class Run(unittest.TestCase):
         self.assertEqual(self.run_mode("preview"), 0)
         self.assertEqual(self.snapshot(), before)
         self.assertFalse(os.path.exists("data/warwatch_import.json"))
-        self.assertFalse(os.path.exists("data/warwatch.json"))
         self.assertTrue(os.path.exists(".import-cache/plan.json"))
         self.assertIn("Dot colour changes", open(".import-cache/report.md", encoding="utf-8").read())
 

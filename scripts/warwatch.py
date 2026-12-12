@@ -460,6 +460,17 @@ class Fetcher:
         self._last = self.clock()
         return r
 
+    def _raw_retry(self, url, accept, tries=3):
+        """A dropped connection ('Remote end closed connection') is usually transient: try again a little later."""
+        for i in range(tries):
+            try:
+                return self._raw(url, accept)
+            except FetchError as e:
+                if e.kind != "network" or i == tries - 1:
+                    raise
+                self.log(f"  network error on {url} (try {i + 1} of {tries}); waiting before the next try")
+                self.sleep(8 * (i + 1))
+
     def load_robots(self):
         try:
             r = self._raw(BASE + "/robots.txt", "text/plain")
@@ -481,9 +492,9 @@ class Fetcher:
         if self.robots is not None and not self.robots.can_fetch(UA, url):
             raise FetchError("robots", f"{url} is disallowed by robots.txt")
         accept = "application/json" if expect == "json" else "text/html,application/xhtml+xml,application/xml"
-        r = self._raw(url, accept)
+        r = self._raw_retry(url, accept)
         if r.status_code in (500, 502, 504):          # one polite retry
-            r = self._raw(url, accept)
+            r = self._raw_retry(url, accept)
         head = (r.text or "")[:3000].lower()
         if r.status_code in (403, 429, 503) or "wordfence" in head or "access to this site has been limited" in head:
             raise FetchError("blocked", f"{url}: HTTP {r.status_code} (site firewall / rate limit)")
@@ -743,7 +754,8 @@ def discover(f, log=print):
     except FetchError as e:
         if e.kind in ("blocked", "robots"):
             raise
-        log(f"timeline-range not usable ({e}); using the current year only")
+        min_year = max_year - 3                       # unknown range: look at the last four years, a missing year is just skipped
+        log(f"timeline-range not usable ({e}); using the last four years ({min_year}-{max_year})")
     try:
         latest = find_situations(f.get(BASE + "/wp-json/warwatch/v1/all-map-data", "json"))
         log(f"all-map-data: {len(latest)} situation(s)")
@@ -904,10 +916,11 @@ def wanted_lineages(lineages, rules):
     for cid, rule in (rules or {}).items():
         if not isinstance(rule, dict):
             continue
+        skip = {str(x) for x in rule.get("exclude_lineages") or []}
         if rule.get("lineages"):
-            hit = [k for k in lineages if k in {str(x) for x in rule["lineages"]}]
+            hit = [k for k in lineages if k in {str(x) for x in rule["lineages"]} and k not in skip]
         else:
-            hit = [k for k, lin in lineages.items() if situation_matches(rule, lineage_as_sit(lin))]
+            hit = [k for k, lin in lineages.items() if k not in skip and situation_matches(rule, lineage_as_sit(lin))]
         out[cid] = hit
     return out
 
@@ -1088,10 +1101,11 @@ def matching_lineages(rule, ww):
     """Lineages a conflict's mapping rule points at. Explicit `lineages` (written by the import) beat fuzzy rules."""
     if not isinstance(rule, dict):
         return []
+    skip = {str(k) for k in rule.get("exclude_lineages") or []}
     if rule.get("lineages"):
-        keys = {str(k) for k in rule["lineages"]}
+        keys = {str(k) for k in rule["lineages"]} - skip
         return [l for k, l in ww["lineages"].items() if k in keys]
-    return [l for l in ww["lineages"].values() if situation_matches(rule, lineage_as_sit(l))]
+    return [l for k, l in ww["lineages"].items() if k not in skip and situation_matches(rule, lineage_as_sit(l))]
 
 
 _GENERIC = {"republic", "democratic", "islamic", "federation", "kingdom", "state", "states", "united", "people",
@@ -1157,48 +1171,201 @@ def _month_year(label):
     return out
 
 
-def derive_tier(lins, today, flash_months=12):
+def _usable_rows(lins):
+    return [(lin, c) for lin in lins for c in (latest_version(lin).get("conflicts") or [])
+            if not c["future"] and (c["types"] or c["title"])]
+
+
+def split_rows(lins, parties_text):
+    """One War WATCH situation can hold several unrelated conflicts (Cambodia-Thailand AND the southern Thailand
+    insurgency). -> (relevant, other) lists of (lineage, conflict) for a conflict of ours described by `parties_text`:
+    a sub-conflict is relevant when at least two of its parties (or all of them, if it has fewer) are named in that
+    text. If that would leave nothing, everything is relevant (the old behaviour)."""
+    rows = _usable_rows(lins)
+    if not parties_text:
+        return rows, []
+    toks, norm = set(words(parties_text)), " " + " ".join(words(parties_text)) + " "
+    rel, other = [], []
+    for lin, c in rows:
+        names = c["state_parties"] + c["non_state_parties"]
+        hits = [n for n in names if party_hit(n, toks, norm)]
+        (rel if names and len(hits) >= min(2, len(names)) else other).append((lin, c))
+    return (rel, other) if rel else (rows, [])
+
+
+def text_end_date(lin):
+    """ISO date on which War WATCH's own TEXT reports an end (ceasefire, peace agreement, ...) later than every
+    hostility it dates, else None. War WATCH's data flag and its prose can disagree for a while after a ceasefire."""
+    tl = [e for e in lin.get("timeline") or [] if e.get("basis") != "version-diff"]
+    ends = [e["date"] for e in tl if e.get("kind") == "end"]
+    if not ends:
+        return None
+    hostile = [e["date"] for e in tl if e.get("kind") in ("first_hostilities", "escalation", "reclassification", "occupation_start")]
+    return max(ends) if not hostile or max(ends) > max(hostile) else None
+
+
+def effective(lin, c):
+    """The conflict as War WATCH's text describes it today: an international armed conflict whose data flag says
+    'ongoing' but whose text reports its end is treated as ended (and says so)."""
+    if c["ended"] or c["future"]:
+        return c
+    t = set(c["types"])
+    if IAC_LABEL in t and NIAC_LABEL not in t and OCC_LABEL not in t:
+        d = text_end_date(lin)
+        if d:
+            try:
+                shown = date.fromisoformat(d).strftime("%d %B %Y").lstrip("0")
+            except ValueError:
+                return c
+            return dict(c, ended=True, hedged=True, end_date=d, end_label=f"ended per War WATCH's text ({shown})")
+    return c
+
+
+def derive_tier(lins, today, flash_months=12, parties_text=None):
     """War WATCH status -> our dot colour, with the reasons (shown in the import preview).
       war   = an ongoing NIAC; or an ongoing IAC without occupation; or an ongoing IAC+occupation WITH a civilian-harm
               section (documented hostilities, e.g. Ukraine).
       flash = ongoing but frozen: IAC+occupation without documented hostilities (e.g. Cyprus), occupation only, or a
-              conflict that ended less than `flash_months` months ago.
+              conflict that ended less than `flash_months` months ago (also when only its text says it ended).
       watch = everything ended longer ago.
+    With `parties_text` only the sub-conflicts that belong to that conflict count (see split_rows).
     Returns (tier|None, reasons)."""
-    from_types = lambda c: set(c["types"])
     reasons, hostile, frozen, recent, old, total = [], False, False, False, False, 0
-    for lin in lins:
-        lv = latest_version(lin)
-        for c in lv.get("conflicts") or []:
-            if c["future"] or not (c["types"] or c["title"]):
-                continue
-            total += 1
-            t = from_types(c)
-            if not c["ended"]:
-                if NIAC_LABEL in t:
-                    hostile = True
-                    reasons.append(f"{c['title'] or lin['title']}: ongoing non-international armed conflict")
-                elif IAC_LABEL in t and OCC_LABEL not in t:
-                    hostile = True
-                    reasons.append(f"{c['title'] or lin['title']}: ongoing international armed conflict")
-                elif IAC_LABEL in t and lin.get("violations"):
-                    hostile = True
-                    reasons.append(f"{c['title'] or lin['title']}: ongoing IAC with documented civilian harm")
-                else:
-                    frozen = True
-                    reasons.append(f"{c['title'] or lin['title']}: ongoing but no documented hostilities (occupation / frozen)")
+    rel, _ = split_rows(lins, parties_text)
+    for lin, c in rel:
+        c = effective(lin, c)
+        t = set(c["types"])
+        total += 1
+        name = c["title"] or lin["title"]
+        if not c["ended"]:
+            if NIAC_LABEL in t:
+                hostile = True
+                reasons.append(f"{name}: ongoing non-international armed conflict")
+            elif IAC_LABEL in t and OCC_LABEL not in t:
+                hostile = True
+                reasons.append(f"{name}: ongoing international armed conflict")
+            elif IAC_LABEL in t and lin.get("violations"):
+                hostile = True
+                reasons.append(f"{name}: ongoing IAC with documented civilian harm")
             else:
-                ago = _end_months_ago(c["end_label"], today)
-                if ago is not None and ago < flash_months:
-                    recent = True
-                    reasons.append(f"{c['title'] or lin['title']}: {c['end_label']} ({ago} months ago)")
-                else:
-                    old = True
-                    reasons.append(f"{c['title'] or lin['title']}: {c['end_label'] or 'ended'}")
+                frozen = True
+                reasons.append(f"{name}: ongoing but no documented hostilities (occupation / frozen)")
+        else:
+            ago = _end_months_ago(c["end_label"], today)
+            if c.get("end_date"):                       # a day-precise end: count whole months, not calendar months
+                ago = int((today - date.fromisoformat(c["end_date"])).days / 30.44)
+            if ago is not None and ago < flash_months:
+                recent = True
+                reasons.append(f"{name}: {c['end_label']} ({ago} months ago)")
+            else:
+                old = True
+                reasons.append(f"{name}: {c['end_label'] or 'ended'}")
     if not total:
         return None, ["no usable conflict entries"]
     tier = "war" if hostile else "flash" if (frozen or recent) else "watch"
     return tier, reasons[:8]
+
+
+_TIER_RANK = {"watch": 0, "flash": 1, "war": 2}
+_VIOLENT = re.compile(r"\b(?:kill\w*|dead|deaths?|died|casualt\w*|air ?strikes?|shell(?:ing|ed)|missiles?|artillery|offensive|bomb\w*|"
+                      r"massacre\w*|gunfire|invasion|invaded|ambush\w*)\b", re.I)
+
+
+def recent_violence(history, name, today, days=30, minimum=2):
+    """Titles of this conflict's own calendar events of the last `days` days that report deaths, strikes or shelling.
+    This is the 'current state' evidence the newest reports give; War WATCH's legal status never overrides it.
+    One such event is not enough (a single stray report, or one filed under the wrong conflict, must not freeze a dot);
+    below `minimum` events the answer is empty."""
+    out = []
+    for e in history or []:
+        if e.get("conflict") != name or e.get("source") == "warwatch":
+            continue
+        try:
+            age = (today - date.fromisoformat(str(e.get("date"))[:10])).days
+        except ValueError:
+            continue
+        txt = f"{e.get('title') or ''} {e.get('description') or ''}"
+        if 0 <= age <= days and _VIOLENT.search(txt):
+            out.append(str(e.get("title") or "")[:80])
+    return out if len(out) >= minimum else []
+
+
+def settle_tier(ours, ww_tier, violence):
+    """Scoped authority for a conflict we track live: War WATCH decides the LEGAL status, our newest reports decide the
+    CURRENT state. -> (tier, note). A lower War WATCH tier is applied only when no recent violence is reported; a
+    higher one lifts the dot to 'flash' at most, unless recent violence is reported too (the legal status alone
+    cannot make a war)."""
+    if ww_tier is None or ours not in _TIER_RANK or ww_tier == ours:
+        return ours, None
+    if _TIER_RANK[ww_tier] < _TIER_RANK[ours]:
+        if violence:
+            return ours, ("kept: War WATCH would lower it to " + ww_tier + ", but our newest reports describe violence: "
+                          + "; ".join(violence[:2]))
+        return ww_tier, None
+    if ww_tier == "war" and not violence:
+        return ("flash" if ours == "watch" else ours), ("raised to flashpoint only: War WATCH lists an ongoing conflict, but our newest "
+                                                        "reports describe no fighting, which an Active war needs")
+    return ww_tier, None
+
+
+def _party_key(n):
+    return " ".join(words(re.sub(r"\(.*?\)", " ", n)))
+
+
+def related_conflicts(own_lins, rel_rows, other_rows, ww, today, limit=8, months=24, parties_text=None):
+    """Conflicts of OTHER War WATCH situations (or of the same page) that touch this one without being part of it.
+    They are listed next to it, never merged and never counted twice. A conflict is related when
+      - it is on the same page but between other parties,
+      - at least two of its states are parties of ours and one of them is a main party of ours (appears in two or more
+        of our conflicts), e.g. 'Iraq vs Iran' next to the Iran war, or
+      - it involves the same armed group, e.g. Boko Haram in Nigeria, Cameroon and Chad.
+    Ended more than `months` months ago does not count. -> list of small dicts (newest first)."""
+    own_keys = {l["key"] for l in own_lins}
+    counts, nonstate = {}, set()
+    for _, c in rel_rows:
+        for n in {_party_key(x) for x in c["state_parties"]}:
+            counts[n] = counts.get(n, 0) + 1
+        nonstate |= {_party_key(x) for x in c["non_state_parties"]}
+    core = set(counts)
+    main = {n for n, k in counts.items() if k >= 2}
+    if parties_text:                                  # the parties our own text names ('Israel and the US vs Iran') are main parties
+        toks, norm = set(words(parties_text)), " " + " ".join(words(parties_text)) + " "
+        main |= {n for n in core if party_hit(n, toks, norm)}
+    main = main or core
+
+    def fresh(c):
+        if not c["ended"]:
+            return True
+        ago = _end_months_ago(c["end_label"], today)
+        return ago is not None and ago < months
+
+    def item(lin, c, why, same_page):
+        return {"situation": lin["title"], "url": latest_version(lin).get("url"), "conflict": c["title"] or lin["title"],
+                "types": c["types"], "status": "ended" if c["ended"] else "ongoing", "end": c["end_label"] if c["ended"] else "",
+                "why": why, "same_page": same_page}
+    out = []
+    for lin, c in other_rows:
+        if fresh(c):
+            out.append(item(lin, c, "on the same War WATCH page, but between other parties", True))
+    for k, lin in ww["lineages"].items():
+        if k in own_keys:
+            continue
+        for c in latest_version(lin).get("conflicts") or []:
+            if c["future"] or not (c["types"] or c["title"]) or not fresh(c):
+                continue
+            st = {_party_key(x) for x in c["state_parties"]}
+            ns = {_party_key(x) for x in c["non_state_parties"]}
+            both = st & core
+            if len(st) >= 2 and len(both) >= 2 and both & main:
+                out.append(item(lin, c, "involves " + " and ".join(sorted(both)[:3]) + ", parties of this conflict", False))
+            elif ns & nonstate:
+                out.append(item(lin, c, "same armed group: " + ", ".join(sorted(ns & nonstate)[:2]), False))
+    out.sort(key=lambda r: (r["status"] != "ongoing", r["situation"], r["conflict"]))
+    return out[:limit]
+
+
+def own_text(conflict):
+    return " ".join(str(conflict.get(k) or "") for k in ("name", "who", "what", "current", "how"))
 
 
 def disagreements(conflict, confs, status, reviewed, timeline=None):
@@ -1226,7 +1393,7 @@ def disagreements(conflict, confs, status, reviewed, timeline=None):
                      f"{'a change of legal classification' if kind == 'reclassification' else 'an escalation inside an existing conflict' if kind == 'escalation' else 'the start of an occupation'}, "
                      "not the start of the fighting.")
         out.append({"field": "start", "text": text})
-    own = " ".join(str(conflict.get(k) or "") for k in ("name", "who", "what", "current", "how"))
+    own = own_text(conflict)
     own_tokens, own_norm = set(words(own)), " " + " ".join(words(own)) + " "
     missing = []
     for c in confs:
@@ -1249,10 +1416,19 @@ def build_reference(conflict, ww, rule, today=None):
     lins = matching_lineages(rule, ww) if rule else []
     if not lins:
         return None
-    confs, pages, versions, timeline, tabs = [], [], [], [], {}
+    live = conflict.get("live") is not False
+    rel_rows, other_rows = split_rows(lins, own_text(conflict) if live else None)
+    rel_ids = {id(c) for _, c in rel_rows}
+    confs, separate, pages, versions, timeline, tabs = [], [], [], [], [], {}
     for lin in lins:
         lv = latest_version(lin)
-        confs += [c for c in lv.get("conflicts") or [] if c["title"] or c["types"]]
+        for c in lv.get("conflicts") or []:
+            if not (c["title"] or c["types"]):
+                continue
+            if c["future"] or id(c) in rel_ids:
+                confs.append(effective(lin, c))
+            else:
+                separate.append(c)                  # another conflict on the same page: shown, never counted for this one
         pg = lv.get("page") or {}
         pages.append(pg)
         for t, d in (pg.get("updated_tabs") or {}).items():
@@ -1284,19 +1460,22 @@ def build_reference(conflict, ww, rule, today=None):
                        for l in lins][:6],
         "versions": versions[:10],
         "types": types, "status": status,
-        "conflicts": [{
+        "conflicts": [dict({
             "title": c["title"], "types": c["types"],
             "status": "upcoming" if c["future"] else ("ended" if c["ended"] else "ongoing"),
             "start": c["start_label"], "end": c["end_label"],
             "state_parties": c["state_parties"][:10],
             "non_state_parties": c["non_state_parties"][:8], "non_state_total": len(c["non_state_parties"]),
             "coalitions": c["coalitions"][:6],
-        } for c in confs][:8],
+        }, **({"hedged": True} if c.get("hedged") else {}), **({"separate": True} if sep else {}))
+            for sep, c in [(False, c) for c in confs] + [(True, c) for c in separate]][:8],
         "timeline": [{k: e.get(k) for k in ("date", "precision", "approx", "kind", "label", "quote", "basis", "verified")} for e in timeline],
         "reviewed": reviewed, "reviewed_tabs": tabs or None,
         "retrieved": str(ww["meta"]["retrieved"])[:10],
         "background": background, "glance": glance,
         "disagreements": disagreements(conflict, confs, status, reviewed, timeline),
+        "related": related_conflicts(lins, rel_rows, other_rows, ww, today or datetime.now(timezone.utc).date(),
+                                     parties_text=own_text(conflict) if live else None),
     }
 
 

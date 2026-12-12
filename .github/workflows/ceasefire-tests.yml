@@ -33,3 +33,6 @@ jobs:
 
       - name: Run War WATCH import tests (duplicate detection, tiers, one-time lock)
         run: python -m unittest tests.test_warwatch_import -v
+
+      - name: Run War WATCH case tests (split situations, related conflicts, tier rules, retries)
+        run: python -m unittest tests.test_warwatch_cases -v

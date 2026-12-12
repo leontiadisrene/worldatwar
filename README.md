@@ -101,6 +101,21 @@ agree it is merged, if they say "none" it becomes a new conflict, and anything
 else goes to a **needs review** list in the report. Your decisions go into
 `config/warwatch_import_overrides.json`.
 
+**Tiers (dot colours) in the import.** War WATCH decides the *legal* status, your newest reports decide the *current
+state*. (1) Only the sub-conflicts that belong to a conflict count for it: War WATCH's Cambodia-Thailand page also holds
+the southern Thailand insurgency, which no longer makes the border war an "Active war". (2) An existing conflict is
+lowered only when your own reports of the last 30 days do not describe fighting (two or more events with deaths, strikes
+or shelling keep the dot where it is), and raised to Flashpoint at most unless they do. (3) Entries without live
+reporting are Flashpoint (ongoing) or Watchlist (ended) at most, because War WATCH does not measure intensity; pin an
+entry with `"tier"` in `config/warwatch_import_overrides.json` or make it live. (4) A ceasefire that War WATCH's text
+reports after the last dated fighting counts as an end even while its data flag still says "ongoing".
+
+**Related, not merged.** One War WATCH page can mix incidents of different wars (Iraq's page holds Iran-war incidents,
+the fight against Islamic State and Türkiye/PKK). Such pages stay separate entries (`exclude_lineages` in
+`config/warwatch_map.json` keeps Iraq out of Iran). A conflict's box lists, as *related*, other conflicts on its own page
+and conflicts elsewhere that involve its main parties or the same armed group (Boko Haram in Nigeria, Cameroon and Chad).
+They are links only and are never counted twice.
+
 **Reference-only dots.** Conflicts created by the import have `"live": false`.
 `update.py` does not search the news for them (this protects the free
 Tavily / Cloudflare quotas); the map shows them with a dashed outline, the
