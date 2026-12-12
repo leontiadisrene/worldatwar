@@ -17,20 +17,397 @@
   "max_events_per_conflict": 25,
   "max_events_reference_only": 6,
   "conflicts": {
-    "ukraine":      {"match": [["ukraine"]]},
-    "gaza":         {"match": [["israel", "palestin"], ["gaza"]]},
-    "iran":         {"match": [["iran"]], "exclude_lineages": ["590"], "note": "War WATCH's 'Armed conflicts in Iraq' mixes Iran-war incidents with separate conflicts (Islamic State, Turkiye/PKK): it stays its own entry and is listed next to Iran as related, not merged"},
-    "sudan":        {"match": [["sudan"]], "exclude": ["south sudan", "ethiopia"]},
-    "mali":         {"match": [["mali"]]},
-    "myanmar":      {"match": [["myanmar"], ["burma"]]},
-    "venezuela":    {"match": [["venezuela"]]},
-    "drc":          {"match": [["democratic", "republic", "congo"], ["dr", "congo"], ["drc"]]},
-    "kashmir":      {"match": [["india", "pakistan"], ["kashmir"]]},
-    "thaicambodia": {"match": [["cambodia", "thailand"]]},
-    "caucasus":     {"match": [], "note": "our conflict is Armenia-Azerbaijan; War WATCH only has Georgia-Russia in the region"},
-    "horn":         {"match": [], "note": "our conflict is Ethiopia-Eritrea; War WATCH has Ethiopia/Somalia situations but no Eritrea-Ethiopia entry"},
-    "taiwan":       {"match": [], "note": "not an armed conflict under IHL"},
-    "korea":        {"match": [], "note": "not an armed conflict under IHL"},
-    "scs":          {"match": [], "note": "not an armed conflict under IHL"}
+    "ukraine": {
+      "match": [
+        [
+          "ukraine"
+        ]
+      ],
+      "lineages": [
+        "986"
+      ]
+    },
+    "gaza": {
+      "match": [
+        [
+          "israel",
+          "palestin"
+        ],
+        [
+          "gaza"
+        ]
+      ],
+      "lineages": [
+        "2461"
+      ]
+    },
+    "iran": {
+      "match": [
+        [
+          "iran"
+        ]
+      ],
+      "exclude_lineages": [
+        "590"
+      ],
+      "note": "War WATCH's 'Armed conflicts in Iraq' mixes Iran-war incidents with separate conflicts (Islamic State, Turkiye/PKK): it stays its own entry and is listed next to Iran as related, not merged",
+      "lineages": [
+        "590",
+        "3135",
+        "3156",
+        "3467"
+      ]
+    },
+    "sudan": {
+      "match": [
+        [
+          "sudan"
+        ]
+      ],
+      "exclude": [
+        "south sudan",
+        "ethiopia"
+      ],
+      "lineages": [
+        "1832"
+      ]
+    },
+    "mali": {
+      "match": [
+        [
+          "mali"
+        ]
+      ],
+      "lineages": [
+        "1818"
+      ]
+    },
+    "myanmar": {
+      "match": [
+        [
+          "myanmar"
+        ],
+        [
+          "burma"
+        ]
+      ],
+      "lineages": [
+        "1821"
+      ]
+    },
+    "venezuela": {
+      "match": [
+        [
+          "venezuela"
+        ]
+      ],
+      "lineages": [
+        "2801"
+      ]
+    },
+    "drc": {
+      "match": [
+        [
+          "democratic",
+          "republic",
+          "congo"
+        ],
+        [
+          "dr",
+          "congo"
+        ],
+        [
+          "drc"
+        ]
+      ],
+      "lineages": [
+        "1810"
+      ]
+    },
+    "kashmir": {
+      "match": [
+        [
+          "india",
+          "pakistan"
+        ],
+        [
+          "kashmir"
+        ]
+      ],
+      "lineages": [
+        "1855"
+      ]
+    },
+    "thaicambodia": {
+      "match": [
+        [
+          "cambodia",
+          "thailand"
+        ]
+      ],
+      "lineages": [
+        "3071"
+      ]
+    },
+    "caucasus": {
+      "match": [],
+      "note": "our conflict is Armenia-Azerbaijan; War WATCH only has Georgia-Russia in the region"
+    },
+    "horn": {
+      "match": [],
+      "note": "our conflict is Ethiopia-Eritrea; War WATCH has Ethiopia/Somalia situations but no Eritrea-Ethiopia entry"
+    },
+    "taiwan": {
+      "match": [],
+      "note": "not an armed conflict under IHL"
+    },
+    "korea": {
+      "match": [],
+      "note": "not an armed conflict under IHL"
+    },
+    "scs": {
+      "match": [],
+      "note": "not an armed conflict under IHL"
+    },
+    "ww_colombia": {
+      "match": [],
+      "lineages": [
+        "812"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_mozambique": {
+      "match": [],
+      "lineages": [
+        "935"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_lebanon": {
+      "match": [],
+      "lineages": [
+        "1466"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_afghanistan": {
+      "match": [],
+      "lineages": [
+        "1798"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_burkina_faso": {
+      "match": [],
+      "lineages": [
+        "1806"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_central_african_republic": {
+      "match": [],
+      "lineages": [
+        "1808"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_ethiopia": {
+      "match": [],
+      "lineages": [
+        "1812"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_somalia": {
+      "match": [],
+      "lineages": [
+        "1828"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_south_sudan": {
+      "match": [],
+      "lineages": [
+        "1830"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_syria": {
+      "match": [],
+      "lineages": [
+        "1834"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_morocco_western_sahara": {
+      "match": [],
+      "lineages": [
+        "1839"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_cameroon": {
+      "match": [],
+      "lineages": [
+        "1841"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_georgia_russian_federati": {
+      "match": [],
+      "lineages": [
+        "1853"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_kenya": {
+      "match": [],
+      "lineages": [
+        "1861"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_moldova_russian_federati": {
+      "match": [],
+      "lineages": [
+        "1864"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_senegal": {
+      "match": [],
+      "lineages": [
+        "1866"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_benin": {
+      "match": [],
+      "lineages": [
+        "1870"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_haiti": {
+      "match": [],
+      "lineages": [
+        "2072"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_nigeria": {
+      "match": [],
+      "lineages": [
+        "2648"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_niger": {
+      "match": [],
+      "lineages": [
+        "2982"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_ethiopia_sudan": {
+      "match": [],
+      "lineages": [
+        "3161"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_togo": {
+      "match": [],
+      "lineages": [
+        "3193"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_chad": {
+      "match": [],
+      "lineages": [
+        "3310"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_cyprus_turkiye": {
+      "match": [],
+      "lineages": [
+        "3368"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_yemen": {
+      "match": [],
+      "lineages": [
+        "3395"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_mexico": {
+      "match": [],
+      "lineages": [
+        "3430"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_pakistan": {
+      "match": [],
+      "lineages": [
+        "3503"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_india": {
+      "match": [],
+      "lineages": [
+        "3600"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_china_india_ended_late_o": {
+      "match": [],
+      "lineages": [
+        "4093"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_turkiye": {
+      "match": [],
+      "lineages": [
+        "4120"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    }
   }
 }
