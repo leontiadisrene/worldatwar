@@ -1,3 +1,8 @@
+##Manual runs: the "Probe only" box is ticked by default. 
+##With it ticked, the run only prints what it reads and writes nothing. Untick it when you want the data saved.
+##Monday run: the scheduled run at 03:41 UTC always saves the data.
+##What gets saved: it commits only data/warwatch.json. 
+##The map and the pages pick up the new data after the next "Refresh conflict data" run, which you can also start manually.
 name: War WATCH Refresh
 on:
   schedule:
