@@ -1,0 +1,176 @@
+diff --git a/index.html b/index.html
+index 6f292ea..ee54812 100644
+--- a/index.html
++++ b/index.html
+@@ -263,6 +263,7 @@
+       <span><span class="dot-key" style="background:var(--flash)"></span>Flashpoint</span>
+       <span><span class="dot-key" style="background:var(--watch)"></span>Watchlist</span>
+       <span id="legend-ref" style="display:none"><span class="dot-key ref"></span>Dashed: War WATCH reference entry (no live news tracking)</span>
++      <span id="legend-dormant" style="display:none"><span class="dot-key" style="background:#14305C;width:7px;height:7px"></span>Small dark blue: ended, or no escalation for 36+ months</span>
+     </div>
+     <div class="panel" id="panel">
+       <p class="placeholder" id="placeholder">Tap a marker on the map, or pinch / scroll / use the +/− buttons to zoom in first.</p>
+@@ -370,6 +371,64 @@
+   var markerGroupsSel = null;
+   var currentConflictId = null;
+ 
++  // ---- Dot size and colour on the map -------------------------------------------------------------------
++  // A conflict is shown small and dark blue when it has ended, or when its last recorded event is a ceasefire /
++  // end and nothing has happened for 36 months. This is worked out in the page from the data on every load, so
++  // old and new conflicts are handled alike, and dots turn dark blue by themselves as the months pass.
++  // Not knowing of any escalation is NOT treated as quiet: a conflict War WATCH still lists as ongoing keeps
++  // its colour unless War WATCH's own timeline ends with a ceasefire or end (a missing date proves nothing).
++  var DORMANT_MONTHS = 36;
++  var DORMANT_FILL = '#14305C';
++  var DORMANT = {};
++  var mapK = 1;
++  var relayoutMarkers = null;
++  var DORMANT_MONTH_NAMES = ['january','february','march','april','may','june','july','august','september','october','november','december'];
++
++  function looseDate(s){
++    if (!s) return null;
++    s = String(s);
++    var m = s.match(/(?:(\d{1,2})\s+)?(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})/i);
++    if (m) return new Date(Date.UTC(+m[3], DORMANT_MONTH_NAMES.indexOf(m[2].toLowerCase()), m[1] ? +m[1] : 28));
++    m = s.match(/\b(\d{4})-(\d{2})(?:-(\d{2}))?/);
++    if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, m[3] ? +m[3] : 28));
++    m = s.match(/\b(1[89]\d{2}|20\d{2})\b/);
++    return m ? new Date(Date.UTC(+m[1], 11, 31)) : null;
++  }
++
++  function dormantInfo(c, today){
++    var ours = null, hostile = null, endDate = null, lastItem = null, ended = false;
++    function later(a, d){ return (d && (!a || d > a)) ? d : a; }
++    (SEED_HISTORY || []).forEach(function(e){
++      if (e && e.conflict === c.name && e.source !== 'warwatch') ours = later(ours, looseDate(e.date));
++    });
++    var ref = c.reference;
++    if (ref && typeof ref === 'object'){
++      (ref.timeline || []).forEach(function(t){
++        var d = t && looseDate(t.date);
++        if (!d) return;
++        if (/^(first_hostilities|escalation|reclassification|occupation_start)$/.test(t.kind)) hostile = later(hostile, d);
++        if (!lastItem || d > lastItem.d) lastItem = {d: d, kind: t.kind};
++      });
++      var subs = Array.isArray(ref.conflicts) ? ref.conflicts : [];
++      ended = subs.length ? subs.every(function(x){ return x && (x.status === 'ended' || x.end); }) : ref.status === 'ended';
++      if (ended) subs.forEach(function(x){ endDate = later(endDate, looseDate(x && x.end)); });
++    }
++    var point = null, why = '';
++    if (ended){
++      point = later(later(ours, hostile), endDate);
++      why = 'ended';
++    } else if (lastItem && lastItem.kind === 'end' && !(ref && Array.isArray(ref.conflicts) && ref.conflicts.length)){
++      point = later(ours, lastItem.d);
++      why = 'ceasefire or end, nothing since';
++    }
++    if (!point) return null;
++    var cutoff = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - DORMANT_MONTHS, today.getUTCDate()));
++    if (point > cutoff) return null;
++    return {why: why + ' ' + point.getUTCFullYear()};
++  }
++
++  function dotRadius(d){ return DORMANT[d.id] ? 3.5 : (d.live === false ? 5 : 7); }
++
+   var GEMINI_KEY_STORAGE = 'conflict-map-gemini-key';
+   var GEMINI_MODEL = 'gemini-2.5-flash';
+ 
+@@ -454,6 +513,7 @@
+       .scaleExtent([1, 8])
+       .on('zoom', function(event){
+         zoomLayer.attr('transform', event.transform);
++        if (relayoutMarkers) { mapK = event.transform.k; relayoutMarkers(); }
+       });
+     svg.call(zoomBehavior);
+ 
+@@ -471,22 +531,73 @@
+         .style('stroke', 'var(--paper)')
+         .style('stroke-width', 0.6);
+ 
++      var today = new Date();
++      DORMANT = {};
++      CONFLICTS.forEach(function(c){ var i = dormantInfo(c, today); if (i) DORMANT[c.id] = i; });
++      var anyDormant = Object.keys(DORMANT).length > 0;
++      var lgd = document.getElementById('legend-dormant');
++      if (lgd) lgd.style.display = anyDormant ? 'inline-flex' : 'none';
++
+       var groups = markerLayer.selectAll('g.marker').data(CONFLICTS).join('g')
+         .attr('class', 'marker')
+         .style('cursor', 'pointer')
+         .attr('transform', function(d){ var p = projection([d.lon, d.lat]); return 'translate(' + p[0] + ',' + p[1] + ')'; });
++      // small quiet dots underneath, reference dots next, tracked conflicts on top
++      groups.sort(function(a, b){
++        function rank(d){ return DORMANT[d.id] ? 0 : (d.live === false ? 1 : 2); }
++        return rank(a) - rank(b);
++      });
+ 
+-      groups.append('circle').attr('class', 'hit').attr('r', 16).attr('fill', 'transparent');
++      groups.append('circle').attr('class', 'hit').attr('r', function(d){ return DORMANT[d.id] ? 9 : (d.live === false ? 12 : 16); }).attr('fill', 'transparent');
+       groups.append('circle').attr('class', 'dot')
+-        .attr('r', 7)
+-        .attr('fill', function(d){ return TIER_META[d.tier].bg; })
++        .attr('r', dotRadius)
++        .attr('fill', function(d){ return DORMANT[d.id] ? DORMANT_FILL : TIER_META[d.tier].bg; })
+         .attr('stroke', '#FFFFFF')
+         .attr('stroke-width', 1.5)
+-        .attr('stroke-dasharray', function(d){ return d.live === false ? '2.5 2' : null; });
+-      groups.append('title').text(function(d){ return d.live === false ? d.name + ' (War WATCH reference entry)' : d.name; });
++        .attr('stroke-dasharray', function(d){ return (d.live === false && !DORMANT[d.id]) ? '1.7 1.5' : null; });
++      groups.append('title').text(function(d){
++        var t = d.live === false ? d.name + ' (War WATCH reference entry)' : d.name;
++        return DORMANT[d.id] ? t + ' \u2014 ' + DORMANT[d.id].why : t;
++      });
+       groups.on('click', function(event, d){ selectConflict(d.id); });
+ 
+       markerGroupsSel = groups;
++
++      // Keep dots apart at every zoom level. Dots keep the same size on screen while the map grows under them,
++      // so zooming in separates them by itself; wherever two would still touch (clusters, or nearly the same
++      // place) they are pushed apart on screen, the smaller dot moving further. At full zoom-out a crowded
++      // region therefore shows dots slightly off their exact spot; the true position is reached when zooming in.
++      var nodes = [];
++      groups.each(function(d){
++        var p = projection([d.lon, d.lat]);
++        nodes.push({d: d, g: d3.select(this), x: p[0], y: p[1]});
++      });
++      relayoutMarkers = function(){
++        var k = mapK, n = nodes.length, pos = [], rad = [], i, j, it;
++        for (i = 0; i < n; i++){
++          pos.push({x: nodes[i].x * k, y: nodes[i].y * k});
++          rad.push(dotRadius(nodes[i].d) + (nodes[i].d.id === currentConflictId ? 3.5 : 0.75));
++        }
++        for (it = 0; it < 80; it++){
++          var moved = false;
++          for (i = 0; i < n; i++){
++            for (j = i + 1; j < n; j++){
++              var dx = pos[j].x - pos[i].x, dy = pos[j].y - pos[i].y, dist = Math.sqrt(dx * dx + dy * dy), min = rad[i] + rad[j] + 1.5;
++              if (dist >= min) continue;
++              if (dist < 0.01){ var ang = i * 2.399963 + j; dx = Math.cos(ang); dy = Math.sin(ang); dist = 1; }
++              var push = min - dist, wi = rad[j] / (rad[i] + rad[j]), ux = dx / dist, uy = dy / dist;
++              pos[i].x -= ux * push * wi;       pos[i].y -= uy * push * wi;
++              pos[j].x += ux * push * (1 - wi); pos[j].y += uy * push * (1 - wi);
++              moved = true;
++            }
++          }
++          if (!moved) break;
++        }
++        for (i = 0; i < n; i++){
++          nodes[i].g.attr('transform', 'translate(' + (pos[i].x / k) + ',' + (pos[i].y / k) + ') scale(' + (1 / k) + ')');
++        }
++      };
++      relayoutMarkers();
+     } catch(e){
+       console.error('Map render error', e);
+     }
+@@ -550,8 +661,9 @@
+     if (!conflict) return;
+ 
+     if (markerGroupsSel){
+-      markerGroupsSel.select('circle.dot').attr('r', 7).attr('stroke-width', 1.5);
+-      markerGroupsSel.filter(function(d){ return d.id === id; }).select('circle.dot').attr('r', 10).attr('stroke-width', 2.5);
++      markerGroupsSel.select('circle.dot').attr('r', dotRadius).attr('stroke-width', 1.5);
++      markerGroupsSel.filter(function(d){ return d.id === id; }).select('circle.dot').attr('r', function(d){ return dotRadius(d) + 3; }).attr('stroke-width', 2.5);
++      if (relayoutMarkers) relayoutMarkers();
+     }
+ 
+     renderDetail(conflict);
