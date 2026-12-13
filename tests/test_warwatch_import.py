@@ -12,6 +12,9 @@ from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
+# The tests run against a frozen copy of the data from BEFORE the one-time import (tests/fixtures), never against the live
+# data/ and config/ folders: those change every day and, after the import ran, no longer look like a pre-import repository.
+FIX = os.path.join(HERE, "fixtures")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import warwatch as w  # noqa: E402
@@ -27,11 +30,11 @@ QUIET = lambda *_: None
 
 def ours():
     """The fifteen conflicts as they are in the repository today (only the fields the matching reads matter)."""
-    return json.load(open(os.path.join(ROOT, "data", "conflicts.json"), encoding="utf-8"))
+    return json.load(open(os.path.join(FIX, "data", "conflicts.json"), encoding="utf-8"))
 
 
 def base_cfg():
-    return json.load(open(os.path.join(ROOT, "config", "warwatch_map.json"), encoding="utf-8"))
+    return json.load(open(os.path.join(FIX, "config", "warwatch_map.json"), encoding="utf-8"))
 
 
 def crawl():
@@ -39,7 +42,7 @@ def crawl():
     f, _, _ = S.fetcher(w)
     with tempfile.TemporaryDirectory() as tmp:
         out = os.path.join(tmp, "ww.json")
-        assert w.run_fetch(fetcher=f, out_path=out, map_path=os.path.join(ROOT, "config", "warwatch_map.json"), today=TODAY,
+        assert w.run_fetch(fetcher=f, out_path=out, map_path=os.path.join(FIX, "config", "warwatch_map.json"), today=TODAY,
                            scope="all", log=QUIET) == 0
         return json.load(open(out))
 
@@ -235,7 +238,7 @@ class Plan(unittest.TestCase):
 class ApplyPlan(unittest.TestCase):
     def setUp(self):
         self.p = plan(judge_always("first"))
-        self.history = json.load(open(os.path.join(ROOT, "data", "history.json"), encoding="utf-8"))
+        self.history = json.load(open(os.path.join(FIX, "data", "history.json"), encoding="utf-8"))
 
     def go(self, p=None, conflicts=None):
         return imp.apply_plan(p or self.p, conflicts or ours(), self.history, base_cfg(), WW, TODAY, log=QUIET)
@@ -285,7 +288,7 @@ class Run(unittest.TestCase):
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp, True)
         for d in ("data", "config"):
-            shutil.copytree(os.path.join(ROOT, d), os.path.join(self.tmp, d))
+            shutil.copytree(os.path.join(FIX, d), os.path.join(self.tmp, d))
         shutil.copy(os.path.join(ROOT, "countries-110m.json"), self.tmp)
         self.cwd = os.getcwd()
         os.chdir(self.tmp)

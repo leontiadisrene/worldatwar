@@ -1,0 +1,3054 @@
+[
+  {
+    "id": "ukraine",
+    "name": "Ukraine",
+    "lat": 49,
+    "lon": 32,
+    "tier": "war",
+    "who": "Russia vs Ukraine, with the US mediating talks",
+    "what": "Full-scale invasion, now a grinding war of attrition",
+    "when": "Started Feb 24, 2022 — day 1,650+ and still going",
+    "how": "Daily drone, missile and artillery strikes along a front over 1,100 km long",
+    "current": "The conflict in Ukraine continues with ongoing attacks and strikes from both sides. Russian forces have launched missile attacks on Ukrainian cities, including Kyiv, causing civilian casualties and damage to infrastructure. Ukraine has also targeted Russian drone production facilities and claimed to have downed Russian jets. The UK has announced plans to supply Ukraine with new Storm Shadow missiles from January.",
+    "sources": [
+      {
+        "label": "South China Morning Post: Ukraine war",
+        "url": "https://scmp.com/topics/ukraine-war?amp%3Bpgtype=article"
+      },
+      {
+        "label": "Kyiv Independent: Ukraine war latest",
+        "url": "https://kyivindependent.com/ukraine-war-latest-ukraine-says-ai-guided-interceptor-drone-downed-russian-jet-powered-geran-5-in-head-on-strike"
+      },
+      {
+        "label": "Al Jazeera: Russia-Ukraine war News",
+        "url": "https://aljazeera.com/news/2026/12/9/putin-says-russia-will-take-all-of-zaporizhzhia-donetsk-regions"
+      }
+    ],
+    "confidence": "low",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:45:41+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict in Ukraine is being framed as an ongoing and escalating war, with both sides launching attacks and strikes. Tier 1 sources, such as the South China Morning Post and Al Jazeera, are reporting on the conflict in a factual and neutral manner, while Tier 3 sources, such as the Kyiv Independent, are providing more detailed and regional perspectives.",
+      "divergence": "moderate"
+    },
+    "escalation": {
+      "score": 80,
+      "note": "Russian missile attacks on Kyiv",
+      "updated": "2026-12-12T13:45:41+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:45:41+00:00",
+        "state": "no",
+        "violations": false,
+        "carried": true,
+        "basis": "baseline",
+        "last_confirmed": "2026-11-25",
+        "evidence": [
+          {
+            "outlet": "aljazeera.com",
+            "date": "2026-11-17",
+            "url": "https://aljazeera.com/news/2026/11/17/ukraine-holds-peace-talks-with-us-europe-as-conflict-escalates",
+            "quote": "Those negotiations produced an agreement on a prisoner exchange but no breakthrough on ending the war."
+          },
+          {
+            "outlet": "cp24.com (AP)",
+            "date": "2026-11-12",
+            "url": "https://cp24.com/news/world/2026/11/12/us-envoys-go-to-meet-putin-at-the-kremlin-following-ukraine-talks-in-abu-dhabi",
+            "quote": "Amid the negotiations, fighting continues along the 1,200-kilometre (about 750-mile) front line."
+          }
+        ],
+        "note": "Standing status, last verified 17 days ago; no contradicting reports."
+      }
+    ],
+    "latest_source_time": "2026-12-11T00:00:00+00:00",
+    "latest_source_domain": "kyivindependent.com",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-russian-federation-and-ukraine/",
+      "situations": [
+        {
+          "title": "International armed conflict between the Russian Federation and Ukraine",
+          "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-russian-federation-and-ukraine/",
+          "reviewed": "2026-11-04"
+        }
+      ],
+      "versions": [
+        {
+          "date": "2023-07-01",
+          "title": "International armed conflict between the Russian Federation and Ukraine",
+          "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-russian-federation-and-ukraine-2023-07-01/",
+          "reviewed": "2025-12-04",
+          "latest": false
+        },
+        {
+          "date": null,
+          "title": "International armed conflict between the Russian Federation and Ukraine",
+          "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-russian-federation-and-ukraine/",
+          "reviewed": "2026-11-04",
+          "latest": true
+        }
+      ],
+      "types": [
+        "International armed conflict",
+        "Military occupation"
+      ],
+      "status": "ongoing",
+      "conflicts": [
+        {
+          "title": "The Russian Federation (and support forces) vs Ukraine",
+          "types": [
+            "International armed conflict",
+            "Military occupation"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Russian Federation",
+            "Ukraine",
+            "Democratic People’s Republic of Korea (North Korea)"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2014-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "First phase of conflict (2014–22)",
+          "basis": "heading",
+          "verified": "rule"
+        },
+        {
+          "date": "2014-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "other",
+          "label": "Dated development",
+          "quote": "The purported annexations by Russia of Crimea and Sevastopol in 2014 and of parts of Donetsk, Luhansk, Kherson and Zaporizhzhia in 2022 do not alter the legal status under international law of these territories nor that of their inhabitants.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2014-03-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "Since March 2014 Russia has occupied Crimea, and since February 2022 it has occupied extensive areas in southern and eastern Ukraine.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2022-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "other",
+          "label": "Dated development",
+          "quote": "The purported annexations by Russia of Crimea and Sevastopol in 2014 and of parts of Donetsk, Luhansk, Kherson and Zaporizhzhia in 2022 do not alter the legal status under international law of these territories nor that of their inhabitants.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2022-02-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "Since March 2014 Russia has occupied Crimea, and since February 2022 it has occupied extensive areas in southern and eastern Ukraine.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2022-02-21",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "On 21 February 2022, Russia recognized the ‘independence and sovereignty’ of the DPR and LPR and subsequently launched a full-scale invasion of Ukraine from both Russian and Belarusian territory.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "year",
+          "approx": true,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Russian efforts to reverse these gains intensified through late 2024 and early 2025.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-08-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "On this basis, parts of the Kursk region in the Russian Federation could be considered under belligerent occupation from August 2024 until Russia regained control in April 2025.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-08-06",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Beginning 6 August 2024, a Ukrainian counter-offensive in the Kursk region opened a new front in the north-east of Ukraine and, for the first time, saw combat on Russian territory.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-10-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "Foreign involvement: From October 2024, reports indicated the deployment and training of North Korean servicemen in the Kursk region, with visual material showing personnel in Russian uniforms and subsequent accounts of North Korean soldiers captured in…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-04-26",
+          "precision": "day",
+          "approx": false,
+          "kind": "occupation_end",
+          "label": "Occupation ends",
+          "quote": "On 26 April 2025, Russia reported restoring authority over the last populated area of Kursk previously held by Ukraine and announced the creation of a security zone in Ukraine’s Sumy region.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-05-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Credible allegations from late 2024 to May 2025 indicate executions of Ukrainian prisoners of war by Russian forces (including a widely verified mass killing), alongside public exhortations by senior figures and reported orders to take no prisoners.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-06-30",
+          "precision": "day",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "From 1 July 2024 to 30 June 2025, at least 2,245 civilians were killed and 11,353 injured in Ukraine, mostly as a result of Russian aerial attacks.",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-11-04",
+      "reviewed_tabs": {
+        "snapshot": "2026-11-04",
+        "classification": "2025-12-03",
+        "civilian_harm": "2026-11-04"
+      },
+      "retrieved": "2026-12-07",
+      "background": "Following mass protests and a change of government in Ukraine, in early 2014 unidentified forces (later acknowledged as Russian servicemen) took control of Crimea and local de facto authorities organized a referendum and accession process to Russia. In eastern Ukraine, armed groups in Donetsk and Luhansk seized public buildings, declared independence as ‘People’s Republics’, and fought Ukrainian forces. Ceasefire arrangements under the Minsk process failed to end hostilities, which continued with fluctuating intensity. Volodymyr Zelensky was elected President of Ukraine in 2019. The situation in the Donbas between 2014 and 2022 was commonly treated as a non-international armed conflict between Ukraine, on the one hand, and the ‘Donetsk People’s Republic’ (DPR) and the ‘Luhansk People’s Republic’ (LPR), on the other hand. However, multiple judicial and expert assessments have concluded that Russia exercised overall control over the armed groups in eastern Ukraine from mid-2014, making the armed conflict in those regions an international one between Ukraine and the Russian Federation. In parallel, Russia’s direct military involvement on Ukrainian territory and the status of Crimea…",
+      "glance": "An international armed conflict ( IAC ) between Russia and Ukraine, triggered in 2014 by Russia’s intervention and occupation of Crimea, persisted during the period under review, with Russian belligerent occupation of several Ukrainian regions and failed attempts at a peace deal. In 2022 Russia launched a large-scale invasion of Ukraine, occupied further Ukrainian territories and conducted prolonged operations, while Ukraine also carried out strikes inside Russia. During the reporting period Ukraine temporarily occupied parts of the Kursk region in Russia. Belarus provided extensive support to Russia without being generally regarded as a party to the armed conflict; the same applies to…",
+      "disagreements": [
+        {
+          "field": "start",
+          "text": "Start date: this page says “Started Feb 24, 2022 — day 1,650+ and still going”; War WATCH dates the first hostilities to 2014. The date on this page matches War WATCH's escalation (21 Feb 2022), which is an escalation inside an existing conflict, not the start of the fighting."
+        },
+        {
+          "field": "parties",
+          "text": "Named by War WATCH as state parties but not mentioned in this page's summary: Democratic People’s Republic of Korea (North Korea)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gaza",
+    "name": "Gaza",
+    "lat": 31.5,
+    "lon": 34.4,
+    "tier": "war",
+    "who": "Israel vs Hamas",
+    "what": "War technically under ceasefire, but violence continues",
+    "when": "War since Oct 7, 2023; ceasefire since Oct 10, 2025",
+    "how": "Over 1,300 people killed since the \"ceasefire\" began; disarmament and reconstruction stalled",
+    "current": "The conflict in Gaza continues with Israeli airstrikes and storms battering the region, resulting in civilian casualties. Despite a ceasefire agreement in October 2025, Israel has continued to carry out near-daily strikes on what it says are militant targets. The Gaza population remains confined to roughly a third of the enclave, with most sheltering in tents and damaged buildings.",
+    "sources": [
+      {
+        "label": "Middle East Eye: Two children among four killed as storms batter Gaza buildings hit by Israel",
+        "url": "https://www.middleeasteye.net/news/palestinian-child-elderly-woman-killed-collapsing-structures-gaza-city"
+      },
+      {
+        "label": "Al Jazeera: Israeli air strike in Gaza kills at least two Palestinians",
+        "url": "https://www.aljazeera.com/news/2026/12/7/israeli-air-strike-in-gaza-kills-at-least-two-palestinians"
+      },
+      {
+        "label": "The Jerusalem Post: IDF, Shin Bet kill two Hamas operatives in Gaza strikes, including deputy Nukhba cell commander",
+        "url": "https://www.jpost.com/israel-news/defense-news/article-917195"
+      }
+    ],
+    "confidence": "low",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:46:13+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict in Gaza is framed as an ongoing struggle between Israel and Hamas, with Israel continuing to carry out airstrikes despite a ceasefire agreement. Tier 1 sources like AP News and The New York Times report on the ceasefire and its violations, while Tier 3 sources like Al Jazeera and Middle East Eye provide more detailed accounts of the conflict's impact on civilians.",
+      "divergence": "moderate"
+    },
+    "escalation": {
+      "score": 85,
+      "note": "Israeli airstrikes continue",
+      "updated": "2026-12-12T13:46:13+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:46:13+00:00",
+        "state": "yes",
+        "violations": true,
+        "carried": true,
+        "basis": "baseline",
+        "last_confirmed": "2026-11-25",
+        "evidence": [
+          {
+            "outlet": "aljazeera.com",
+            "date": "2026-11-18",
+            "url": "https://www.aljazeera.com/news/2026/11/18/board-of-peace-warns-gaza-ceasefire-faces-imminent-collapse-without-action",
+            "quote": "The ceasefire formally began on October 10, 2025, though attacks have continued since."
+          },
+          {
+            "outlet": "adn.com (AP)",
+            "date": "2026-10-10",
+            "url": "https://www.adn.com/nation-world/2026/10/10/a-us-brokered-ceasefire-was-supposed-to-end-the-war-in-gaza-a-year-later-progress-has-stalled/",
+            "quote": "It’s been a year since a ceasefire deal brokered by U.S. President Donald Trump"
+          }
+        ],
+        "note": "Standing status, last verified 17 days ago; no contradicting reports."
+      }
+    ],
+    "latest_source_time": "2026-12-10T13:40:45+00:00",
+    "latest_source_domain": "arabnews.com",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/armed-conflicts-in-israel-and-palestine-2/",
+      "situations": [
+        {
+          "title": "Armed conflicts in Israel and Palestine",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-israel-and-palestine-2/",
+          "reviewed": "2026-01-07"
+        }
+      ],
+      "versions": [
+        {
+          "date": null,
+          "title": "Armed conflicts in Israel and Palestine",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-israel-and-palestine-2/",
+          "reviewed": "2026-01-07",
+          "latest": true
+        }
+      ],
+      "types": [
+        "Non-international armed conflict"
+      ],
+      "status": "ongoing",
+      "conflicts": [
+        {
+          "title": "Israel vs Hamas",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Israel"
+          ],
+          "non_state_parties": [
+            "Hamas"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        },
+        {
+          "title": "Israel vs Palestinian Islamic Jihad",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Israel"
+          ],
+          "non_state_parties": [
+            "Palestinian Islamic Jihad"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2000-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Israel extended its law, jurisdiction, and administration to the area and, through its 1980 Basic Law as amended in 2000, declared Jerusalem the capital.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2002-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Early 2025 saw renewed multi-day raids, the first tank deployment to Jenin since 2002, and wide movement limitations during June hostilities with Iran, followed by additional settlement approvals.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2005-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "Initially under Egyptian control, Gaza was then under Israeli occupation, which continued notwithstanding Israel’s 2005 unilateral disengagement and the 2007 Hamas takeover.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2007-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "Initially under Egyptian control, Gaza was then under Israeli occupation, which continued notwithstanding Israel’s 2005 unilateral disengagement and the 2007 Hamas takeover.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2008-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "It was marked by tightened restrictions and recurrent escalations of hostilities, including intense fighting in 2008, 2012, 2014, and 2021.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2012-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "It was marked by tightened restrictions and recurrent escalations of hostilities, including intense fighting in 2008, 2012, 2014, and 2021.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2014-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "It was marked by tightened restrictions and recurrent escalations of hostilities, including intense fighting in 2008, 2012, 2014, and 2021.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2021-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "It was marked by tightened restrictions and recurrent escalations of hostilities, including intense fighting in 2008, 2012, 2014, and 2021.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-08-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "The West Bank (including East Jerusalem): In July–August 2023, Israeli operations expanded across major cities, including a large-scale raid in Jenin.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-10-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "In Gaza, since October 2023 Israel has re-established military presence over significant areas, created security corridors and enlarged buffer zones, while maintaining decisive control over crossings, electricity and water.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-10-07",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "The 7 October 2023 attacks led to a comprehensive siege, large-scale air and ground operations, an offensive on Rafah, stalled ceasefire initiatives, and renewed Israeli strikes and corridors, before a ceasefire was finally concluded in late 2025.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "In 2024, fighting resumed, with an Israeli offensive on Rafah, Security Council calls for a ceasefire, and the killing of senior Hamas leaders.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "The International Court of Justice has held the West Bank, including East Jerusalem, is under belligerent occupation, and in 2024 confirmed that Israel’s withdrawal from Gaza did not extinguish obligations where effective control persists, notably via control…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-01-01",
+          "precision": "year",
+          "approx": true,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "The 7 October 2023 attacks led to a comprehensive siege, large-scale air and ground operations, an offensive on Rafah, stalled ceasefire initiatives, and renewed Israeli strikes and corridors, before a ceasefire was finally concluded in late 2025.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-05-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Israel has imposed major impediments to humanitarian relief in the Gaza Strip, including from March to May 2025 a prolonged total blockage of the entry of humanitarian supplies and a subsequent cut in electricity transfers, producing the longest period of…",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-01-07",
+      "reviewed_tabs": {
+        "snapshot": "2026-01-07",
+        "classification": "2026-01-07",
+        "civilian_harm": "2026-01-07"
+      },
+      "retrieved": "2026-12-07",
+      "background": "The present armed conflicts in Palestine and Israel reflect trajectories that began with the end of the British Mandate in 1948, Israel’s Declaration of Independence, the 1948–49 Arab Israeli War and the mass displacement of Palestinians. After its annexation by Jordan, the West Bank came under Israeli authority in 1967. The 1995 Oslo II Accord divided the territory into areas under Israeli, Palestinian Authority, or joint administration. In the absence of a final agreement, a status quo consolidated, marked by the Second Intifada, construction of the separation wall, and continuing settlement expansion. Retained by Jordan until 1967, East Jerusalem was captured by Israel after the Six-Day War. Israel extended its law, jurisdiction, and administration to the area and, through its 1980 Basic Law as amended in 2000, declared Jerusalem the capital. These measures drew widespread criticism, including in United Nations Security Council resolutions in 1980 and 2016. Assigned in 1947 to a future Arab State, Gaza was occupied by Egypt after the 1948–49 war and by Israel in 1967. Israel’s 2005 unilateral disengagement removed forces and settlements. Following the 2007 Fatah-Hamas split…",
+      "glance": "The present armed conflicts between Israel and Palestinian actors stem from the end of the British Mandate, the 1948–49 war and mass displacement, and were reshaped by the 1967 Six Day War, after which Israel occupied the West Bank, including East Jerusalem, and the Gaza Strip. In the West Bank, prolonged belligerent occupation, Oslo-based interim arrangements, and ongoing settlement expansion unfolded alongside measures aimed at annexing East Jerusalem. Between 2023 and 2025, Israeli raids, movement restrictions, and rising settler violence further impacted on the region. Initially under Egyptian control, Gaza was then under Israeli occupation, which continued notwithstanding Israel’s 2005…",
+      "disagreements": [
+        {
+          "field": "start",
+          "text": "Start date: this page says “War since Oct 7, 2023; ceasefire since Oct 10, 2025”; War WATCH dates the first hostilities to 2002. The date on this page matches War WATCH's escalation (August 2023), which is an escalation inside an existing conflict, not the start of the fighting."
+        }
+      ]
+    }
+  },
+  {
+    "id": "iran",
+    "name": "Iran",
+    "lat": 32,
+    "lon": 53,
+    "tier": "war",
+    "who": "Israel and the US vs Iran",
+    "what": "A leadership-shattering war, now in an uneasy pause",
+    "when": "12-day war June 2025; \"Operation Epic Fury\" Feb 28, 2026",
+    "how": "US-Israeli strikes killed Iran’s Supreme Leader; his son succeeded him; Hormuz still shut",
+    "current": "The US House of Representatives voted to demand an end to President Donald Trump's war with Iran, delivering a fresh rebuke to Trump. The resolution passed with 213 votes in favor and 208 against. Meanwhile, oil prices fell as the new Israeli government eased the risk of a unilateral Iran attack. Iran declared another public holiday to save energy amid the war.",
+    "sources": [
+      {
+        "label": "The Times of Israel: US House demands end to Iran war in fresh, symbolic rebuke to Trump",
+        "url": "https://www.timesofisrael.com/us-house-demands-end-to-iran-war-in-fresh-symbolic-rebuke-to-trump"
+      },
+      {
+        "label": "France 24: US House demands end to Iran war in fresh rebuke to Trump",
+        "url": "https://www.france24.com/en/live-news/20261210-us-house-demands-end-to-iran-war-in-fresh-rebuke-to-trump"
+      },
+      {
+        "label": "Haaretz: Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
+        "url": "https://www.haaretz.com/middle-east-news/2026-12-12/ty-article/oil-prices-fall-as-new-israeli-government-eases-risk-of-unilateral-iran-attack/000001a2-68a0-d54c-aff7-efb02daf0000"
+      }
+    ],
+    "confidence": "low",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:46:52+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict is being framed as a war with significant humanitarian and economic consequences, with the US House of Representatives voting to demand an end to President Donald Trump's war with Iran. Tier 1 sources such as The Times of Israel and France 24 are reporting on the US House vote, while Tier 3 sources such as Haaretz are focusing on the regional implications of the conflict.",
+      "divergence": "moderate"
+    },
+    "escalation": {
+      "score": 77,
+      "note": "US House votes to end Iran war",
+      "updated": "2026-12-12T13:46:52+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:46:52+00:00",
+        "state": "unknown",
+        "violations": false,
+        "carried": false,
+        "basis": null,
+        "last_confirmed": null,
+        "evidence": [],
+        "note": "Informal standoff with intermittent attacks; no formal ceasefire reported. Left unconfirmed on purpose."
+      }
+    ],
+    "latest_source_time": "2026-12-12T06:55:00+00:00",
+    "latest_source_domain": "haaretz.com",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-israel/",
+      "situations": [
+        {
+          "title": "International armed conflict between Iran and Israel",
+          "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-israel/",
+          "reviewed": "2026-02-19"
+        },
+        {
+          "title": "International armed conflict between Iran and the United States",
+          "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-the-united-states/",
+          "reviewed": "2026-02-19"
+        },
+        {
+          "title": "International armed conflicts involving Iran",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-iran/",
+          "reviewed": "2026-04-27"
+        },
+        {
+          "title": "Armed conflicts in Iraq",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-iraq-2/",
+          "reviewed": "2026-11-18"
+        }
+      ],
+      "versions": [
+        {
+          "date": "2023-07-01",
+          "title": "Armed conflicts in Iraq",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-iraq-2023-07-01/",
+          "reviewed": "2025-12-02",
+          "latest": false
+        },
+        {
+          "date": null,
+          "title": "International armed conflict between Iran and the United States",
+          "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-the-united-states/",
+          "reviewed": "2026-02-19",
+          "latest": true
+        },
+        {
+          "date": null,
+          "title": "International armed conflict between Iran and Israel",
+          "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-israel/",
+          "reviewed": "2026-02-19",
+          "latest": true
+        },
+        {
+          "date": null,
+          "title": "Armed conflicts in Iraq",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-iraq-2/",
+          "reviewed": "2026-11-18",
+          "latest": true
+        },
+        {
+          "date": null,
+          "title": "International armed conflicts involving Iran",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-iran/",
+          "reviewed": "2026-04-27",
+          "latest": true
+        }
+      ],
+      "types": [
+        "International armed conflict",
+        "Non-international armed conflict"
+      ],
+      "status": "ongoing",
+      "conflicts": [
+        {
+          "title": "Iran vs Israel",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended June 2025",
+          "state_parties": [
+            "Israel",
+            "Iran"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        },
+        {
+          "title": "Iran vs the US",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended June 2025",
+          "state_parties": [
+            "Iran",
+            "United States of America (US)"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        },
+        {
+          "title": "Iran vs Jordan",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Iran",
+            "Jordan"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        },
+        {
+          "title": "Iraq vs Iran",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Iraq",
+            "Iran"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        },
+        {
+          "title": "Iraq vs Israel",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended April 2026",
+          "state_parties": [
+            "Iraq",
+            "Israel"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        },
+        {
+          "title": "Iraq vs the United States",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended July 2026",
+          "state_parties": [
+            "Iraq",
+            "United States of America (US)"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        },
+        {
+          "title": "Iraq vs Saudi Arabia",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended July 2026",
+          "state_parties": [
+            "Iraq",
+            "Saudi Arabia"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        },
+        {
+          "title": "Iraq vs Türkiye",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Iraq",
+            "Türkiye"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2003-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "United Nations Assistance Mission for Iraq Comes to an End: The UN Security Council established UNAMI in 2003 to help Iraq deal with its years of internal conflict, occupation, and Islamic State.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2017-01-01",
+          "precision": "year",
+          "approx": true,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "The campaign against the Islamic State intensified until late 2017, when the Islamic State lost key strongholds and Iraq declared the border secured and the group defeated.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-11-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "The US strikes engaged a new phase of the international armed conflict with Iraq that had begun in November 2023, while Israel’s triggered a new one.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Such strikes continued until January 2024 after which there were no further strikes until March 2026 when the US again started launching attacks on IRI groups in Iraq without Iraqi consent.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-02-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Islamic Resistance in Iraq (IRI) (from October 2023 to February 2024)",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-09-01",
+          "precision": "month",
+          "approx": true,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "The first phase of plan was to start at the end of September 2024 and concerned the complete withdrawal of CJTF-OIR forces from certain parts of Iraq.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-11-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "The conflict thus ended in November 2024.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-12-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "States contributing to the Combined Joint Task Force of “Operation Inherent Resolve” (CJTF-OIR), including the United Kingdom, Spain, Canada, Australia (at least until December 2024), Syria, Germany, the Netherlands, Belgium, and Italy.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-04-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Türkiye vs PKK: Ended April 2025",
+          "basis": "data",
+          "verified": "data"
+        },
+        {
+          "date": "2025-04-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "occupation_end",
+          "label": "Occupation ends",
+          "quote": "Türkiye’s military presence in the north continues to amount to an occupation, although active hostilities ended in April 2025.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-06-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Iran vs Israel: Ended June 2025",
+          "basis": "data",
+          "verified": "data"
+        },
+        {
+          "date": "2025-06-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Hostilities broke out again in June 2025 in amid renewed tensions over Iran’s nuclear programme.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2026-02-28",
+          "precision": "day",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Following joint US-Israeli strikes on 28 February 2026, which killed Iran’s Supreme Leader and other senior Iranian officials, a series of international armed conflicts broke out involving Iran and multiple States across the region.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2026-02-28",
+          "precision": "day",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Another short-lived IAC between Israel and Iraq started on 28 February 2026 when Israel (and the US) launched attacks on the IRI in Iraqi territory without Iraqi consent.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2026-03-04",
+          "precision": "day",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "A second IAC broke out on 4 March 2026 when the IRGC launched a series of drone attacks on military bases in Erbil.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2026-04-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "However, no attacks have been reported since April 2026, the date from which the NIAC has been declassified.",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-11-18",
+      "reviewed_tabs": {
+        "snapshot": "2026-11-18",
+        "classification": "2026-04-27",
+        "civilian_harm": "2026-11-18"
+      },
+      "retrieved": "2026-12-07",
+      "background": "The conflict between Israel and Iran represented a significant escalation of long-standing enmity dating back to Iran’s 1979 Islamic Revolution. Israel has long alleged that Iran is developing nuclear weapons, whereas Iran has argued that its nuclear programme is purely peaceful in nature. Israeli Prime Minister Benjamin Netanyahu framed the Iranian programme as a threat to Israel’s very survival.",
+      "glance": "The hostilities between Israel and Iran during the reporting period formed the latest escalation in a longstanding enmity dating back to Iran’s 1979 Islamic Revolution. They were rooted in a protracted dispute over Iran’s nuclear programme, which Israel portrays as an existential threat while Iran presents it as peaceful. In early October 2024, Iran fired more than 100 ballistic missiles at Israel in response to Israel’s killing of Hezbollah leaders in Lebanon, and Israel responded by striking Iranian missile-defence system. Hostilities broke out again in June 2025 in amid renewed tensions over Iran’s nuclear programme. Israel’s Operation Rising Lion combined extensive drone and air…",
+      "disagreements": [
+        {
+          "field": "start",
+          "text": "Start date: this page says “12-day war June 2025; \"Operation Epic Fury\" Feb 28, 2026”; War WATCH dates the first hostilities to November 2023."
+        },
+        {
+          "field": "parties",
+          "text": "Named by War WATCH as state parties but not mentioned in this page's summary: Jordan, Iraq, Saudi Arabia, Türkiye, United Kingdom (UK), Spain."
+        }
+      ]
+    }
+  },
+  {
+    "id": "sudan",
+    "name": "Sudan",
+    "lat": 15,
+    "lon": 30,
+    "tier": "war",
+    "who": "Army (SAF) vs the paramilitary Rapid Support Forces",
+    "what": "Civil war hardening into a formal partition",
+    "when": "Since April 15, 2023, now in its 4th year",
+    "how": "RSF controls Darfur and the west; army holds the center, north and east",
+    "current": "The Sudan war continues with ongoing clashes between the army and allied forces and the paramilitary RSF, resulting in mass displacement and humanitarian crises. US Secretary of State Rubio has called for an immediate 90-day ceasefire in Sudan. The UAE has been accused of training Colombian fighters in Sudan, which it has denied. Drone strikes have hit civilians in Sudan, including a strike on a guesthouse in Nyala while UN and NGO staff were inside.",
+    "sources": [
+      {
+        "label": "Al Jazeera: RSF raids in South Kordofan kill 14 civilians, force thousands to flee",
+        "url": "https://www.aljazeera.com/news/2026/12/8/rsf-raids-in-south-kordofan-kill-14-civilians-force-thousands-to-flee"
+      },
+      {
+        "label": "Al Jazeera: US Secretary of State Rubio calls for immediate 90-day ceasefire in Sudan",
+        "url": "https://www.aljazeera.com/news/2026/12/10/us-secretary-of-state-rubio-calls-for-immediate-90-day-ceasefire-in-sudan"
+      },
+      {
+        "label": "UN News: World News in Brief: Heavy rains in Gaza, hunger worsens in Yemen, drone attacks in Sudan",
+        "url": "https://news.un.org/feed/view/en/story/2026/12/1168951"
+      }
+    ],
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:47:31+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict in Sudan is being framed as a humanitarian crisis with ongoing clashes between the army and allied forces and the paramilitary RSF, resulting in mass displacement and civilian casualties. Tier 1 sources such as Al Jazeera and UN News are emphasizing the need for a ceasefire and humanitarian assistance, while Tier 3 sources such as Middle East Eye are highlighting the complexities of the conflict and the need for a truce.",
+      "divergence": "moderate"
+    },
+    "escalation": {
+      "score": 85,
+      "note": "Ongoing clashes and drone strikes",
+      "updated": "2026-12-12T13:47:31+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:47:31+00:00",
+        "state": "no",
+        "violations": false,
+        "carried": true,
+        "basis": "baseline",
+        "last_confirmed": "2026-11-25",
+        "evidence": [
+          {
+            "outlet": "thenationalnews.com",
+            "date": "2026-11-25",
+            "url": "https://www.thenationalnews.com/news/mena/2026/11/25/sudan-war-grinds-on-with-rsf-seeking-to-stretch-safs-resources-thin/",
+            "quote": "insisting on continuing with the war until the RSF is defeated or surrenders."
+          },
+          {
+            "outlet": "hngn.com",
+            "date": "2026-11-19",
+            "url": "https://www.hngn.com/articles/273887/20261119/sudans-army-advances-kordofan-drone-strikes-kill-civilians.htm",
+            "quote": "army chief Gen. Abdel Fattah al-Burhan has vowed to keep fighting until the RSF is defeated"
+          }
+        ],
+        "note": "Standing status, last verified 17 days ago; no contradicting reports."
+      }
+    ],
+    "latest_source_time": "2026-12-10T16:48:58+00:00",
+    "latest_source_domain": "arabnews.com",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-sudan/",
+      "situations": [
+        {
+          "title": "Non-international armed conflicts in Sudan",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-sudan/",
+          "reviewed": "2026-01-16"
+        }
+      ],
+      "versions": [
+        {
+          "date": null,
+          "title": "Non-international armed conflicts in Sudan",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-sudan/",
+          "reviewed": "2026-01-16",
+          "latest": true
+        }
+      ],
+      "types": [
+        "Non-international armed conflict"
+      ],
+      "status": "ongoing",
+      "conflicts": [
+        {
+          "title": "SAF (supported by DJPF) vs the RSF",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Sudan"
+          ],
+          "non_state_parties": [
+            "Rapid Support Forces (RSF)",
+            "Darfur Joint Protection Forces (DJPF)"
+          ],
+          "non_state_total": 2,
+          "coalitions": []
+        },
+        {
+          "title": "SAF vs SPLM-North (al-Hilu faction)",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Sudan"
+          ],
+          "non_state_parties": [
+            "SPLM-North (al-Hilu faction)"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        },
+        {
+          "title": "RSF vs SPLM-North (al-Hilu faction)",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [],
+          "non_state_parties": [
+            "Rapid Support Forces (RSF)",
+            "SPLM-North (al-Hilu faction)"
+          ],
+          "non_state_total": 2,
+          "coalitions": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2003-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "In 2003, hostilities erupted in Darfur between government forces and Janjaweed militias on one side and rebel movements, notably the Sudan Liberation Movement/Army (SLM/A) and the Justice and Equality Movement (JEM), on the other, with civilians subjected to…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2019-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "After the 2019 transition, disputes over integrating the Rapid Support Forces (RSF) into the Sudanese Armed Forces (SAF) triggered large-scale hostilities from April 2023, spreading from Khartoum to Darfur and Kordofan and marked by very widespread and…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-04-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "After the 2019 transition, disputes over integrating the Rapid Support Forces (RSF) into the Sudanese Armed Forces (SAF) triggered large-scale hostilities from April 2023, spreading from Khartoum to Darfur and Kordofan and marked by very widespread and…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-04-01",
+          "precision": "month",
+          "approx": true,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Fighting between the SAF and the RSG broke out in Khartoum in mid-April 2023 and quickly spread to Darfur and Kordofan.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "After the April 2023 to January 2024 ceasefire, El Fasher became a central battleground in Darfur, with the RSF and allied forces repeatedly shelling SAF-held neighbourhoods and surrounding towns and villages, including predominantly non-Arab communities, and…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "month",
+          "approx": true,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Fighting intensified in early January 2024 in South Kordofan as control of South Dilling and adjacent areas was contested.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-05-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Siege of El Fasher continues: Since May 2024, RSF encirclement severed supply lines, enabling sustained operations around the SAF 6th Infantry Division.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-05-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "SAF retakes control of the Presidential Palace and makes territorial gains: From September 2024 to May 2025, the SAF regained large areas from the RSF, including parts of Khartoum and Bahri, Wad Madani, Um Rawaba, and el-Obeid.",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-01-16",
+      "reviewed_tabs": {
+        "snapshot": "2026-01-16",
+        "classification": "2026-01-16",
+        "civilian_harm": "2026-01-16"
+      },
+      "retrieved": "2026-12-07",
+      "background": "Since independence in 1956, Sudan has faced recurrent armed conflicts. In 2003, hostilities erupted in Darfur between government forces and Janjaweed militias on one side and rebel movements, notably the Sudan Liberation Movement/Army (SLM/A) and the Justice and Equality Movement (JEM), on the other, with civilians subjected to severe abuses. The Sudan People’s Liberation Movement/Army-North (SPLM-N) has, for more than a decade, fought the government in Kordofan and Blue Nile and split into two factions in 2017. Political transition and rivalry within the security apparatus Following the ouster of President Omar al-Bashir in April 2019, a transitional government assumed power. Divisions over integrating into the national armed forces the Rapid Support Forces (RSF) – a paramilitary body of former Janjaweed fighters – triggered confrontation between the Sudanese Armed Forces (SAF) and the RSF. Fighting between the SAF and the RSG broke out in Khartoum in mid-April 2023 and quickly spread to Darfur and Kordofan. The violence has been intense, with very widespread and serious violations of IHL by both parties. Actors, alignments and societal fault lines The Darfur Joint Protection…",
+      "glance": "Since independence in 1956, Sudan has faced recurrent non-international armed conflicts (NIACs), including the Darfur war between government forces and Janjaweed militias on one side and Sudan Liberation Movement/Army (SLM/A) and Justice and Equality Movement (JEM) on the other, and long-running fighting with Sudan People’s Liberation Movement Army North (SPLM-N) factions in Kordofan and Blue Nile. After the 2019 transition, disputes over integrating the Rapid Support Forces (RSF) into the Sudanese Armed Forces (SAF) triggered large-scale hostilities from April 2023, spreading from Khartoum to Darfur and Kordofan and marked by very widespread and serious IHL violations. During the period…",
+      "disagreements": [
+        {
+          "field": "start",
+          "text": "Start date: this page says “Since April 15, 2023, now in its 4th year”; War WATCH dates the first hostilities to 2003. The date on this page matches War WATCH's escalation (April 2023), which is an escalation inside an existing conflict, not the start of the fighting."
+        }
+      ]
+    }
+  },
+  {
+    "id": "mali",
+    "name": "Sahel (Mali)",
+    "lat": 17,
+    "lon": -4,
+    "tier": "war",
+    "who": "Al-Qaeda-linked JNIM and allied fighters vs the military government",
+    "what": "Jihadist fuel blockade and insurgency threatening the junta",
+    "when": "Blockade of the capital began around September 2025",
+    "how": "Fuel convoys attacked, schools and businesses paralyzed; blockade has since eased somewhat",
+    "current": "The situation in the Sahel remains volatile, with Jama'at Nasr al-Islam wal Muslimin (JNIM) reaching its highest operational capacity since its founding. The Malian armed forces have been accused of killing and mutilating civilians on an ethnic basis. European states are calling for renewed cooperation with the Sahel region, while France opposes dialogue with the junta. The US is considering ways to re-engage with the region.",
+    "sources": [
+      {
+        "label": "The National Interest: Three Things the US Can Do to Save the Sahel",
+        "url": "https://nationalinterest.org/feature/three-things-the-us-can-do-to-save-the-sahel"
+      },
+      {
+        "label": "The National Interest: How America Can Rebuild Influence in the Sahel",
+        "url": "https://nationalinterest.org/feature/how-america-can-rebuild-influence-in-the-sahel"
+      },
+      {
+        "label": "allAfrica.com: Mali: Military Killed, Mutilated Civilians On Ethnic Basis",
+        "url": "https://allafrica.com/stories/202612080015.html"
+      }
+    ],
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:48:07+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict in the Sahel is framed as a complex and volatile situation, with multiple actors and interests involved. Tier 1 sources emphasize the need for international cooperation and engagement, while Tier 3 sources highlight the regional dynamics and the role of local actors.",
+      "divergence": "moderate"
+    },
+    "escalation": {
+      "score": 80,
+      "note": "JNIM's increased operational capacity",
+      "updated": "2026-12-12T13:48:07+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:48:07+00:00",
+        "state": "unknown",
+        "violations": false,
+        "carried": false,
+        "basis": null,
+        "last_confirmed": null,
+        "evidence": [],
+        "note": "Not verified from recent sources; left unconfirmed."
+      }
+    ],
+    "latest_source_time": "2026-12-11T00:00:00+00:00",
+    "latest_source_domain": "nationalinterest.org",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-mali/",
+      "situations": [
+        {
+          "title": "Armed conflicts in Mali",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-mali/",
+          "reviewed": "2026-10-06"
+        }
+      ],
+      "versions": [
+        {
+          "date": "2023-07-01",
+          "title": "Armed conflicts in Mali",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-mali-2023-07-01/",
+          "reviewed": "2026-02-04",
+          "latest": false
+        },
+        {
+          "date": null,
+          "title": "Armed conflicts in Mali",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-mali/",
+          "reviewed": "2026-10-06",
+          "latest": true
+        }
+      ],
+      "types": [
+        "International armed conflict",
+        "Non-international armed conflict"
+      ],
+      "status": "ongoing",
+      "conflicts": [
+        {
+          "title": "Algeria vs Mali",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended April 2025",
+          "state_parties": [
+            "Mali",
+            "Algeria"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        },
+        {
+          "title": "Mali vs JNIM",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Mali"
+          ],
+          "non_state_parties": [
+            "Jama’a Nusra al-Islam wa al-Muslimin (JNIM)"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        },
+        {
+          "title": "Mali vs ISSP",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Mali"
+          ],
+          "non_state_parties": [
+            "Islamic State in the Sahel Province (ISSP)"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        },
+        {
+          "title": "Mali vs FLA",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Mali"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": [
+            "Azawad Liberation Front (FLA)"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2012-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "The conflict forms part of Mali’s broader crisis since 2012, with ISSP emerging in 2015 and exploiting ethnic grievances, local rivalries and weak State control.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2021-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "occupation_end",
+          "label": "Occupation ends",
+          "quote": "In 2021, the former CMA and Plateforme coalitions merged to form the Cadre Stratégique Permanent pour la Paix, la Sécurité et le Développement (CSP-PSD) to support the implementation of the peace accordRenewed hostilities in 2023, the recapture of Kidal by…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-08-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Tuareg separatist groups in continuous evolution : from CSP-PSD to Cadre stratégique pour la défense du people de l’Azawad (CSP-DPA) to Front de Libération de l’Azawad (FLA): The Algiers Accords collapsed on 25 January 2024, following renewed hostilities from…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-09-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "The intensity threshold was met through repeated and escalating clashes from September 2023 to April 2026, including attacks on military bases, use of drones and mortars, and the inflicting of casualties among Malian and Africa Corps forces.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-11-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Tuareg separatist groups in continuous evolution : from CSP-PSD to Cadre stratégique pour la défense du people de l’Azawad (CSP-DPA) to Front de Libération de l’Azawad (FLA): The Algiers Accords collapsed on 25 January 2024, following renewed hostilities from…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-12-31",
+          "precision": "day",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "France ended its mission on 9 November 2022, and MINUSMA completed its withdrawal on 31 December 2023.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-01-25",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Tuareg separatist groups in continuous evolution : from CSP-PSD to Cadre stratégique pour la défense du people de l’Azawad (CSP-DPA) to Front de Libération de l’Azawad (FLA): The Algiers Accords collapsed on 25 January 2024, following renewed hostilities from…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-07-01",
+          "precision": "day",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Since 1 July 2024, over 15,000 incidents of gender-based violence were registered, with children increasingly reported as the victims of rape, sexual assault and forced marriage.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-04-01",
+          "precision": "day",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Algeria (up until 1 April 2025; now declassified)",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-05-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "The period also featured a serious drone incident with Algeria, alleged Ukrainian support to separatists, below threshold clashes between ISSP and JNIM, continuing activity of Dan Na Ambassagou and a surge of repression and armed violence in May 2025.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-06-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "These hostilities were marked by a sharp escalation in June 2025 following the replacement of Wagner by Africa Corps, alongside a major ISSP attack on the Tessit military camp.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-09-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Since September 2025 it has imposed a fuel blockade, attacked tanker convoys and civilian vehicles and killed truck drivers.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2026-04-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "The intensity threshold was met through repeated and escalating clashes from September 2023 to April 2026, including attacks on military bases, use of drones and mortars, and the inflicting of casualties among Malian and Africa Corps forces.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2026-04-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Coordinated attacks launched by the FLA and JNIM in Kidal in April 2026: The April 2026 coordinated attacks marked a significant escalation, including the capture of Kidal and attacks on strategic sites.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2026-06-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Although direct clashes were relatively infrequent, violence continued through June 2026.",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-10-06",
+      "reviewed_tabs": {
+        "snapshot": "2026-10-06",
+        "classification": "2026-08-17",
+        "civilian_harm": "2026-10-06"
+      },
+      "retrieved": "2026-12-07",
+      "background": "For more than a decade, Mali has faced a complex and evolving landscape of non-international armed conflicts (NIACs) involving both separatist and Islamist armed groups. This includes hostilities against Tuareg separatist factions in northern Mali and against Islamist groups, notably Jama’a Nusra al-Islam wa al-Muslimin (JNIM) and the Islamic State in the Sahel Province (ISSP). Other episodes of armed violence have involved ethnic militias and self-defence groups, but the confrontations have not met the organization or intensity thresholds to qualify as NIACs under IHL. Between 2014 and 2015, armed groups coalesced into two coalitions, the Plateforme des Mouvements du 14 juin 2014 d’Alger (Plateforme), comprising mostly pro-government groups, and the Coordination des Mouvements de l’Azawad (CMA), a separatist coalition. Confrontations between the Malian Armed Forces (FAMa), Plateforme, and the CMA culminated in the Algiers Accords signed on 20 June 2015. Despite the agreement, armed clashes continued. In 2021, the former CMA and Plateforme coalitions merged to form the Cadre Stratégique Permanent pour la Paix, la Sécurité et le Développement (CSP-PSD) to support the implementation…",
+      "glance": "For more than a decade, Mali has experienced overlapping non international armed conflicts (NIACs), pitting Malian armed forces (FAMa) and allied militias against Tuareg separatist coalitions and Islamist groups such as Jama’at Nasr Al Islam wal Muslimin (JNIM) and the Islamic State in the Sahel Province (ISSP). The 2015 Algiers Accords failed to end violence, and former Plateforme and CMA coalitions reconfigured into Cadre Stratégique Permanent pour la Paix, la Sécurité et le Développement (CSP-PSD), later Cadre stratégique pour la défense du people de l’Azawad (CSP-DPA) and then the Front de Libération de l’Azawad (FLA), which now claims to represent Azawad and seeks independence.…",
+      "disagreements": [
+        {
+          "field": "start",
+          "text": "Start date: this page says “Blockade of the capital began around September 2025”; War WATCH dates the first hostilities to 2012. The date on this page matches War WATCH's escalation (May 2025), which is an escalation inside an existing conflict, not the start of the fighting."
+        },
+        {
+          "field": "parties",
+          "text": "Named by War WATCH as state parties but not mentioned in this page's summary: Algeria."
+        }
+      ]
+    }
+  },
+  {
+    "id": "myanmar",
+    "name": "Myanmar",
+    "lat": 21,
+    "lon": 96,
+    "tier": "war",
+    "who": "Military junta vs resistance fighters and ethnic armed groups",
+    "what": "Civil war following the 2021 coup, now with a civilian facade",
+    "when": "Coup Feb 1, 2021; Min Aung Hlaing elected president April 3, 2026",
+    "how": "Junta-backed party swept a sham election; war with resistance forces continues in the borderlands",
+    "current": "The UN Human Rights Council adopted a resolution urging Myanmar to comply with the International Court of Justice genocide ruling, while the military continued large‑scale airstrikes that killed more than 50 civilians at a wedding venue and market and left dozens of children dead.",
+    "sources": [
+      {
+        "label": "AP News: UN Human Rights Council urges Myanmar leaders to follow Rohingya genocide ruling",
+        "url": "https://apnews.com/article/myanmar-genocide-human-rights-china-8dde2f242da986dc2a0e73b902293734"
+      },
+      {
+        "label": "UN News: UN warns of continuing violence in Myanmar",
+        "url": "https://news.un.org/feed/view/en/audio/2026/12/1168948"
+      },
+      {
+        "label": "South China Morning Post: 50 dead following Myanmar weekend air strikes on wedding venue, market",
+        "url": "https://scmp.com/topics/myanmar"
+      }
+    ],
+    "confidence": "high",
+    "verified_by": "cloudflare+groq+groq-review",
+    "updated": "2026-12-12T13:49:16+00:00",
+    "perspective": {
+      "dominant_frame": "Tier‑1 (AP) and Tier‑2 (UN) sources frame the situation as a diplomatic failure and ongoing large‑scale violence, while Tier‑3 (SCMP) adds on‑the‑ground casualty details. All sources agree the military continues attacks despite the ICJ ruling.",
+      "divergence": "low"
+    },
+    "escalation": {
+      "score": 80,
+      "note": "Continued airstrikes and UNHRC resolution show sustained high‑level violence",
+      "updated": "2026-12-12T13:49:16+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:49:16+00:00",
+        "state": "no",
+        "violations": false,
+        "carried": true,
+        "basis": "baseline",
+        "last_confirmed": "2026-11-25",
+        "evidence": [
+          {
+            "outlet": "bdnews24.com (Reuters)",
+            "date": "2026-11-02",
+            "url": "https://bdnews24.com/neighbours/bmhno6ypnb",
+            "quote": "But his forces are struggling to dislodge opposition groups and increasingly rely on airstrikes"
+          },
+          {
+            "outlet": "moemaka.net",
+            "date": "2026-07-28",
+            "url": "https://moemaka.net/eng/2026/07/war-ceasefires-and-peace-talks/",
+            "quote": "The offer was extended only to ethnic armed organizations and excluded the National Unity Government (NUG)."
+          }
+        ],
+        "note": "Standing status, last verified 17 days ago; no contradicting reports."
+      }
+    ],
+    "latest_source_time": "2026-12-08T04:31:37+00:00",
+    "latest_source_domain": "scmp.com",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-myanmar/",
+      "situations": [
+        {
+          "title": "Non-international armed conflicts in Myanmar",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-myanmar/",
+          "reviewed": "2026-10-13"
+        }
+      ],
+      "versions": [
+        {
+          "date": "2026-07-22",
+          "title": "non international armed conflicts in myanmar 2026 07 22",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-myanmar-2026-07-22/",
+          "reviewed": "2026-08-06",
+          "latest": false
+        },
+        {
+          "date": "2023-07-01",
+          "title": "Non-international armed conflicts in Myanmar",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-myanmar-2023-07-01/",
+          "reviewed": "2025-12-18",
+          "latest": false
+        },
+        {
+          "date": null,
+          "title": "Non-international armed conflicts in Myanmar",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-myanmar/",
+          "reviewed": "2026-10-13",
+          "latest": true
+        }
+      ],
+      "types": [
+        "Non-international armed conflict"
+      ],
+      "status": "ongoing",
+      "conflicts": [
+        {
+          "title": "Tatmadaw vs Arakan Army",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [],
+          "non_state_parties": [
+            "Tatmadaw",
+            "Arakan Army (AA)"
+          ],
+          "non_state_total": 2,
+          "coalitions": []
+        },
+        {
+          "title": "Tatmadaw vs Chin National Defense Force",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [],
+          "non_state_parties": [
+            "Tatmadaw",
+            "Chin National Defence Force (CNDF)"
+          ],
+          "non_state_total": 2,
+          "coalitions": []
+        },
+        {
+          "title": "Tatmadaw vs Kachin Independence Army",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [],
+          "non_state_parties": [
+            "Tatmadaw",
+            "Kachin Independence Army (KIA)"
+          ],
+          "non_state_total": 2,
+          "coalitions": []
+        },
+        {
+          "title": "Tatmadaw vs the Karen Liberation Army",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [],
+          "non_state_parties": [
+            "Tatmadaw",
+            "Karen National Liberation Army (KNLA)"
+          ],
+          "non_state_total": 2,
+          "coalitions": []
+        },
+        {
+          "title": "Myanmar vs the Myanmar National Democratic Alliance Army",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended April 2025",
+          "state_parties": [
+            "Myanmar"
+          ],
+          "non_state_parties": [
+            "Myanmar National Democratic Alliance Army (MNDAA)"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        },
+        {
+          "title": "Myanmar vs the Ta'ang National Liberation Army",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended October 2025",
+          "state_parties": [
+            "Myanmar"
+          ],
+          "non_state_parties": [
+            "Ta’ang National Liberation Army (TNLA)"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2011-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "The KIA is the armed wing of the Kachin Independence Organisation and has fought the Tatmadaw since the breakdown of the 1994 ceasefire in 2011.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2019-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Operation 1027: t he Three Brotherhood Alliance (3BHA) that emerged in 2019 and which comprises Myanmar National Democratic Alliance Army (MNDAA), Ta’ang National Liberation Army (TNLA) and Arakan Army (AA) launched an offensive in late October 2023 that…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2020-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Ceasefires concluded in 2020 and 2022 broke down, and large-scale fighting resumed through 2025, evidencing protracted armed violence and an ongoing NIAC.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2021-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "The nature and shifting alliances of the People’s Defence Forces (PDFs): PDFs emerged after the 2021 coup as diverse armed formations, ranging from local self-defence groups to larger combat forces.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2021-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "reclassification",
+          "label": "Reclassified as NIAC",
+          "quote": "Following the 2021 military takeover, mass protests evolved into NIACs between the Tatmadaw (Myanmar armed forces) and a wide array of organized opposition forces, including National Unity Government (NUG)-aligned People’s Defence Forces (PDFs) and…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2021-02-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "The February 2021 military takeover triggered mass protests that escalated into organized resistance.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2022-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Ceasefires concluded in 2020 and 2022 broke down, and large-scale fighting resumed through 2025, evidencing protracted armed violence and an ongoing NIAC.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Sporadic border-area clashes since 2023, including intensified operations in early April 2025, remain below the threshold of a NIAC [hyperlink to glossary] and are akin to law enforcement activities.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-10-01",
+          "precision": "month",
+          "approx": true,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Operation 1027: t he Three Brotherhood Alliance (3BHA) that emerged in 2019 and which comprises Myanmar National Democratic Alliance Army (MNDAA), Ta’ang National Liberation Army (TNLA) and Arakan Army (AA) launched an offensive in late October 2023 that…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "The humanitarian toll endures nationwide, with 227 mine casualties reported in the first three months of 2025 at levels comparable to 2024.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-01-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "The offensive was paused under a China-brokered truce in January 2024, but resumed in late June.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-04-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Myanmar vs the Myanmar National Democratic Alliance Army: Ended April 2025",
+          "basis": "data",
+          "verified": "data"
+        },
+        {
+          "date": "2025-04-01",
+          "precision": "month",
+          "approx": true,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Sporadic border-area clashes since 2023, including intensified operations in early April 2025, remain below the threshold of a NIAC [hyperlink to glossary] and are akin to law enforcement activities.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-05-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Non-International Armed Conflict between Myanmar and the Myanmar National Democratic Alliance Army (MNDAA) Ended May 2025",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-10-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Myanmar vs the Ta'ang National Liberation Army: Ended October 2025",
+          "basis": "data",
+          "verified": "data"
+        },
+        {
+          "date": "2026-01-01",
+          "precision": "year",
+          "approx": true,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Escalation of airstrikes and drone attacks carried out by Myanmar’s military: The Tatmadaw increasingly relied on airstrikes and drones in 2025 and early 2026, partly in response to battlefield losses and a weakened ground force.",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-10-13",
+      "reviewed_tabs": {
+        "snapshot": "2026-10-13",
+        "classification": "2026-08-06",
+        "civilian_harm": "2026-10-13"
+      },
+      "retrieved": "2026-12-07",
+      "background": "Myanmar has experienced persistent internal violence since its independence in 1948, with conflicts largely rooted in ethnic diversity and colonial-era legacy. Ethnic armed groups (EAGs) emerged as autonomous actors – sometimes as coalitions – contesting central authority across border regions. Successive coups and constitutions failed to resolve these fault lines or prevent recurrent State confrontations with ethnic armed groups and between such groups. The February 2021 military takeover triggered mass protests that escalated into organized resistance. New anti-junta formations coalesced alongside long-standing EAGs. The National Unity Government (NUG) ‘declared war’ on the junta and created the People’s Defence Force (PDF) as an umbrella supported by various militias. By mid-2021, clashes were frequent and multi-regional, with the Tatmadaw – the Myanmar armed forces – employing heavy weaponry and airstrikes and resistance groups shifting to sustained ambushes and use of improvised explosive devices (IEDs). Opposition actors comprised PDFs recognized by the NUG, smaller People’s Defence Teams (PDTs), independent Local Defence Forces (LDFs), and established EAGs such as the…",
+      "glance": "Myanmar has faced protracted internal violence since independence, with long-standing ethnic armed groups challenging central authority and a series of military coups. Following the 2021 military takeover, mass protests evolved into NIACs between the Tatmadaw (Myanmar armed forces) and a wide array of organized opposition forces, including National Unity Government (NUG)-aligned People’s Defence Forces (PDFs) and established ethnic armed groups (EAGs), alongside entrenched Rohingya displacement and repression. The reporting period was marked by international proceedings concerning crimes against the Rohingya, major territorial gains by the Three Brotherhood Alliance (3BHA) composed of three…",
+      "disagreements": [
+        {
+          "field": "start",
+          "text": "Start date: this page says “Coup Feb 1, 2021; Min Aung Hlaing elected president April 3, 2026”; War WATCH dates the first hostilities to 2019. The date on this page matches War WATCH's reclassification (2021), which is a change of legal classification, not the start of the fighting."
+        }
+      ]
+    }
+  },
+  {
+    "id": "venezuela",
+    "name": "Venezuela",
+    "lat": 8,
+    "lon": -66,
+    "tier": "war",
+    "who": "US military vs Maduro; now a US-backed government vs the opposition",
+    "what": "Maduro captured in a US raid, transition still in limbo",
+    "when": "Raid on Jan 3, 2026; still no election date set",
+    "how": "Acting president installed with US backing; opposition leader repeatedly blocked from returning",
+    "current": "US‑backed talks have entered a fifth round but no timetable for elections has been set. Meanwhile, opposition leader María Corina Machado’s convoy was attacked with stones, and interim president Delcy Rodríguez called for an end to political violence. The situation remains volatile with no cease‑fire in place.",
+    "sources": [
+      {
+        "label": "Al Jazeera: Fifth round of US‑backed talks begin in Venezuela but no elections in sight",
+        "url": "https://www.aljazeera.com/news/2026/12/10/fifth-round-of-us-backed-talks-begin-in-venezuela-but-no-elections-in-sight"
+      },
+      {
+        "label": "Al Jazeera: Stones thrown at Venezuelan opposition leader Machado’s convoy",
+        "url": "https://www.aljazeera.com/news/2026/12/5/stones-thrown-at-venezuelan-opposition-leader-machados-convoy"
+      },
+      {
+        "label": "DW: Presidenta interina de Venezuela pide parar la violencia política",
+        "url": "https://www.dw.com/es/presidenta-interina-de-venezuela-pide-parar-la-violencia-pol%C3%ADtica/a-80151452"
+      }
+    ],
+    "confidence": "low",
+    "verified_by": "cloudflare+groq+groq-review",
+    "updated": "2026-12-12T13:49:53+00:00",
+    "perspective": {
+      "dominant_frame": "Regional outlets (Al Jazeera, DW) frame the situation as a tense stalemate: US‑backed negotiations are proceeding without an election roadmap, while opposition figures face attacks and the interim government urges an end to political violence.",
+      "divergence": "low"
+    },
+    "escalation": {
+      "score": 75,
+      "note": "Machado convoy attacked on 5 December 2026",
+      "updated": "2026-12-12T13:49:53+00:00"
+    },
+    "indicators": [],
+    "latest_source_time": "2026-12-10T08:05:01+00:00",
+    "latest_source_domain": "aljazeera.com",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-united-states-and-venezuela/",
+      "situations": [
+        {
+          "title": "International armed conflict between the United States and Venezuela",
+          "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-united-states-and-venezuela/",
+          "reviewed": "2026-01-27"
+        }
+      ],
+      "versions": [
+        {
+          "date": null,
+          "title": "International armed conflict between the United States and Venezuela",
+          "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-united-states-and-venezuela/",
+          "reviewed": "2026-01-27",
+          "latest": true
+        }
+      ],
+      "types": [
+        "International armed conflict"
+      ],
+      "status": "ended",
+      "conflicts": [
+        {
+          "title": "US vs Venezuela (in early January 2026)",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended January 2026",
+          "state_parties": [
+            "United States of America (US)",
+            "Venezuela"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-09-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "In September 2025, the United States launched Operation Southern Spear, an intensified campaign of maritime strikes near Venezuela.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-12-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "From September to December 2025, under Operation Southern Spear, the United States carried out repeated lethal strikes on boats alleged to be linked to drug trafficking, including incidents raising allegations of extrajudicial killing and prompting reductions…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-12-23",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "On the facts presented, the resort to force may have occurred first through a strike on a Venezuelan docking facility in late December 2025, although reported dates diverge (18 or 23 December 2025), and if not, it would have been triggered on 3 January 2026…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2026-01-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "US vs Venezuela (in early January 2026): Ended January 2026",
+          "basis": "data",
+          "verified": "data"
+        },
+        {
+          "date": "2026-01-03",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "US migration policy reversals, large-scale deportations, terrorism designations, and a regional military build-up accompanied escalation, culminating in Operation Absolute Resolve on 3 January 2026, the capture of President Maduro for trial, as well as his…",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-01-27",
+      "reviewed_tabs": {
+        "snapshot": "2026-01-27",
+        "classification": "2026-01-27",
+        "civilian_harm": "2026-01-27"
+      },
+      "retrieved": "2026-12-07",
+      "background": "United States-Venezuela relations evolved from early diplomatic ties into a close partnership through much of the twentieth century, including a period of significant oil interdependence. From 1999 onwards, relations deteriorated amid Venezuela’s anti-imperialist orientation following Hugo Chavez election and, under President Maduro, deeper links with Cuba, China, Russia, and Iran. Between 2019 and 2024, tensions further accumulated through United States (US) sanctions and accusations of narco-trafficking against Maduro. In September 2025, the United States launched Operation Southern Spear, an intensified campaign of maritime strikes near Venezuela. Reporting over the subsequent months describes numerous attacks and substantial civilian loss of life. US statements framed the strikes as directed against narco-terrorists and Venezuela asserted that the campaign violated international law and pursued regime change rather than drug interdiction, with Maduro proposing direct talks and rejecting trafficking allegations. US officials characterized the campaign as occurring within a NIAC against Caribbean drug cartels and as an operation conducted in self-defence under Article 51 of the…",
+      "glance": "United States-Venezuela relations shifted from partnership to confrontation after 1999, as Venezuela’s anti-imperialist stance, alliances with Cuba, China, Russia and Iran, and US sanctions and narco-trafficking accusations deepened tensions. In September 2025, the United States launched Operation Southern Spear, a maritime strike campaign against boats alleged to be linked to drug trafficking near Venezuela which the United States framed as a non-international armed conflict ( NIAC ) against drug cartels and an Article 51 self-defence operation. Venezuela denounced the campaign as unlawful and regime change driven. Under international humanitarian law ( IHL ), the strikes do not meet NIAC…",
+      "disagreements": [
+        {
+          "field": "status",
+          "text": "War WATCH lists this as ended (reviewed 2026-01-27), but the live reports on this page describe an active war. For the current state the newest Tier 1 reports apply; both are shown."
+        }
+      ]
+    }
+  },
+  {
+    "id": "drc",
+    "name": "E. DR Congo",
+    "lat": -2,
+    "lon": 28.8,
+    "tier": "war",
+    "who": "Rwanda-backed M23 vs the Congolese government",
+    "what": "Peace deals signed, but M23 still controls the ground",
+    "when": "Washington and Doha deals signed mid-2025; conflict decades old",
+    "how": "M23 still controls Goma and Bukavu despite the agreements",
+    "current": "The conflict in the Democratic Republic of Congo continues to escalate, with fighting and Ebola outbreaks reported in the eastern part of the country. According to the UN, Ebola cases have topped 13,000, and the violence is hindering response efforts. The Security Council has been briefed on the situation, and diplomatic efforts are underway to address the crisis.",
+    "sources": [
+      {
+        "label": "UN News: DR Congo: Ebola cases top 13,000 as fighting hampers response",
+        "url": "https://news.un.org/en/story/2026/12/1168991"
+      },
+      {
+        "label": "UN Meetings Coverage and Press Releases: Conflict, Ebola Epidemic Spread in Democratic Republic of Congo, Security Council Hears ahead of Mission’s Mandate Renewal",
+        "url": "https://press.un.org/en/2026/sc16531.doc.htm"
+      },
+      {
+        "label": "BBC News: BBC News North America - Schedules, Thursday 10 December 2026",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
+      }
+    ],
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:50:30+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict in the Democratic Republic of Congo is being framed as a humanitarian crisis, with the Ebola outbreak and violence in the eastern part of the country being the main concerns. Tier 1 sources, such as the UN and BBC, are emphasizing the need for diplomatic efforts to address the crisis, while Tier 3 sources are providing on-the-ground perspective and detail.",
+      "divergence": "low"
+    },
+    "escalation": {
+      "score": 80,
+      "note": "Fighting and Ebola outbreaks continue",
+      "updated": "2026-12-12T13:50:30+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:50:30+00:00",
+        "state": "unknown",
+        "violations": false,
+        "carried": false,
+        "basis": null,
+        "last_confirmed": null,
+        "evidence": [],
+        "note": "Doha framework signed, but fighting continues and recent reporting does not say whether a ceasefire is in force."
+      }
+    ],
+    "latest_source_time": "2026-12-12T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-democratic-republic-of-the-congo/",
+      "situations": [
+        {
+          "title": "Armed conflicts in Democratic Republic of the Congo",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-democratic-republic-of-the-congo/",
+          "reviewed": "2026-01-19"
+        }
+      ],
+      "versions": [
+        {
+          "date": null,
+          "title": "Armed conflicts in Democratic Republic of the Congo",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-democratic-republic-of-the-congo/",
+          "reviewed": "2026-01-19",
+          "latest": true
+        }
+      ],
+      "types": [
+        "International armed conflict",
+        "Military occupation",
+        "Non-international armed conflict"
+      ],
+      "status": "ongoing",
+      "conflicts": [
+        {
+          "title": "DRC vs Rwanda",
+          "types": [
+            "International armed conflict",
+            "Military occupation"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Democratic Republic of Congo",
+            "Rwanda"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        },
+        {
+          "title": "DRC vs the ADF",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Democratic Republic of Congo"
+          ],
+          "non_state_parties": [
+            "Allied Democratic Forces (ADF)"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        },
+        {
+          "title": "CODECO vs the UPDF",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended June 2025",
+          "state_parties": [
+            "Uganda People's Defence Force (UPDF)"
+          ],
+          "non_state_parties": [
+            "Cooperative for the Developments of the Congo (CODEGO)"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        },
+        {
+          "title": "FDLR vs M23",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [],
+          "non_state_parties": [
+            "March 23 Movement (M23)",
+            "Democratic Forces for the Liberation of Rwanda (FDLR)"
+          ],
+          "non_state_total": 2,
+          "coalitions": []
+        },
+        {
+          "title": "CODECO vs Zaïre",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended July 2025",
+          "state_parties": [],
+          "non_state_parties": [
+            "Cooperative for the Developments of the Congo (CODEGO)",
+            "Zaïre"
+          ],
+          "non_state_total": 2,
+          "coalitions": []
+        },
+        {
+          "title": "DRC vs CODECO",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Democratic Republic of Congo"
+          ],
+          "non_state_parties": [
+            "Cooperative for the Developments of the Congo (CODEGO)"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1997-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Following independence, the country was subjected to prolonged dictatorial rule under Mobutu Sese Seko from 1965 to 1997, during which it was renamed Zaire and governed through coercive control.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2003-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "In 1998, Rwanda, Uganda, and Burundi attacked the DRC, initiating the Second Congo War from 1998 to 2003.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2012-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "The March 23 Movement’s (M23) formation, comprising predominantly ethnic Tutsis, and its 2012 to 2013 campaign prompted the establishment of an offensive brigade under the UN Stabilization Mission in the Democratic Republic of the Congo (MONUSCO) in 2013.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2013-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "The March 23 Movement’s (M23) formation, comprising predominantly ethnic Tutsis, and its 2012 to 2013 campaign prompted the establishment of an offensive brigade under the UN Stabilization Mission in the Democratic Republic of the Congo (MONUSCO) in 2013.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2013-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "The March 23 Movement’s (M23) formation, comprising predominantly ethnic Tutsis, and its 2012 to 2013 campaign prompted the establishment of an offensive brigade under the UN Stabilization Mission in the Democratic Republic of the Congo (MONUSCO) in 2013.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2018-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "FARDC and CODECO have engaged in sporadic clashes since 2018, and a NIAC exists between the DRC and CODECO from at least 2021, as CODECO has fought FARDC to secure control over the Djugu region while increasingly targeting civilians and internally displaced…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2020-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "The ADF, later aligned with Islamic State and operating as the Islamic State Central Africa Province since 2020, has a long-standing presence in eastern DRC, particularly around Beni, and since 2021 expanded operations northward toward Ituri.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2021-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "The ADF, later aligned with Islamic State and operating as the Islamic State Central Africa Province since 2020, has a long-standing presence in eastern DRC, particularly around Beni, and since 2021 expanded operations northward toward Ituri.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2022-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Since 2022, M23 and the RDF have repeatedly attacked FDLR strongholds, with M23 framing its operations as protection of the Tutsi community against the FDLR.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2024-09-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Violence intensified from September 2024 in Djugu and spiked again in April 2025, with recurrent clashes and shifting territorial control, including CODECO gains around Mongbwalu and Bayali Kilo, contributing to displacement.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-03-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Fighting in March 2025 was particularly intense after CODECO attacked a UPDF post in Fataki, prompting a UPDF offensive with contested casualty figures.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-04-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Violence intensified from September 2024 in Djugu and spiked again in April 2025, with recurrent clashes and shifting territorial control, including CODECO gains around Mongbwalu and Bayali Kilo, contributing to displacement.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-06-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "CODECO vs the UPDF: Ended June 2025",
+          "basis": "data",
+          "verified": "data"
+        },
+        {
+          "date": "2025-07-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "CODECO vs Zaïre: Ended July 2025",
+          "basis": "data",
+          "verified": "data"
+        },
+        {
+          "date": "2025-12-20",
+          "precision": "day",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "MONUSCO (Bangladesh, Guatemala, India, Indonesia, Jordan, Kenya, Malawi, Morocco, Nepal, Pakistan, South Africa, Tanzania, Uruguay) [mandate extended until 20 December 2025]",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-01-19",
+      "reviewed_tabs": {
+        "snapshot": "2026-01-19",
+        "classification": "2026-01-19",
+        "civilian_harm": "2026-01-19"
+      },
+      "retrieved": "2026-12-07",
+      "background": "From the late nineteenth century until 1960, the territory of present-day Democratic Republic of the Congo (DRC) experienced successive forms of external domination, first as the personal possession of Leopold II and then as a Belgian colony. This period is characterized as exploitative, with mass loss of life linked to slavery and forced labour, as well as disease and famine. Following independence, the country was subjected to prolonged dictatorial rule under Mobutu Sese Seko from 1965 to 1997, during which it was renamed Zaire and governed through coercive control. In the aftermath of the 1994 genocide in Rwanda, close to two million refugees, including perpetrators, fled to eastern Congo, exacerbating an already severe crisis. Hutu extremists organized a militia and Tutsis formed counter militias. The First Congo War of 1996 to 1997 involved several African States, notably Angola, Rwanda, and Uganda, and was coordinated with Laurent Kabila, who became president in 1997. In 1998, Rwanda, Uganda, and Burundi attacked the DRC, initiating the Second Congo War from 1998 to 2003. President Kabila secured support from Angola, Namibia, Sudan, and Zimbabwe through mining concessions.…",
+      "glance": "The Democratic Republic of the Congo (DRC) has experienced cyclical violence from colonial exploitation and post-independence dictatorship through the regionalized Congo wars, leaving enduring armed group proliferation and state fragility. In eastern DRC, the resurgence of March 23 Movement (M23), the threat posed by organized armed groups, including the Allied Democratic Forces (ADF), and large-scale internal displacement illustrate the persistence of non-international armed conflicts (NIACs) shaped by foreign involvement and competing regional deployments. During the reporting period, Rwanda’s presence and support to M23 drew growing international condemnation, while the UN Stabilization…",
+      "disagreements": [
+        {
+          "field": "start",
+          "text": "Start date: this page says “Washington and Doha deals signed mid-2025; conflict decades old”; War WATCH dates the first hostilities to 2018. The date on this page matches War WATCH's escalation (March 2025), which is an escalation inside an existing conflict, not the start of the fighting."
+        },
+        {
+          "field": "parties",
+          "text": "Named by War WATCH as state parties but not mentioned in this page's summary: Uganda People's Defence Force (UPDF)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "taiwan",
+    "name": "Taiwan Strait",
+    "lat": 24,
+    "lon": 121,
+    "tier": "flash",
+    "who": "China (PLA) vs Taiwan, with the US and Japan backing Taipei",
+    "what": "Escalating military pressure just short of open conflict",
+    "when": "Ongoing, intensified through 2026",
+    "how": "Record Chinese aircraft and ship incursions into Taiwan’s air defense zone",
+    "current": "The Taiwan Strait conflict remains escalated with China's military planners adapting low-cost attrition and drone lessons from Ukraine into Taiwan contingencies. The mixed results of the Taiwan local elections have not prompted increased Chinese coercion against Taiwan. Japan's Hokkaido hypersonic capabilities are being developed in response to the perceived existential threat from China, North Korea, and Russia.",
+    "sources": [
+      {
+        "label": "Asia Times: Cloud Shadow: China's jet drone surge darkens Taiwan war calculus",
+        "url": "https://asiatimes.com/2026/12/cloud-shadow-chinas-jet-drone-surge-darkens-taiwan-war-calculus"
+      },
+      {
+        "label": "Asia Times: Japan’s Hokkaido hypersonic stares down a three-front squeeze",
+        "url": "https://asiatimes.com/2026/12/japans-hokkaido-hypersonic-stares-down-a-three-front-squeeze"
+      },
+      {
+        "label": "Asia Times: Mixed signals as Taiwan elections deliver continuity over change",
+        "url": "https://asiatimes.com/2026/12/mixed-signals-as-taiwan-elections-deliver-continuity-over-change"
+      }
+    ],
+    "confidence": "low",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:51:01+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict is being framed as an escalating military standoff between China and Taiwan, with Japan and other regional actors playing a role. Tier 1 sources such as the BBC are not present in the search results, while Tier 3 sources like Asia Times provide regional perspective.",
+      "divergence": "moderate"
+    },
+    "escalation": {
+      "score": 58,
+      "note": "China adapts drone lessons.",
+      "updated": "2026-12-12T13:51:01+00:00"
+    },
+    "latest_source_time": "2026-12-12T05:24:58+00:00",
+    "latest_source_domain": "asiatimes.com"
+  },
+  {
+    "id": "korea",
+    "name": "Korean peninsula",
+    "lat": 39,
+    "lon": 127,
+    "tier": "flash",
+    "who": "North Korea vs South Korea, the US and Japan",
+    "what": "Nuclear and missile buildup, with no active dialogue",
+    "when": "Continuous missile testing through 2026",
+    "how": "Repeated launches; Pyongyang calls Seoul a \"hostile enemy state\"",
+    "current": "North Korea has launched multiple short-range ballistic missiles toward the sea for the second consecutive day, according to South Korea's military. The launches come days after North Korean leader Kim Jong Un's state visit to China. Tensions remain high on the Korean peninsula.",
+    "sources": [
+      {
+        "label": "AP News: Seoul says North Korea launched multiple ballistic missiles toward the sea",
+        "url": "https://apnews.com/article/65dd6b7732aff84d1dcbe4ee7421bd8f"
+      },
+      {
+        "label": "Al Jazeera: North Korea spends second day launching ballistic missiles",
+        "url": "https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles"
+      },
+      {
+        "label": "South China Morning Post: North Korea fires multiple ballistic missiles towards East Sea, Seoul says",
+        "url": "https://www.scmp.com/news/asia/east-asia"
+      }
+    ],
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:51:31+00:00",
+    "perspective": {
+      "dominant_frame": "The Western wire services and regional specialists are framing the conflict as an escalation of tensions on the Korean peninsula, with a focus on North Korea's ballistic missile launches. The sources agree that the launches are a provocative move by North Korea.",
+      "divergence": "low"
+    },
+    "escalation": {
+      "score": 62,
+      "note": "Missile launches",
+      "updated": "2026-12-12T13:51:31+00:00"
+    },
+    "latest_source_time": "2026-12-11T12:39:34+00:00",
+    "latest_source_domain": "scmp.com"
+  },
+  {
+    "id": "scs",
+    "name": "South China Sea",
+    "lat": 13,
+    "lon": 117,
+    "tier": "flash",
+    "who": "China vs the Philippines, backed by the US, Japan and Australia",
+    "what": "Maritime and territorial dispute over reefs and shoals",
+    "when": "Ongoing, flaring repeatedly through 2026",
+    "how": "Water-cannon incidents and blocked resupply runs near Scarborough Shoal",
+    "current": "China has been conducting coastguard exercises in the South China Sea, featuring water cannons and drones, amid ongoing tensions with the Philippines. The Philippines has condemned China's use of water cannons against its vessels, calling it 'dangerous and coercive'. China has defended its actions, saying they were necessary to protect its research ships. The US has also weighed in, calling China's actions 'irresponsible'.",
+    "sources": [
+      {
+        "label": "South China Morning Post: Beijing drills water cannons and drones near disputed South China Sea shoals",
+        "url": "https://www.scmp.com/topics/cctv"
+      },
+      {
+        "label": "Arab News: China fires water cannon at Philippine vessel in South China Sea",
+        "url": "https://www.arabnews.com/world/china-fires-water-cannon-at-philippine-vessel-in-south-china-sea-3015405"
+      },
+      {
+        "label": "The Hindu: China’s coast guard said on Saturday it fired water cannon at a Philippine vessel",
+        "url": "https://www.thehindu.com/news/international/china-fires-water-cannon-at-philippine-vessel-in-south-china-sea/article71783055.ece"
+      }
+    ],
+    "confidence": "low",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:52:04+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict is being framed as a territorial dispute between China and the Philippines, with the US weighing in to condemn China's actions. Tier 1 sources such as the South China Morning Post and Arab News are reporting on the incidents, while Tier 3 sources such as The Hindu are providing regional perspective.",
+      "divergence": "low"
+    },
+    "escalation": {
+      "score": 57,
+      "note": "China's coastguard exercises continue",
+      "updated": "2026-12-12T13:52:04+00:00"
+    },
+    "latest_source_time": "2026-12-09T16:23:56+00:00",
+    "latest_source_domain": "scmp.com"
+  },
+  {
+    "id": "kashmir",
+    "name": "Kashmir",
+    "lat": 34,
+    "lon": 76,
+    "tier": "flash",
+    "who": "India vs Pakistan, both nuclear-armed",
+    "what": "Their worst clash in decades, now a fragile truce",
+    "when": "Crisis April–May 2025; ceasefire since May 10, 2025",
+    "how": "Missile, drone and artillery exchange; US-mediated ceasefire holds, dispute unresolved",
+    "current": "Pakistan has accused India’s intelligence agency of orchestrating a large‑scale car‑bomb attack on the Reko Diq copper mine in Balochistan on December 5, while India has denied any involvement and urged Pakistan to address its internal problems. The Balochistan Liberation Front also claimed responsibility, and analysts note that broader regional realignments could shift future conflict away from Kashmir.",
+    "sources": [
+      {
+        "label": "AP News: Pakistan accuses Indian spy agency of orchestrating deadly mine attack",
+        "url": "https://apnews.com/article/pakistan-canadian-mining-suspended-operations-hostages-balochistan-393310f09bc2832fe97034adbdd437a1"
+      },
+      {
+        "label": "BBC: Pakistan says India's spy agency behind deadly copper mine attack",
+        "url": "https://www.bbc.com/news/articles/c60rkxvdvp54o"
+      },
+      {
+        "label": "Al Jazeera: Pakistan says huge car bomb used in mine attack, blames India",
+        "url": "https://www.aljazeera.com/news/2026/12/7/pakistan-says-huge-car-bomb-used-in-mine-attack-blames-india"
+      },
+      {
+        "label": "Times of Israel: South Asia's Next War May Not Begin in Kashmir",
+        "url": "https://blogs.timesofisrael.com/south-asias-next-war-may-not-begin-in-kashmir"
+      }
+    ],
+    "confidence": "high",
+    "verified_by": "cloudflare+groq+groq-review",
+    "updated": "2026-12-12T13:52:58+00:00",
+    "perspective": {
+      "dominant_frame": "Tier‑1 outlets (AP, BBC) focus on the diplomatic clash, reporting Pakistan’s accusation that India orchestrated the mine attack and India’s denial, while also noting the Balochistan Liberation Front’s claim of responsibility. A Tier‑3 outlet (Times of Israel) adds a broader analysis that the next major South‑Asian conflict may arise outside Kashmir, framing the incident within wider regional realignments.",
+      "divergence": "low"
+    },
+    "escalation": {
+      "score": 35,
+      "note": "Pakistan accuses India of mine attack; India denies – no new large‑scale fighting reported",
+      "updated": "2026-12-12T13:52:58+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:52:58+00:00",
+        "state": "unknown",
+        "violations": false,
+        "carried": false,
+        "basis": null,
+        "last_confirmed": null,
+        "evidence": [],
+        "note": "Not verified from recent sources; left unconfirmed."
+      }
+    ],
+    "latest_source_time": "2026-12-10T11:00:00+00:00",
+    "latest_source_domain": "blogs.timesofisrael.com",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/armed-conflicts-in-india-and-pakistan/",
+      "situations": [
+        {
+          "title": "International armed conflict between India and Pakistan",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-india-and-pakistan/",
+          "reviewed": "2026-03-10"
+        }
+      ],
+      "versions": [
+        {
+          "date": null,
+          "title": "International armed conflict between India and Pakistan",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-india-and-pakistan/",
+          "reviewed": "2026-03-10",
+          "latest": true
+        }
+      ],
+      "types": [
+        "International armed conflict"
+      ],
+      "status": "ended",
+      "conflicts": [
+        {
+          "title": "India vs Pakistan",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended May 2025",
+          "state_parties": [
+            "India",
+            "Pakistan"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2025-04-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Attack in Pahalgam: A mass shooting of tourists near Pahalgam in Indian-controlled Kashmir in April 2025 killed and injured dozens of Hindu men and intensified bilateral tensions.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-05-10",
+          "precision": "day",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Hostilities persisted until 10 May 2025, when a ceasefire was agreed.",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-03-10",
+      "reviewed_tabs": {
+        "classification": "2026-03-10"
+      },
+      "retrieved": "2026-12-07",
+      "background": "India and Pakistan’s long-standing tensions are rooted in the disputed Kashmir region, parts of which (Aksai Chin and the Shaksgam Valley) were also claimed by China. Following the partition of British India in August 1947, the Muslim-majority Kashmir region was expected to decide whether to join India or Pakistan. The then Hindu ruler, Hari Singh, initially sought independence and delayed the decision, amid limited support for the notion among the Muslim-majority population. In late October 1947, Pakistan advanced into Kashmir and seized several towns. India agreed to assist Singh on the condition that he sign the Instrument of Accession, which temporarily transferred the Kashmir region to India, which occurred on 26 October 1947. This triggered the first Indo-Pakistani war over Kashmir, which was followed by further conflicts between the two States. Kashmir remains divided by a ceasefire line established in 1949 and renamed the Line of Control (LoC) under the 1972 Simla Agreement, which also committed both States to peaceful settlement of the dispute and to refraining from unilateral changes. India controls a substantial portion of the region, referred to in India as ‘Jammu and…",
+      "glance": null,
+      "disagreements": []
+    }
+  },
+  {
+    "id": "caucasus",
+    "name": "Caucasus",
+    "lat": 40.5,
+    "lon": 45,
+    "tier": "watch",
+    "who": "Armenia vs Azerbaijan",
+    "what": "Preliminary peace signed, but a final treaty remains unsigned",
+    "when": "Framework signed Aug 8, 2025; still unresolved in 2026",
+    "how": "Azerbaijan wants an Armenian constitutional change before signing a final deal",
+    "current": "The conflict in the Caucasus region continues with Azerbaijan maintaining ties with Israel while trying to avoid war with Iran. Recent drone strikes and mobilization of armed forces have increased tensions. The situation remains volatile, with various countries involved in the conflict.",
+    "sources": [
+      {
+        "label": "Middle East Eye: Can Azerbaijan maintain ties with Israel while avoiding Iran war?",
+        "url": "https://www.middleeasteye.net/opinion/can-azerbaijan-maintain-ties-israel-while-avoiding-iran-war"
+      },
+      {
+        "label": "United Nations: Property articles by og",
+        "url": "https://www.un.org/en/property-cards-by-og-global-category/287/6611%209436/join/Join/url%28?quot%3Bhttps%3A%2Fw=&page=8"
+      },
+      {
+        "label": "BBC News UK: Schedules, Tuesday 8 December 2026",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
+      }
+    ],
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:53:28+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict is being framed as a complex geopolitical issue, with Azerbaijan trying to balance its relationships with Israel and Iran. Tier 1 sources like BBC News UK are focusing on the diplomatic aspects, while Tier 3 sources like Middle East Eye are emphasizing the regional implications.",
+      "divergence": "moderate"
+    },
+    "escalation": {
+      "score": 35,
+      "note": "Drone strikes and mobilization",
+      "updated": "2026-12-12T13:53:28+00:00"
+    },
+    "latest_source_time": "2026-12-12T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk"
+  },
+  {
+    "id": "thaicambodia",
+    "name": "Thai–Cambodia border",
+    "lat": 13,
+    "lon": 103.5,
+    "tier": "watch",
+    "who": "Thailand vs Cambodia",
+    "what": "Long-running border dispute that turned into open war twice in 2025",
+    "when": "5-day clash July 2025; worse fighting Dec 7–27, 2025",
+    "how": "Artillery, tanks, drones and jets; 100+ killed before the latest ceasefire",
+    "current": "Thai Prime Minister Anutin Charnvirakul has survived a no-confidence vote in Parliament, with the opposition accusing him of abuse of power and corruption. The vote came after deadly border clashes with Cambodia in 2025. Anutin's conservative Bhumjaithai party won the most seats in February's general election, riding a wave of nationalism.",
+    "sources": [
+      {
+        "label": "Arab News: Thai PM survives no-confidence vote",
+        "url": "https://www.arabnews.com/world/thai-pm-survives-no-confidence-vote-3016077"
+      },
+      {
+        "label": "The Washington Post: Thai Prime Minister faces no-confidence vote in Parliament",
+        "url": "https://www.washingtonpost.com/world/2026/12/06/thailand-parliament-pm-anutin-no-confidence-vote/7f7eff78-f1ef-11f1-86fa-1c77a3d526b5_story.html"
+      },
+      {
+        "label": "South China Morning Post: Thai PM Anutin wins no-confidence vote in parliament over corruption",
+        "url": "https://www.scmp.com/news/asia/southeast-asia/article/3377678/thai-pm-anutin-wins-no-confidence-vote-parliament-over-corruption"
+      }
+    ],
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:53:58+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict is being framed as a political issue, with the opposition accusing the Prime Minister of corruption and abuse of power. Regional specialists are focusing on the nationalist wave that brought Anutin's party to power after deadly border clashes with Cambodia.",
+      "divergence": "low"
+    },
+    "escalation": {
+      "score": 79,
+      "note": "No new violence reported",
+      "updated": "2026-12-12T13:53:58+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:53:58+00:00",
+        "state": "yes",
+        "violations": true,
+        "carried": true,
+        "basis": "baseline",
+        "last_confirmed": "2026-11-25",
+        "evidence": [
+          {
+            "outlet": "asianews.network (Straits Times)",
+            "date": "2026-11-25",
+            "url": "https://asianews.network/asean-sec-gen-warns-of-renewed-thai-cambodian-clashes-upbeat-on-finalising-south-china-sea-pact/",
+            "quote": "A ceasefire reached on Dec 27 that year has largely held, though both sides have accused each other of violations."
+          },
+          {
+            "outlet": "csis.org",
+            "date": "2026-10-29",
+            "url": "https://www.csis.org/blogs/latest-southeast-asia/latest-southeast-asia-thailand-cambodia-disputes-ongoing-one-year-after",
+            "quote": "a second ceasefire was reached after three weeks of fighting and remains in place."
+          }
+        ],
+        "note": "Standing status, last verified 17 days ago; no contradicting reports."
+      }
+    ],
+    "latest_source_time": "2026-12-11T04:32:05+00:00",
+    "latest_source_domain": "arabnews.com",
+    "reference": {
+      "source": "War WATCH",
+      "url": "https://warwatch.ch/situations/armed-conflicts-in-cambodia-and-thailand/",
+      "situations": [
+        {
+          "title": "Armed Conflicts in Cambodia and Thailand",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-cambodia-and-thailand/",
+          "reviewed": "2026-02-12"
+        }
+      ],
+      "versions": [
+        {
+          "date": null,
+          "title": "Armed Conflicts in Cambodia and Thailand",
+          "url": "https://warwatch.ch/situations/armed-conflicts-in-cambodia-and-thailand/",
+          "reviewed": "2026-02-12",
+          "latest": true
+        }
+      ],
+      "types": [
+        "International armed conflict"
+      ],
+      "status": "ongoing",
+      "conflicts": [
+        {
+          "title": "Cambodia vs Thailand",
+          "types": [
+            "International armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Cambodia",
+            "Thailand"
+          ],
+          "non_state_parties": [],
+          "non_state_total": 0,
+          "coalitions": []
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2004-01-01",
+          "precision": "year",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "In southern provinces, a non-international armed conflict (NIAC) between Thai forces and the Barisan Revolusi Nasional (BRN) has been ongoing since 2004.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2023-02-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "In the context of the NIAC in southern Thailand, police and military personnel have tortured ethnic Malay Muslims in custody during counterinsurgency operations, despite Thailand’s 2022 Prevention and Suppression of Torture and Enforced Disappearance Act, in…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-05-28",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Renewed hostilities in 2025 : Following a period of relative calm, a skirmish between Cambodian and Thai soldiers in Preah Vihear province on 28 May 2025 killed one Cambodian soldier.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-06-18",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "Political crisis in Thailand over handling of conflict with Cambodia : The subsequent leak by Cambodian high official Hun Sen of his call with Thailand’s Prime Minister, Paetongtarn Shinawatra, on 18 June 2025 intensified political unrest, raised concerns…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-07-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "During the July 2025 hostilities, Thailand captured twenty Cambodian soldiers and continued to detain eighteen for the remainder of the year.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-07-23",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "In reaction to landmine detonations in a disputed border area on 16 and 23 July 2025, and while both sides blamed each other for initiating the fighting, hostilities escalated.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-09-01",
+          "precision": "month",
+          "approx": true,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "A new agreement between the two militaries in early September 2025 seemed to pave the way for a period of de-escalation.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-11-01",
+          "precision": "month",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "In November 2025, Thailand suspended the ‘peace deal’ and hostilities escalated again in early December until the signature of ceasefire agreement on 27 December 2025.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-12-01",
+          "precision": "month",
+          "approx": true,
+          "kind": "first_hostilities",
+          "label": "Hostilities begin",
+          "quote": "Heavy fighting erupted again in early December 2025 before a further ceasefire was signed later that month, which appears to have brought the conflict to an end.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-12-01",
+          "precision": "month",
+          "approx": true,
+          "kind": "occupation_start",
+          "label": "Occupation begins",
+          "quote": "Cambodia complained that Thailand did not return the eighteen soldiers once the ceasefire came into effect, while Thailand stated in late December 2025 that it was considering release if the ceasefire held and called on Cambodia to return captured Thai…",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-12-27",
+          "precision": "day",
+          "approx": false,
+          "kind": "end",
+          "label": "Ended",
+          "quote": "Through autumn 2025, renewed skirmishes and border incidents led to further escalation in early December, until a new ceasefire on 27 December 2025 and the eventual release of Cambodian prisoners of war.",
+          "basis": "text",
+          "verified": "rule"
+        },
+        {
+          "date": "2025-12-27",
+          "precision": "day",
+          "approx": false,
+          "kind": "escalation",
+          "label": "Escalation (not a new conflict)",
+          "quote": "In November 2025, Thailand suspended the ‘peace deal’ and hostilities escalated again in early December until the signature of ceasefire agreement on 27 December 2025.",
+          "basis": "text",
+          "verified": "rule"
+        }
+      ],
+      "reviewed": "2026-02-12",
+      "reviewed_tabs": {
+        "snapshot": "2026-02-12",
+        "classification": "2026-02-12",
+        "civilian_harm": "2026-02-12"
+      },
+      "retrieved": "2026-12-07",
+      "background": "The July 2025 fighting between Cambodia and Thailand arose from a decades-long border dispute along their shared frontier of more than 800 kilometres, with particular contestation around the Prasat Ta Muen Thom and Preah Vihear temples in the Dângrêk mountains. The border was drawn by French cartographers in 1904 and 1907. After Cambodia’s independence in 1953, Thai troops occupied the Preah Vihear temple, prompting proceedings before the International Court of Justice. In 1962, the Court affirmed Cambodian sovereignty over the temple on the basis that Thailand had accepted Cambodian control for decades, while leaving the status of surrounding areas unresolved. A further judgment in 2013 reaffirmed that the temple and only the immediately surrounding area fall within Cambodia. In 2011, clashes between Cambodian and Thai forces in the vicinity of Preah Vihear resulted in at least sixteen deaths. A period of relative calm then prevailed until 2025. Thailand has experienced recurrent military coups since the transition of the Thai Kingdom into a constitutional monarchy in 1932, resulting in political instability. In southern provinces, a non-international armed conflict (NIAC)…",
+      "glance": "The July 2025 hostilities between Cambodia and Thailand stemmed from a decades-long border dispute around the Preah Vihear and Ta Muen Thom temples, only partially settled by International Court of Justice rulings and preceded by lethal clashes in 2011. Thailand’s internal instability, marked by recurrent coups, contested elections, dissolution of a political party, and a continuing non-international armed conflict ( NIAC ) with the Barisan Revolusi Nasional (BRN), as well as risks of spillover from conflicts in Myanmar, formed the wider context. Rising bilateral tensions over maritime delimitation and border incidents culminated in late July 2025 hostilities at multiple sites, causing…",
+      "disagreements": [
+        {
+          "field": "start",
+          "text": "Start date: this page says “5-day clash July 2025; worse fighting Dec 7–27, 2025”; War WATCH dates the first hostilities to 2004. The date on this page matches War WATCH's escalation (28 May 2025), which is an escalation inside an existing conflict, not the start of the fighting."
+        }
+      ]
+    }
+  },
+  {
+    "id": "horn",
+    "name": "Horn of Africa",
+    "lat": 9,
+    "lon": 41,
+    "tier": "flash",
+    "who": "Ethiopia vs Eritrea",
+    "what": "Troop buildups and real border clashes amid fears of wider war",
+    "when": "Tensions escalated sharply from early 2026; clashes in August",
+    "how": "Ethiopian troops clashed with Tigrayan forces near the Eritrea-Sudan border triangle",
+    "current": "Sudan has alerted the U.N. rights chief to a buildup of Rapid Support Forces (RSF) troops on the Ethiopian border, warning of a potential wider regional conflict. China has warned against the Horn of Africa becoming an extension of geopolitical rivalries. The UAE has been accused of supplying the RSF with advanced weaponry and drones.",
+    "sources": [
+      {
+        "label": "Sudan Tribune: Sudan alerts U.N. rights chief to RSF troop buildup on Ethiopian border",
+        "url": "https://sudantribune.com/article/322188"
+      },
+      {
+        "label": "AllAfrica: Sudan Takes RSF Buildup Allegations in Ethiopia to UN, Warns of Wider Regional Conflict",
+        "url": "https://allafrica.com/stories/202612100306.html"
+      },
+      {
+        "label": "AllAfrica: China Warns Against Turning Horn of Africa Into Battleground for Global Rivalries",
+        "url": "https://allafrica.com/stories/202612110249.html"
+      }
+    ],
+    "confidence": "low",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-12T13:54:21+00:00",
+    "perspective": {
+      "dominant_frame": "The conflict in the Horn of Africa is being framed as a potential wider regional conflict, with Sudan and Ethiopia at the center. Tier 1 sources such as the Sudan Tribune and AllAfrica are reporting on the buildup of RSF troops on the Ethiopian border, while Tier 3 sources such as Arab News are highlighting the role of external actors such as the UAE.",
+      "divergence": "moderate"
+    },
+    "escalation": {
+      "score": 70,
+      "note": "RSF troop buildup",
+      "updated": "2026-12-12T13:54:21+00:00"
+    },
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-12T13:54:21+00:00",
+        "state": "no",
+        "violations": false,
+        "carried": true,
+        "basis": "baseline",
+        "last_confirmed": "2026-11-25",
+        "evidence": [
+          {
+            "outlet": "allafrica.com",
+            "date": "2026-11-18",
+            "url": "https://allafrica.com/stories/202611180081.html",
+            "quote": "fresh clashes in the contested Ethiopia-Eritrea border area have raised fears of a full-fledged war"
+          },
+          {
+            "outlet": "criticalthreats.org",
+            "date": "2026-11-17",
+            "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-17-2026",
+            "quote": "Ethiopian federal and Tigray People's Liberation Front (TPLF) forces reportedly clashed in multiple locations"
+          }
+        ],
+        "note": "Standing status, last verified 17 days ago; no contradicting reports."
+      }
+    ],
+    "latest_source_time": "2026-12-11T18:14:20+00:00",
+    "latest_source_domain": "arabnews.com"
+  }
+]
