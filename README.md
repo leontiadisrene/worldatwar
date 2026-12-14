@@ -1,5 +1,5 @@
-# Where the World Is at War
-      or WorldAtWar
+# Where the world is at war
+# or WorldAtWar
 An interactive map of fifteen active wars, high-tension flashpoints and
 watchlist conflicts — each entry backed by cited wire reporting and a
 visible confidence level.
