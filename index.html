@@ -38,7 +38,10 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:640px;margin:0 auto;padding:24px 18px 56px;}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 18px 56px;}
+  .sub,.updated,.panel,.hint,#tab-history{max-width:680px;}
+  .panel{margin-left:auto;margin-right:auto;}
+  .hint{margin-left:auto;margin-right:auto;}
   h1{font-size:22px;font-weight:600;margin:0 0 6px;letter-spacing:-0.01em;}
   .sub{font-size:13.5px;color:var(--muted);margin:0 0 6px;line-height:1.5;}
   .updated{font-size:11.5px;color:var(--muted);margin:0 0 18px;}
@@ -59,13 +62,37 @@
   #map{width:100%;touch-action:none;}
   .zoom-controls{position:absolute;bottom:10px;right:10px;display:flex;flex-direction:column;gap:5px;}
   .zoom-btn{
-    width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);
-    color:var(--ink);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
     box-shadow:0 1px 2px rgba(0,0,0,.08);
   }
   .zoom-btn:active{transform:scale(0.93);}
   .zoom-btn.reset{font-size:11px;}
 
+  .map-tools{position:relative;margin:0 0 10px;}
+  .map-tools .key-input{min-height:42px;font-size:14px;}
+  .mf-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .mf-chip{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    font:inherit;font-size:12.5px;font-weight:500;padding:11px 13px;border-radius:20px;cursor:pointer;
+    white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  }
+  .mf-chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .mf-chip:focus-visible,.zoom-btn:focus-visible,.mf-item:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .mf-list{
+    position:absolute;left:0;right:0;top:46px;z-index:5;max-height:260px;overflow-y:auto;margin:0;padding:4px;list-style:none;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.12);
+  }
+  .mf-item{
+    appearance:none;border:none;background:none;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;
+    width:100%;padding:10px 10px;border-radius:7px;cursor:pointer;display:flex;gap:8px;align-items:center;
+  }
+  .mf-item:hover{background:var(--line);}
+  .mf-count{font-size:11.5px;color:var(--muted);margin:6px 2px 0;}
+  .marker:focus{outline:none;}
+  .marker:focus-visible circle.dot{stroke:var(--ink);stroke-width:3;}
+  .marker.mf-off{opacity:.12;pointer-events:none;}
+  @media (max-width:640px){ .zoom-btn,.cal-nav-btn{width:44px;height:44px;} }
   .legend{display:flex;gap:16px;flex-wrap:wrap;margin:13px 2px 0;font-size:12px;color:var(--muted);}
   .legend span{display:inline-flex;align-items:center;gap:6px;}
   .dot-key{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;}
@@ -193,7 +220,7 @@
   .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
   .cal-nav-btn{
     appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
-    width:30px;height:30px;border-radius:8px;font-size:15px;cursor:pointer;
+    width:38px;height:38px;border-radius:8px;font-size:15px;cursor:pointer;
   }
   #cal-label{font-size:15px;font-weight:600;}
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
@@ -250,6 +277,12 @@
   </div>
 
   <div class="tab-panel active" id="tab-map">
+    <div class="map-tools" id="map-tools">
+      <input type="search" class="key-input" id="mf-search" style="width:100%" placeholder="Search conflicts (name or country)&hellip;" aria-label="Search conflicts" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="mf-list">
+      <ul class="mf-list" id="mf-list" role="listbox" hidden></ul>
+      <div class="mf-row" id="mf-row" role="group" aria-label="Filter the map"></div>
+      <p class="mf-count" id="mf-count" aria-live="polite"></p>
+    </div>
     <div class="map-wrap">
       <div id="map"></div>
       <div class="zoom-controls">
@@ -266,7 +299,7 @@
       <span id="legend-dormant" style="display:none"><span class="dot-key" id="legend-dormant-key" style="width:38px;height:8px;border-radius:4px"></span>Blue: ended &mdash; azure under 12 months, blue 12+, dark blue 36+ (smaller with age)</span>
     </div>
     <div class="panel" id="panel">
-      <p class="placeholder" id="placeholder">Tap a marker on the map, or pinch / scroll / use the +/− buttons to zoom in first.</p>
+      <p class="placeholder" id="placeholder">Tap a marker on the map, or search above. Pinch, scroll or use the +/− buttons to zoom in.</p>
       <div id="content" style="display:none;">
         <div class="badge-row">
           <span class="badge" id="badge"></span>
@@ -383,6 +416,8 @@
   var DORMANT = {};
   var mapK = 1;
   var relayoutMarkers = null;
+  var mapTools = null;
+  var mfState = {group: 'all', q: ''};
   var END_STOPS = [   // [months since the end, colour]: azure -> light blue -> blue -> dark blue
     [0, '#1E9BFF'], [8, '#8CCBFF'], [12, '#5B9BE6'], [36, '#14305C']
   ];
@@ -523,7 +558,8 @@
     var svg = d3.select('#map').append('svg')
       .attr('viewBox', '0 0 ' + width + ' ' + height)
       .attr('width', '100%')
-      .attr('role', 'img')
+      .attr('role', 'group')
+      .attr('aria-label', 'Interactive world map of current wars and conflict flashpoints. Each conflict is a button.')
       .style('display', 'block');
     svg.append('title').text('Interactive world map of current wars and conflict flashpoints');
 
@@ -570,6 +606,9 @@
 
       var groups = markerLayer.selectAll('g.marker').data(CONFLICTS).join('g')
         .attr('class', 'marker')
+        .attr('tabindex', 0)
+        .attr('role', 'button')
+        .attr('aria-label', function(d){ return d.name + (d.live === false ? ', reference entry' : '') + (DORMANT[d.id] ? ', ended' : '') + (TIER_META[d.tier] ? ', ' + TIER_META[d.tier].label : ''); })
         .style('cursor', 'pointer')
         .attr('transform', function(d){ var p = projection([d.lon, d.lat]); return 'translate(' + p[0] + ',' + p[1] + ')'; });
       // small quiet dots underneath, reference dots next, tracked conflicts on top
@@ -590,6 +629,9 @@
         return DORMANT[d.id] ? t + ' \u2014 ' + DORMANT[d.id].why : t;
       });
       groups.on('click', function(event, d){ selectConflict(d.id); });
+      groups.on('keydown', function(event, d){
+        if (event.key === 'Enter' || event.key === ' '){ event.preventDefault(); selectConflict(d.id); }
+      });
 
       markerGroupsSel = groups;
 
@@ -628,6 +670,8 @@
         }
       };
       relayoutMarkers();
+      mapTools = {svg: svg, zoom: zoomBehavior, projection: projection, width: width, height: height};
+      initMapTools();
     } catch(e){
       console.error('Map render error', e);
     }
@@ -635,6 +679,96 @@
     d3.select('#zoom-in').on('click', function(){ svg.transition().duration(300).call(zoomBehavior.scaleBy, 1.6); });
     d3.select('#zoom-out').on('click', function(){ svg.transition().duration(300).call(zoomBehavior.scaleBy, 0.625); });
     d3.select('#zoom-reset').on('click', function(){ svg.transition().duration(300).call(zoomBehavior.transform, d3.zoomIdentity); });
+  }
+
+  // --- Search + filter chips for the map. Non-matching dots fade out (they stay in place, so positions never jump). ---
+  var MF_GROUPS = [
+    ['all', 'All', function(){ return true; }],
+    ['war', 'Active war', function(c){ return c.tier === 'war'; }],
+    ['flash', 'Flashpoint', function(c){ return c.tier === 'flash'; }],
+    ['watch', 'Watchlist', function(c){ return c.tier === 'watch'; }],
+    ['live', 'Live tracked', function(c){ return c.live !== false; }],
+    ['ref', 'Reference only', function(c){ return c.live === false && !DORMANT[c.id]; }],
+    ['ended', 'Ended', function(c){ return !!DORMANT[c.id]; }]
+  ];
+  function mfGroupFn(){ return MF_GROUPS.filter(function(g){ return g[0] === mfState.group; })[0][2]; }
+  function mfMatches(c){
+    var q = mfState.q.trim().toLowerCase();
+    if (q && ((c.name || '') + ' ' + (c.id || '') + ' ' + [].concat(c.who || '').join(' ')).toLowerCase().indexOf(q) === -1) return false;
+    return mfGroupFn()(c);
+  }
+  function applyMapFilter(){
+    var shown = 0;
+    if (markerGroupsSel){
+      markerGroupsSel.each(function(d){
+        var ok = mfMatches(d);
+        if (ok) shown++;
+        d3.select(this).classed('mf-off', !ok).attr('tabindex', ok ? 0 : -1).attr('aria-hidden', ok ? null : 'true');
+      });
+    }
+    var el = document.getElementById('mf-count');
+    if (el) el.textContent = (mfState.group === 'all' && !mfState.q.trim()) ? '' : shown + ' of ' + CONFLICTS.length + ' shown';
+  }
+  function focusConflict(id){
+    var c = CONFLICTS.filter(function(x){ return x.id === id; })[0];
+    if (!c) return;
+    selectConflict(id);
+    if (mapTools && isFinite(c.lat) && isFinite(c.lon)){
+      var p = mapTools.projection([c.lon, c.lat]), k = 4;
+      var t = d3.zoomIdentity.translate(mapTools.width / 2 - p[0] * k, mapTools.height / 2 - p[1] * k).scale(k);
+      mapTools.svg.transition().duration(450).call(mapTools.zoom.transform, t);
+    }
+  }
+  function initMapTools(){
+    var row = document.getElementById('mf-row'), box = document.getElementById('mf-search'), list = document.getElementById('mf-list');
+    if (!row || !box || !list) return;
+    MF_GROUPS.forEach(function(g){
+      var n = CONFLICTS.filter(g[2]).length;
+      if (g[0] !== 'all' && n === 0) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mf-chip'; b.setAttribute('data-g', g[0]);
+      b.setAttribute('aria-pressed', g[0] === mfState.group ? 'true' : 'false');
+      b.textContent = g[1] + ' (' + n + ')';
+      b.addEventListener('click', function(){
+        mfState.group = g[0];
+        Array.prototype.forEach.call(row.children, function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-g') === g[0] ? 'true' : 'false'); });
+        applyMapFilter(); if (!list.hidden) renderList();
+      });
+      row.appendChild(b);
+    });
+    function closeList(){ list.hidden = true; box.setAttribute('aria-expanded', 'false'); }
+    function renderList(){
+      list.textContent = '';
+      var items = CONFLICTS.filter(mfMatches).sort(function(a, b){ return a.name.localeCompare(b.name); });
+      if (!items.length){
+        var li = document.createElement('li'); li.style.cssText = 'padding:10px;font-size:13px;color:var(--muted)'; li.textContent = 'No conflicts match.'; list.appendChild(li);
+      }
+      items.forEach(function(c){
+        var li = document.createElement('li'); li.setAttribute('role', 'option');
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'mf-item';
+        var dot = document.createElement('span'); dot.className = 'dot-key';
+        dot.style.background = DORMANT[c.id] ? DORMANT[c.id].colour : (TIER_META[c.tier] ? TIER_META[c.tier].bg : '#999');
+        var nm = document.createElement('span'); nm.textContent = c.name;
+        b.appendChild(dot); b.appendChild(nm);
+        b.addEventListener('click', function(){ closeList(); focusConflict(c.id); });
+        li.appendChild(b); list.appendChild(li);
+      });
+      list.hidden = false; box.setAttribute('aria-expanded', 'true');
+    }
+    box.addEventListener('focus', renderList);
+    box.addEventListener('input', function(){ mfState.q = box.value; applyMapFilter(); renderList(); });
+    box.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ closeList(); }
+      if (e.key === 'ArrowDown'){ var f = list.querySelector('button'); if (f){ e.preventDefault(); f.focus(); } }
+      if (e.key === 'Enter'){ var f2 = list.querySelector('button'); if (f2){ e.preventDefault(); f2.click(); } }
+    });
+    list.addEventListener('keydown', function(e){
+      var cur = document.activeElement, btns = Array.prototype.slice.call(list.querySelectorAll('button')), i = btns.indexOf(cur);
+      if (e.key === 'ArrowDown' && i < btns.length - 1){ e.preventDefault(); btns[i + 1].focus(); }
+      if (e.key === 'ArrowUp'){ e.preventDefault(); if (i > 0) btns[i - 1].focus(); else box.focus(); }
+      if (e.key === 'Escape'){ closeList(); box.focus(); }
+    });
+    document.addEventListener('click', function(e){ if (e.target !== box && !list.contains(e.target)) closeList(); });
   }
 
   function topojsonFeatures(topology, object){
