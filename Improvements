@@ -1,0 +1,35 @@
+These are the improvements I'd make, most useful first.
+
+1. Make the map easier to use (biggest gain)
+
+Map size: the map is small, especially on a phone, where it is about 330 px wide. With 45 dots packed over Africa and the Middle East, you have to zoom before you can tap anything. A taller map on phones, and a wider one on desktop (it now sits in a narrow column with empty space on both sides), would help a lot.
+Search and list: add a search box or a simple list of all conflicts that jumps to the dot. Right now the only way to a conflict is to find its dot.
+Filter chips: add filters for Active war, Flashpoint, Watchlist, Live only and Ended. Legend items could double as these filters.
+Keyboard and screen readers: the dots can't be reached with the Tab key and have no labels, so people who don't use a mouse can't open any conflict. This is a small fix: tabindex, role="button", an aria-label with the conflict name, and a visible focus ring. Three buttons or links are also under 32 px, which is hard to tap.
+
+2. Sharing and discoverability (very cheap)
+
+The page title is only "Where the world is at war", and there is no description, no Open Graph tags (the preview card when the link is shared), no favicon, no robots.txt and no sitemap. Adding these makes shared links look right and helps search engines.
+
+3. Speed
+
+conflicts.json is now about 406 KB because of the War WATCH reference data. Add history.json (210 KB) and the map file (108 KB), and the page loads over 700 KB before anything shows.
+The fix is to keep a small list file for the map (id, position, tier, score, headline) and load each conflict's heavy reference block only when someone clicks it.
+
+4. Data accuracy (what matters most for your goal)
+
+Misfiled events: some events sit under the wrong conflict, for example North Korea missile tests under the South China Sea. Fix this in the event-assignment prompt. A hard filter in code would be riskier.
+Weak confidence: 8 of the 15 live conflicts are "low" confidence, mostly because only Tier 3 sources were found. Adding a few more trusted outlets or regional sources per conflict would help more than any code change.
+Event merging: the merge step reviewed 68 groups but only merged 2 because of Groq rate limits. Spacing the calls out or retrying later would let it finish.
+Event times: only 1 event in 572 has a time of day, so the History tab can only sort by day.
+Out-of-date text: fixed wording such as "ceasefire since Oct 10, 2025" can go stale. A "last verified" date on those lines would show readers when to doubt them.
+
+5. Clarity for visitors
+
+Add a short "How to read this map" note covering what the three tiers mean, what the score is, and what the dashed and blue dots are. The legend explains the colours but not how the numbers are produced. A link to the README section on the escalation score would do.
+Show "updated X hours ago" instead of only a date. It also reveals when a daily run has failed.
+
+6. Repo tidying
+
+The repo root has 7 .patch files and "File Structure.txt". Moving them into a patches/ folder is safe.
+Check that tests-frozen-fixtures.patch is applied. I couldn't confirm it. Without it, the War WATCH import tests will fail again after every refresh.
