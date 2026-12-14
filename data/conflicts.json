@@ -9,59 +9,59 @@
     "what": "Full-scale invasion, now a grinding war of attrition",
     "when": "Started Feb 24, 2022 — day 1,650+ and still going",
     "how": "Daily drone, missile and artillery strikes along a front over 1,100 km long",
-    "current": "Russian forces continue sustained missile and drone bombardments across Ukrainian cities and energy infrastructure, including waves of ballistic missiles targeting Kyiv and Dnipro that caused dozens of casualties. In response to intensive aerial assaults, Ukrainian forces are deploying AI-guided interceptor drones while securing commitments for new Western munitions, including Storm Shadow cruise missiles.",
+    "current": "Russian forces have launched strikes on Ukraine, killing at least 25 people and injuring 16 in a bus attack in Zaporizhzhia. A car bomb in Kyiv killed a senior Ukrainian commander. Despite talks of a 'Holiday Ceasefire', violence continues. Ukrainian President Zelenskyy has called the bus attack 'absolutely insane'.",
     "sources": [
+      {
+        "label": "Al Jazeera: Car bomb kills 4 in Kyiv as Russian strikes leave dozens dead in Ukraine",
+        "url": "https://www.aljazeera.com/news/2026/12/11/russian-strikes-kill-six-target-key-infrastructure-across-ukraine"
+      },
       {
         "label": "AP News: Kyiv car bomb kills 4, including a senior military commander, and Russian bus attack kills 20",
         "url": "https://apnews.com/article/russia-ukraine-war-kyiv-embassy-ballistic-missiles-78b77d819e3b19773f01337bd4335d73"
       },
       {
-        "label": "Al Jazeera: Russian strikes kill at least 16, target key infrastructure across Ukraine",
-        "url": "https://www.aljazeera.com/news/2026/12/11/russian-strikes-kill-six-target-key-infrastructure-across-ukraine?traffic_source=rss"
-      },
-      {
-        "label": "The Kyiv Independent: UK to supply Ukraine with new Storm Shadow missiles from January, Burnham says",
-        "url": "https://kyivindependent.com/ukraine-war-latest-uk-to-supply-ukraine-with-new-storm-shadow-missiles-from-january-burnham-says"
+        "label": "Gulf News: Ukraine Bus Strikes Kill 25 Amid Holiday Ceasefire Talks Between Trump and Putin",
+        "url": "https://gulfnews.com/world/europe/russian-bus-strikes-kill-25-in-ukraine-as-holiday-truce-takes-shape-1.500780444"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-13T13:51:26+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-14T14:18:03+00:00",
     "perspective": {
-      "dominant_frame": "Tier 1 Western reporting focuses heavily on civilian tolls, Russian ballistic missile barrages striking transit and residential hubs, and diplomatic maneuvering regarding Western assistance. Regional coverage emphasizes Ukrainian tactical innovations, military leadership restructuring, and allied security pledges, while noting Russia's explicit rejection of ceasefire terms.",
-      "divergence": "low"
+      "dominant_frame": "Western sources, such as Al Jazeera and AP News, are framing the conflict as a series of violent attacks by Russian forces, while Ukrainian President Zelenskyy is calling for an end to the violence. Regional specialists, such as Gulf News, are also reporting on the conflict, highlighting the talks of a 'Holiday Ceasefire'.",
+      "divergence": "moderate"
     },
     "escalation": {
-      "score": 92,
-      "note": "Kyiv and Dnipro struck by coordinated Russian ballistic missile barrages causing mass casualties.",
-      "updated": "2026-12-13T14:14:45+00:00",
+      "score": 77,
+      "note": "Latest recorded violence 2026-12-11: Russian daytime attack on Ukraine",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 96,
-      "state": "critical",
+      "ai": 56,
+      "state": "elevated",
       "position": "high",
-      "ai_note": "Kyiv and Dnipro struck by coordinated Russian ballistic missile barrages causing mass casualties.",
+      "ai_note": "Kyiv, car bomb",
       "ai_evidence": {
         "date": "2026-12-11",
-        "what": "Russian ballistic missile and drone barrages struck transit and infrastructure in Kyiv, Dnipro, and other regions, killing dozens."
+        "what": "Russian strikes on Zaporizhzhia and car bomb in Kyiv"
       },
       "agree": "single",
       "trend": "down",
-      "basis": "7 violent days in the last 14, at least 299 deaths reported; AI judged 96; moving gradually from the last score",
+      "basis": "7 violent days in the last 14, at least 324 deaths reported; AI judged 56; moving gradually from the last score",
       "evidence": {
         "level": 87,
         "violent_days_14": 7,
-        "violent_events_30": 56,
-        "deaths_14": 299,
+        "violent_events_30": 58,
+        "deaths_14": 324,
         "last_violent": "2026-12-11",
         "strength": "strong"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-13T13:51:26+00:00",
+        "checked_at": "2026-12-14T14:18:03+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -81,11 +81,11 @@
             "quote": "Amid the negotiations, fighting continues along the 1,200-kilometre (about 750-mile) front line."
           }
         ],
-        "note": "Standing status, last verified 18 days ago; no contradicting reports."
+        "note": "Standing status, last verified 19 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-14T00:00:00+00:00",
-    "latest_source_domain": "bbc.co.uk",
+    "latest_source_time": "2026-12-12T10:00:09+00:00",
+    "latest_source_domain": "scmp.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-russian-federation-and-ukraine/",
@@ -275,7 +275,7 @@
         "classification": "2025-12-03",
         "civilian_harm": "2026-11-04"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Following mass protests and a change of government in Ukraine, in early 2014 unidentified forces (later acknowledged as Russian servicemen) took control of Crimea and local de facto authorities organized a referendum and accession process to Russia. In eastern Ukraine, armed groups in Donetsk and Luhansk seized public buildings, declared independence as ‘People’s Republics’, and fought Ukrainian forces. Ceasefire arrangements under the Minsk process failed to end hostilities, which continued with fluctuating intensity. Volodymyr Zelensky was elected President of Ukraine in 2019. The situation in the Donbas between 2014 and 2022 was commonly treated as a non-international armed conflict between Ukraine, on the one hand, and the ‘Donetsk People’s Republic’ (DPR) and the ‘Luhansk People’s Republic’ (LPR), on the other hand. However, multiple judicial and expert assessments have concluded that Russia exercised overall control over the armed groups in eastern Ukraine from mid-2014, making the armed conflict in those regions an international one between Ukraine and the Russian Federation. In parallel, Russia’s direct military involvement on Ukrainian territory and the status of Crimea…",
       "glance": "An international armed conflict ( IAC ) between Russia and Ukraine, triggered in 2014 by Russia’s intervention and occupation of Crimea, persisted during the period under review, with Russian belligerent occupation of several Ukrainian regions and failed attempts at a peace deal. In 2022 Russia launched a large-scale invasion of Ukraine, occupied further Ukrainian territories and conducted prolonged operations, while Ukraine also carried out strikes inside Russia. During the reporting period Ukraine temporarily occupied parts of the Kursk region in Russia. Belarus provided extensive support to Russia without being generally regarded as a party to the armed conflict; the same applies to…",
       "disagreements": [
@@ -301,59 +301,63 @@
     "what": "War technically under ceasefire, but violence continues",
     "when": "War since Oct 7, 2023; ceasefire since Oct 10, 2025",
     "how": "Over 1,300 people killed since the \"ceasefire\" began; disarmament and reconstruction stalled",
-    "current": "Israeli attacks on Gaza continue, resulting in multiple casualties, including a pregnant woman and her husband. The conflict has escalated since Gadi Eisenkot took power. At least 15 people have died, and an 11-day-old baby died from the cold. Israel's new PM has put Gaza strikes on military autopilot, and there are reports of violent West Bank settlers being described as 'terrorists'.",
+    "current": "Israeli airstrikes in Gaza on Sunday killed seven people, including a 7‑year‑old girl, while Israel’s new government approved a state commission of inquiry into the October 7, 2023 attack. Premier Eisenkot has pledged to continue strikes against Hamas, and the conflict shows no sign of a ceasefire.",
     "sources": [
       {
-        "label": "Al Jazeera: Gaza | Today's latest from Al Jazeera",
-        "url": "https://www.aljazeera.com/tag/gaza"
+        "label": "Al Jazeera: Eisenkot takes over as autopilot strikes hit Gaza’s shrinking ‘kill zone’",
+        "url": "https://www.aljazeera.com/news/2026/12/13/eisenkot-takes-over-as-autopilot-strikes-hit-gazas-shrinking-kill"
       },
       {
-        "label": "The Times of Israel: 7 reported killed, including child, as IDF targets terror operatives in Gaza",
+        "label": "Times of Israel: 7 reported killed, including child, as IDF targets terror operatives in Gaza",
         "url": "https://www.timesofisrael.com/5-reported-killed-including-child-as-idf-targets-terror-operatives-in-gaza"
       },
       {
-        "label": "Al Jazeera: Israel-Palestine conflict | Today's latest from Al Jazeera",
-        "url": "https://www.aljazeera.com/tag/israel-palestine-conflict"
+        "label": "BBC: Israel's new cabinet approves inquiry into 7 October 2023 attack",
+        "url": "https://www.bbc.com/news/articles/cm930evq1nv1o"
+      },
+      {
+        "label": "France 24: Live: Israel’s new PM vows to have Hamas ‘destroyed or disarmed’ within 18 months",
+        "url": "https://www.france24.com/en/middle-east/20261214-live-iran-has-targeted-us-drone-communication-centre-in-kuwait-guards-say"
       }
     ],
-    "confidence": "low",
-    "verified_by": "cloudflare+groq",
-    "updated": "2026-12-14T02:09:07+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq+groq-review",
+    "updated": "2026-12-14T14:18:39+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is being framed as an escalation of violence, with Israel's new PM putting Gaza strikes on military autopilot. Tier 1 sources, such as Al Jazeera and The Times of Israel, are reporting on the casualties and the ongoing conflict. Tier 3 sources, such as Al Jazeera, are providing regional perspective and on-the-ground detail.",
+      "dominant_frame": "Tier‑3 outlets such as Al Jazeera and Times of Israel emphasize the ongoing Israeli airstrikes in Gaza that killed civilians, including a child, while the Tier‑1 broadcaster BBC highlights the political development of Israel’s new government approving a state inquiry into the October 7 attacks. Both frames present the conflict as continuing militarily and moving politically.",
       "divergence": "moderate"
     },
     "escalation": {
-      "score": 62,
-      "note": "Gaza: Daily strikes continue under new PM Eisenkot with significant civilian casualties.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 63,
+      "note": "Gaza: New PM vows to destroy Hamas as strikes kill seven, including a child.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
       "ai": 63,
       "state": "high",
       "position": "mid",
-      "ai_note": "Gaza: Daily strikes continue under new PM Eisenkot with significant civilian casualties.",
+      "ai_note": "Gaza: New PM vows to destroy Hamas as strikes kill seven, including a child.",
       "ai_evidence": {
         "date": "2026-12-13",
-        "what": "IDF airstrikes killed seven Palestinians, including a child, as new PM Eisenkot took power"
+        "what": "Israeli strikes killed seven people, including a child, as the new government vowed to destroy Hamas."
       },
       "agree": "agree",
       "trend": "up",
-      "basis": "9 violent days in the last 14, at least 30 deaths reported; ceasefire in force with violations; AI judged 63; moving gradually from the last score",
+      "basis": "9 violent days in the last 14, at least 43 deaths reported; ceasefire in force with violations",
       "evidence": {
-        "level": 80,
+        "level": 82,
         "violent_days_14": 9,
         "violent_events_30": 31,
-        "deaths_14": 30,
+        "deaths_14": 43,
         "last_violent": "2026-12-13",
         "strength": "strong"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-14T02:09:07+00:00",
+        "checked_at": "2026-12-14T14:18:39+00:00",
         "state": "yes",
         "violations": true,
         "carried": true,
@@ -376,8 +380,8 @@
         "note": "Standing status, last verified 19 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-13T20:49:40+00:00",
-    "latest_source_domain": "timesofisrael.com",
+    "latest_source_time": "2026-12-14T06:10:48+00:00",
+    "latest_source_domain": "france24.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/armed-conflicts-in-israel-and-palestine-2/",
@@ -596,7 +600,7 @@
         "classification": "2026-01-07",
         "civilian_harm": "2026-01-07"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "The present armed conflicts in Palestine and Israel reflect trajectories that began with the end of the British Mandate in 1948, Israel’s Declaration of Independence, the 1948–49 Arab Israeli War and the mass displacement of Palestinians. After its annexation by Jordan, the West Bank came under Israeli authority in 1967. The 1995 Oslo II Accord divided the territory into areas under Israeli, Palestinian Authority, or joint administration. In the absence of a final agreement, a status quo consolidated, marked by the Second Intifada, construction of the separation wall, and continuing settlement expansion. Retained by Jordan until 1967, East Jerusalem was captured by Israel after the Six-Day War. Israel extended its law, jurisdiction, and administration to the area and, through its 1980 Basic Law as amended in 2000, declared Jerusalem the capital. These measures drew widespread criticism, including in United Nations Security Council resolutions in 1980 and 2016. Assigned in 1947 to a future Arab State, Gaza was occupied by Egypt after the 1948–49 war and by Israel in 1967. Israel’s 2005 unilateral disengagement removed forces and settlements. Following the 2007 Fatah-Hamas split…",
       "glance": "The present armed conflicts between Israel and Palestinian actors stem from the end of the British Mandate, the 1948–49 war and mass displacement, and were reshaped by the 1967 Six Day War, after which Israel occupied the West Bank, including East Jerusalem, and the Gaza Strip. In the West Bank, prolonged belligerent occupation, Oslo-based interim arrangements, and ongoing settlement expansion unfolded alongside measures aimed at annexing East Jerusalem. Between 2023 and 2025, Israeli raids, movement restrictions, and rising settler violence further impacted on the region. Initially under Egyptian control, Gaza was then under Israeli occupation, which continued notwithstanding Israel’s 2005…",
       "disagreements": [
@@ -631,44 +635,44 @@
     "what": "A leadership-shattering war, now in an uneasy pause",
     "when": "12-day war June 2025; \"Operation Epic Fury\" Feb 28, 2026",
     "how": "US-Israeli strikes killed Iran’s Supreme Leader; his son succeeded him; Hormuz still shut",
-    "current": "The United States continues air strikes against Iranian targets, most recently hitting Qeshm Island, while Iran persists with missile and drone attacks on Israeli and U.S. assets in the region. Diplomatic talks mediated by Oman and Qatar have not halted the fighting, and a cease‑fire remains absent. Earlier in the week Iran announced a public shutdown because of a flu outbreak and severe gas shortages.",
+    "current": "The conflict between Iran and other countries continues with various incidents and statements. The US House voted to end the Iran war on December 10. Iran declared a public holiday on December 11. Oil prices fell on December 11.",
     "sources": [
       {
-        "label": "Al Jazeera: US strikes Iran’s Qeshm Island after drones target Bahrain",
-        "url": "https://www.scmp.com/topics/us-iran-tensions"
+        "label": "BBC News UK: The latest news from the BBC",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/09"
       },
       {
-        "label": "Al Jazeera: Iran war live – Qatari vessel hit in Hormuz; air strikes target Yemeni ports",
-        "url": "https://www.aljazeera.com/amp/news/liveblog/2026/12/8/iran-war-live-tehran-wants-real-peace-deal-missile-downed-over-riyadh"
+        "label": "BBC News North America: The Context",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       },
       {
-        "label": "Africanews: Iran warns US tensions could ‘spiral out of control’ without trust",
-        "url": "https://www.africanews.com/amp/2026/12/07/iran-warns-us-tensions-could-spiral-out-of-control-without-trust"
+        "label": "BBC One London: BBC News at One",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6p/2026/12/10"
       }
     ],
-    "confidence": "low",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-14T02:10:01+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-14T14:19:25+00:00",
     "perspective": {
-      "dominant_frame": "Regional outlets frame the conflict as a continuing cycle of retaliatory strikes, highlighting the volatility of the Strait of Hormuz and the humanitarian strain from Iran's public shutdown. Without Tier‑1 reporting, the narrative focuses on on‑the‑ground impacts and diplomatic dead‑ends.",
+      "dominant_frame": "The conflict is being framed as an ongoing issue with various incidents and statements from both sides. Tier 1 sources such as BBC News UK and BBC News North America are reporting on the conflict, while Tier 3 sources are providing regional perspective and on-the-ground detail.",
       "divergence": "low"
     },
     "escalation": {
-      "score": 63,
-      "note": "US strikes on Qeshm Island and Iranian tanker attacks in the Gulf.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 61,
+      "note": "Iran declared a public holiday on Dec 11 amid ongoing war conditions.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 66,
-      "state": "high",
+      "ai": 60,
+      "state": "elevated",
       "position": "mid",
-      "ai_note": "US strikes on Qeshm Island and Iranian tanker attacks in the Gulf.",
+      "ai_note": "Iran declared a public holiday on Dec 11 amid ongoing war conditions.",
       "ai_evidence": {
-        "date": "2026-12-07",
-        "what": "US CENTCOM announces tenth day of strikes on Iran"
+        "date": "2026-12-11",
+        "what": "Iran declares public holiday"
       },
       "agree": "agree",
       "trend": "down",
-      "basis": "5 violent days in the last 14; AI judged 66; the event log supports at most 63",
+      "basis": "5 violent days in the last 14; AI judged 60; moving gradually from the last score",
       "evidence": {
         "level": 48,
         "violent_days_14": 5,
@@ -677,13 +681,13 @@
         "last_violent": "2026-12-08",
         "strength": "strong"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-14T02:10:01+00:00",
+        "checked_at": "2026-12-14T14:19:25+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -693,8 +697,8 @@
         "note": "Informal standoff with intermittent attacks; no formal ceasefire reported. Left unconfirmed on purpose."
       }
     ],
-    "latest_source_time": "2026-12-09T17:17:32+00:00",
-    "latest_source_domain": "dawn.com",
+    "latest_source_time": "2026-12-14T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-israel/",
@@ -871,7 +875,7 @@
         "classification": "2026-04-27",
         "civilian_harm": "2026-04-08"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "The conflict between Israel and Iran represented a significant escalation of long-standing enmity dating back to Iran’s 1979 Islamic Revolution. Israel has long alleged that Iran is developing nuclear weapons, whereas Iran has argued that its nuclear programme is purely peaceful in nature. Israeli Prime Minister Benjamin Netanyahu framed the Iranian programme as a threat to Israel’s very survival.",
       "glance": "The hostilities between Israel and Iran during the reporting period formed the latest escalation in a longstanding enmity dating back to Iran’s 1979 Islamic Revolution. They were rooted in a protracted dispute over Iran’s nuclear programme, which Israel portrays as an existential threat while Iran presents it as peaceful. In early October 2024, Iran fired more than 100 ballistic missiles at Israel in response to Israel’s killing of Hezbollah leaders in Lebanon, and Israel responded by striking Iranian missile-defence system. Hostilities broke out again in June 2025 in amid renewed tensions over Iran’s nuclear programme. Israel’s Operation Rising Lion combined extensive drone and air…",
       "disagreements": [
@@ -906,44 +910,44 @@
     "what": "Civil war hardening into a formal partition",
     "when": "Since April 15, 2023, now in its 4th year",
     "how": "RSF controls Darfur and the west; army holds the center, north and east",
-    "current": "The conflict in Sudan continues to escalate, with the US Secretary of State calling for an immediate 90-day ceasefire. The war has caused mass displacement and demolished the Sudanese state. Regional engagement is needed to end the war. Sudan's paramilitary chief has denied personal responsibility for atrocities, including the slaughter of over 6,000 people in el-Fasher.",
+    "current": "The conflict in Sudan continues with ongoing violence and tensions between the Sudanese army and the RSF. The US has called for a 90-day ceasefire, but its status is unclear. Drone strikes have been reported in various regions, including West Kordofan and Blue Nile.",
     "sources": [
       {
-        "label": "Al Jazeera: US Secretary of State Rubio calls for immediate 90-day ceasefire in Sudan",
-        "url": "https://www.aljazeera.com/news/2026/12/10/us-secretary-of-state-rubio-calls-for-immediate-90-day-ceasefire-in-sudan"
+        "label": "BBC News North America: Focus on Africa",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/14"
       },
       {
-        "label": "Africanews: Sudan's paramilitary chief denies personal responsibility for atrocities",
-        "url": "https://www.africanews.com/2026/12/10/sudans-paramilitary-chief-denies-personal-responsibility-for-atrocities"
+        "label": "BBC News UK: BBC News",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
       },
       {
-        "label": "UN Meetings Coverage and Press Releases: Sudan’s War Strains Chad as Armed Groups Step Up Attacks in Lake Chad Basin, Security Council Hears",
-        "url": "https://press.un.org/en/2026/sc16537.doc.htm"
+        "label": "BBC One London: BBC News at One",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6p/2026/12/10"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-14T02:10:29+00:00",
+    "updated": "2026-12-14T14:19:45+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in Sudan is being framed as a humanitarian crisis, with the US and other international actors calling for a ceasefire and regional engagement to end the war. Tier 1 sources, such as Al Jazeera, are emphasizing the need for a ceasefire, while Tier 3 sources, such as Africanews, are highlighting the atrocities committed by Sudan's paramilitary chief.",
+      "dominant_frame": "The conflict in Sudan is being framed as an ongoing and complex issue, with various parties involved and multiple regions affected. Tier 1 sources, such as the BBC, are providing factual updates on the situation, while Tier 3 sources are offering regional perspectives and analysis.",
       "divergence": "low"
     },
     "escalation": {
-      "score": 70,
-      "note": "Lake Chad Basin: Armed groups step up attacks as war spills over into Chad.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 64,
+      "note": "Drone strikes reported in West Kordofan on 2026-12-10.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 66,
-      "state": "high",
+      "ai": 60,
+      "state": "elevated",
       "position": "mid",
-      "ai_note": "Lake Chad Basin: Armed groups step up attacks as war spills over into Chad.",
+      "ai_note": "Drone strikes reported in West Kordofan on 2026-12-10.",
       "ai_evidence": {
         "date": "2026-12-10",
-        "what": "UN Security Council briefing on armed groups stepping up attacks in the Lake Chad Basin"
+        "what": "Drone strikes in West Kordofan"
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "6 violent days in the last 14, at least 28 deaths reported; AI judged 66; moving gradually from the last score",
+      "basis": "6 violent days in the last 14, at least 28 deaths reported; AI judged 60; moving gradually from the last score",
       "evidence": {
         "level": 72,
         "violent_days_14": 6,
@@ -952,13 +956,13 @@
         "last_violent": "2026-12-10",
         "strength": "strong"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-14T02:10:29+00:00",
+        "checked_at": "2026-12-14T14:19:45+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -1147,7 +1151,7 @@
         "classification": "2026-01-16",
         "civilian_harm": "2026-01-16"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Since independence in 1956, Sudan has faced recurrent armed conflicts. In 2003, hostilities erupted in Darfur between government forces and Janjaweed militias on one side and rebel movements, notably the Sudan Liberation Movement/Army (SLM/A) and the Justice and Equality Movement (JEM), on the other, with civilians subjected to severe abuses. The Sudan People’s Liberation Movement/Army-North (SPLM-N) has, for more than a decade, fought the government in Kordofan and Blue Nile and split into two factions in 2017. Political transition and rivalry within the security apparatus Following the ouster of President Omar al-Bashir in April 2019, a transitional government assumed power. Divisions over integrating into the national armed forces the Rapid Support Forces (RSF) – a paramilitary body of former Janjaweed fighters – triggered confrontation between the Sudanese Armed Forces (SAF) and the RSF. Fighting between the SAF and the RSG broke out in Khartoum in mid-April 2023 and quickly spread to Darfur and Kordofan. The violence has been intense, with very widespread and serious violations of IHL by both parties. Actors, alignments and societal fault lines The Darfur Joint Protection…",
       "glance": "Since independence in 1956, Sudan has faced recurrent non-international armed conflicts (NIACs), including the Darfur war between government forces and Janjaweed militias on one side and Sudan Liberation Movement/Army (SLM/A) and Justice and Equality Movement (JEM) on the other, and long-running fighting with Sudan People’s Liberation Movement Army North (SPLM-N) factions in Kordofan and Blue Nile. After the 2019 transition, disputes over integrating the Rapid Support Forces (RSF) into the Sudanese Armed Forces (SAF) triggered large-scale hostilities from April 2023, spreading from Khartoum to Darfur and Kordofan and marked by very widespread and serious IHL violations. During the period…",
       "disagreements": [
@@ -1169,44 +1173,44 @@
     "what": "Jihadist fuel blockade and insurgency threatening the junta",
     "when": "Blockade of the capital began around September 2025",
     "how": "Fuel convoys attacked, schools and businesses paralyzed; blockade has since eased somewhat",
-    "current": "The situation in the Sahel has escalated with the Malian armed forces allegedly torturing and executing five ethnic Fulani civilians and mutilating their bodies in central Mali. The US has been urged to re-engage with the region to counter the growing jihadist threat. Russia's presence in Africa is reportedly winding down, with its proxies struggling to address the region's problems. The European Union is seeking to renew dialogue with the Sahel region's military junta, despite France's opposition.",
+    "current": "Malian soldiers have been accused of executing and mutilating civilians on an ethnic basis, according to Human Rights Watch. The situation in the Sahel region remains tense, with reports of ongoing violence and human rights abuses. The EU has been urged to press Gulf ministers on rights abuses, and the African Commission on Human and Peoples' Rights has been called upon to denounce Malian military atrocities.",
     "sources": [
       {
-        "label": "The National Interest: Three Things the US Can Do to Save the Sahel",
-        "url": "https://nationalinterest.org/feature/three-things-the-us-can-do-to-save-the-sahel"
+        "label": "Human Rights Watch: Mali: Military Killed, Mutilated Civilians on Ethnic Basis",
+        "url": "https://www.hrw.org/news/2026/12/08/mali-military-killed-mutilated-civilians-on-ethnic-basis"
       },
       {
-        "label": "The National Interest: Is Russia’s African Presence Winding Down?",
-        "url": "https://nationalinterest.org/feature/is-russias-african-presence-winding-down"
+        "label": "Human Rights Watch: EU: Press Gulf Ministers on Rights Abuses",
+        "url": "https://www.hrw.org/news/2026/12/11/eu-press-gulf-ministers-on-rights-abuses"
       },
       {
-        "label": "allAfrica.com: Mali: Military Killed, Mutilated Civilians On Ethnic Basis",
-        "url": "https://allafrica.com/stories/202612080015.html"
+        "label": "BBC News: Focus on Africa",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-14T02:11:12+00:00",
+    "updated": "2026-12-14T14:20:18+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in the Sahel is framed as a growing jihadist threat, with the US and EU seeking to re-engage with the region to counter it. However, there are divergent views on how to address the issue, with France opposing the EU's efforts to renew dialogue with the military junta.",
-      "divergence": "moderate"
+      "dominant_frame": "The conflict in the Sahel region is being framed as a humanitarian crisis, with a focus on human rights abuses and the need for international intervention. Tier 1 sources such as Human Rights Watch and the BBC are emphasizing the severity of the situation, while Tier 3 sources are providing regional context and perspective.",
+      "divergence": "low"
     },
     "escalation": {
-      "score": 59,
-      "note": "Central Mali: HRW reports military execution of five Fulani civilians.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 60,
+      "note": "Mali: Malian military executed and mutilated five civilians on an ethnic basis.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
       "ai": 60,
       "state": "elevated",
       "position": "mid",
-      "ai_note": "Central Mali: HRW reports military execution of five Fulani civilians.",
+      "ai_note": "Mali: Malian military executed and mutilated five civilians on an ethnic basis.",
       "ai_evidence": {
         "date": "2026-12-08",
-        "what": "Malian soldiers execute and mutilate civilians"
+        "what": "Malian soldiers executed and mutilated five civilians on an ethnic basis"
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "3 violent days in the last 14, at least 19 deaths reported; AI judged 60; moving gradually from the last score",
+      "basis": "3 violent days in the last 14, at least 19 deaths reported",
       "evidence": {
         "level": 45,
         "violent_days_14": 3,
@@ -1215,13 +1219,13 @@
         "last_violent": "2026-12-08",
         "strength": "moderate"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-14T02:11:12+00:00",
+        "checked_at": "2026-12-14T14:20:18+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -1231,8 +1235,8 @@
         "note": "Not verified from recent sources; left unconfirmed."
       }
     ],
-    "latest_source_time": "2026-12-10T07:11:23+00:00",
-    "latest_source_domain": "rfi.fr",
+    "latest_source_time": "2026-12-14T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-mali/",
@@ -1492,7 +1496,7 @@
         "classification": "2026-08-17",
         "civilian_harm": "2026-10-06"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "For more than a decade, Mali has faced a complex and evolving landscape of non-international armed conflicts (NIACs) involving both separatist and Islamist armed groups. This includes hostilities against Tuareg separatist factions in northern Mali and against Islamist groups, notably Jama’a Nusra al-Islam wa al-Muslimin (JNIM) and the Islamic State in the Sahel Province (ISSP). Other episodes of armed violence have involved ethnic militias and self-defence groups, but the confrontations have not met the organization or intensity thresholds to qualify as NIACs under IHL. Between 2014 and 2015, armed groups coalesced into two coalitions, the Plateforme des Mouvements du 14 juin 2014 d’Alger (Plateforme), comprising mostly pro-government groups, and the Coordination des Mouvements de l’Azawad (CMA), a separatist coalition. Confrontations between the Malian Armed Forces (FAMa), Plateforme, and the CMA culminated in the Algiers Accords signed on 20 June 2015. Despite the agreement, armed clashes continued. In 2021, the former CMA and Plateforme coalitions merged to form the Cadre Stratégique Permanent pour la Paix, la Sécurité et le Développement (CSP-PSD) to support the implementation…",
       "glance": "For more than a decade, Mali has experienced overlapping non international armed conflicts (NIACs), pitting Malian armed forces (FAMa) and allied militias against Tuareg separatist coalitions and Islamist groups such as Jama’at Nasr Al Islam wal Muslimin (JNIM) and the Islamic State in the Sahel Province (ISSP). The 2015 Algiers Accords failed to end violence, and former Plateforme and CMA coalitions reconfigured into Cadre Stratégique Permanent pour la Paix, la Sécurité et le Développement (CSP-PSD), later Cadre stratégique pour la défense du people de l’Azawad (CSP-DPA) and then the Front de Libération de l’Azawad (FLA), which now claims to represent Azawad and seeks independence.…",
       "disagreements": [
@@ -1563,48 +1567,44 @@
     "what": "Civil war following the 2021 coup, now with a civilian facade",
     "when": "Coup Feb 1, 2021; Min Aung Hlaing elected president April 3, 2026",
     "how": "Junta-backed party swept a sham election; war with resistance forces continues in the borderlands",
-    "current": "Myanmar’s military has kept up airstrikes, which Asia Times says have killed more than 100 civilians since the International Court of Justice’s November 19 genocide ruling. The junta rejects the ICJ decision, while China and Russia defended Naypyidaw at the UN Security Council on December 7. The World Bank now forecasts only 1 % economic growth this year, with inflation above 20 % (AP). Malaysia has repatriated roughly 1,500 Myanmar nationals amid concerns about safety (AP).",
+    "current": "Myanmar's military has continued its attacks on civilians despite a landmark genocide ruling by the UN's highest court. The military has conducted airstrikes over two days, killing more than 70 people, including children. The UN Human Rights Council has adopted a call for Myanmar to comply with the court's Rohingya genocide ruling.",
     "sources": [
       {
-        "label": "AP News: Myanmar economy to grow 1% this year, World Bank says",
-        "url": "https://apnews.com/article/myanmar-economy-war-oil-el-nino-5b15ff7f84a9d4d0573524aeae4d9a65"
+        "label": "UN News: UN warns of continuing violence in Myanmar",
+        "url": "https://news.un.org/feed/view/en/audio/2026/12/1168948"
       },
       {
-        "label": "AP News: 1,450 Myanmar nationals arrive from Malaysia in second sea‑based repatriation",
-        "url": "https://apnews.com/article/myamar-malaysia-repatriation-yangon-74398300eedadac698a1d4ffcc6c82ff"
+        "label": "AP News: Myanmar’s military has conducted airstrikes over two days, killing more than 70 people",
+        "url": "https://apnews.com/hub/myanmar"
       },
       {
-        "label": "Human Rights Watch: Myanmar: States Should Ensure Compliance with ICJ Judgment",
-        "url": "https://www.hrw.org/news/2026/12/07/myanmar-states-should-ensure-compliance-with-icj-judgment"
-      },
-      {
-        "label": "Asia Times: Myanmar Aerial Bombardments",
+        "label": "Asia Times: China and Russia defended Naypyidaw at the UN Security Council on December 7",
         "url": "https://asiatimes.com/tag/myanmar-aerial-bombardments"
       }
     ],
     "confidence": "medium",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-14T02:12:03+00:00",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-14T14:20:50+00:00",
     "perspective": {
-      "dominant_frame": "Tier‑1 outlets (AP) foreground the humanitarian and economic fallout – the ICJ ruling, inflation, and the World Bank’s bleak growth forecast – while Tier‑3 Asia Times stresses the ongoing military airstrikes and the diplomatic shield provided by China and Russia. Both sets of sources agree the junta continues violent operations and rejects the ICJ decision.",
+      "dominant_frame": "The conflict in Myanmar is being framed as a humanitarian crisis, with the military's continued attacks on civilians being widely condemned by the international community. Tier 1 sources, such as the UN and AP News, are emphasizing the need for Myanmar to comply with the genocide ruling, while Tier 3 sources, such as Asia Times, are highlighting the geopolitical implications of the conflict.",
       "divergence": "moderate"
     },
     "escalation": {
-      "score": 75,
-      "note": "Airstrikes killed 100+ civilians since Nov 19 despite ICJ ruling.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 70,
+      "note": "Airstrikes in Myanmar killed 50 civilians at a wedding venue and market.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 76,
+      "ai": 66,
       "state": "high",
-      "position": "high",
-      "ai_note": "Airstrikes killed 100+ civilians since Nov 19 despite ICJ ruling.",
+      "position": "mid",
+      "ai_note": "Airstrikes in Myanmar killed 50 civilians at a wedding venue and market.",
       "ai_evidence": {
-        "date": "2026-12-07",
-        "what": "UN Security Council briefing on deadly airstrikes and rising violence"
+        "date": "2026-12-09",
+        "what": "Airstrikes on wedding venue and market killed 50 people"
       },
-      "agree": "split",
+      "agree": "agree",
       "trend": "steady",
-      "basis": "4 violent days in the last 14, at least 62 deaths reported; AI judged 76; moving gradually from the last score; the two models disagreed by more than a band, evidence decided",
+      "basis": "4 violent days in the last 14, at least 62 deaths reported; AI judged 66; moving gradually from the last score",
       "evidence": {
         "level": 68,
         "violent_days_14": 4,
@@ -1613,13 +1613,13 @@
         "last_violent": "2026-12-09",
         "strength": "strong"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-14T02:12:03+00:00",
+        "checked_at": "2026-12-14T14:20:50+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -1642,8 +1642,8 @@
         "note": "Standing status, last verified 19 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-12T04:42:41+00:00",
-    "latest_source_domain": "apnews.com",
+    "latest_source_time": "2026-12-12T07:52:16+00:00",
+    "latest_source_domain": "scmp.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-myanmar/",
@@ -1695,23 +1695,6 @@
           ],
           "non_state_parties": [
             "Myanmar National Democratic Alliance Army (MNDAA)"
-          ],
-          "non_state_total": 1,
-          "coalitions": []
-        },
-        {
-          "title": "Myanmar vs the Ta'ang National Liberation Army",
-          "types": [
-            "Non-international armed conflict"
-          ],
-          "status": "ended",
-          "start": "",
-          "end": "Ended October 2025",
-          "state_parties": [
-            "Myanmar"
-          ],
-          "non_state_parties": [
-            "Ta’ang National Liberation Army (TNLA)"
           ],
           "non_state_total": 1,
           "coalitions": []
@@ -1781,6 +1764,24 @@
             "Karen National Liberation Army (KNLA)"
           ],
           "non_state_total": 2,
+          "coalitions": [],
+          "separate": true
+        },
+        {
+          "title": "Myanmar vs the Ta'ang National Liberation Army",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ended",
+          "start": "",
+          "end": "Ended October 2025",
+          "state_parties": [
+            "Myanmar"
+          ],
+          "non_state_parties": [
+            "Ta’ang National Liberation Army (TNLA)"
+          ],
+          "non_state_total": 1,
           "coalitions": [],
           "separate": true
         }
@@ -1943,7 +1944,7 @@
         "classification": "2026-08-06",
         "civilian_harm": "2026-10-13"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Myanmar has experienced persistent internal violence since its independence in 1948, with conflicts largely rooted in ethnic diversity and colonial-era legacy. Ethnic armed groups (EAGs) emerged as autonomous actors – sometimes as coalitions – contesting central authority across border regions. Successive coups and constitutions failed to resolve these fault lines or prevent recurrent State confrontations with ethnic armed groups and between such groups. The February 2021 military takeover triggered mass protests that escalated into organized resistance. New anti-junta formations coalesced alongside long-standing EAGs. The National Unity Government (NUG) ‘declared war’ on the junta and created the People’s Defence Force (PDF) as an umbrella supported by various militias. By mid-2021, clashes were frequent and multi-regional, with the Tatmadaw – the Myanmar armed forces – employing heavy weaponry and airstrikes and resistance groups shifting to sustained ambushes and use of improvised explosive devices (IEDs). Opposition actors comprised PDFs recognized by the NUG, smaller People’s Defence Teams (PDTs), independent Local Defence Forces (LDFs), and established EAGs such as the…",
       "glance": "Myanmar has faced protracted internal violence since independence, with long-standing ethnic armed groups challenging central authority and a series of military coups. Following the 2021 military takeover, mass protests evolved into NIACs between the Tatmadaw (Myanmar armed forces) and a wide array of organized opposition forces, including National Unity Government (NUG)-aligned People’s Defence Forces (PDFs) and established ethnic armed groups (EAGs), alongside entrenched Rohingya displacement and repression. The reporting period was marked by international proceedings concerning crimes against the Rohingya, major territorial gains by the Three Brotherhood Alliance (3BHA) composed of three…",
       "disagreements": [
@@ -2004,6 +2005,18 @@
           "end": "",
           "why": "on the same War WATCH page, but between other parties",
           "same_page": true
+        },
+        {
+          "situation": "Non-international armed conflicts in Myanmar",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-myanmar/",
+          "conflict": "Myanmar vs the Ta'ang National Liberation Army",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ended",
+          "end": "Ended October 2025",
+          "why": "on the same War WATCH page, but between other parties",
+          "same_page": true
         }
       ]
     }
@@ -2018,44 +2031,44 @@
     "what": "Maduro captured in a US raid, transition still in limbo",
     "when": "Raid on Jan 3, 2026; still no election date set",
     "how": "Acting president installed with US backing; opposition leader repeatedly blocked from returning",
-    "current": "The conflict in Venezuela continues with reports of a drone attack in Colombia near the Venezuela border, killing six soldiers. The US has also warned Cuba, with President Trump playing down reports of possible US military action against the island. Venezuela's oil push has brought jobs for some, but hardship deepens beyond the platforms and fields.",
+    "current": "The conflict in Venezuela continues with no recent updates on the situation. The last reported events include a drone attack in Colombia and the US warning Cuba. The fifth round of US-backed talks also took place recently.",
     "sources": [
       {
-        "label": "France 24: Six soldiers killed in drone attack in Colombia: army",
-        "url": "https://www.france24.com/en/live-news/20261213-six-soldiers-killed-in-drone-attack-in-colombia-army"
+        "label": "BBC News UK: BBC News Now",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
       },
       {
-        "label": "DW: Trump plays down reports of possible US military action against Cuba",
-        "url": "https://www.dw.com/en/trump-plays-down-reports-of-possible-us-military-action-against-cuba/a-80211462"
+        "label": "BBC News North America: The Context",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       },
       {
-        "label": "CTV News: Venezuela’s oil push brings jobs for some, but hardship deepens beyond the platforms and fields",
-        "url": "https://www.ctvnews.ca/business/article/venezuelas-oil-push-brings-jobs-for-some-but-hardship-deepens-beyond-the-platforms-and-fields"
+        "label": "BBC News North America: Newsnight",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/14"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-14T02:12:36+00:00",
+    "updated": "2026-12-14T14:21:26+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in Venezuela is being framed as a complex issue with multiple factors at play, including the US warning to Cuba and the humanitarian crisis in Venezuela. Tier 1 sources such as France 24 and DW are reporting on the drone attack in Colombia and the US warning to Cuba, while Tier 3 sources such as CTV News are highlighting the humanitarian crisis in Venezuela.",
-      "divergence": "moderate"
+      "dominant_frame": "The conflict in Venezuela is being framed as an ongoing situation with various international parties involved, including the US and Colombia. The BBC News UK and BBC News North America provide updates on the talks and incidents.",
+      "divergence": "low"
     },
     "escalation": {
-      "score": 49,
-      "note": "Colombia: Drone strike kills six soldiers near Venezuela border",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 50,
+      "note": "Drone attack in Colombia reported on 2026-12-13 in existing logs.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 53,
+      "ai": 50,
       "state": "elevated",
       "position": "mid",
-      "ai_note": "Colombia: Drone strike kills six soldiers near Venezuela border",
+      "ai_note": "Drone attack in Colombia reported on 2026-12-13 in existing logs.",
       "ai_evidence": {
         "date": "2026-12-13",
-        "what": "Six soldiers killed in drone attack near Venezuela border"
+        "what": "Drone attack in Colombia"
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "4 violent days in the last 14, at least 6 deaths reported; AI judged 53; moving gradually from the last score",
+      "basis": "4 violent days in the last 14, at least 6 deaths reported",
       "evidence": {
         "level": 50,
         "violent_days_14": 4,
@@ -2064,7 +2077,7 @@
         "last_violent": "2026-12-13",
         "strength": "moderate"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [],
     "latest_source_time": "2026-12-14T00:00:00+00:00",
@@ -2168,7 +2181,7 @@
         "classification": "2026-01-27",
         "civilian_harm": "2026-01-27"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "United States-Venezuela relations evolved from early diplomatic ties into a close partnership through much of the twentieth century, including a period of significant oil interdependence. From 1999 onwards, relations deteriorated amid Venezuela’s anti-imperialist orientation following Hugo Chavez election and, under President Maduro, deeper links with Cuba, China, Russia, and Iran. Between 2019 and 2024, tensions further accumulated through United States (US) sanctions and accusations of narco-trafficking against Maduro. In September 2025, the United States launched Operation Southern Spear, an intensified campaign of maritime strikes near Venezuela. Reporting over the subsequent months describes numerous attacks and substantial civilian loss of life. US statements framed the strikes as directed against narco-terrorists and Venezuela asserted that the campaign violated international law and pursued regime change rather than drug interdiction, with Maduro proposing direct talks and rejecting trafficking allegations. US officials characterized the campaign as occurring within a NIAC against Caribbean drug cartels and as an operation conducted in self-defence under Article 51 of the…",
       "glance": "United States-Venezuela relations shifted from partnership to confrontation after 1999, as Venezuela’s anti-imperialist stance, alliances with Cuba, China, Russia and Iran, and US sanctions and narco-trafficking accusations deepened tensions. In September 2025, the United States launched Operation Southern Spear, a maritime strike campaign against boats alleged to be linked to drug trafficking near Venezuela which the United States framed as a non-international armed conflict ( NIAC ) against drug cartels and an Article 51 self-defence operation. Venezuela denounced the campaign as unlawful and regime change driven. Under international humanitarian law ( IHL ), the strikes do not meet NIAC…",
       "disagreements": [
@@ -2190,48 +2203,44 @@
     "what": "Peace deals signed, but M23 still controls the ground",
     "when": "Washington and Doha deals signed mid-2025; conflict decades old",
     "how": "M23 still controls Goma and Bukavu despite the agreements",
-    "current": "Violence has surged in eastern DR Congo, with the M23 rebels seizing the city of Uvira in South Kivu and displacing tens of thousands of civilians. The World Health Organization has asked the UN Security Council for a six‑month humanitarian truce to protect health workers as the country battles its deadliest Ebola outbreak, now over 13,000 cases and 6,000 deaths since May. No cease‑fire is currently in force, and the fighting continues to hamper the epidemic response.",
+    "current": "The conflict in the Democratic Republic of Congo continues with recent fighting and displacement. The M23 capture of Uvira on December 10 has led to increased tensions in the region. The UN Security Council has addressed the situation, and there are concerns about the impact on Ebola response efforts.",
     "sources": [
       {
-        "label": "UN News: Humanitarian truce needed in DRC to contain Ebola, WHO warns",
-        "url": "https://news.un.org/en/story/2026/12/1168970"
+        "label": "BBC News North America: Focus on Africa",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       },
       {
-        "label": "Al Jazeera: WHO calls for six-month truce to contain DR Congo Ebola outbreak",
-        "url": "https://www.aljazeera.com/news/2026/12/10/who-calls-for-six-month-truce-to-contain-dr-congo-ebola-outbreak"
+        "label": "BBC News North America: The World Today with Maryam Moshiri",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       },
       {
-        "label": "Africanews: Renewed clashes in DR Congo's South Kivu province threaten civilians",
-        "url": "https://www.africanews.com/2026/12/08/renewed-clashes-in-dr-congos-south-kivu-province-threaten-civilians"
-      },
-      {
-        "label": "UN News: DR Congo: UN Commission calls for urgent action to protect civilians amid renewed violence",
-        "url": "https://news.un.org/en/story/2026/12/1168945"
+        "label": "BBC News UK: BBC News",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
       }
     ],
     "confidence": "medium",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-14T02:13:39+00:00",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-14T14:21:56+00:00",
     "perspective": {
-      "dominant_frame": "Tier‑2 UN sources and Tier‑3 regional outlets are framing the situation as a dual humanitarian crisis: escalating armed conflict in South Kivu that endangers civilians and simultaneously undermines the response to the deadliest Ebola outbreak in the country's history. All sources stress the urgent need for a humanitarian truce to protect health workers and civilians.",
+      "dominant_frame": "The conflict in the Democratic Republic of Congo is being framed as a complex and ongoing crisis, with multiple parties involved and a significant humanitarian impact. Tier 1 sources such as the BBC are emphasizing the recent fighting and displacement, while Tier 3 sources are providing more regional context and perspective.",
       "divergence": "low"
     },
     "escalation": {
-      "score": 66,
-      "note": "FRN offensive in South Kivu threatens Uvira and disrupts Ebola response.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 56,
+      "note": "New fighting reported in DR Congo on 2026-12-11 per existing event log.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 66,
-      "state": "high",
+      "ai": 50,
+      "state": "elevated",
       "position": "mid",
-      "ai_note": "FRN offensive in South Kivu threatens Uvira and disrupts Ebola response.",
+      "ai_note": "New fighting reported in DR Congo on 2026-12-11 per existing event log.",
       "ai_evidence": {
-        "date": "2026-12-08",
-        "what": "FRN fighters advance toward Uvira, prompting displacement"
+        "date": "2026-12-11",
+        "what": "New Fighting in DR Congo"
       },
-      "agree": "agree",
+      "agree": "split",
       "trend": "up",
-      "basis": "7 violent days in the last 14",
+      "basis": "7 violent days in the last 14; AI judged 50; moving gradually from the last score; the two models disagreed by more than a band, evidence decided",
       "evidence": {
         "level": 51,
         "violent_days_14": 7,
@@ -2240,13 +2249,13 @@
         "last_violent": "2026-12-11",
         "strength": "strong"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-14T02:13:39+00:00",
+        "checked_at": "2026-12-14T14:21:56+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -2256,8 +2265,8 @@
         "note": "Doha framework signed, but fighting continues and recent reporting does not say whether a ceasefire is in force."
       }
     ],
-    "latest_source_time": "2026-12-11T07:10:38+00:00",
-    "latest_source_domain": "allafrica.com",
+    "latest_source_time": "2026-12-14T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-democratic-republic-of-the-congo/",
@@ -2302,6 +2311,23 @@
           "coalitions": []
         },
         {
+          "title": "DRC vs CODECO",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "start": "",
+          "end": "",
+          "state_parties": [
+            "Democratic Republic of Congo"
+          ],
+          "non_state_parties": [
+            "Cooperative for the Developments of the Congo (CODEGO)"
+          ],
+          "non_state_total": 1,
+          "coalitions": []
+        },
+        {
           "title": "DRC vs the ADF",
           "types": [
             "Non-international armed conflict"
@@ -2316,7 +2342,8 @@
             "Allied Democratic Forces (ADF)"
           ],
           "non_state_total": 1,
-          "coalitions": []
+          "coalitions": [],
+          "separate": true
         },
         {
           "title": "CODECO vs the UPDF",
@@ -2333,24 +2360,8 @@
             "Cooperative for the Developments of the Congo (CODEGO)"
           ],
           "non_state_total": 1,
-          "coalitions": []
-        },
-        {
-          "title": "DRC vs CODECO",
-          "types": [
-            "Non-international armed conflict"
-          ],
-          "status": "ongoing",
-          "start": "",
-          "end": "",
-          "state_parties": [
-            "Democratic Republic of Congo"
-          ],
-          "non_state_parties": [
-            "Cooperative for the Developments of the Congo (CODEGO)"
-          ],
-          "non_state_total": 1,
-          "coalitions": []
+          "coalitions": [],
+          "separate": true
         },
         {
           "title": "FDLR vs M23",
@@ -2555,7 +2566,7 @@
         "classification": "2026-01-19",
         "civilian_harm": "2026-01-19"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "From the late nineteenth century until 1960, the territory of present-day Democratic Republic of the Congo (DRC) experienced successive forms of external domination, first as the personal possession of Leopold II and then as a Belgian colony. This period is characterized as exploitative, with mass loss of life linked to slavery and forced labour, as well as disease and famine. Following independence, the country was subjected to prolonged dictatorial rule under Mobutu Sese Seko from 1965 to 1997, during which it was renamed Zaire and governed through coercive control. In the aftermath of the 1994 genocide in Rwanda, close to two million refugees, including perpetrators, fled to eastern Congo, exacerbating an already severe crisis. Hutu extremists organized a militia and Tutsis formed counter militias. The First Congo War of 1996 to 1997 involved several African States, notably Angola, Rwanda, and Uganda, and was coordinated with Laurent Kabila, who became president in 1997. In 1998, Rwanda, Uganda, and Burundi attacked the DRC, initiating the Second Congo War from 1998 to 2003. President Kabila secured support from Angola, Namibia, Sudan, and Zimbabwe through mining concessions.…",
       "glance": "The Democratic Republic of the Congo (DRC) has experienced cyclical violence from colonial exploitation and post-independence dictatorship through the regionalized Congo wars, leaving enduring armed group proliferation and state fragility. In eastern DRC, the resurgence of March 23 Movement (M23), the threat posed by organized armed groups, including the Allied Democratic Forces (ADF), and large-scale internal displacement illustrate the persistence of non-international armed conflicts (NIACs) shaped by foreign involvement and competing regional deployments. During the reporting period, Rwanda’s presence and support to M23 drew growing international condemnation, while the UN Stabilization…",
       "disagreements": [
@@ -2565,6 +2576,18 @@
         }
       ],
       "related": [
+        {
+          "situation": "Armed conflicts in Democratic Republic of the Congo",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-democratic-republic-of-the-congo/",
+          "conflict": "DRC vs the ADF",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ongoing",
+          "end": "",
+          "why": "on the same War WATCH page, but between other parties",
+          "same_page": true
+        },
         {
           "situation": "Armed conflicts in Democratic Republic of the Congo",
           "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-democratic-republic-of-the-congo/",
@@ -2600,6 +2623,18 @@
           "end": "Ended July 2025",
           "why": "on the same War WATCH page, but between other parties",
           "same_page": true
+        },
+        {
+          "situation": "Armed conflicts in Democratic Republic of the Congo",
+          "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-democratic-republic-of-the-congo/",
+          "conflict": "CODECO vs the UPDF",
+          "types": [
+            "Non-international armed conflict"
+          ],
+          "status": "ended",
+          "end": "Ended June 2025",
+          "why": "on the same War WATCH page, but between other parties",
+          "same_page": true
         }
       ]
     }
@@ -2614,48 +2649,44 @@
     "what": "Escalating military pressure just short of open conflict",
     "when": "Ongoing, intensified through 2026",
     "how": "Record Chinese aircraft and ship incursions into Taiwan’s air defense zone",
-    "current": "Tensions in the Taiwan Strait remain elevated. Taiwan conducted a live‑fire exercise on 8 December 2026 that featured first‑person‑view attack drones, while G7 foreign ministers issued a statement warning that China’s assertive actions east of the island threaten regional stability and freedom of navigation. Japan’s prime minister also signalled that a Taiwan crisis could be deemed a “survival‑threatening” situation, opening the door to possible military involvement.",
+    "current": "The Taiwan Strait conflict continues with heightened tensions. Recent events have led to an escalation of military activities in the region. The situation remains volatile, with both sides engaging in shows of force.",
     "sources": [
       {
-        "label": "South China Morning Post: Drones debut in Taiwan live‑fire drill as PLA piles pressure on its eastern side",
-        "url": "https://www.scmp.com/news/china/military/article/3377266/drones-debut-taiwan-live-fire-drill-pla-piles-pressure-its-eastern-side"
+        "label": "BBC News UK: The latest news from the BBC",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
       },
       {
-        "label": "The Jerusalem Post: G7 foreign ministers concerned Chinese military actions near Taiwan threaten regional stability",
-        "url": "https://www.jpost.com/tags/shipping"
+        "label": "BBC News North America: The Context",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       },
       {
-        "label": "The Diplomat: Would Japan Fight in a Taiwan Strait War?",
-        "url": "https://thediplomat.com/2026/12/would-japan-fight-in-a-taiwan-strait-war"
-      },
-      {
-        "label": "Asia Times: Cloud Shadow: China’s jet drone surge darkens Taiwan war calculus",
-        "url": "https://asiatimes.com/2026/12/cloud-shadow-chinas-jet-drone-surge-darkens-taiwan-war-calculus"
+        "label": "BBC One London: Saturday Kitchen",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6p/2026/12/12"
       }
     ],
-    "confidence": "low",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-14T02:14:30+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-14T14:22:25+00:00",
     "perspective": {
-      "dominant_frame": "Regional specialists (SCMP, The Diplomat, Asia Times) and analysis outlets (National Interest) frame the situation as an escalating military standoff, highlighting Taiwan’s new drone capabilities, China’s pressure on the island’s eastern side, and growing diplomatic concern from the G7 and Japan. All sources stress heightened tension rather than outright conflict.",
+      "dominant_frame": "The conflict is being framed as a show of force between Taiwan and China, with both sides engaging in military activities. Tier 1 sources such as BBC News UK are reporting on the latest developments, while Tier 3 sources are providing regional perspective.",
       "divergence": "low"
     },
     "escalation": {
-      "score": 44,
-      "note": "G7 ministers warn of instability from Chinese actions east of Taiwan.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 42,
+      "note": "Taiwan conducted live-fire exercises on Dec 8, maintaining a tense but non-escalatory status quo.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 50,
-      "state": "elevated",
+      "ai": 40,
+      "state": "simmering",
       "position": "mid",
-      "ai_note": "G7 ministers warn of instability from Chinese actions east of Taiwan.",
+      "ai_note": "Taiwan conducted live-fire exercises on Dec 8, maintaining a tense but non-escalatory status quo.",
       "ai_evidence": {
         "date": "2026-12-08",
-        "what": "G7 foreign ministers expressed concern over Chinese military actions threatening regional stability"
+        "what": "Taiwan conducts live-fire exercise with tanks and attack drones"
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "2 violent days in the last 14; AI judged 50; moving gradually from the last score; thin evidence",
+      "basis": "2 violent days in the last 14; AI judged 40; moving gradually from the last score; thin evidence",
       "evidence": {
         "level": 16,
         "violent_days_14": 2,
@@ -2664,10 +2695,10 @@
         "last_violent": "2026-12-08",
         "strength": "thin"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
-    "latest_source_time": "2026-12-11T19:39:46+00:00",
-    "latest_source_domain": "scmp.com"
+    "latest_source_time": "2026-12-14T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk"
   },
   {
     "id": "korea",
@@ -2679,40 +2710,40 @@
     "what": "Nuclear and missile buildup, with no active dialogue",
     "when": "Continuous missile testing through 2026",
     "how": "Repeated launches; Pyongyang calls Seoul a \"hostile enemy state\"",
-    "current": "North Korea has launched multiple short-range ballistic missiles toward the sea, according to South Korea's military. This comes days after North Korean leader Kim Jong Un wrapped up his state visit to China. The launches have raised tensions in the region, with Seoul condemning the actions and urging a halt to North Korea's provocations.",
+    "current": "The Korean peninsula is experiencing a flash conflict. North Korea has launched ballistic missiles, and there have been reports of military activity in the region. The situation is being closely monitored by international authorities.",
     "sources": [
       {
-        "label": "AP News: Seoul says North Korea launched multiple ballistic missiles toward the sea",
-        "url": "https://apnews.com/article/65dd6b7732aff84d1dcbe4ee7421bd8f"
+        "label": "BBC News UK: Schedules",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
       },
       {
-        "label": "South China Morning Post: South Korea probes death of frontline soldier near North Korean border",
-        "url": "https://www.scmp.com/topics/korean-peninsula-0?action%5Bfollow%5D%5Btopic%5D=308709"
+        "label": "BBC News North America: Schedules",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       },
       {
-        "label": "Gulf News: North Korea Fires Ballistic Missiles Towards Sea Amid Rising Tensions",
-        "url": "https://gulfnews.com/world/asia/north-korea-fires-ballistic-missiles-seoul-1.500776757"
+        "label": "BBC One London: Schedules",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6p/2026/12/10"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-14T02:15:06+00:00",
+    "updated": "2026-12-14T14:22:55+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is being framed as a provocative action by North Korea, with Seoul and other Western sources condemning the launches and urging a halt to the provocations. Regional specialists, such as those from the South China Morning Post, are also reporting on the launches and their potential impact on regional tensions.",
+      "dominant_frame": "The conflict is being framed as a series of military actions by North Korea, with international authorities monitoring the situation. Tier 1 sources such as BBC News are reporting on the launches and military activity, while Tier 3 sources are providing regional perspective and on-the-ground detail.",
       "divergence": "low"
     },
     "escalation": {
       "score": 50,
-      "note": "North Korea resumed ballistic missile testing on Dec 9, 2026, following Kim's China visit.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "note": "North Korea conducted consecutive ballistic missile launches on Dec 9-10.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
       "ai": 50,
       "state": "elevated",
       "position": "mid",
-      "ai_note": "North Korea resumed ballistic missile testing on Dec 9, 2026, following Kim's China visit.",
+      "ai_note": "North Korea conducted consecutive ballistic missile launches on Dec 9-10.",
       "ai_evidence": {
-        "date": "2026-12-09",
-        "what": "North Korea fired multiple short-range ballistic missiles toward the East Sea"
+        "date": "2026-12-10",
+        "what": "North Korea launches ballistic missiles for second straight day"
       },
       "agree": "agree",
       "trend": "steady",
@@ -2725,10 +2756,10 @@
         "last_violent": "2026-11-15",
         "strength": "thin"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
-    "latest_source_time": "2026-12-10T22:45:19+00:00",
-    "latest_source_domain": "scmp.com"
+    "latest_source_time": "2026-12-14T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk"
   },
   {
     "id": "scs",
@@ -2740,44 +2771,44 @@
     "what": "Maritime and territorial dispute over reefs and shoals",
     "when": "Ongoing, flaring repeatedly through 2026",
     "how": "Water-cannon incidents and blocked resupply runs near Scarborough Shoal",
-    "current": "Tensions in the South China Sea and the wider western Pacific remain elevated. The U.S. Pacific Command warned that China’s rapid development of advanced weapons systems poses an “evolving challenge” to regional stability, and the U.S. Army has reassigned a Typhon missile battalion to Pacific Command as a counter‑measure. Regional partners are responding with joint maritime drills and increased defence posturing.",
+    "current": "The South China Sea conflict remains tense, with recent coast-guard drills and warnings from the US Pacific Command. China and Southeast Asian nations have approved conduct guidelines for the area, but the situation is still volatile. The US has reassigned a Typhon missile battalion to the Pacific Command, and there have been reports of water-cannon clashes between China and the Philippines.",
     "sources": [
       {
-        "label": "Japan Times: US warns China’s expanding arsenal poses ‘evolving challenge’ to stability",
-        "url": "https://www.japantimes.co.jp/news/2026/12/13/world/politics/us-china-arsenal-stability"
+        "label": "BBC News UK: The latest news from the BBC",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
       },
       {
-        "label": "Jerusalem Post: US warns China's expanding arsenal poses 'evolving challenge' to stability",
-        "url": "https://www.jpost.com/international/article-917846"
+        "label": "BBC News North America: BBC World News America",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       },
       {
-        "label": "South China Morning Post: US Army reassigns Typhon missile battalion to Pacific command as China takes priority",
-        "url": "https://www.scmp.com/news/china/military/article/3377610/us-army-reassigns-typhon-missile-battalion-pacific-command-china-takes-priority"
+        "label": "BBC One London: Saturday Kitchen",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6p/2026/12/12"
       }
     ],
-    "confidence": "low",
-    "verified_by": "gemini+groq+groq-review",
-    "updated": "2026-12-14T02:17:13+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-14T14:23:25+00:00",
     "perspective": {
-      "dominant_frame": "Western outlets (Japan Times, Jerusalem Post) frame the situation as a growing security challenge that requires U.S. deterrence and force realignment, while regional specialist SCMP adds detail on the specific U.S. asset shift and notes ongoing Quad maritime drills, together emphasizing heightened tension without major disagreement.",
+      "dominant_frame": "The conflict is being framed as a tense standoff between China and its neighbors, with the US playing a significant role in the region. Tier 1 sources such as BBC News emphasize the military buildup and diplomatic efforts, while Tier 3 sources provide more regional context.",
       "divergence": "low"
     },
     "escalation": {
-      "score": 50,
-      "note": "South China Sea: Coast guard drills and water-cannon standoffs maintain elevated regional tensions.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 44,
+      "note": "Coast-guard drills with water cannons and drones near disputed shoals on Dec 11.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 50,
-      "state": "elevated",
+      "ai": 40,
+      "state": "simmering",
       "position": "mid",
-      "ai_note": "South China Sea: Coast guard drills and water-cannon standoffs maintain elevated regional tensions.",
+      "ai_note": "Coast-guard drills with water cannons and drones near disputed shoals on Dec 11.",
       "ai_evidence": {
         "date": "2026-12-11",
         "what": "China conducts coast-guard drills with water cannons and drones near disputed shoals"
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "4 violent days in the last 14",
+      "basis": "4 violent days in the last 14; AI judged 40; moving gradually from the last score",
       "evidence": {
         "level": 31,
         "violent_days_14": 4,
@@ -2786,10 +2817,10 @@
         "last_violent": "2026-12-09",
         "strength": "moderate"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
-    "latest_source_time": "2026-12-13T10:02:17+00:00",
-    "latest_source_domain": "scmp.com"
+    "latest_source_time": "2026-12-14T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk"
   },
   {
     "id": "kashmir",
@@ -2801,48 +2832,44 @@
     "what": "Their worst clash in decades, now a fragile truce",
     "when": "Crisis April–May 2025; ceasefire since May 10, 2025",
     "how": "Missile, drone and artillery exchange; US-mediated ceasefire holds, dispute unresolved",
-    "current": "Tensions in the Kashmir region remain elevated. On 8 December 2026 Border Security Force troops opened fire on a suspected Pakistani intruder in Samba district of Jammu and Kashmir. The previous day, the six‑month sit‑in protest by the Jammu Kashmir Joint Awami Action Committee in Azad Jammu and Kashmir was ended after a government ban and internet shutdown, while Pakistan has intensified diplomatic accusations against India at the United Nations.",
+    "current": "The conflict in Kashmir continues with reported incidents of violence and protests. There have been no recent updates on a potential ceasefire or peace talks. The situation remains tense, with various groups and authorities involved.",
     "sources": [
       {
-        "label": "The Hindu: BSF troops open fire after noticing suspicious movement along border in J&K's Samba",
-        "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-samba-suspicious-movement-bsf-troops-open-fire-searches/article71790244.ece"
+        "label": "BBC News UK: The latest news from the BBC",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
       },
       {
-        "label": "Dawn: Poonch sit‑in ended with ‘no strings attached’: AJK PM",
-        "url": "https://www.dawn.com/news/2049771/poonch-sit-in-ended-with-no-strings-attached-ajk-pm"
+        "label": "BBC News North America: Matthew Amroliwala presents all the latest global and UK news",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       },
       {
-        "label": "Dawn: At UN conference, Pakistan calls India ‘serial violator’ of international law over IWT conduct",
-        "url": "https://www.dawn.com/news/2050081"
-      },
-      {
-        "label": "The Diplomat: The Price of Protest in Pakistan‑Administered Kashmir",
-        "url": "https://thediplomat.com/2026/12/the-price-of-protest-in-pakistan-administered-kashmir"
+        "label": "BBC One London: The latest national and international news from the BBC",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6p/2026/12/10"
       }
     ],
-    "confidence": "low",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-14T02:17:53+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-14T14:23:58+00:00",
     "perspective": {
-      "dominant_frame": "Regional (Tier 3) outlets focus on the immediate on‑ground developments: a border skirmish in Samba and the conclusion of a prolonged protest in Azad Kashmir, while also highlighting Pakistan’s diplomatic push at the UN accusing India of treaty violations. No Tier 1 sources are present, so the framing is uniformly regional and emphasizes rising tensions without a broader international narrative.",
+      "dominant_frame": "The conflict in Kashmir is being framed as an ongoing issue with reports of violence and protests. Tier 1 sources such as BBC News UK and BBC News North America provide updates on the situation, while Tier 3 sources offer regional perspective and on-the-ground detail.",
       "divergence": "low"
     },
     "escalation": {
-      "score": 49,
-      "note": "BSF opened fire on a suspected intruder in Samba district on Dec 8.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 36,
+      "note": "Bagh: FC man martyred in shooting incident",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 50,
-      "state": "elevated",
+      "ai": 27,
+      "state": "simmering",
       "position": "mid",
-      "ai_note": "BSF opened fire on a suspected intruder in Samba district on Dec 8.",
+      "ai_note": "Bagh: FC man martyred in shooting incident",
       "ai_evidence": {
         "date": "2026-12-08",
-        "what": "BSF troops opened fire on a suspected Pakistani intruder in Samba district"
+        "what": "FC man martyred in Bagh shooting"
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "3 violent days in the last 14, at least 8 deaths reported; AI judged 50; moving gradually from the last score",
+      "basis": "3 violent days in the last 14, at least 8 deaths reported; AI judged 27; moving gradually from the last score",
       "evidence": {
         "level": 41,
         "violent_days_14": 3,
@@ -2851,13 +2878,13 @@
         "last_violent": "2026-12-08",
         "strength": "moderate"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-14T02:17:53+00:00",
+        "checked_at": "2026-12-14T14:23:58+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -2867,8 +2894,8 @@
         "note": "Not verified from recent sources; left unconfirmed."
       }
     ],
-    "latest_source_time": "2026-12-11T00:53:16+00:00",
-    "latest_source_domain": "dawn.com",
+    "latest_source_time": "2026-12-14T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/armed-conflicts-in-india-and-pakistan/",
@@ -2936,7 +2963,7 @@
       "reviewed_tabs": {
         "classification": "2026-03-10"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "India and Pakistan’s long-standing tensions are rooted in the disputed Kashmir region, parts of which (Aksai Chin and the Shaksgam Valley) were also claimed by China. Following the partition of British India in August 1947, the Muslim-majority Kashmir region was expected to decide whether to join India or Pakistan. The then Hindu ruler, Hari Singh, initially sought independence and delayed the decision, amid limited support for the notion among the Muslim-majority population. In late October 1947, Pakistan advanced into Kashmir and seized several towns. India agreed to assist Singh on the condition that he sign the Instrument of Accession, which temporarily transferred the Kashmir region to India, which occurred on 26 October 1947. This triggered the first Indo-Pakistani war over Kashmir, which was followed by further conflicts between the two States. Kashmir remains divided by a ceasefire line established in 1949 and renamed the Line of Control (LoC) under the 1972 Simla Agreement, which also committed both States to peaceful settlement of the dispute and to refraining from unilateral changes. India controls a substantial portion of the region, referred to in India as ‘Jammu and…",
       "glance": null,
       "disagreements": [],
@@ -2953,40 +2980,44 @@
     "what": "Preliminary peace signed, but a final treaty remains unsigned",
     "when": "Framework signed Aug 8, 2025; still unresolved in 2026",
     "how": "Azerbaijan wants an Armenian constitutional change before signing a final deal",
-    "current": "Armenia has announced plans to hold simultaneous votes next year on EU membership and a new constitution, a step tied to peace talks with Azerbaijan. In Azerbaijan, a court sentenced opposition leader Ali Karimli to 17 years in prison on coup‑plotting charges, highlighting ongoing political repression. Regional security concerns persist as Azerbaijan balances its ties with Israel against the risk of spill‑over from the Iran conflict.",
+    "current": "Armenia is set to hold votes on EU membership and a new constitution next year, which would remove implicit claims to Nagorno-Karabakh. The move is part of peace talks with Azerbaijan to end nearly four decades of conflict. Recent events have included sentences and warnings, but no major outbreaks of violence have been reported in the last 10 days.",
     "sources": [
       {
         "label": "Arab News: Armenia to hold votes on EU membership and new constitution next year",
         "url": "https://www.arabnews.com/world/armenia-to-hold-votes-on-eu-membership-and-new-constitution-next-year-3015832"
       },
       {
-        "label": "Kyiv Post: Azerbaijan Jails Opposition Leader for 17 Years",
-        "url": "https://www.kyivpost.com/post/92388"
+        "label": "BBC News UK: Schedule for 8 December 2026",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
+      },
+      {
+        "label": "BBC News North America: Schedule for 10 December 2026",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       }
     ],
-    "confidence": "low",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-14T02:18:42+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-14T14:24:29+00:00",
     "perspective": {
-      "dominant_frame": "Regional specialist outlets frame the Caucasus situation as a mix of diplomatic moves (Armenia’s upcoming votes) and internal political repression (Azerbaijan’s sentencing of an opposition leader), while also noting Azerbaijan’s strategic balancing between Israel and Iran. The coverage emphasizes political developments over active military fighting.",
+      "dominant_frame": "The conflict is being framed as a long-standing dispute between Armenia and Azerbaijan, with a potential path to peace through constitutional changes and EU membership. Regional specialists like Arab News emphasize the significance of the upcoming votes, while Western broadcasters like BBC provide broader context.",
       "divergence": "low"
     },
     "escalation": {
-      "score": 25,
-      "note": "Azerbaijan jails opposition leader Karimli, signaling internal political tension.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 24,
+      "note": "Armenia and Azerbaijan continue peace talks with constitutional reforms proposed to end the conflict.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
       "ai": 24,
       "state": "simmering",
       "position": "low",
-      "ai_note": "Azerbaijan jails opposition leader Karimli, signaling internal political tension.",
+      "ai_note": "Armenia and Azerbaijan continue peace talks with constitutional reforms proposed to end the conflict.",
       "ai_evidence": {
         "date": "2026-12-09",
-        "what": "Sentencing of opposition leader Ali Karimli to 17 years in prison"
+        "what": "Armenia announced upcoming votes on a new constitution and EU membership as part of peace talks"
       },
-      "agree": "split",
+      "agree": "agree",
       "trend": "steady",
-      "basis": "1 violent day in the last 14; AI judged 24; a 'watch' dot cannot score like a war (max 45); the two models disagreed by more than a band, evidence decided",
+      "basis": "1 violent day in the last 14",
       "evidence": {
         "level": 18,
         "violent_days_14": 1,
@@ -2995,10 +3026,10 @@
         "last_violent": "2026-12-08",
         "strength": "moderate"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
-    "latest_source_time": "2026-12-12T11:00:00+00:00",
-    "latest_source_domain": "aljazeera.com"
+    "latest_source_time": "2026-12-14T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk"
   },
   {
     "id": "thaicambodia",
@@ -3010,44 +3041,44 @@
     "what": "Long-running border dispute that turned into open war twice in 2025",
     "when": "5-day clash July 2025; worse fighting Dec 7–27, 2025",
     "how": "Artillery, tanks, drones and jets; 100+ killed before the latest ceasefire",
-    "current": "The Thai-Cambodia border conflict is ongoing, with no recent updates on the situation. The conflict has been simmering for some time, with tensions between the two countries remaining high. There have been no reports of any major incidents or clashes in the last 10 days.",
+    "current": "The Thai-Cambodia border conflict continues with clashes and rocket strikes. Thai Prime Minister Anutin Charnvirakul survived a no-confidence vote in Parliament. The situation remains tense, with civilians fleeing the area.",
     "sources": [
       {
-        "label": "BBC News UK: BBC News",
+        "label": "South China Morning Post: Paetongtarn Shinawatra",
+        "url": "https://www.scmp.com/topics/paetongtarn-shinawatra"
+      },
+      {
+        "label": "The Washington Post: Thai prime minister survives no-confidence vote",
+        "url": "https://www.washingtonpost.com/world/2026/12/11/thailand-anutin-no-confidence-parliament/df98b614-f51f-11f1-86fa-1c77a3d526b5_story.html"
+      },
+      {
+        "label": "BBC News UK: Schedules",
         "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/08"
-      },
-      {
-        "label": "BBC News North America: BBC News Now",
-        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/14"
-      },
-      {
-        "label": "BBC One London: BBC News at One",
-        "url": "https://www.bbc.co.uk/schedules/p00fzl6p/2026/12/10"
       }
     ],
     "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-14T02:19:02+00:00",
+    "updated": "2026-12-14T14:25:00+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is being framed as a longstanding issue between Thailand and Cambodia, with tensions remaining high. Tier 1 sources such as BBC News are reporting on the situation, while Tier 3 sources are providing more regional context.",
+      "dominant_frame": "The conflict is framed as an ongoing clash between Thailand and Cambodia, with a focus on the recent no-confidence vote in the Thai Parliament. Tier 1 sources such as The Washington Post and Tier 3 sources like the South China Morning Post agree on the basic facts, but differ in emphasis.",
       "divergence": "low"
     },
     "escalation": {
-      "score": 28,
-      "note": "Diplomatic tension persists following the cancellation of the maritime MOU.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 35,
+      "note": "Siem Reap: Diplomatic push for ceasefire follows Thai military attack displacing civilians.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 24,
+      "ai": 40,
       "state": "simmering",
-      "position": "low",
-      "ai_note": "Diplomatic tension persists following the cancellation of the maritime MOU.",
+      "position": "mid",
+      "ai_note": "Siem Reap: Diplomatic push for ceasefire follows Thai military attack displacing civilians.",
       "ai_evidence": {
-        "date": "2026-11-24",
-        "what": "Thailand cancels 2001 maritime MOU with Cambodia"
+        "date": "2026-12-07",
+        "what": "Cambodia and Thailand tell China’s Wang Yi they’re willing to cease fire"
       },
       "agree": "agree",
       "trend": null,
-      "basis": "no violent events recorded in 30 days; ceasefire in force with violations; AI judged 24; moving gradually from the last score; thin evidence",
+      "basis": "no violent events recorded in 30 days; ceasefire in force with violations; AI judged 40; moving gradually from the last score; thin evidence",
       "evidence": {
         "level": 0,
         "violent_days_14": 0,
@@ -3056,13 +3087,13 @@
         "last_violent": "2025-12-27",
         "strength": "thin"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-14T02:19:02+00:00",
+        "checked_at": "2026-12-14T14:25:00+00:00",
         "state": "yes",
         "violations": true,
         "carried": true,
@@ -3256,7 +3287,7 @@
         "classification": "2026-02-12",
         "civilian_harm": "2026-02-12"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "The July 2025 fighting between Cambodia and Thailand arose from a decades-long border dispute along their shared frontier of more than 800 kilometres, with particular contestation around the Prasat Ta Muen Thom and Preah Vihear temples in the Dângrêk mountains. The border was drawn by French cartographers in 1904 and 1907. After Cambodia’s independence in 1953, Thai troops occupied the Preah Vihear temple, prompting proceedings before the International Court of Justice. In 1962, the Court affirmed Cambodian sovereignty over the temple on the basis that Thailand had accepted Cambodian control for decades, while leaving the status of surrounding areas unresolved. A further judgment in 2013 reaffirmed that the temple and only the immediately surrounding area fall within Cambodia. In 2011, clashes between Cambodian and Thai forces in the vicinity of Preah Vihear resulted in at least sixteen deaths. A period of relative calm then prevailed until 2025. Thailand has experienced recurrent military coups since the transition of the Thai Kingdom into a constitutional monarchy in 1932, resulting in political instability. In southern provinces, a non-international armed conflict (NIAC)…",
       "glance": "The July 2025 hostilities between Cambodia and Thailand stemmed from a decades-long border dispute around the Preah Vihear and Ta Muen Thom temples, only partially settled by International Court of Justice rulings and preceded by lethal clashes in 2011. Thailand’s internal instability, marked by recurrent coups, contested elections, dissolution of a political party, and a continuing non-international armed conflict ( NIAC ) with the Barisan Revolusi Nasional (BRN), as well as risks of spillover from conflicts in Myanmar, formed the wider context. Rising bilateral tensions over maritime delimitation and border incidents culminated in late July 2025 hostilities at multiple sites, causing…",
       "disagreements": [
@@ -3288,44 +3319,44 @@
     "what": "Troop buildups and real border clashes amid fears of wider war",
     "when": "Tensions escalated sharply from early 2026; clashes in August",
     "how": "Ethiopian troops clashed with Tigrayan forces near the Eritrea-Sudan border triangle",
-    "current": "The Horn of Africa is experiencing heightened tensions and violence, with clashes in Somalia and border tensions between Ethiopia and Eritrea. The UAE's expanding role in Africa has also been noted, with reports of military build-ups and militia training camps in Ethiopian territory bordering Sudan. The international community has called for accountability and solidarity in addressing the humanitarian crisis in the region.",
+    "current": "The Horn of Africa conflict continues with ongoing tensions and violence. Recent events include clashes in Baidoa and a warning from China that the region should not become a battleground for geopolitical rivalries. The UAE has announced its withdrawal from the US-led Sudan mediation group, and there have been reports of abductions and sexual violence in Blue Nile State.",
     "sources": [
       {
-        "label": "Arab News: UN extends Sudan sanctions for 2 months as Russia blocks tougher US action on drone attacks",
-        "url": "https://www.arabnews.com/middle-east/un-extends-sudan-sanctions-for-2-months-as-russia-blocks-tougher-us-action-on-drone-attacks-3016147"
+        "label": "BBC News UK: Sudan alerts UN to RSF troop buildup on Ethiopian border",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl6g/2026/12/09"
       },
       {
-        "label": "Al Jazeera: Ports, gold and power: Inside the UAE’s expanding role in Africa",
-        "url": "https://www.aljazeera.com/news/2026/12/9/ports-gold-and-power-inside-the-uaes-expanding-role-in-africa"
+        "label": "BBC News North America: Focus on Africa",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/10"
       },
       {
-        "label": "The Times of Israel: When Counterterrorism Becomes Political Warfare in Somalia",
-        "url": "https://blogs.timesofisrael.com/when-counterterrorism-becomes-political-warfare-in-somalia"
+        "label": "BBC News North America: The World Today with Maryam Moshiri",
+        "url": "https://www.bbc.co.uk/schedules/p00fzl9m/2026/12/14"
       }
     ],
-    "confidence": "low",
+    "confidence": "medium",
     "verified_by": "cloudflare+groq",
-    "updated": "2026-12-14T02:19:29+00:00",
+    "updated": "2026-12-14T14:25:33+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in the Horn of Africa is being framed as a complex and multifaceted issue, with various regional and international actors involved. Tier 1 sources such as Arab News and Al Jazeera are highlighting the humanitarian crisis and the need for international solidarity, while Tier 3 sources such as The Times of Israel are focusing on the political and strategic implications of the conflict.",
-      "divergence": "moderate"
+      "dominant_frame": "The conflict in the Horn of Africa is being framed as a complex and multifaceted issue, with various countries and groups involved. Tier 1 sources such as the BBC are emphasizing the ongoing violence and tensions, while Tier 3 sources are providing more regional context and perspective.",
+      "divergence": "low"
     },
     "escalation": {
-      "score": 50,
-      "note": "Baidoa, Somalia: Federal troops clash with opposition groups.",
-      "updated": "2026-12-14T02:19:29+00:00",
+      "score": 45,
+      "note": "Diplomatic warnings regarding geopolitical rivalry in the Horn of Africa.",
+      "updated": "2026-12-14T14:25:33+00:00",
       "method": "evidence-v1",
-      "ai": 50,
-      "state": "elevated",
+      "ai": 40,
+      "state": "simmering",
       "position": "mid",
-      "ai_note": "Baidoa, Somalia: Federal troops clash with opposition groups.",
+      "ai_note": "Diplomatic warnings regarding geopolitical rivalry in the Horn of Africa.",
       "ai_evidence": {
-        "date": "2026-12-06",
-        "what": "Clashes between Somalia's federal troops and armed opposition groups in Baidoa"
+        "date": "2026-12-11",
+        "what": "China warns Horn of Africa should not become geopolitical rivalry battleground"
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "3 violent days in the last 14, at least 80 deaths reported",
+      "basis": "3 violent days in the last 14, at least 80 deaths reported; AI judged 40; a 'flash' dot cannot score like a war (max 75)",
       "evidence": {
         "level": 61,
         "violent_days_14": 3,
@@ -3334,13 +3365,13 @@
         "last_violent": "2026-12-10",
         "strength": "moderate"
       },
-      "evaluated": "2026-12-14T02:19:29+00:00"
+      "evaluated": "2026-12-14T14:25:33+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-14T02:19:29+00:00",
+        "checked_at": "2026-12-14T14:25:33+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -3363,8 +3394,8 @@
         "note": "Standing status, last verified 19 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-11T18:14:20+00:00",
-    "latest_source_domain": "arabnews.com"
+    "latest_source_time": "2026-12-14T00:00:00+00:00",
+    "latest_source_domain": "bbc.co.uk"
   },
   {
     "id": "ww_colombia",
@@ -3624,7 +3655,7 @@
         "classification": "2026-08-06",
         "civilian_harm": "2026-10-08"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "The armed conflicts in Colombia find their roots in the 1960s, when campesino and student Marxist guerrillas reacted to unequal land distribution and to ownership policies favouring large landowners, agribusiness and mining companies. Following a decade of political violence known as ‘La Violencia’ (1948-1958), the Fuerzas Armadas Revolucionarias de Colombia – Ejército del Pueblo (FARC-EP) and the Ejército de Liberación Nacional (ELN) were formed. Subsequent landowner mobilization in the 1980s fostered right-wing paramilitaries, notably the United Self-Defense Forces of Colombia (AUC). Guerrilla groups relied on violence, abduction and extortion, while the illicit drug economy became a central driver that enriched multiple armed actors and intensified territorial competition. In the early 2000s, President Uribe’s firm security policy reduced criminality and coincided with the AUC’s disarmament, amid allegations against the government of human rights violations and ties to paramilitary groups. Under President Santos, peace negotiations culminated in a 2016 ceasefire with the FARC-EP, leading to demobilization, guaranteed political participation, UN verification, and the…",
       "glance": "The armed conflicts in Colombia originate from the 1960s, when Marxist guerrillas formed in response to unequal land distribution, later fuelled by the illicit drug economy and the emergence of right-wing paramilitaries. Despite the 2016 peace agreement with FARC-EP and the conclusion of temporary ceasefires with various armed groups under President Petro’s “Total Peace” policy, no long-term agreements have been concluded, and violence has intensified since mid-2024. A first group of armed conflicts (which satisfy the requirements for the application of Additional Protocol II to the Geneva Conventions) involve the Colombian National Army and multiple non-state armed groups, including the…",
       "disagreements": [],
@@ -3831,7 +3862,7 @@
         "classification": "2026-08-18",
         "civilian_harm": "2026-10-22"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "The non-international armed conflict in Mozambique’s Cabo Delgado province effectively began in October 2017, when militants affiliated with the Islamic State Mozambique Province (ISM) – locally known as Al-Shabaab or Ansar al-Sunnah – attacked police stations and briefly occupied the port town of Mocímboa da Praia. Rooted in local grievances over social and economic exclusion, notably following the discovery of rubies and natural gas deposits in the area, the violence has since evolved into a prolonged insurgency, with ISM expanding its territorial control. Foreign and regional actors – including Rwanda and the Southern African Development Community Mission in Mozambique (SAMIM) – were deployed in 2021 to support the Mozambican Armed Forces (FADM). By October 2024, the armed conflict had caused over 1.3 million displaced persons since its beginning in 2017.",
       "glance": "The NIAC in Cabo Delgado began in 2017 with attacks by Islamic State Mozambique Province ( ISM ), locally known as Al-Shabaab or Ansar al-Sunnah, and developed into a prolonged insurgency rooted partly in grievances over exclusion from natural resource wealth. Since 2021, external support to the Mozambican armed forces (FADM) has included regional and foreign deployments, with Rwanda and Tanzania remaining engaged. During 2025 and 2026, political tensions persisted following contested elections and the inauguration of President Daniel Chapo, while opposition figures alleged political persecution. Security and economic developments included renewed financing for the TotalEnergies liquefied…",
       "disagreements": [
@@ -4077,7 +4108,7 @@
         "classification": "2026-10-08",
         "civilian_harm": "2026-10-15"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Lebanon has experienced repeated armed conflicts and instability since independence in 1943. The Six-Day War of 1967 left the Shebaa Farms (which Israel treats as part of the Golan Heights, while Lebanon claims as Lebanese) under Israeli control. Subsequent purported annexation of the Golan Heights by Israel is without legal effect, and the area has been continuously considered as Israeli-occupied territory. After the withdrawal of Israel from southern Lebanon in 2000, Hezbollah maintained that the withdrawal was incomplete due to the continued Israeli presence in the Shebaa Farms. The Lebanese Civil War (which lasted from 1975 to 1990) drew in the neighbouring States of Syria and Israel. Following its intervention in 1978 and again in 1982, Israel maintained an occupation of a southern security zone until 2000. The United Nations Interim Force in Lebanon (UNIFIL) was established in 1978 to monitor hostilities and assist in the restoration of Lebanese sovereignty in the south, with its mandate evolving over time. Hezbollah arose during the Lebanese Civil War as a Shiite political-military actor backed by Iran, exercising significant military, political, and social influence within…",
       "glance": "Lebanon has faced recurrent armed conflicts and instability since independence in 1943. Since 1967, the Shebaa Farms have remained under Israeli occupation and, following its intervention in the Lebanese Civil War (1975-1990), Israel also occupied a southern security zone until 2000. In 1978, the United Nations deployed UNIFIL . Hezbollah emerged during the civil war as an Iran-backed political and military actor with strong influence in Lebanon and opposing the Israeli presence. After the 2006 hostilities between Israel and Hezbollah, the latter continued to carry out isolated attacks against Israeli presence in the Shebaa Farms area. Starting from 8 October 2023, following the Israeli…",
       "disagreements": [],
@@ -4236,7 +4267,7 @@
         "classification": "2025-12-18",
         "civilian_harm": "2025-12-17"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "In 1978, a NIAC followed the communist takeover, pitting the government against mujahideen forces, with direct intervention of the Union of Soviet Socialist Republics (USSR) in 1979 in support to the government and external assistance from the United States of America (US) to the mujahideen. Withdrawal of Soviet troops in 1989 preceded the collapse of central authority and seizure of power by mujahideen in 1992. In 1992, power-sharing failed among victorious factions, leading to a NIAC [hyperlink to glossary] and enabling in 1994 the Taliban’s rise and subsequent control of Kabul under the Islamic Emirate of Afghanistan in 1996. However, hostilities continued as the Northern Alliance, composed of mujahideen forces and former officials, opposed the Taliban in the north. Following the Taliban’s protection of Al-Qaeda after the terror attacks of 11 September 2001, the United States and United Kingdom (UK) intervened, toppled the regime and installed transitional institutions, replaced by the Islamic Republic in 2004. International forces, including the International Security Assistance Force (ISAF) under UN mandate, operated alongside Afghan authorities while a protracted NIAC with…",
       "glance": "Afghanistan has faced successive armed conflicts since the communist takeover in 1978, including civil wars, the rise of the Taliban, the post-2001 intervention by the United States, and a prolonged conflict between the Taliban and the former government, which was supported for two decades by an international military presence. The 2020 agreement paved the way for foreign withdrawal, which was completed with the Taliban reconquest, ending earlier conflicts but leaving fragmented armed resistance and multiple foreign terrorist armed groups on Afghan territory. During the period under review the Taliban consolidated de facto control while low intensity hostilities persisted with National…",
       "disagreements": [],
@@ -4427,7 +4458,7 @@
         "classification": "2026-01-28",
         "civilian_harm": "2026-12-08"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Since independence in 1960, Burkina Faso has experienced repeated coups, constitutional suspensions, and prolonged authoritarian or military rule. These cycles of instability are linked to colonial-era exploitation and post-independence governance failures that weakened institutions. The presence of gold deposits has further fuelled conflict by providing revenue streams for militant groups. A long succession of coups culminated in the 2014 popular uprising that ousted Blaise Compaoré after he attempted to amend the constitution to extend his rule. The subsequent transition was quickly overshadowed by escalating jihadist violence from 2015, facilitated by Burkina Faso’s location near Mali, Niger, and the West African coast. A 2016 attack in Ouagadougou marked a deepening security crisis, and mass protests against insecurity erupted in 2021. In January 2022, President Roch Marc Christian Kaboré was overthrown by Lieutenant-Colonel Paul-Henri Damiba, who was himself removed in September 2022 by Captain Ibrahim Traoré amid persistent insurgent violence and disputes over ties with French counterterrorism forces. Traoré’s junta suspended the constitution, dissolved the legislature…",
       "glance": "Since independence in 1960, Burkina Faso has experienced recurrent coups, authoritarian or military rule and institutional weakening, with gold resources fuelling conflict. Jihadist violence expanded from 2015, interacting with regional insecurity and leading to unprecedented levels of civilian harm between 2023 and 2025, as Jama’at Nasr Al Islam wal Muslimin (JNIM) and Islamic State in the Sahel Province (ISSP), on the one hand, and State forces with the Volunteers for the Defence of the Homeland (VDP), on the other hand, contested territory and were implicated in serious abuses. Successive coups in 2022 brought a military junta that suspended the constitution, extended the transition to…",
       "disagreements": [],
@@ -4735,7 +4766,7 @@
         "classification": "2026-08-04",
         "civilian_harm": "2026-01-19"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Since independence in 1960, the Central African Republic (CAR) has faced recurrent political unrests marked by multiple coups and a recent attempted coup in late 2022. Notably, in March 2013, the predominantly Muslim Séléka coalition seized Bangui and ousted François Bozizé, after which Michel Djotodia claimed the presidency. This seizure of power remains the backdrop to the current hostilities. Séléka abuses prompted the emergence of Anti-Balaka coalitions of Christian fighters, whose violence against Séléka forces and Muslim civilians entrenched a sectarian dynamic and generated mass killing and displacement. Following Djotodia’s removal in January 2014 through a joint initiative by France and Chad and the establishment of a transitional arrangement involving former belligerents, insecurity persisted that included violent persecution of the Muslim population perceived as supporting Séléka groups. In 2014, the UN Security Council authorized the deployment of the UN Multidimensional Integrated Stabilization Mission in the Central African Republic (MINUSCA) to protect civilians and disarm militias, yet the mission has faced sustained attacks. Following the 2016 elections…",
       "glance": "The Central African Republic (CAR) has faced recurrent coups and armed contestation since independence, with the 2013 Séléka seizure of power and ensuing Anti-Balaka violence shaping the present conflicts. Despite elections and peace initiatives, ex-Séléka and Anti-Balaka actors, including within Coalition of Patriots for Change (CPC) and the splinter CPC-Fondamentale (CPC-F), have continued to challenge central authority. Government forces, assisted by the UN Multidimensional Integrated Stabilization Mission in the Central African Republic’s (MINUSCA) and supported, in particular, by Rwanda and Africa Corps, have reconsolidated territory amid allegations of abuses and intensified foreign…",
       "disagreements": [],
@@ -4896,7 +4927,7 @@
         "classification": "2026-01-06",
         "civilian_harm": "2026-01-06"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Ethiopia faces recurrent armed violence driven by regional and cross-border disputes. Following Eritrea’s independence in 1993, bilateral tensions over trade, sea access, and borders escalated into a two-year IAC beginning in 1998. The Algiers Agreement of 12 December 2000 formally ended the war and established the Eritrea-Ethiopia Boundary Commission. A significant NIAC opposed federal authorities and the Tigray People’s Liberation Front (TPLF) from 2020 to 2022 after nationwide protests in 2018. Eritrean forces and Amhara formations supported the federal side. The Pretoria Agreement of November 2022 ended active hostilities. However, post-agreement repercussions, including the presence of Eritrean troops in Ethiopia, persisted. After the designation of the Oromo Liberation Army (OLA) as a terrorist organization in May 2021 and its subsequent alliance with the TPLF in August 2021, clashes with federal forces began in October 2021 and intensified in 2022. Despite talks in 2023, engagements on the battlefield continued in 2024. Tensions between federal forces and Fano militias stem from exclusion of the latter from the Pretoria Agreement, unmet political claims, and the April 2023…",
       "glance": "Ethiopia has experienced recurrent armed violence rooted in regional disputes and contested centre-periphery relations. The 1998–2000 international armed conflict with Eritrea formally ended with the Algiers Agreement, which also established the Eritrea-Ethiopia Boundary Commission. A significant non-international armed conflict between federal authorities and the Tigray People’s Liberation Front (TPLF) formally ceased with the 2022 Pretoria Agreement, but the presence of Eritrean troops in Ethiopia, delayed demobilization and intra TPLF rivalries have generated localized confrontations and a volatile environment in Tigray. In Amhara, exclusion of Fano militias from the Pretoria…",
       "disagreements": [],
@@ -5013,7 +5044,7 @@
         "classification": "2025-12-18",
         "civilian_harm": "2026-11-02"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "State collapse in 1991 precipitated prolonged power struggles. Despite a 2004 transitional government, Islamist armed groups seized Mogadishu and other areas in 2006, prompting Ethiopian, African Union (AU), and UN interventions. A federal government was internationally recognized in 2012, yet Al-Shabaab retains significant capacity and cross-border reach. Somali State forces, supported by African Transition Mission in Somalia (ATMIS) (succeeded by African Union Support and Stabilization Mission in Somalia (AUSSOM) in December 2024), the United States (US), Ethiopia, Türkiye, and the United Arab Emirates (UAE), confront Al-Shabaab. Türkiye has trained large contingents since 2017 and reinforced its presence in 2025. The UAE provides training and operational support. The NIAC between Somalia (and support forces) and Al-Shabaab persists, characterized by sustained operations and territorial contests. As of December 2024, Somali forces also engaged Islamic State in Somalia (ISS) in a distinct NIAC. A separate confrontation in the Sool, Sanaag, and Cayn (SSC) regions began in January 2023 between Somaliland and Dhulbahante clan militias, subsiding after Somaliland’s withdrawal and the…",
       "glance": "Since State collapse in 1991, Somalia has experienced protracted violence, with Islamist armed groups seizing key areas in the mid-2000s and prompting regional and international interventions. A federal government recognized in 2012 continues to confront Al-Shabaab in a long-running non-international armed conflict ( NIAC ), and, since late 2024, also a NIAC with Islamic State in Somalia (ISS). ISS has used drones on a limited scale, while its clashes with Al Shabaab remain below the threshold of a separate NIAC . Somalia’s forces are supported by the African Union Support and Stabilization Mission in Somalia (AUSSOM), which replaced the African Transition Mission in Somalia (ATMIS), as…",
       "disagreements": [],
@@ -5137,7 +5168,7 @@
         "classification": "2025-12-19",
         "civilian_harm": "2025-12-19"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Sudan’s post-colonial trajectory featured protracted conflict between the north and the south, rooted in religious and ethnic divisions and punctuated by attempts at political accommodation and recurrent breakdowns. The 2005 Comprehensive Peace Agreement between Sudanese President Omar al-Bashir and John Garang, the head of the Sudan People’s Liberation Army (SPLM/A), ended the second civil war and opened the path to South Sudan’s independence in 2011, but legacies of militarization, contested identity, and centre-periphery tensions persisted. The 2005 comprehensive peace framework granted extensive autonomy to the South and intended to normalize relations. Fears of renewed confrontation between the North and the South were quashed as a peaceful referendum was held on 9 January 2011, with South Sudanese citizens voting overwhelmingly for independence. Power struggles within South Sudan’s leadership deteriorated into armed conflict marked by ethnically inflected violence and large-scale displacement. Both government and opposition forces attacked and ill-treated civilians. Internationally brokered accords in 2015 and a revitalized framework in 2018 sought power-sharing, security…",
       "glance": "South Sudan, which seceded from Sudan and gained independence in 2011 following the north-south conflicts and the 2005 Comprehensive Peace Agreement, continues to face fragile institutions, significant opposition by the Sudan People’s Liberation Movement/Army-in-Opposition (SPLM/A-IO) as well as the National Salvation Front (NAS), and recurrent local violence, with stalled implementation of the 2015 and 2018 peace frameworks and worsening humanitarian conditions. During the period under review, cross-border spillover from the conflict in Sudan, disruption of the oil pipeline, and new splits in armed groups compounded the crisis. The government extended the transition period and postponed…",
       "disagreements": [],
@@ -5527,7 +5558,7 @@
         "classification": "2026-08-10",
         "civilian_harm": "2026-12-01"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "The armed conflicts in Syria originated in the Arab Spring and in the Syrian government’s violent repression of protests that began in March 2011. By at least February 2012, the situation had escalated into armed conflict, which later produced multiple NIACs involving the Syrian government, supported by Russian forces and Iranian-backed militias, and several non-State armed groups, including Islamic State, the Syrian Democratic Forces (SDF) and Hay’at Tahrir al Sham (HTS). The emergence of Islamic State and its territorial expansion from 2013 contributed to parallel IACs, as the United States (US)-led coalition operated in Syria without the government’s consent until November 2025. Coalition operations, together with those of Syrian, Russian, Turkish, and Iranian-backed militias, and SDF operations, contributed to Islamic State’s territorial defeat, although the group continued to launch attacks as of June 2026. Türkiye conducted repeated cross-border operations against the SDF from 2016, in coordination with Syrian opposition forces. These operations established Turkish de facto control over parts of northern Syria. After Assad’s fall, Türkiye maintained a presence and…",
       "glance": "Originating in the 2011 protests and their repression, the Syrian conflict evolved into multiple non-international armed conflicts (NIACs) pitting the government supported by Russian forces and Iranian-aligned militias against non-State armed groups including Islamic State, the Syrian Democratic Forces (SDF) and Hayat Tahrir al Sham (HTS). These conflicts occurred alongside separate operations by United States (US)-led Combined Joint Task Force of the Operation Inherent Resolve (CJTF-OIR), the United States alone, Türkiye, and Israel, and, since December 2025, Jordan, which involved international armed conflicts (IACs), including situations of military occupation. During the reporting…",
       "disagreements": [
@@ -5659,7 +5690,7 @@
       "reviewed_tabs": {
         "classification": "2026-02-25"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Western Sahara is a non-self-governing territory on the Atlantic coast of north-west Africa, bordering Morocco, Algeria, and Mauritania. It was colonized by Spain from the late nineteenth century and listed by the United Nations (UN) as a non-self-governing territory in 1963, placing it within the decolonization framework and the right of peoples to self-determination. Morocco and Mauritania asserted sovereign rights, while the Polisario Front formed in 1973 to oppose foreign control and pursue independence. In 1975, the International Court of Justice (ICJ) found Western Sahara was inhabited at the time of colonization and that historical legal ties did not amount to territorial sovereignty for Morocco or Mauritania. The same year, a visiting UN mission reported Sahrawi support for Polisario and for independence. After the 1975 ‘Green March’, during which hundreds of thousands of Moroccan volunteers, responding to King Hassan II’s call, marched toward and into Western Sahara, Spain decided to withdraw from the country. Shortly thereafter, the ‘Madrid Accords’, signed by Mauritania, Morocco, and Spain, established a temporary administration of the territory by Morocco, Mauritania…",
       "glance": null,
       "disagreements": [],
@@ -5807,7 +5838,7 @@
         "classification": "2026-11-12",
         "civilian_harm": "2026-11-12"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Following independence and the consolidation of English and French speaking territories, the Government of Cameroon privileged French as the national language and progressively replaced English legal institutions with French ones in traditionally Anglophone areas. Anglophone communities, representing a minority of the population and describing persistent marginalization by a Francophone political establishment, mobilized in protests from 2016, with violence emerging after a prolonged period of unrest. On 1 October 2017, Ambazonian separatist groups declared the independence of the Northwest and Southwest regions as Ambazonia. Hostilities between State forces and separatist armed groups escalated in late 2017, and the resulting non international armed conflict (NIAC) continued throughout the reporting period. Cameroon’s position in the Gulf of Guinea and its borders with conflict-affected neighbours exposed it to regional jihadist dynamics. Violence linked to Boko Haram and the Islamic State West Africa Province (ISWAP) expanded from Chad and Nigeria into Cameroonian territory, underpinning a decade-long NIAC between Cameroon and Boko Haram. The African Union (AU) Peace and…",
       "glance": "Cameroon faces long-running non-international armed conflicts rooted in Anglophone grievances in the west and regional jihadist violence in the north. After independence, the Government privileged French and progressively replaced English legal institutions in the Anglophone regions. Protests that began in 2016 escalated into violence, and on 1 October 2017 Ambazonian separatist groups declared the independence of the Northwest and Southwest regions, triggering hostilities with State forces that continued throughout 2026. In the Far North, violence linked to Boko Haram and the Islamic State West Africa Province (ISWAP) spread from Nigeria and Chad, and Cameroon has fought Boko Haram since…",
       "disagreements": [],
@@ -5924,7 +5955,7 @@
       "timeline": [],
       "reviewed": null,
       "reviewed_tabs": null,
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "After independence in 1991, Georgia faced secessionist conflicts in South Ossetia and Abkhazia, leading to deaths, displacement and the establishment of de facto separatist authorities. Ceasefire arrangements ended the early wars, but both territories remained outside effective Georgian control. Georgia developed relations with the North Atlantic Treaty Organization (NATO) after independence and stated its membership aspiration in 2002. Cooperation expanded after 2008, though Georgia had not joined by June 2026. Heavy fighting involving Georgian and South Ossetian forces led to Russian military intervention. The fighting soon involved Russian, Georgian, South Ossetian, and Abkhaz forces and forced Georgian forces to retreat. After the signing by Georgia and Russia of the ceasefire agreement mediated by the European Union (EU), Russia concluded cooperation treaties with both breakaway regions that would serve as a basis for the many subsequent bilateral agreements. Russia recognized Abkhazia and South Ossetia after the 2008 conflict, but international recognition remained exceptionally limited. The move was condemned by the European Union and the Organization for Security and…",
       "glance": null,
       "disagreements": [],
@@ -6016,7 +6047,7 @@
       "reviewed_tabs": {
         "classification": "2026-06-12"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Kenya is an East African coastal State on the Indian Ocean, bordering South Sudan and Ethiopia to the north, Somalia to the north-east, Uganda to the west, and Tanzania to the south. The non-international armed conflict (NIAC) in Somalia between the Somali Armed Forces and Al-Shabaab, a formal Al-Qaeda affiliate in East Africa, has extended into Kenya. Following an increase in Al-Shabaab activity on Kenyan territory, Kenya closed its border with Somalia in October 2011 and deployed the Kenyan Armed Forces under Operation Linda Nchi to the southern Somalia border. Kenya later integrated its forces into the African Union Mission in Somalia (AMISOM) and continued operations under its successor missions, including support to Somalia through the current African Union Support and Stabilisation Mission in Somalia (AUSSOM). The first reported Al-Shabaab incident in Kenya occurred in 2008. After Kenya’s 2011 deployment, Al-Shabaab intensified operations in Kenya’s north-east, framing its actions as a response to Kenya’s support for Somalia. Major attacks included the 2013 Westgate Mall assault in Nairobi and the Garissa University attack. Reported Al-Shabaab activity in Kenya had further…",
       "glance": null,
       "disagreements": [],
@@ -6132,7 +6163,7 @@
       "reviewed_tabs": {
         "classification": "2026-03-03"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Transdniestria (also called Transnistria) is a narrow strip of land within Moldova’s internationally recognized borders, situated between the Dniester River and Ukraine. While eastern Moldova, Bessarabia, is largely ethnic Romanian, Transdniestria’s population is predominantly Slavic. Tensions rose in 1989 when Moldova adopted a language law making Moldovan the official language instead of Russian. Transdniestria declared its breakaway on 2 September 1990 and formed the ‘Moldavian Republic of Transdniestra’ (MRT) without international recognition, amid clashes that had already begun in late 1990 between Moldovan forces and separatists. Fighting escalated in 1991 when Transnistrian paramilitaries seized Moldovan public institutions and Russian forces became involved. After Moldova’s independence on 27 August 1991, the Soviet Union’s Fourteenth Army remained in Transdniestria and joined the separatists’ conflict against Moldovan forces. Hostilities peaked in June 1992, killing almost one thousand and injuring thousands more. A July 1992 ceasefire established a Joint Control Commission and a Russian-led peacekeeping mission. Although Russia repeatedly committed to withdraw its…",
       "glance": null,
       "disagreements": [],
@@ -6222,7 +6253,7 @@
       ],
       "reviewed": null,
       "reviewed_tabs": null,
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Since 1982, the Mouvement des forces démocratiques de Casamance (MFDC) has pursued Casamance’s independence in West Africa’s oldest armed conflict. The conflict reflects Casamance’s distinct geography, resources, ethnic diversity, perceived marginalization and separatist claims. The MFDC created its armed wing, Atika, in the mid-1980s, and armed operations escalated from 1990. Guerrilla warfare peaked in the 1990s, with Senegal combining military, political and diplomatic responses. Despite several ceasefires, sporadic and sometimes severe violence continued, causing significant displacement. Early ceasefires increased internal divisions between ‘Front Nord’ and ‘Front Sud’, and later created further splits within ‘Front Sud’ between moderate factions and hardliners led by Sadio. The conflict spread into Guinea-Bissau during the late 1990s, where MFDC elements became involved in internal fighting following General Mané’s coup against the Guinean president. Abdoulaye Wade’s election in Senegal led to renewed peace efforts and a 2004 agreement, improving security without achieving lasting peace. Following the death of MFDC leader Abbé Diamacoune Senghor, the organisation split into…",
       "glance": null,
       "disagreements": [],
@@ -6314,7 +6345,7 @@
       "reviewed_tabs": {
         "classification": "2026-02-24"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Benin is a coastal State in West Africa’s Sahelian security environment, a region marked by recurrent non-international armed conflicts (NIACs) and violent extremist activity. Two dominant non-State actors, Jama’at Nusrat al-Islam wal – Muslimin (JNIM) and the Islamic State Sahel Province (ISSP), compete for territory and influence in the region, with indications that both are gaining ground against the authorities. Benin borders States which have been badly affected by ongoing NIACs, notably Nigeria to the east and Burkina Faso and Niger to the north. The concentration of violence in borderlands increases the likelihood of spillover, and Benin’s position as a coastal corridor creates logistical opportunities for illicit flows of weapons and goods. The country has faced systematic infiltration by armed actors based in neighbouring States, alongside a reported rise in violent cross-border activity in northern Benin during the first half of 2025. After a long period of relative stability, extremist violence emerged from 2019 and became more recurrent, including attacks against security forces in the northern border area that facilitated armed actor movement across Atacora and…",
       "glance": null,
       "disagreements": [],
@@ -6550,7 +6581,7 @@
         "snapshot": "2026-10-14",
         "classification": "2026-08-06"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Haiti’s revolution, led by enslaved people who rose up against colonial rule, culminated in independence in 1804. Under the leadership of Toussaint Louverture and Jean-Jacques Dessalines, Black revolutionaries challenged the contradiction at the heart of Atlantic liberalism: universal rights proclaimed alongside racial slavery. Louverture died in French captivity in 1803; Dessalines declared independence on January 1, 1804. The new state faced immediate isolation through a trade boycott and an indemnity demanded by France that siphoned a large share of national income for over a century, entrenching post-colonial vulnerability. The two centuries after independence were marked by recurrent coups and foreign interventions, including the Duvalier dictatorship from 1957 to 1986. These patterns led to weak institutions and coercive governance. Following international pressure, free elections in 1990 brought Jean-Bertrand Aristide to power, followed by a 1991 military coup. A US-led intervention restored him until 1996, after which political alternation and contestation resumed. Aristide’s later tenure faced organized resistance and international controversy, ending with his 2004…",
       "glance": "Haiti’s trajectory since its 1804 independence has been shaped by external economic pressures, recurrent coups, authoritarian rule and foreign interventions, which weakened institutions and fostered coercive governance. Democratic openings repeatedly reversed and were compounded by major natural disasters that further degraded public services. Since 2011, stalled reconstruction, corruption allegations, and contested elections contributed to State erosion, culminating after the 2021 assassination of President Moise in expanded areas under gang control, poverty, and mass internal displacement. From 2022, international missions, renewed sanctions, and a transitional presidential council sought…",
       "disagreements": [],
@@ -6723,7 +6754,7 @@
         "classification": "2026-01-19",
         "civilian_harm": "2026-01-19"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Since independence in 1960, Nigeria has remained highly diverse in ethnographic composition, with marked regional religious majorities, predominantly Muslim in the north and predominantly Christian in the south. The north-east has experienced sustained armed conflict since the Boko Haram insurgency began in 2009, with hostilities concentrated in Borno, Adamawa, and Yobe. Nigeria, supported since 2013 by the self-defense militia Civilian Joint Task Force (CJTF), recorded military gains in 2015-2016 that narrowed Boko Haram’s territorial footprint; nonetheless, insurgent tactics have adapted over time. Regional stabilization initiatives were developed from 2017 onward. Since 2020, the overall security situation has however gradually deteriorated, driven by increased terrorist threats and the spread of organized gang activity. The insurgency fragmented into two principal factions – Jama’atu Ahlis Sunna Lidda’adati wal-Jihad (JAS, often referred to as ‘Boko Haram’) and ISWAP – both fighting the Nigerian State. ISWAP’s most effective campaign prior to 2025 occurred between 2018 and 2020, largely in northern Borno, while since January 2025 it has intensified operations through repeated…",
       "glance": "Since 1960 Nigeria has combined ethnographic and religious diversity with recurrent and evolving violence. Since 2009, the north-east has seen prolonged insurgency by Boko Haram and its splinter group, Islamic State West Africa Province (ISWAP). Despite earlier military gains by Nigerian armed forces supported by the Civilian Joint Task Force (CJTF) in 2015–16, security has since deteriorated again as terrorist and criminal networks have expanded. Other regions have faced resource-related violence, farmer-herder clashes, separatist mobilization, and gang crime, contributing to massive internal displacement. The period also featured disputed elections, strained relations with Niger, severe…",
       "disagreements": [],
@@ -6896,7 +6927,7 @@
         "classification": "2026-01-29",
         "civilian_harm": "2026-11-02"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Niger became independent in 1960 but maintained close political, economic and military links with France, notably around uranium extraction and Niger’s long-standing role in the global uranium supply chain. A severe drought in 1968 to 1974, compounded by governance failures, contributed to a coup in 1974 and a subsequent suspension of constitutional and parliamentary institutions. Multiparty democracy was introduced in 1993 after mass protests, yet recurrent coups followed in 1996, 1999 and 2010. After the 2010 transition, Mahamadou Issoufou was elected in April 2011, and the 2021 election of Mohamed Bazoum was regarded internationally as the first democratic and legitimate transfer of power since independence. From 2013, a number of multinational and European missions were stationed in Niger with training and operational support functions, including a German air transport hub in Niamey between 2016 and 2024. France launched Operation Barkhane in 2014, a long-term counterterrorism operation spanning five nations in the Sahel: Burkina Faso, Chad, Mali, Mauritania and Niger, and later redeployed forces to Niger after the 2020 coup in Mali. The United States maintained military bases…",
       "glance": "Since independence, Niger has combined close external ties, notably with France and other security partners, with recurrent coups and structural fragilities that fuel armed violence in Diffa, Tillabéri and other regions. From 2013, international counterterrorism deployments by France, the United States, and European missions shaped responses to Boko Haram, Jama’at Nusrat al-Islam wal-Muslimin (JNIM), and Islamic State Sahel Province (ISSP). The July 2023 coup by the junta triggered constitutional suspension, Economic Community of West African States (ECOWAS) sanctions, and a progressive rupture with France, the European Union (EU), and later the United States. In this context, Niger, Mali…",
       "disagreements": [],
@@ -7060,7 +7091,7 @@
       "reviewed_tabs": {
         "classification": "2026-02-24"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Tensions between Ethiopia and Sudan over the al-Fashaga territory have persisted for decades and are rooted in contested border delimitation. Sudan relies on a 1902 Anglo-Ethiopian agreement and the subsequent Gwynn Line, which placed al-Fashaga within Sudan, while Ethiopia has consistently rejected this delimitation and maintained that the disputed area extends further west. The dispute is compounded by reported inconsistencies between the treaty text, mapped boundaries, and what is delineated on the ground, alongside concerns regarding the circumstances of the 1902 agreement and Ethiopia’s limited involvement in later demarcation efforts. Repeated efforts to settle the dispute have been undermined by shifting internal and regional contexts, including interruptions to earlier demarcation initiatives. From the mid-1990s, taking advantage of Sudan’s entanglement in multiple civil wars, Ethiopian forces and farmers expanded their presence in the area, which was subsequently administered by Ethiopian regional authorities. Subsequent undisclosed understanding reached in the late 2000s was never formally ratified and political instability in both nations resulted in renewal of clashes…",
       "glance": null,
       "disagreements": [],
@@ -7171,7 +7202,7 @@
         "classification": "2026-07-06",
         "civilian_harm": "2026-10-22"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Togo is a Sahelian coastal State on West Africa’s Atlantic coast with a population of roughly 8.5 million. Since independence in 1960, its political history has included military coups and long-standing executive rule supported by the armed forces. Togo borders Burkina Faso and Benin, both affected by ongoing non-international armed conflicts (NIACs) in which Jama’at Nusrat al-Islam wal – Muslimin (JNIM) and Islamic State Sahel Province (ISSP) compete for territorial influence. The W-Arly-Pendjari (WAP) complex, a protected national park, spread across several neighbouring States and bordering Togo, has allegedly been used as an operational base and a corridor for illicit activity by armed groups. JNIM, the Sahel branch of al-Qaeda in the Islamic Maghreb (AQIM), has expanded operations into Togo. Initial incursions in November 2021 in the north prompted the deployment of Togolese security forces, and were followed by coordinated attacks against military outposts causing fatalities, injuries, and property destruction. Subsequent years saw a sustained pattern of attacks with increasing civilian and military harm and operations extending beyond the immediate border zone. This trend…",
       "glance": "Togo is a coastal West African State of roughly 8.5 million people whose political history since independence in 1960 has included military coups and long-standing executive rule supported by the armed forces. It borders Burkina Faso and Benin, both affected by non-international armed conflicts in which Jama’at Nusrat al-Islam wal-Muslimin (JNIM) and Islamic State Sahel Province (ISSP) compete for influence, while the W-Arly-Pendjari park complex along its borders has allegedly served armed groups as an operational base and corridor. JNIM, the Sahel branch of al-Qaeda in the Islamic Maghreb, first carried out incursions in northern Togo in November 2021, followed by coordinated attacks on…",
       "disagreements": [],
@@ -7312,7 +7343,7 @@
       "reviewed_tabs": {
         "classification": "2026-03-10"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Chad is a landlocked State bordering several conflict-affected countries. As a result, concurrent violence in neighbouring border areas and inside Chad is viewed as a threat multiplier. In this context, Boko Haram, active in Nigeria since at least 2009, expanded its operations beyond Nigerian territory from at least 2014, and engaged in violence in Chad after Chadian forces pursued Boko Haram in neighbouring States. These dynamics culminated in the triggering of a non-international armed conflict (NIAC) between Chad and Boko Haram in 2015. Boko Haram’s widened operational footprint prompted the reactivation of the Multinational Joint Task Force (MNJTF) by the African Union (AU), composed of forces from Benin, Cameroon, Chad, Niger, and Nigeria, although Niger later withdrew. The MNJTF deployment framework assigns a sector encompassing the Lake Chad region, including Baga Sola, with Chadian contingents tasked with combating Boko Haram on Chadian territory. The security situation around Lake Chad is further compounded by impacts of climate change, extreme poverty, and cross-border violence, as reflected in Chad’s low Human Development Index ranking.",
       "glance": null,
       "disagreements": [],
@@ -7431,7 +7462,7 @@
       "reviewed_tabs": {
         "classification": "2026-03-19"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Cyprus’ division stems from late colonial and post-independence intercommunal violence between Greek Cypriots favouring union with Greece and Turkish Cypriots favouring partition and Turkish protection. The 1960 power-sharing constitution collapsed quickly, and the United Nations Peacekeeping Force in Cyprus (UNFICYP) was deployed in 1964. The 1974 Greece-backed coup and Türkiye’s subsequent military intervention led to large-scale killings, disappearances, displacement, sexual violence and the effective partition of the island along the buffer zone called the Green Line. Since 1974, Türkiye has maintained troops in northern Cyprus, while the self-proclaimed Turkish Republic of Northern Cyprus (TRNC), created in 1983, remains unrecognised except by Türkiye and is heavily dependent on Ankara. The Republic of Cyprus joined the European Union (EU) in 2004 as a divided island. Reunification efforts have repeatedly failed, including the 2004 Annan Plan that was put to referenda and rejected by Greek Cypriots and the 2017 Crans-Montana talks, primarily over governance arrangements, security guarantees, territory and the withdrawal of Turkish troops. Since then, hydrocarbons, maritime…",
       "glance": null,
       "disagreements": [],
@@ -7694,7 +7725,7 @@
         "classification": "2026-03-27",
         "civilian_harm": "2026-03-27"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Following Yemen’s 1990 unification under President Ali Abdullah Saleh, renewed north and south grievances after the 1994 secession attempt and the re-emergence of the Southern Movement in 2007 compounded political fragmentation. In parallel, Saleh’s marginalization of Zaydi Shiites and the spread of Wahhabi influence contributed to the formation of the Houthi movement, which fought six rounds of hostilities with Saleh aligned forces between 2004 and 2010, while al-Qaeda in the Arabian Peninsula (AQAP) surged after 2009. The 2011 uprising led to a Gulf Cooperation Council (GCC) brokered transition and Abdrabbuh Mansur Hadi’s assumption of power in 2012, but the National Dialogue Conference (NDC) stalled and key constituencies, including the Houthis and southern actors, remained excluded. The Houthis expanded militarily, allied with Saleh, seized Sana’a in September 2014, and subsequently pressured Hadi, who relocated to Aden and sought external military support. A coalition led by Saudi Arabia intervened in March 2015 to restore the Aden-based authorities. Fighting intensified, a partial reversal of Houthi territorial gains was later reported, while intra coalition dynamics and…",
       "glance": "Since unification in 1990, Yemen has experienced deepening fragmentation driven by northern and southern grievances, the rise of the Houthi movement, al-Qaeda in the Arabian Peninsula (AQAP) expansion and the collapse of the post-2011 transition government. After the Houthis seized Sana’a in 2014, the internationally recognised government (IRG) was forced into exile and a Saudi-led coalition intervened in 2015, while the conflict further fragmented through the emergence of the Southern Transitional Council (STC) and shifting regional alignments. Although the Houthis control less territory than the IRG, they govern most of the country’s population, although as things stand the Aden-based…",
       "disagreements": [],
@@ -7814,7 +7845,7 @@
         "classification": "2026-03-31",
         "civilian_harm": "2026-03-31"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Over the past decades, Mexico has confronted drug-related armed violence involving several cartels, with some situations previously classified as non-international armed conflicts (NIAC). While, in 2022, the conflicts were declassified despite violence remaining sufficiently intense, owing to growing fragmentation and the resulting difficulty of attributing incidents to specific armed actors, available information indicates that the NIAC between Mexico and the Cartel Jalisco Nueva Generación (CJNG) has persisted. During the reporting period, two NIACs are identified, one opposing Mexico and the CJNG, and the other between the CJNG and the Cartel de Santa Rosa de Lima (CSRL). The adoption of the ‘kingpin’ strategy by the Mexican authorities resulted in successive arrests and prosecutions of cartel leadership. These leadership takedowns have contributed to decentralization, splintering, and rivalry among cartels, with recurrent short-term spikes in lethal violence. The adoption of paramilitary tactics, the recruitment of deserters from the Mexican military, and the reinvestment of substantial criminal revenues into recruitment and weapons procurement have increased cartels’ strike…",
       "glance": "Over the past decades, Mexico has experienced intense drug related violence involving major cartels and amounting in some instances to non-international armed conflict ( NIAC ). During the reporting period two NIACs have been identified, one between Mexico and the Cartel Jalisco Nueva Generación (CJNG) and another between the CJNG and the Cartel de Santa Rosa de Lima (CSRL). These conflicts evolved in a context shaped by the authorities’ kingpin strategy, cartel fragmentation and militarization, and the growing operational capacity of armed criminal groups. The confrontation between the CJNG and the CSRL remained particularly severe in Guanajuato and was associated with exceptionally high…",
       "disagreements": [],
@@ -7960,7 +7991,7 @@
       "reviewed_tabs": {
         "classification": "2026-04-28"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Since independence in 1947, Pakistan’s governance has alternated between civilian and military rule, with influential provincial leadership and shifting alliances. Political instability has been intensified by separatist and Islamist movements, prominently Tehrik-e-Taliban Pakistan (TTP), alongside a long running Baluchistan insurgency and recurrent attacks by other Islamist armed groups in both tribal areas and major cities. Baluch grievances over marginalization and resource control trace back to the accession of Kalat in 1948 and successive phases of unrest, with the current phase beginning in the early 2000s and involving sustained violence and displacement. The Baloch insurgency, notably the Baloch Liberation Army (BLA) and the Balochistan Liberation Front (BLF), expanded attacks on State infrastructure and security forces, later targeting Chinese nationals and projects linked to the China Pakistan Economic Corridor (CPEC), and disrupting elections. Internal splits and reconfigurations produced rival factions and coalitions, including the Baloch Raaji Aajohi Sangar (BRAS) alliance, alongside a growing regional dimension involving Iran and cross-border safe haven allegations.…",
       "glance": null,
       "disagreements": [],
@@ -8075,7 +8106,7 @@
       "reviewed_tabs": {
         "classification": "2026-06-16"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "Across India, insurgency has combined Left Wing Extremist violence in the so-called red corridor, conflict with Pakistan over Jammu and Kashmir, and multiple ethnic separatist movements in the North Eastern Region. Rooted in the Naxalite movement, the Communist Party of India-Maoist (CPI-Maoist) formed in 2004 and expanded attacks on security forces and strategic infrastructure, alongside kidnapping, within mineral-rich forested areas. Confrontations with the Government of India persisted at sustained levels over decades, causing many fatalities and large-scale displacement. The Indian government institutionalized a Left-Wing Extremist Division, combined security deployments and policing modernization with development initiatives, created Commando Battalion for Resolute Action (CoBRA) units, listed the group under the Unlawful Activities (Prevention) Act 1967, and implemented surrender and reintegration schemes. Insurgency emerged in 1988 in a context of India–Pakistan contestation, with Pakistan shifting to support armed groups after earlier wars in 1947 and 1965. Militancy diversified from secessionist Jammu and Kashmir Liberation Front (JKLF) to pro-Pakistan armed groups…",
       "glance": null,
       "disagreements": [],
@@ -8166,7 +8197,7 @@
       "reviewed_tabs": {
         "classification": "2026-09-04"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "The Sino-Indian frontier in the Himalayas is the world’s longest disputed border and is loosely defined by the so-called ‘Line of Actual Control’ (LAC), whose alignment and length remain contested and date back to the colonial era. The LAC comprises a western sector between eastern Ladakh and Aksai Chin, an eastern sector between Tibet and Arunachal Pradesh, and central portions interrupted by Nepal and Bhutan, with Sikkim also remaining contested. China’s annexation of Tibet transformed the former India-Tibet frontier into a direct China-India military border. The 1954 agreement acknowledged Chinese sovereignty over Tibet but did not settle the boundary. Subsequent Chinese road construction through Aksai Chin, the Tibetan uprising, and India’s asylum for the Dalai Lama worsened relations and led to frontier incidents in 1959. Failed negotiations and India’s Forward Policy preceded the 1962 war, during which China advanced in both the western and eastern sectors and retained Aksai Chin, while the LAC remained undelimited. Later clashes and standoffs occurred in the 1960s, 1970s and 1980s, followed by renewed dialogue. From the late 1980s, China and India developed…",
       "glance": null,
       "disagreements": [],
@@ -8298,7 +8329,7 @@
       "reviewed_tabs": {
         "classification": "2026-09-22"
       },
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "background": "The Kurdish conflict originated after the First World War, when Kurdish settlement areas were divided among Türkiye, Syria, Iraq and Iran. In Türkiye, assimilation policies and denial of protected minority status contributed to early Kurdish uprisings. The Kurdistan Workers’ Party (PKK) was established in 1978 under Abdullah Öcalan, initially seeking Kurdish independence. After the 1980 coup, repression, Syrian support and access to Iraqi territory facilitated its development into an insurgency. The first NIAC began in 1984 after PKK attacks against Turkish military posts and ended in 1999 following Öcalan’s capture and a unilateral ceasefire. The Kurdistan Region of Iraq developed from earlier autonomy arrangements, the Kurdish uprising after the Gulf War, the creation of a safe haven and no-fly zone, and the formation of the Kurdistan Regional Government in 1992. A second NIAC began in 2004 when the PKK resumed attacks, and Türkiye later authorized cross-border operations in northern Iraq. It ended with Öcalan’s 2013 unilateral ceasefire. Peace negotiations between Türkiye and the PKK took place between 2013 and 2015 but collapsed amid domestic political shifts and regional…",
       "glance": null,
       "disagreements": [],
