@@ -1,0 +1,133 @@
+diff --git a/index.html b/index.html
+index 66d7e44..e4b4991 100644
+--- a/index.html
++++ b/index.html
+@@ -56,7 +56,7 @@
+     -webkit-font-smoothing:antialiased;
+   }
+   .wrap{max-width:980px;margin:0 auto;padding:24px 18px 56px;}
+-  .sub,.updated,.panel,.hint,#tab-history{max-width:680px;}
++  .sub,.updated,.panel,.hint,#tab-history,#tab-info{max-width:680px;}
+   .panel{margin-left:auto;margin-right:auto;}
+   .hint{margin-left:auto;margin-right:auto;}
+   h1{font-size:22px;font-weight:600;margin:0 0 6px;letter-spacing:-0.01em;}
+@@ -69,6 +69,7 @@
+     cursor:pointer;
+   }
+   .tab-btn + .tab-btn{margin-left:14px;}
++  .tab-btn.tab-right{margin-left:auto;}
+   .tab-btn.active{color:var(--ink);border-bottom-color:var(--ink);}
+   .tab-panel{display:none;}
+   .tab-panel.active{display:block;animation:fadein .2s ease;}
+@@ -110,6 +111,17 @@
+   .marker:focus-visible circle.dot{stroke:var(--ink);stroke-width:3;}
+   .marker.mf-off{opacity:.12;pointer-events:none;}
+   @media (max-width:640px){ .zoom-btn,.cal-nav-btn{width:44px;height:44px;} }
++  .info h2{font-size:17px;font-weight:600;margin:0 0 6px;}
++  .info h3{font-size:14px;font-weight:600;margin:22px 0 6px;}
++  .info p,.info li{font-size:13.5px;line-height:1.6;margin:0 0 8px;}
++  .info ul{margin:0 0 8px;padding-left:18px;}
++  .info .lead{color:var(--muted);}
++  .info .note{font-size:12px;color:var(--muted);}
++  .info .tier-row{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;}
++  .info .tier-row .dot-key{margin-top:6px;width:11px;height:11px;}
++  .info .tier-row p{margin:0;}
++  .info b{font-weight:600;}
++  .updated.stale{color:var(--war);}
+   .legend{display:flex;gap:16px;flex-wrap:wrap;margin:13px 2px 0;font-size:12px;color:var(--muted);}
+   .legend span{display:inline-flex;align-items:center;gap:6px;}
+   .dot-key{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;}
+@@ -291,6 +303,7 @@
+   <div class="tabs">
+     <button type="button" class="tab-btn active" data-tab="map">Map</button>
+     <button type="button" class="tab-btn" data-tab="history">History</button>
++    <button type="button" class="tab-btn tab-right" data-tab="info">Info</button>
+   </div>
+ 
+   <div class="tab-panel active" id="tab-map">
+@@ -400,6 +413,43 @@
+     <p class="hint" id="history-hint">Pick a conflict above to see its full timeline below. Times shown are verified across sources — approximate times are marked with ~.</p>
+   </div>
+ 
++  <div class="tab-panel info" id="tab-info">
++    <h2>How to read this map</h2>
++    <p class="lead">Everything here is collected and checked automatically. This page explains what the dots, colours and numbers mean and how they are produced.</p>
++
++    <h3>The three tiers</h3>
++    <div class="tier-row"><span class="dot-key" style="background:var(--war)"></span><p><b>Active war</b> &mdash; armed conflict that is ongoing <em>and</em> in which fighting is going on now: an ongoing armed conflict between states or with armed groups, with deaths, strikes or shelling in the latest reports.</p></div>
++    <div class="tier-row"><span class="dot-key" style="background:var(--flash)"></span><p><b>Flashpoint</b> &mdash; a conflict that is not at full-scale fighting but could flare up: a frozen conflict, an occupation without active hostilities, a tense standoff, or a conflict that ended less than 12 months ago.</p></div>
++    <div class="tier-row"><span class="dot-key" style="background:var(--watch)"></span><p><b>Watchlist</b> &mdash; a conflict that ended longer ago or is currently quiet but kept in view because it could return.</p></div>
++    <p><b>Why these definitions:</b> the starting point is the legal classification by War WATCH (Geneva Academy), which says whether an armed conflict is ongoing and what kind it is. The newest news reports then decide the current state: a dot is lowered only when no recent violence is reported (two or more violent events in 30 days keep it where it is), and a dot becomes an Active war only when the reports describe actual fighting. A legal status alone never makes a war. The <span id="info-live-n">15</span> tracked conflicts were originally chosen from the CFR and ICG watch lists named at the bottom of the page.</p>
++
++    <h3>Sources searched every day</h3>
++    <p>Twice a day (00:17 and 12:17 UTC) each of the <b><span id="info-live-n2">15</span> tracked conflicts</b> is searched once, which is <b><span id="info-searches">30</span> searches a day</b>. Each search returns up to 10 articles from the past week, so up to about <b><span id="info-articles">150</span> articles per run</b> (<span id="info-articles-day">300</span> a day) are read. The search is limited to a fixed list of about 50 outlets in three trust levels: <b>Tier 1</b> wire services and major newspapers (Reuters, AP, AFP, BBC and similar), <b>Tier 2</b> institutions and research bodies (UN, ICRC, Crisis Group, human-rights groups and similar), <b>Tier 3</b> regional and specialist outlets. Tier 1 weighs most when sources disagree. Every link shown has to answer when checked; a conflict with fewer than two working links keeps its previous text.</p>
++    <p>The <span id="info-ref-n">30</span> reference-only entries are not searched; they come from War WATCH.</p>
++    <p><b>Confidence</b> (high / medium / low) reflects the sources found: high needs at least one Tier 1 source, and a conflict reported only by Tier 3 outlets can never be better than low.</p>
++
++    <h3>The escalation score (0&ndash;100)</h3>
++    <p>The bar shows how violent a conflict is <b>right now</b> on one scale shared by all conflicts. It is not a prediction. The AI systems do not write a number. They pick a state: <b>frozen</b> (0&ndash;20), <b>simmering</b> (21&ndash;40), <b>elevated</b> (41&ndash;60), <b>high</b> (61&ndash;80) or <b>critical</b> (81&ndash;100), and must name the dated event behind it. The code then compares that with this site's own event log: how many days had violence, how many deaths were reported (counted only when a number is stated) and how recent they were. The score cannot be far above or below what the events support, and it moves gradually from run to run. The line under the bar says what the number rests on, and the arrow compares the last 7 days with that conflict's own earlier rhythm.</p>
++
++    <h3>Dashed and blue dots</h3>
++    <p><span class="dot-key ref" style="display:inline-block;vertical-align:middle"></span> <b>Dashed dots</b> are reference entries from War WATCH. They have a legal classification and background but no live news tracking, so they show no escalation score. Their colour follows the tier rules above.</p>
++    <p><span class="dot-key" style="display:inline-block;vertical-align:middle;width:38px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1E9BFF 0%,#8CCBFF 22%,#5B9BE6 33%,#14305C 100%)"></span> <b>Blue dots</b> are conflicts that have ended. Every part of the conflict has to be over. Ended less than 12 months ago is azure, 12 months or more is blue, and 36 months or more is dark blue, with the colour changing gradually in between. The dot also gets smaller with age. If new violence is recorded after the end date, the dot returns to its normal colour. A conflict whose end is unknown is never treated as ended.</p>
++
++    <h3>The AI systems behind the site</h3>
++    <p><b>Four different AI systems</b> work behind the site. They come from different makers, so agreement between them means something. All are used within free usage limits.</p>
++    <ul>
++      <li><b>Researcher 1</b> and <b>Researcher 2</b> read the same articles independently and each write the current-situation summary, the dated events, the escalation checklist and a confidence rating. They never come from the same family for the same conflict.</li>
++      <li><b>Referee</b> runs only when the two researchers disagree (on confidence, sources or event dates). It sees the raw articles and both drafts and keeps only what the evidence supports.</li>
++      <li><b>Stand-in</b> takes over a role when its usual system is unavailable or out of quota. The &ldquo;verified by&rdquo; line under each conflict shows who actually answered.</li>
++    </ul>
++    <p>The same systems also do two supporting jobs: <b>merging duplicates</b> (entries that describe the same incident are combined into one) and <b>reading War WATCH texts</b> (two systems label what kind of date a statement gives and whether two entries are the same conflict; if they disagree, nothing is guessed).</p>
++    <p>No AI answer is published as it is. Code checks the links, dates, duplicates, confidence and the score against the evidence first.</p>
++    <p class="note">Optional: inside a conflict you can paste your own free key to ask an extra AI question. That runs in your browser and is not part of the published data.</p>
++
++    <h3>Limits</h3>
++    <p class="note">This is automated and can be wrong. Events are found by searches and can occasionally be filed under the wrong conflict. Death tolls are lower bounds. Low confidence means the coverage found was thin. Treat the page as a starting point and open the cited sources.</p>
++  </div>
++
+   <p class="hint">Sources: CFR's Preventive Priorities Survey 2026, ICG's 10 Conflicts to Watch 2026, and wire reporting (AP, Reuters, AFP and others) — full citations under each conflict on the map.</p>
+ </div>
+ 
+@@ -549,12 +599,30 @@
+       return;
+     }
+     var dateStr = latest.toLocaleDateString('en-GB', {
+-      year: 'numeric', month: 'long', day: 'numeric'
++      year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
+     });
+     var hh = pad2(latest.getUTCHours());
+     var mm = pad2(latest.getUTCMinutes());
+-    el.textContent = 'Updated ' + dateStr + ' at ' + hh + ':' + mm + ' GMT';
++    var mins = Math.max(0, Math.round((Date.now() - latest.getTime()) / 60000));
++    var ago;
++    if (mins < 2) ago = 'just now';
++    else if (mins < 60) ago = mins + ' minutes ago';
++    else if (mins < 60 * 48) { var h = Math.round(mins / 60); ago = h + (h === 1 ? ' hour' : ' hours') + ' ago'; }
++    else { var dd = Math.round(mins / 1440); ago = dd + ' days ago'; }
++    el.textContent = 'Updated ' + ago + ' (' + dateStr + ', ' + hh + ':' + mm + ' GMT)';
+     el.setAttribute('title', latest.toISOString());
++    // two runs a day: nothing for 30 hours means a scheduled run has probably failed
++    var stale = mins > 30 * 60;
++    el.classList.toggle('stale', stale);
++    if (stale) el.textContent += ' \u2014 older than expected; the next refresh may be delayed';
++  }
++
++  function fillInfo(){
++    var live = CONFLICTS.filter(function(c){ return c && c.live !== false; }).length;
++    var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
++    set('info-live-n', live); set('info-live-n2', live);
++    set('info-searches', live * 2); set('info-articles', live * 10); set('info-articles-day', live * 20);
++    set('info-ref-n', CONFLICTS.length - live);
+   }
+ 
+   function initTabs(){
+@@ -1767,6 +1835,8 @@
+     loadHistoryEntries();
+     updateSubtitle();
+     updateUpdatedLine();
++    setInterval(updateUpdatedLine, 60000);
++    fillInfo();
+     renderConflictFilter();
+     renderConflictHistory();
+     initTabs();
