@@ -1,0 +1,368 @@
+diff --git a/.github/workflows/ceasefire-tests.yml b/.github/workflows/ceasefire-tests.yml
+index 21f2a67..758319a 100644
+--- a/.github/workflows/ceasefire-tests.yml
++++ b/.github/workflows/ceasefire-tests.yml
+@@ -39,3 +39,5 @@ jobs:
+ 
+       - name: Run War WATCH case tests (split situations, related conflicts, tier rules, retries)
+         run: python -m unittest tests.test_warwatch_cases -v
++      - name: Data accuracy tests
++        run: python -m unittest tests.test_data_accuracy -v
+diff --git a/.github/workflows/source-check.yml b/.github/workflows/source-check.yml
+new file mode 100644
+index 0000000..32eff44
+--- /dev/null
++++ b/.github/workflows/source-check.yml
+@@ -0,0 +1,34 @@
++name: Source coverage check
++# Asks Tavily, one domain at a time, whether it returns anything for each allow-listed outlet (1 credit per domain:
++# Tier 1 = 11 credits, all tiers = 50). Writes nothing to the repository. Use it to see which Tier 1 outlets Tavily
++# cannot serve at all. The credits are taken from the same monthly Tavily allowance as the daily refresh.
++on:
++  workflow_dispatch:
++    inputs:
++      tiers:
++        description: 'Which tier to check'
++        type: choice
++        options: ['1', '2', '3', 'all']
++        default: '1'
++
++permissions:
++  contents: read
++
++jobs:
++  check:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@v6
++      - uses: actions/setup-python@v6
++        with:
++          python-version: '3.12'
++          cache: 'pip'
++      - run: pip install -r requirements.txt
++      - name: Check
++        env:
++          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
++          TIERS: ${{ inputs.tiers }}
++        run: |
++          python scripts/source_check.py "$TIERS" | tee check.txt
++          { echo '### Source coverage check'; echo '```'; cat check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+diff --git a/scripts/source_check.py b/scripts/source_check.py
+new file mode 100644
+index 0000000..a5f2231
+--- /dev/null
++++ b/scripts/source_check.py
+@@ -0,0 +1,59 @@
++"""Which allow-listed domains does Tavily actually return articles for?
++
++Costs 1 Tavily credit per domain checked (Tier 1 only = 11 credits). Reads nothing from, and writes nothing to, the
++repository's data. Run it from the Actions tab ("Source coverage check").
++
++For each domain it runs ONE basic search restricted to that domain alone, for the last week, and prints how many
++articles came back, the newest date and a sample headline. A domain with 0 results is one Tavily cannot (or does not)
++serve, however high we rank it: it can never lift a conflict's confidence."""
++import os
++import sys
++
++REAL_KEY = os.environ.get("TAVILY_API_KEY", "")
++os.environ.setdefault("TAVILY_API_KEY", "x")
++os.environ.setdefault("GROQ_API_KEY", "x")       # update.py insists on keys at import; none of them is used here
++os.environ.setdefault("CF_ACCOUNT_ID", "x")
++os.environ.setdefault("CF_API_TOKEN", "x")
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import requests  # noqa: E402
++import update    # noqa: E402
++
++QUERY = "war attack military strikes ceasefire"
++
++
++def probe(domain, key):
++    r = requests.post("https://api.tavily.com/search", json={
++        "api_key": key, "query": QUERY, "search_depth": "basic", "max_results": 10,
++        "time_range": "week", "include_domains": [domain], "include_published_date": True}, timeout=60)
++    r.raise_for_status()
++    return r.json().get("results", [])
++
++
++def main(which):
++    key = REAL_KEY
++    if not key:
++        sys.exit("TAVILY_API_KEY is not set")
++    tiers = {"1": [update.TIER_1_DOMAINS], "2": [update.TIER_2_DOMAINS], "3": [update.TIER_3_DOMAINS],
++             "all": [update.TIER_1_DOMAINS, update.TIER_2_DOMAINS, update.TIER_3_DOMAINS]}[which]
++    names = {id(update.TIER_1_DOMAINS): 1, id(update.TIER_2_DOMAINS): 2, id(update.TIER_3_DOMAINS): 3}
++    rows, dead = [], []
++    for group in tiers:
++        for d in group:
++            try:
++                res = probe(d, key)
++            except Exception as e:
++                rows.append((names[id(group)], d, "ERROR", str(e)[:60], ""))
++                continue
++            dates = sorted(str(x.get("published_date") or "")[:10] for x in res if x.get("published_date"))
++            rows.append((names[id(group)], d, len(res), dates[-1] if dates else "-", (res[0].get("title") or "")[:60] if res else ""))
++            if not res:
++                dead.append(d)
++    print(f"{'tier':<5}{'domain':<30}{'articles':<10}{'newest':<12}sample headline")
++    for t, d, n, newest, title in rows:
++        print(f"{t:<5}{d:<30}{str(n):<10}{newest:<12}{title}")
++    print(f"\nCredits used: {len(rows)}")
++    print("Returned NOTHING this week: " + (", ".join(dead) if dead else "none"))
++
++
++if __name__ == "__main__":
++    main(sys.argv[1] if len(sys.argv) > 1 else "1")
+diff --git a/scripts/update.py b/scripts/update.py
+index c86a8a1..48ef826 100644
+--- a/scripts/update.py
++++ b/scripts/update.py
+@@ -99,6 +99,13 @@ def tier_of(url):
+             return t
+     return None
+ 
++def tier_mix(items):
++    """'T1=2 T2=0 T3=7 other=1' for a list of dicts that carry a 'url'. Log text only."""
++    n = {1: 0, 2: 0, 3: 0, 9: 0}
++    for x in items:
++        n[tier_of(x.get("url")) or 9] += 1
++    return f"T1={n[1]} T2={n[2]} T3={n[3]} other={n[9]}"
++
+ def domain_in_tier(url, tier):
+     return tier_of(url) == tier
+ 
+@@ -126,12 +133,16 @@ def adjust_confidence(confidence, sources):
+     return conf, None
+ 
+ # ---------- search ----------
++# One basic search costs 1 credit whether it returns 10 or 20 results, and the allow-list has ~50 domains of
++# which only 11 are Tier 1, so a wider pool is the free way to let Tier 1 reporting reach the models.
++TAVILY_MAX_RESULTS = 15
++
+ def tavily(query, depth="basic"):
+     r = requests.post("https://api.tavily.com/search", json={
+         "api_key": TAVILY,
+         "query": query,
+         "search_depth": depth,
+-        "max_results": 10,
++        "max_results": TAVILY_MAX_RESULTS,
+         "time_range": "week",
+         "include_domains": ALLOWED,
+         "include_published_date": True
+@@ -212,7 +223,35 @@ def find_same_day_groups(history, days_back=21):
+ # failed, and the groups piled up run after run. They are now reviewed in
+ # small batches so one bad reply only costs one batch.
+ MERGE_BATCH_SIZE = 8       # same-day groups sent to the model per merge call
+-MERGE_BATCH_PAUSE = 3.0    # seconds to wait between merge calls
++MERGE_BATCH_PAUSE = 15.0   # seconds between merge calls: Groq's free tier limits TOKENS per minute, and one batch
++                           # is several thousand tokens, so 3 s apart guaranteed 429 errors after the first batch
++MERGE_MAX_BATCHES = 3      # batches per run; the rest of a backlog waits for the next run (newest groups first)
++MERGE_REVIEWED_FILE = "data/merge_reviewed.json"
++MERGE_REVIEWED_DAYS = 45   # how long a "reviewed, keep separate" answer is remembered
++
++def group_signature(history, indices):
++    """Same entries -> same signature. A new event added to the group changes it, so the group is reviewed again."""
++    ids = sorted(str(history[i].get("id") or f"{history[i].get('title','')}|{history[i].get('date','')}") for i in indices)
++    return hashlib.sha1("|".join(ids).encode()).hexdigest()[:16]
++
++def load_reviewed(path=MERGE_REVIEWED_FILE):
++    try:
++        with open(path, encoding="utf-8") as f:
++            d = json.load(f)
++        return d if isinstance(d, dict) else {}
++    except (OSError, ValueError):
++        return {}
++
++def save_reviewed(reviewed, path=MERGE_REVIEWED_FILE, today=None):
++    today = today or datetime.now(timezone.utc).date()
++    keep = {}
++    for sig, day in reviewed.items():
++        try:
++            if (today - date.fromisoformat(str(day))).days <= MERGE_REVIEWED_DAYS:
++                keep[sig] = day
++        except ValueError:
++            continue
++    return save_if_changed(path, keep)
+ 
+ def _merge_batch(groups, history, label=""):
+     """Review ONE batch of same-day groups. Returns a list of merges (possibly
+@@ -290,11 +329,22 @@ Groups:
+         })
+     return merges
+ 
+-def merge_groups_with_llm(groups, history):
+-    """Review all same-day groups, MERGE_BATCH_SIZE at a time. A batch that
+-    fails is reported and skipped; the other batches still go ahead."""
++def merge_groups_with_llm(groups, history, reviewed=None):
++    """Review same-day groups, MERGE_BATCH_SIZE at a time. A batch that fails is reported and skipped; the other
++    batches still go ahead. With `reviewed` (signature -> date, updated in place) a group the model has already
++    answered about is not asked again, and at most MERGE_MAX_BATCHES batches are sent per run (newest first)."""
+     if not groups:
+         return []
++    if reviewed is not None:
++        today = datetime.now(timezone.utc).date().isoformat()
++        fresh = [g for g in groups if group_signature(history, g) not in reviewed]
++        fresh.sort(key=lambda g: max(history[i].get("date", "") for i in g), reverse=True)
++        limit = MERGE_MAX_BATCHES * MERGE_BATCH_SIZE
++        print(f"  merge: {len(groups) - len(fresh)} group(s) already reviewed, {len(fresh)} new"
++              + (f"; sending {limit} now, the rest next run" if len(fresh) > limit else ""))
++        groups = fresh[:limit]
++        if not groups:
++            return []
+     n_batches = (len(groups) + MERGE_BATCH_SIZE - 1) // MERGE_BATCH_SIZE
+     merges = []
+     failed = 0
+@@ -307,6 +357,9 @@ def merge_groups_with_llm(groups, history):
+             failed += 1
+         else:
+             merges.extend(got)
++            if reviewed is not None:      # a usable answer = reviewed (merged or kept apart); a failure is retried
++                for g in chunk:
++                    reviewed[group_signature(history, g)] = today
+     if failed:
+         print(f"  merge: {failed} of {n_batches} batch(es) FAILED - "
+               f"those groups were not reviewed this run")
+@@ -1203,7 +1256,12 @@ def main():
+     merge_groups = find_same_day_groups(history)
+     if merge_groups:
+         print(f"Found {len(merge_groups)} same-day group(s) to review for merging")
+-        merges = merge_groups_with_llm(merge_groups, history)
++        reviewed = load_reviewed()
++        merges = merge_groups_with_llm(merge_groups, history, reviewed)
++        try:
++            save_reviewed(reviewed)
++        except Exception as e:
++            print(f"  merge memory not saved: {e}")
+         if merges:
+             before = len(history)
+             history = apply_merges(history, merges)
+@@ -1278,6 +1336,11 @@ def main():
+                 print(f"SKIP {c['name']}: no search results")
+                 continue
+ 
++            # Tier 1 first (stable, so Tavily's own order is kept inside a tier): the prompts list the results in
++            # this order and the models read the strongest sources first. Nothing is added or removed.
++            results.sort(key=lambda x: tier_of(x.get("url")) or 9)
++            print(f"  [sources] {c['name']}: results {tier_mix(results)}")
++
+             tavily_urls = [x['url'] for x in results if x.get('url')]
+ 
+             # --- Build map of URL -> publication date from Tavily metadata ---
+@@ -1387,6 +1450,8 @@ def main():
+                 print(f"SKIP {c['name']}: fewer than 2 live sources")
+                 continue
+ 
++            live.sort(key=lambda s: tier_of(s.get("url")) or 9)    # best tier first, so the cut to 4 keeps Tier 1/2
++            print(f"  [sources] {c['name']}: cited {tier_mix(live)}")
+             raw_confidence = final.get("confidence") or "medium"
+             adjusted_conf, adjust_reason = adjust_confidence(raw_confidence, live)
+             if adjust_reason:
+diff --git a/tests/test_data_accuracy.py b/tests/test_data_accuracy.py
+new file mode 100644
+index 0000000..e7a9e23
+--- /dev/null
++++ b/tests/test_data_accuracy.py
+@@ -0,0 +1,103 @@
++"""Merge memory + source ordering (no network, no model calls)."""
++import os
++import sys
++import tempfile
++import unittest
++from datetime import date, timedelta
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
++for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
++    os.environ.setdefault(k, "t")
++import update  # noqa: E402
++
++
++def hist(n_groups, day=None):
++    day = day or date.today().isoformat()
++    h = []
++    for g in range(n_groups):
++        for k in range(2):
++            h.append({"id": f"{g}-{k}", "date": day, "conflict": f"C{g}", "title": f"t{g}{k}", "description": "", "source": "auto"})
++    return h
++
++
++class MergeMemory(unittest.TestCase):
++    def setUp(self):
++        self.calls = []
++        self.orig_batch, self.orig_pause = update._merge_batch, update.MERGE_BATCH_PAUSE
++        update.MERGE_BATCH_PAUSE = 0
++
++        def fake(groups, history, label=""):
++            self.calls.append(len(groups))
++            return [] if self.ok else None
++        self.ok = True
++        update._merge_batch = fake
++
++    def tearDown(self):
++        update._merge_batch, update.MERGE_BATCH_PAUSE = self.orig_batch, self.orig_pause
++
++    def test_backlog_is_capped_per_run_and_drains_over_runs(self):
++        h = hist(30)
++        groups = update.find_same_day_groups(h)
++        reviewed = {}
++        update.merge_groups_with_llm(groups, h, reviewed)
++        self.assertEqual(sum(self.calls), update.MERGE_MAX_BATCHES * update.MERGE_BATCH_SIZE)
++        self.assertEqual(len(reviewed), 24)
++        self.calls.clear()
++        update.merge_groups_with_llm(groups, h, reviewed)          # next run: only the 6 left
++        self.assertEqual(sum(self.calls), 6)
++        self.calls.clear()
++        update.merge_groups_with_llm(groups, h, reviewed)          # then nothing
++        self.assertEqual(self.calls, [])
++
++    def test_failed_batch_is_not_remembered(self):
++        h = hist(3)
++        reviewed = {}
++        self.ok = False
++        update.merge_groups_with_llm(update.find_same_day_groups(h), h, reviewed)
++        self.assertEqual(reviewed, {})
++
++    def test_new_event_in_a_group_makes_it_reviewable_again(self):
++        h = hist(1)
++        reviewed = {}
++        update.merge_groups_with_llm(update.find_same_day_groups(h), h, reviewed)
++        self.calls.clear()
++        h.append({"id": "new", "date": h[0]["date"], "conflict": "C0", "title": "x", "description": "", "source": "auto"})
++        update.merge_groups_with_llm(update.find_same_day_groups(h), h, reviewed)
++        self.assertEqual(sum(self.calls), 1)
++
++    def test_without_memory_behaves_as_before(self):
++        h = hist(20)
++        update.merge_groups_with_llm(update.find_same_day_groups(h), h)
++        self.assertEqual(sum(self.calls), 20)
++
++    def test_memory_file_round_trip_and_pruning(self):
++        with tempfile.TemporaryDirectory() as d:
++            p = os.path.join(d, "r.json")
++            self.assertEqual(update.load_reviewed(p), {})
++            old = (date.today() - timedelta(days=update.MERGE_REVIEWED_DAYS + 5)).isoformat()
++            update.save_reviewed({"a": date.today().isoformat(), "b": old, "c": "junk"}, p)
++            self.assertEqual(list(update.load_reviewed(p)), ["a"])
++            open(p, "w").write("not json")
++            self.assertEqual(update.load_reviewed(p), {})
++
++
++class SourceOrdering(unittest.TestCase):
++    def test_tier_mix(self):
++        items = [{"url": "https://www.bbc.com/x"}, {"url": "https://aljazeera.com/y"}, {"url": "https://news.un.org/z"},
++                 {"url": "https://example.com/q"}]
++        self.assertEqual(update.tier_mix(items), "T1=1 T2=1 T3=1 other=1")
++
++    def test_sort_key_puts_tier_1_first_and_is_stable(self):
++        urls = ["https://aljazeera.com/1", "https://hrw.org/2", "https://apnews.com/3", "https://dw.com/4", "https://bbc.co.uk/5"]
++        items = [{"url": u} for u in urls]
++        items.sort(key=lambda x: update.tier_of(x["url"]) or 9)
++        self.assertEqual([x["url"] for x in items],
++                         ["https://apnews.com/3", "https://bbc.co.uk/5", "https://hrw.org/2", "https://aljazeera.com/1", "https://dw.com/4"])
++
++    def test_wider_search_costs_the_same_credit(self):
++        self.assertEqual(update.TAVILY_MAX_RESULTS, 15)
++
++
++if __name__ == "__main__":
++    unittest.main()
