@@ -99,6 +99,13 @@ def tier_of(url):
             return t
     return None
 
+def tier_mix(items):
+    """'T1=2 T2=0 T3=7 other=1' for a list of dicts that carry a 'url'. Log text only."""
+    n = {1: 0, 2: 0, 3: 0, 9: 0}
+    for x in items:
+        n[tier_of(x.get("url")) or 9] += 1
+    return f"T1={n[1]} T2={n[2]} T3={n[3]} other={n[9]}"
+
 def domain_in_tier(url, tier):
     return tier_of(url) == tier
 
@@ -126,12 +133,16 @@ def adjust_confidence(confidence, sources):
     return conf, None
 
 # ---------- search ----------
+# One basic search costs 1 credit whether it returns 10 or 20 results, and the allow-list has ~50 domains of
+# which only 11 are Tier 1, so a wider pool is the free way to let Tier 1 reporting reach the models.
+TAVILY_MAX_RESULTS = 15
+
 def tavily(query, depth="basic"):
     r = requests.post("https://api.tavily.com/search", json={
         "api_key": TAVILY,
         "query": query,
         "search_depth": depth,
-        "max_results": 10,
+        "max_results": TAVILY_MAX_RESULTS,
         "time_range": "week",
         "include_domains": ALLOWED,
         "include_published_date": True
@@ -212,7 +223,35 @@ def find_same_day_groups(history, days_back=21):
 # failed, and the groups piled up run after run. They are now reviewed in
 # small batches so one bad reply only costs one batch.
 MERGE_BATCH_SIZE = 8       # same-day groups sent to the model per merge call
-MERGE_BATCH_PAUSE = 3.0    # seconds to wait between merge calls
+MERGE_BATCH_PAUSE = 15.0   # seconds between merge calls: Groq's free tier limits TOKENS per minute, and one batch
+                           # is several thousand tokens, so 3 s apart guaranteed 429 errors after the first batch
+MERGE_MAX_BATCHES = 3      # batches per run; the rest of a backlog waits for the next run (newest groups first)
+MERGE_REVIEWED_FILE = "data/merge_reviewed.json"
+MERGE_REVIEWED_DAYS = 45   # how long a "reviewed, keep separate" answer is remembered
+
+def group_signature(history, indices):
+    """Same entries -> same signature. A new event added to the group changes it, so the group is reviewed again."""
+    ids = sorted(str(history[i].get("id") or f"{history[i].get('title','')}|{history[i].get('date','')}") for i in indices)
+    return hashlib.sha1("|".join(ids).encode()).hexdigest()[:16]
+
+def load_reviewed(path=MERGE_REVIEWED_FILE):
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+def save_reviewed(reviewed, path=MERGE_REVIEWED_FILE, today=None):
+    today = today or datetime.now(timezone.utc).date()
+    keep = {}
+    for sig, day in reviewed.items():
+        try:
+            if (today - date.fromisoformat(str(day))).days <= MERGE_REVIEWED_DAYS:
+                keep[sig] = day
+        except ValueError:
+            continue
+    return save_if_changed(path, keep)
 
 def _merge_batch(groups, history, label=""):
     """Review ONE batch of same-day groups. Returns a list of merges (possibly
@@ -290,11 +329,22 @@ Groups:
         })
     return merges
 
-def merge_groups_with_llm(groups, history):
-    """Review all same-day groups, MERGE_BATCH_SIZE at a time. A batch that
-    fails is reported and skipped; the other batches still go ahead."""
+def merge_groups_with_llm(groups, history, reviewed=None):
+    """Review same-day groups, MERGE_BATCH_SIZE at a time. A batch that fails is reported and skipped; the other
+    batches still go ahead. With `reviewed` (signature -> date, updated in place) a group the model has already
+    answered about is not asked again, and at most MERGE_MAX_BATCHES batches are sent per run (newest first)."""
     if not groups:
         return []
+    if reviewed is not None:
+        today = datetime.now(timezone.utc).date().isoformat()
+        fresh = [g for g in groups if group_signature(history, g) not in reviewed]
+        fresh.sort(key=lambda g: max(history[i].get("date", "") for i in g), reverse=True)
+        limit = MERGE_MAX_BATCHES * MERGE_BATCH_SIZE
+        print(f"  merge: {len(groups) - len(fresh)} group(s) already reviewed, {len(fresh)} new"
+              + (f"; sending {limit} now, the rest next run" if len(fresh) > limit else ""))
+        groups = fresh[:limit]
+        if not groups:
+            return []
     n_batches = (len(groups) + MERGE_BATCH_SIZE - 1) // MERGE_BATCH_SIZE
     merges = []
     failed = 0
@@ -307,6 +357,9 @@ def merge_groups_with_llm(groups, history):
             failed += 1
         else:
             merges.extend(got)
+            if reviewed is not None:      # a usable answer = reviewed (merged or kept apart); a failure is retried
+                for g in chunk:
+                    reviewed[group_signature(history, g)] = today
     if failed:
         print(f"  merge: {failed} of {n_batches} batch(es) FAILED - "
               f"those groups were not reviewed this run")
@@ -1203,7 +1256,12 @@ def main():
     merge_groups = find_same_day_groups(history)
     if merge_groups:
         print(f"Found {len(merge_groups)} same-day group(s) to review for merging")
-        merges = merge_groups_with_llm(merge_groups, history)
+        reviewed = load_reviewed()
+        merges = merge_groups_with_llm(merge_groups, history, reviewed)
+        try:
+            save_reviewed(reviewed)
+        except Exception as e:
+            print(f"  merge memory not saved: {e}")
         if merges:
             before = len(history)
             history = apply_merges(history, merges)
@@ -1277,6 +1335,11 @@ def main():
             if not results:
                 print(f"SKIP {c['name']}: no search results")
                 continue
+
+            # Tier 1 first (stable, so Tavily's own order is kept inside a tier): the prompts list the results in
+            # this order and the models read the strongest sources first. Nothing is added or removed.
+            results.sort(key=lambda x: tier_of(x.get("url")) or 9)
+            print(f"  [sources] {c['name']}: results {tier_mix(results)}")
 
             tavily_urls = [x['url'] for x in results if x.get('url')]
 
@@ -1387,6 +1450,8 @@ def main():
                 print(f"SKIP {c['name']}: fewer than 2 live sources")
                 continue
 
+            live.sort(key=lambda s: tier_of(s.get("url")) or 9)    # best tier first, so the cut to 4 keeps Tier 1/2
+            print(f"  [sources] {c['name']}: cited {tier_mix(live)}")
             raw_confidence = final.get("confidence") or "medium"
             adjusted_conf, adjust_reason = adjust_confidence(raw_confidence, live)
             if adjust_reason:
