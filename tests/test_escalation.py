@@ -8,6 +8,7 @@ from datetime import date, timedelta
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
 os.environ.setdefault("CEASEFIRE_FETCH", "0")
+os.environ["RSS_FEEDS"] = "0"   # tests must never reach the news feeds
 for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
     os.environ.setdefault(k, "test")
 

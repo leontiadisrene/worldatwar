@@ -89,7 +89,7 @@ _VIOL = re.compile(r"\b(?:violat\w+|breach\w*)\b|\bdespite\s+(?:\w+\s+){0,2}" + 
 
 WIRES = {"reuters.com": "reuters", "apnews.com": "ap", "afp.com": "afp"}
 _WIRE_TAG = re.compile(r"\((Reuters|AP|AFP)\)", re.I)
-_SKIP_FETCH = ("reuters.com", "apnews.com", "nytimes.com", "washingtonpost.com", "bloomberg.com", "wsj.com", "ft.com")
+_SKIP_FETCH = ("reuters.com", "apnews.com", "nytimes.com", "washingtonpost.com", "bloomberg.com", "wsj.com", "ft.com", "news.google.com")   # Google News links are redirects, not articles
 
 
 def polarity(sentence: str) -> str | None:

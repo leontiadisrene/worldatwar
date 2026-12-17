@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
 for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
     os.environ.setdefault(k, "test")
 os.environ["CEASEFIRE_FETCH"] = "0"
+os.environ["RSS_FEEDS"] = "0"   # tests must never reach the news feeds
 
 import ceasefire_indicator as cfi  # noqa: E402
 import update  # noqa: E402

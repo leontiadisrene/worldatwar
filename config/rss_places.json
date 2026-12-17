@@ -1,0 +1,737 @@
+{
+ "_about": "Place names used by the world scan (scripts/rss_sources.py) to say WHERE a headline is about. Canonical name -> other spellings (German forms for WELT, short forms). Matching is case-sensitive on capitalised words, so 'turkey' the bird or 'chad' the first name are not places. 'actors' are countries that are usually a party, not the place: a headline that names an actor and another place is filed under the other place. Add places freely.",
+ "actors": [
+  "Russia",
+  "United States",
+  "United Kingdom",
+  "France",
+  "Germany",
+  "China"
+ ],
+ "places": {
+  "Ukraine": [
+   "Ukrainian"
+  ],
+  "Russia": [
+   "Russland"
+  ],
+  "Belarus": [
+   "Belarus",
+   "Weißrussland"
+  ],
+  "Moldova": [
+   "Moldau"
+  ],
+  "Armenia": [
+   "Armenien"
+  ],
+  "Azerbaijan": [
+   "Aserbaidschan"
+  ],
+  "Serbia": [
+   "Serbien"
+  ],
+  "Kosovo": [],
+  "Bosnia": [
+   "Bosnien"
+  ],
+  "Syria": [
+   "Syrien"
+  ],
+  "Lebanon": [
+   "Libanon"
+  ],
+  "Israel": [],
+  "Palestine": [
+   "Palästina"
+  ],
+  "Gaza": [],
+  "West Bank": [
+   "Westjordanland"
+  ],
+  "Iraq": [
+   "Irak"
+  ],
+  "Iran": [],
+  "Yemen": [
+   "Jemen"
+  ],
+  "Saudi Arabia": [
+   "Saudi-Arabien"
+  ],
+  "Oman": [],
+  "Jordan": [],
+  "Egypt": [
+   "Ägypten"
+  ],
+  "Libya": [
+   "Libyen"
+  ],
+  "Tunisia": [
+   "Tunesien"
+  ],
+  "Algeria": [
+   "Algerien"
+  ],
+  "Morocco": [
+   "Marokko"
+  ],
+  "Turkey": [
+   "Türkiye",
+   "Türkei"
+  ],
+  "Afghanistan": [],
+  "Pakistan": [],
+  "India": [
+   "Indien"
+  ],
+  "Kashmir": [
+   "Kaschmir"
+  ],
+  "Bangladesh": [],
+  "Myanmar": [],
+  "Nepal": [],
+  "Sri Lanka": [],
+  "Thailand": [],
+  "Cambodia": [
+   "Kambodscha"
+  ],
+  "Laos": [],
+  "Vietnam": [],
+  "Philippines": [
+   "Philippinen"
+  ],
+  "Indonesia": [
+   "Indonesien"
+  ],
+  "Malaysia": [],
+  "Papua New Guinea": [
+   "Papua-Neuguinea"
+  ],
+  "China": [],
+  "Taiwan": [],
+  "North Korea": [
+   "Nordkorea"
+  ],
+  "South Korea": [
+   "Südkorea"
+  ],
+  "Japan": [],
+  "Mongolia": [
+   "Mongolei"
+  ],
+  "Kazakhstan": [
+   "Kasachstan"
+  ],
+  "Uzbekistan": [],
+  "Tajikistan": [
+   "Tadschikistan"
+  ],
+  "Kyrgyzstan": [
+   "Kirgisistan"
+  ],
+  "Sudan": [],
+  "South Sudan": [
+   "Südsudan"
+  ],
+  "Ethiopia": [
+   "Äthiopien"
+  ],
+  "Eritrea": [],
+  "Somalia": [],
+  "Somaliland": [],
+  "Djibouti": [
+   "Dschibuti"
+  ],
+  "Kenya": [
+   "Kenia"
+  ],
+  "Uganda": [],
+  "Rwanda": [
+   "Ruanda"
+  ],
+  "Burundi": [],
+  "Congo": [
+   "Kongo",
+   "DR Congo"
+  ],
+  "Tanzania": [
+   "Tansania"
+  ],
+  "Mozambique": [
+   "Mosambik"
+  ],
+  "Zimbabwe": [
+   "Simbabwe"
+  ],
+  "Angola": [],
+  "Zambia": [
+   "Sambia"
+  ],
+  "Malawi": [],
+  "Nigeria": [],
+  "Niger": [],
+  "Mali": [],
+  "Burkina Faso": [],
+  "Chad": [
+   "Tschad"
+  ],
+  "Cameroon": [
+   "Kamerun"
+  ],
+  "Central African Republic": [
+   "Zentralafrikanische Republik"
+  ],
+  "Guinea": [],
+  "Ivory Coast": [
+   "Elfenbeinküste"
+  ],
+  "Ghana": [],
+  "Senegal": [],
+  "Benin": [],
+  "Togo": [],
+  "Sierra Leone": [],
+  "Liberia": [],
+  "Mauritania": [
+   "Mauretanien"
+  ],
+  "Sahel": [],
+  "Venezuela": [],
+  "Colombia": [
+   "Kolumbien"
+  ],
+  "Ecuador": [],
+  "Peru": [],
+  "Brazil": [
+   "Brasilien"
+  ],
+  "Mexico": [
+   "Mexiko"
+  ],
+  "Haiti": [],
+  "Cuba": [
+   "Kuba"
+  ],
+  "Nicaragua": [],
+  "Honduras": [],
+  "Guatemala": [],
+  "El Salvador": [],
+  "Bolivia": [
+   "Bolivien"
+  ],
+  "Argentina": [
+   "Argentinien"
+  ],
+  "United States": [
+   "US",
+   "U.S.",
+   "USA",
+   "America"
+  ],
+  "United Kingdom": [
+   "Britain",
+   "UK",
+   "Großbritannien"
+  ],
+  "France": [
+   "Frankreich"
+  ],
+  "Germany": [
+   "Deutschland"
+  ],
+  "Poland": [
+   "Polen"
+  ],
+  "Finland": [
+   "Finnland"
+  ],
+  "Estonia": [
+   "Estland"
+  ],
+  "Lithuania": [
+   "Litauen"
+  ],
+  "Latvia": [
+   "Lettland"
+  ],
+  "Romania": [
+   "Rumänien"
+  ],
+  "Greece": [
+   "Griechenland"
+  ],
+  "Cyprus": [
+   "Zypern"
+  ],
+  "Australia": [
+   "Australien"
+  ],
+  "Fiji": []
+ },
+ "coords": {
+  "Ukraine": [
+   49,
+   32
+  ],
+  "Russia": [
+   60,
+   60
+  ],
+  "Belarus": [
+   53.7,
+   27.9
+  ],
+  "Moldova": [
+   47,
+   28.5
+  ],
+  "Armenia": [
+   40.1,
+   45
+  ],
+  "Azerbaijan": [
+   40.4,
+   47.6
+  ],
+  "Serbia": [
+   44,
+   21
+  ],
+  "Kosovo": [
+   42.6,
+   20.9
+  ],
+  "Bosnia": [
+   44,
+   17.8
+  ],
+  "Syria": [
+   35,
+   38.5
+  ],
+  "Lebanon": [
+   33.9,
+   35.9
+  ],
+  "Israel": [
+   31.5,
+   34.9
+  ],
+  "Palestine": [
+   31.9,
+   35.2
+  ],
+  "Gaza": [
+   31.4,
+   34.4
+  ],
+  "West Bank": [
+   32,
+   35.3
+  ],
+  "Iraq": [
+   33,
+   43.7
+  ],
+  "Iran": [
+   32.4,
+   53.7
+  ],
+  "Yemen": [
+   15.5,
+   47.5
+  ],
+  "Saudi Arabia": [
+   24,
+   45
+  ],
+  "Oman": [
+   21,
+   57
+  ],
+  "Jordan": [
+   31,
+   36.5
+  ],
+  "Egypt": [
+   26.8,
+   30.8
+  ],
+  "Libya": [
+   27,
+   17
+  ],
+  "Tunisia": [
+   34,
+   9.5
+  ],
+  "Algeria": [
+   28,
+   2.6
+  ],
+  "Morocco": [
+   31.8,
+   -7
+  ],
+  "Turkey": [
+   39,
+   35
+  ],
+  "Afghanistan": [
+   33.9,
+   67.7
+  ],
+  "Pakistan": [
+   30,
+   69.3
+  ],
+  "India": [
+   22,
+   79
+  ],
+  "Kashmir": [
+   34,
+   76
+  ],
+  "Bangladesh": [
+   23.7,
+   90.4
+  ],
+  "Myanmar": [
+   21.9,
+   95.9
+  ],
+  "Nepal": [
+   28.4,
+   84
+  ],
+  "Sri Lanka": [
+   7.9,
+   80.7
+  ],
+  "Thailand": [
+   15,
+   101
+  ],
+  "Cambodia": [
+   12.6,
+   104.9
+  ],
+  "Laos": [
+   19.9,
+   102.5
+  ],
+  "Vietnam": [
+   16,
+   107.8
+  ],
+  "Philippines": [
+   12.9,
+   121.8
+  ],
+  "Indonesia": [
+   -2.5,
+   118
+  ],
+  "Malaysia": [
+   4.2,
+   102
+  ],
+  "Papua New Guinea": [
+   -6.3,
+   143.9
+  ],
+  "China": [
+   35,
+   103
+  ],
+  "Taiwan": [
+   23.7,
+   121
+  ],
+  "North Korea": [
+   40,
+   127
+  ],
+  "South Korea": [
+   36.5,
+   127.9
+  ],
+  "Japan": [
+   36.2,
+   138.3
+  ],
+  "Mongolia": [
+   46.9,
+   103.8
+  ],
+  "Kazakhstan": [
+   48,
+   67
+  ],
+  "Uzbekistan": [
+   41.4,
+   64.6
+  ],
+  "Tajikistan": [
+   38.9,
+   71.3
+  ],
+  "Kyrgyzstan": [
+   41.2,
+   74.8
+  ],
+  "Sudan": [
+   15.6,
+   30
+  ],
+  "South Sudan": [
+   7.9,
+   29.7
+  ],
+  "Ethiopia": [
+   9,
+   40.5
+  ],
+  "Eritrea": [
+   15.2,
+   39.8
+  ],
+  "Somalia": [
+   5.2,
+   46.2
+  ],
+  "Somaliland": [
+   9.6,
+   44
+  ],
+  "Djibouti": [
+   11.8,
+   42.6
+  ],
+  "Kenya": [
+   0,
+   38
+  ],
+  "Uganda": [
+   1.4,
+   32.3
+  ],
+  "Rwanda": [
+   -2,
+   29.9
+  ],
+  "Burundi": [
+   -3.4,
+   29.9
+  ],
+  "Congo": [
+   -2.9,
+   23.7
+  ],
+  "Tanzania": [
+   -6.4,
+   34.9
+  ],
+  "Mozambique": [
+   -18.7,
+   35.5
+  ],
+  "Zimbabwe": [
+   -19,
+   29.2
+  ],
+  "Angola": [
+   -11.2,
+   17.9
+  ],
+  "Zambia": [
+   -13.1,
+   27.8
+  ],
+  "Malawi": [
+   -13.3,
+   34.3
+  ],
+  "Nigeria": [
+   9.1,
+   8.7
+  ],
+  "Niger": [
+   17.6,
+   8.1
+  ],
+  "Mali": [
+   17.6,
+   -4
+  ],
+  "Burkina Faso": [
+   12.2,
+   -1.6
+  ],
+  "Chad": [
+   15.5,
+   18.7
+  ],
+  "Cameroon": [
+   7.4,
+   12.4
+  ],
+  "Central African Republic": [
+   6.6,
+   20.9
+  ],
+  "Guinea": [
+   9.9,
+   -9.7
+  ],
+  "Ivory Coast": [
+   7.5,
+   -5.5
+  ],
+  "Ghana": [
+   7.9,
+   -1
+  ],
+  "Senegal": [
+   14.5,
+   -14.5
+  ],
+  "Benin": [
+   9.3,
+   2.3
+  ],
+  "Togo": [
+   8.6,
+   0.8
+  ],
+  "Sierra Leone": [
+   8.5,
+   -11.8
+  ],
+  "Liberia": [
+   6.4,
+   -9.4
+  ],
+  "Mauritania": [
+   21,
+   -10.9
+  ],
+  "Sahel": [
+   15,
+   0
+  ],
+  "Venezuela": [
+   6.4,
+   -66.6
+  ],
+  "Colombia": [
+   4.6,
+   -74.1
+  ],
+  "Ecuador": [
+   -1.8,
+   -78.2
+  ],
+  "Peru": [
+   -9.2,
+   -75
+  ],
+  "Brazil": [
+   -14.2,
+   -51.9
+  ],
+  "Mexico": [
+   23.6,
+   -102.5
+  ],
+  "Haiti": [
+   19,
+   -72.4
+  ],
+  "Cuba": [
+   21.5,
+   -77.8
+  ],
+  "Nicaragua": [
+   12.9,
+   -85.2
+  ],
+  "Honduras": [
+   15.2,
+   -86.2
+  ],
+  "Guatemala": [
+   15.8,
+   -90.2
+  ],
+  "El Salvador": [
+   13.8,
+   -88.9
+  ],
+  "Bolivia": [
+   -16.3,
+   -63.6
+  ],
+  "Argentina": [
+   -38.4,
+   -63.6
+  ],
+  "United States": [
+   39.8,
+   -98.6
+  ],
+  "United Kingdom": [
+   54,
+   -2
+  ],
+  "France": [
+   46.6,
+   2.4
+  ],
+  "Germany": [
+   51.2,
+   10.4
+  ],
+  "Poland": [
+   52,
+   19.1
+  ],
+  "Finland": [
+   64,
+   26
+  ],
+  "Estonia": [
+   58.6,
+   25
+  ],
+  "Lithuania": [
+   55.2,
+   23.9
+  ],
+  "Latvia": [
+   56.9,
+   24.6
+  ],
+  "Romania": [
+   45.9,
+   25
+  ],
+  "Greece": [
+   39,
+   22
+  ],
+  "Cyprus": [
+   35.1,
+   33.4
+  ],
+  "Australia": [
+   -25.3,
+   133.8
+  ],
+  "Fiji": [
+   -17.7,
+   178
+  ]
+ }
+}

@@ -33,7 +33,7 @@ Date guards (event insertion, applied in this order):
   - Guard 3: reject stale events older than 14 days (backstop for wrong-month errors)
 """
 import email.utils
-import json, os, re, time, hashlib, random, requests
+import json, os, re, sys, time, hashlib, random, requests
 from collections import defaultdict
 from datetime import date, datetime, timezone, timedelta
 from urllib.parse import urlparse
@@ -41,6 +41,8 @@ from urllib.parse import urlparse
 import ceasefire_indicator as cfi  # scripts/ceasefire_indicator.py (same folder)
 import warwatch                    # scripts/warwatch.py: War WATCH reference layer (same folder)
 import escalation                  # scripts/escalation.py: evidence-anchored escalation score (same folder)
+import rss_sources                 # scripts/rss_sources.py: news feeds for Tier 1 outlets Tavily cannot return
+import candidates                  # scripts/candidates.py: free research of possible new wars; free-search conflicts
 
 TAVILY    = os.environ["TAVILY_API_KEY"]
 GROQ      = os.environ["GROQ_API_KEY"]
@@ -84,9 +86,13 @@ for _d in TIER_1_DOMAINS: SOURCE_TIERS[_d] = 1
 for _d in TIER_2_DOMAINS: SOURCE_TIERS[_d] = 2
 for _d in TIER_3_DOMAINS: SOURCE_TIERS[_d] = 3
 
+TIER_OVERRIDES = {}      # url -> tier, for feed items whose link does not show the outlet (Google News links)
+
 def tier_of(url):
     if not url or not isinstance(url, str):
         return None
+    if url in TIER_OVERRIDES:
+        return TIER_OVERRIDES[url]
     try:
         host = urlparse(url).hostname or ''
     except Exception:
@@ -1282,7 +1288,7 @@ def main():
     work = [c for c in conflicts if c.get("live", True) is not False]
     if len(work) != len(conflicts):
         print(f"{len(conflicts) - len(work)} reference-only conflict(s) (live:false) are not researched")
-    searches_per_run = len(work)
+    searches_per_run = len([c for c in work if c.get("search") != "free"])   # "search": "free" conflicts use no Tavily credit
 
     usage = load_usage()
     now = datetime.now(timezone.utc)
@@ -1312,6 +1318,16 @@ def main():
     researcher_counts = {"A": defaultdict(int), "B": defaultdict(int)}
     run_started = time.monotonic()
     fresh_escalation = {}    # conflict id -> parsed model checklists of THIS run
+    # News feeds for Tier 1 outlets Tavily cannot return (see scripts/rss_sources.py). Off with RSS_FEEDS=0; any
+    # failure here only means "no feed items this run".
+    rss_feeds, rss_keywords = None, {}
+    if os.environ.get("RSS_FEEDS", "1") != "0":
+        try:
+            rss_feeds = rss_sources.Feeds(rss_sources.load_json(rss_sources.FEEDS_FILE))
+            rss_keywords = rss_sources.load_json(rss_sources.KEYWORDS_FILE)
+        except Exception as e:
+            print(f"RSS feeds disabled for this run: {e}")
+            rss_feeds = None
     for i, c in enumerate(work):
         if time.monotonic() - run_started > RUN_SOFT_DEADLINE_S:
             print(f"STOP: time budget of {RUN_SOFT_DEADLINE_S // 60} min reached; the remaining "
@@ -1328,9 +1344,22 @@ def main():
                 except (ValueError, TypeError):
                     prev_escalation = None
 
-            results = tavily(f"{c['name']} conflict latest news", depth=depth)
-            usage["credits_used"] += (2 if use_adv else 1)
-            save_usage(usage)
+            if c.get("search") == "free":      # added from the radar: news feeds + free search only, no Tavily credit
+                results = candidates.ddg_results(f"{c['name']} war fighting attack", tier_of)
+            else:
+                results = tavily(f"{c['name']} conflict latest news", depth=depth)
+                usage["credits_used"] += (2 if use_adv else 1)
+                save_usage(usage)
+
+            rss_added = 0
+            if rss_feeds is not None:
+                have = {(x.get("url") or "").split("?")[0].rstrip("/") for x in results}
+                for x in rss_sources.items_for(c, rss_feeds, rss_keywords):
+                    if x["url"].split("?")[0].rstrip("/") in have:
+                        continue
+                    TIER_OVERRIDES[x["url"]] = x["tier_override"]
+                    results.append(x)
+                    rss_added += 1
 
             if not results:
                 print(f"SKIP {c['name']}: no search results")
@@ -1339,7 +1368,7 @@ def main():
             # Tier 1 first (stable, so Tavily's own order is kept inside a tier): the prompts list the results in
             # this order and the models read the strongest sources first. Nothing is added or removed.
             results.sort(key=lambda x: tier_of(x.get("url")) or 9)
-            print(f"  [sources] {c['name']}: results {tier_mix(results)}")
+            print(f"  [sources] {c['name']}: results {tier_mix(results)}" + (f" (incl. {rss_added} from news feeds)" if rss_added else ""))
 
             tavily_urls = [x['url'] for x in results if x.get('url')]
 
@@ -1662,6 +1691,23 @@ def main():
         print(f"Escalation scores settled against the event log ({n_esc} changed)")
     except Exception as e:
         print(f"WARN escalation settle failed (scores left as they were): {e}")
+
+    # World scan: where do the news feeds report fighting, on or off the map? Written to data/radar.json as a lead list
+    # (headlines only, unverified); it never changes a dot. Never blocks the run.
+    if rss_feeds is not None:
+        try:
+            prev_radar = rss_sources.load_json("data/radar.json") if os.path.exists("data/radar.json") else None
+            radar = rss_sources.world_scan(rss_feeds, conflicts, rss_keywords, rss_sources.load_json(rss_sources.PLACES_FILE), prev_radar)
+            evidence = radar.pop("_evidence", {})
+            if radar.get("updated"):
+                save_if_changed("data/radar.json", radar)
+                for r in radar["places"][:8]:
+                    print(f"  [radar] {r['place']}: {r['status']}, {r['items']} reports from {r['outlets']} outlet(s)"
+                          f"{', RISING' if r['rising'] else ''}")
+                # possible NEW wars: researched with free sources only (feeds + free search); never put on the map automatically
+                candidates.run(dict(radar, _evidence=evidence), sys.modules[__name__])
+        except Exception as e:
+            print(f"WARN radar skipped: {e}")
 
     history.sort(key=lambda h: h["date"], reverse=True)
     c_changed = save_if_changed("data/conflicts.json", conflicts)

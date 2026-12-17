@@ -1,0 +1,18 @@
+{
+  "_about": "Words that tie a news item to a conflict (lower case, whole words or phrases; German forms for WELT). A conflict not listed here falls back to the words of its name. An item is used only if it names the conflict AND talks about fighting, strikes, ceasefires or talks (see MILITARY_TERMS in scripts/rss_sources.py).",
+  "ukraine": ["ukraine", "ukrainian", "ukrainische", "kyiv", "kiew", "kharkiv", "charkiw", "zelensky", "selenskyj", "donbas", "donbass", "zaporizhzhia", "saporischschja", "odesa", "odessa"],
+  "gaza": ["gaza", "hamas", "rafah", "west bank", "westjordanland"],
+  "iran": ["iran", "iranian", "tehran", "teheran", "hormuz", "houthi", "houthis", "huthi"],
+  "sudan": ["sudan", "sudanese", "khartoum", "darfur", "el fasher", "rapid support forces"],
+  "mali": ["mali", "sahel", "jnim", "burkina faso", "niger", "bamako", "africa corps"],
+  "myanmar": ["myanmar", "burma", "rohingya", "arakan army", "naypyidaw", "junta", "militärjunta"],
+  "venezuela": ["venezuela", "venezuelan", "maduro", "caracas", "machado"],
+  "drc": ["congo", "kongo", "m23", "goma", "kivu", "kinshasa", "bukavu"],
+  "taiwan": ["taiwan", "taiwan strait", "taipei", "taiwanstraße", "pla"],
+  "korea": ["north korea", "nordkorea", "pyongyang", "kim jong", "korean peninsula", "dmz"],
+  "scs": ["south china sea", "südchinesisches meer", "scarborough shoal", "second thomas", "spratly", "paracel", "philippine coast guard"],
+  "kashmir": ["kashmir", "kaschmir", "line of control", "pahalgam", "operation sindoor", "india and pakistan", "indien und pakistan"],
+  "caucasus": ["armenia", "armenien", "azerbaijan", "aserbaidschan", "nagorno", "karabakh", "caucasus", "kaukasus", "abkhazia", "south ossetia"],
+  "thaicambodia": ["cambodia", "kambodscha", "cambodian", "thai-cambodian", "preah vihear"],
+  "horn": ["ethiopia", "äthiopien", "eritrea", "somalia", "somaliland", "tigray", "djibouti", "al-shabaab", "horn of africa"]
+}

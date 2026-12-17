@@ -1,0 +1,81 @@
+{
+  "_about": "News feeds for Tier 1 outlets that the Tavily search cannot return. Each feed is read once per run and filtered by config/rss_keywords.json. Set \"enabled\": false to switch one off. Run the 'RSS feed check' workflow to see which of these answer.",
+  "settings": {
+    "max_age_days": 7,
+    "max_items_per_conflict": 6,
+    "timeout_s": 12,
+    "pause_s": 1.0,
+    "radar_min_items_new": 3,
+    "radar_min_outlets_new": 2,
+    "radar_min_items_known": 2,
+    "radar_max_places": 25
+  },
+  "outlets": [
+    {
+      "name": "The Guardian",
+      "domain": "theguardian.com",
+      "tier": 1,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://www.theguardian.com/world/rss",
+        "https://www.theguardian.com/world/ukraine/rss",
+        "https://www.theguardian.com/world/middleeast/rss",
+        "https://www.theguardian.com/world/africa/rss",
+        "https://www.theguardian.com/world/asia/rss",
+        "https://www.theguardian.com/world/americas/rss"
+      ]
+    },
+    {
+      "name": "The New York Times",
+      "domain": "nytimes.com",
+      "tier": 1,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+        "https://rss.nytimes.com/services/xml/rss/nyt/MiddleEast.xml",
+        "https://rss.nytimes.com/services/xml/rss/nyt/Europe.xml",
+        "https://rss.nytimes.com/services/xml/rss/nyt/AsiaPacific.xml",
+        "https://rss.nytimes.com/services/xml/rss/nyt/Africa.xml",
+        "https://rss.nytimes.com/services/xml/rss/nyt/Americas.xml"
+      ]
+    },
+    {
+      "name": "WELT",
+      "domain": "welt.de",
+      "tier": 1,
+      "enabled": true,
+      "official": false,
+      "lang": "de",
+      "note": "German-language. Feed addresses are NOT confirmed: the check workflow shows which one answers.",
+      "feeds": [
+        "https://www.welt.de/feeds/latest.rss",
+        "https://www.welt.de/feeds/section/politik.rss"
+      ]
+    },
+    {
+      "name": "Toronto Star",
+      "domain": "thestar.com",
+      "tier": 1,
+      "enabled": true,
+      "official": false,
+      "note": "Search-style feed listed by feed directories; not documented by the Star. Check before relying on it.",
+      "feeds": [
+        "https://www.thestar.com/search/?f=rss&t=article&c=news/world&l=50&s=start_time&sd=desc"
+      ]
+    },
+    {
+      "name": "Reuters",
+      "domain": "reuters.com",
+      "tier": 1,
+      "enabled": true,
+      "official": false,
+      "note": "Reuters has no public feed. This asks Google News for Reuters articles, one search per conflict. Links go through Google News and open the Reuters article.",
+      "search_template": "https://news.google.com/rss/search?q=site:reuters.com+{query}+when:7d&hl=en-US&gl=US&ceid=US:en"
+    }
+  ],
+  "world_queries": [
+    "(war OR airstrikes OR offensive OR ceasefire OR shelling OR militants OR rebels)"
+  ]
+}

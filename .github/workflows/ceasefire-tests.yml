@@ -41,3 +41,7 @@ jobs:
         run: python -m unittest tests.test_warwatch_cases -v
       - name: Data accuracy tests
         run: python -m unittest tests.test_data_accuracy -v
+      - name: News feed tests
+        run: python -m unittest tests.test_rss_sources -v
+      - name: Candidate tests
+        run: python -m unittest tests.test_candidates -v
