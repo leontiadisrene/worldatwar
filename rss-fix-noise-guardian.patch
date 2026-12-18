@@ -1,0 +1,199 @@
+diff --git a/config/rss_feeds.json b/config/rss_feeds.json
+index 95c7c31..158a2eb 100644
+--- a/config/rss_feeds.json
++++ b/config/rss_feeds.json
+@@ -24,7 +24,9 @@
+         "https://www.theguardian.com/world/africa/rss",
+         "https://www.theguardian.com/world/asia/rss",
+         "https://www.theguardian.com/world/americas/rss"
+-      ]
++      ],
++      "search_template": "https://news.google.com/rss/search?q=site:theguardian.com+{query}+when:7d&hl=en-US&gl=US&ceid=US:en",
++      "note": "The Guardian's own feeds answered 403 (Forbidden) from GitHub's servers in the first check, so it is also read through a Google News search, like Reuters. If the feeds start answering, both work and duplicates are dropped."
+     },
+     {
+       "name": "The New York Times",
+@@ -46,9 +48,9 @@
+       "domain": "welt.de",
+       "tier": 1,
+       "enabled": true,
+-      "official": false,
++      "official": true,
+       "lang": "de",
+-      "note": "German-language. Feed addresses are NOT confirmed: the check workflow shows which one answers.",
++      "note": "German-language. Feed addresses confirmed by the first check.",
+       "feeds": [
+         "https://www.welt.de/feeds/latest.rss",
+         "https://www.welt.de/feeds/section/politik.rss"
+diff --git a/scripts/rss_sources.py b/scripts/rss_sources.py
+index d260d1d..d4f6ab8 100644
+--- a/scripts/rss_sources.py
++++ b/scripts/rss_sources.py
+@@ -35,12 +35,12 @@ PER_OUTLET_CAP = 2
+ # What makes a headline relevant to a WAR map (English + German, for WELT). Deliberately broad on the diplomatic side
+ # (ceasefire, talks, sanctions) because a truce or a collapsed negotiation changes a conflict's state as much as a strike.
+ MILITARY_TERMS = re.compile(
+-    r"\b(war|wars|warfare|strike|strikes|struck|airstrike\w*|attack\w*|offensive|invasion|invade\w*|troops?|soldiers?|"
+-    r"military|army|armed|forces|navy|naval|warship\w*|coast guard|missiles?|drones?|rockets?|shell(?:ing|ed)|bomb\w*|"
++    r"\b(war|wars|warfare|strike|strikes|struck|airstrike\w*|attack\w*|offensive|invasion|invade\w*|troops?|"
++    r"military|army|armed|navy|naval|warship\w*|coast guard|missiles?|drones?|rockets?|shell(?:ing|ed)|bomb\w*|"
+     r"artillery|clash\w*|fighting|fighters?|killed|kills?|dead|deaths?|casualt\w*|wounded|massacre\w*|hostages?|"
+     r"ceasefire|cease-fire|truce|peace|talks|negotiat\w*|sanctions?|blockade\w*|siege|occupation|insurgen\w*|rebels?|"
+     r"militants?|nuclear|drills?|escalat\w*|"
+-    r"krieg|kriege|angriff\w*|angreifen|waffenruhe|waffenstillstand|raketen?|drohnen?|militär\w*|soldaten?|"
++    r"krieg|kriege|angriff\w*|angreifen|waffenruhe|waffenstillstand|raketen?|drohnen?|militär\w*|"
+     r"getötet|tote[nr]?|luftangriff\w*|offensive|gefecht\w*|beschuss|friedens\w*|verhandlung\w*|sanktionen|truppen)\b",
+     re.I)
+ 
+@@ -55,6 +55,22 @@ WAR_CORE = re.compile(
+     re.I)
+ 
+ 
++# Money, courts and sport headlines that merely mention a war ("...rates intensified by Iran war", "Maduro insider
++# trading trial", "US-China trade truce"). Dropped unless the headline itself reports fighting (STRONG_TITLE).
++OFF_TOPIC = re.compile(
++    r"\b(rates?|inflation|stocks?|shares|markets?|coal|ecb|central bank|tariffs?|trade|earnings|economy|economic|gdp|"
++    r"trial|testif\w*|insider|lawsuit|court|election|campaign|football|soccer|culture wars?|"
++    r"handel|zölle|zinsen|prozess|gericht|wahl)\b", re.I)
++STRONG_TITLE = re.compile(
++    r"\b(airstrike\w*|strikes?|struck|missiles?|drones?|shelling|shelled|offensive|invasion|troops|killed|dead|clashes|"
++    r"ceasefire|bombing|bombed|rebels|militants|massacre|wounded|angriff\w*|luftangriff\w*|raketen|drohnen|beschuss)\b", re.I)
++
++
++def off_topic(item):
++    t = item["title"]
++    return bool(OFF_TOPIC.search(t) and not STRONG_TITLE.search(t))
++
++
+ def _local(tag):
+     return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
+ 
+@@ -121,6 +137,12 @@ def parse_feed(data):
+     return out
+ 
+ 
++def _short(e):
++    """'HTTP 403' instead of requests' long message (which repeats the whole address)."""
++    code = getattr(getattr(e, "response", None), "status_code", None)
++    return f"HTTP {code}" if code else str(e).split(" for url")[0][:80]
++
++
+ def fetch(url, timeout=12):
+     import requests
+     r = requests.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT,
+@@ -150,7 +172,7 @@ def keyword_regex(kws):
+ 
+ def relevant(item, kw_re):
+     text = f"{item['title']} {item['summary']}"
+-    return bool(kw_re and kw_re.search(text) and MILITARY_TERMS.search(text))
++    return bool(kw_re and kw_re.search(text) and MILITARY_TERMS.search(text) and not off_topic(item))
+ 
+ 
+ class Feeds:
+@@ -169,7 +191,7 @@ class Feeds:
+             self.status[url] = f"ok {len(items)} items"
+             return items
+         except Exception as e:          # a feed must never stop the run
+-            self.status[url] = f"ERROR {str(e)[:90]}"
++            self.status[url] = "ERROR " + _short(e)
+             return []
+ 
+     def static_items(self):
+@@ -218,7 +240,7 @@ class Feeds:
+             self.status["(search) " + url.split("?")[0]] = f"ok (last query returned {len(items)} items)"
+             return items
+         except Exception as e:
+-            self.status["(search) " + url.split("?")[0]] = f"ERROR {str(e)[:90]}"
++            self.status["(search) " + url.split("?")[0]] = "ERROR " + _short(e)
+             return []
+ 
+ 
+@@ -307,7 +329,7 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
+         live = [c for c in conflicts if c.get("live", True) is not False]
+         ref = [c for c in conflicts if c.get("live", True) is False]
+         hay_live = [(c["name"], " ".join([c.get("name", ""), str(c.get("who", "")), " ".join(keywords_for(c, keyword_table))])) for c in live]
+-        hay_ref = [(c["name"], " ".join([c.get("name", ""), str(c.get("who", ""))])) for c in ref]
++        hay_ref = [(c["name"], c.get("name", "")) for c in ref]      # by NAME only: a party named in 'who' is not the place
+         pool, seen_links = [], set()
+         for it in feeds.static_items() + feeds.world_search_items():
+             if it["link"] in seen_links or not it["published"] or not (cutoff <= it["published"] <= today + timedelta(hours=2)):
+@@ -315,7 +337,7 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
+             seen_links.add(it["link"])
+             if it.get("src_url") and it["outlet"]["domain"] not in it["src_url"]:
+                 continue
+-            if WAR_CORE.search(f"{it['title']} {it['summary']}"):
++            if WAR_CORE.search(f"{it['title']} {it['summary']}") and not off_topic(it):
+                 pool.append(it)
+         by_place = {}
+         for it in pool:
+@@ -327,6 +349,8 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
+         prev = {p["place"]: p.get("items", 0) for p in (previous or {}).get("places", []) if isinstance(p, dict)}
+         rows = []
+         for n, its in by_place.items():
++            if n in actors:
++                continue        # a party, not a place: what it does is filed under the place it acts on
+             outlets = {i["outlet"]["name"] for i in its}
+             tracked = _known_as(n, hay_live)
+             refd = None if tracked else _known_as(n, hay_ref)
+@@ -339,7 +363,7 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
+             rows.append({"place": n, "status": status, "conflict": tracked or refd, "items": len(its), "outlets": len(outlets),
+                          "rising": bool(before and len(its) >= 4 and len(its) >= before * 1.5),
+                          "newest": its[0]["published"].date().isoformat(),
+-                         "headlines": [{"title": i["title"][:140], "outlet": i["outlet"]["name"], "url": i["link"],
++                         "headlines": [{"title": as_result(i)["title"][:140], "outlet": i["outlet"]["name"], "url": i["link"],
+                                         "date": i["published"].date().isoformat()} for i in its[:3]]})
+         evidence = {r["place"]: [as_result(i) for i in by_place[r["place"]]] for r in rows if r["status"] == "new"}
+         order = {"new": 0, "reference": 1, "tracked": 2}
+diff --git a/tests/test_rss_sources.py b/tests/test_rss_sources.py
+index 8473035..3f90121 100644
+--- a/tests/test_rss_sources.py
++++ b/tests/test_rss_sources.py
+@@ -117,6 +117,48 @@ class Relevance(unittest.TestCase):
+         self.assertEqual(R.keywords_for({"id": "x", "name": "Sahel (Mali)"}, {}), ["sahel", "mali"])
+ 
+ 
++class NoiseFromTheFirstRealRun(unittest.TestCase):
++    """Headlines that the first real feed check let through but are not about fighting."""
++    KW = {"iran": ["iran"], "venezuela": ["venezuela", "maduro"], "gaza": ["gaza"]}
++
++    def got(self, title, cid="iran", name="Iran"):
++        p = {"https://g/world": rss([(title, "https://g/x", "", rfc(1))]), "https://w/latest": rss([])}
++        return R.items_for({"id": cid, "name": name}, feeds_with(p), self.KW)
++
++    def test_money_court_and_trade_headlines_are_dropped(self):
++        for t in ("European Central Bank raises rates by a quarter point to contain inflation intensified by Iran war",
++                  "Iran War Pushed Global Coal Use to a Record High"):
++            self.assertEqual(self.got(t), [], t)
++        self.assertEqual(self.got("US soldier accused of Maduro insider trading testifies at trial", "venezuela", "Venezuela"), [])
++
++    def test_real_fighting_headlines_stay_even_with_money_words(self):
++        self.assertEqual(len(self.got("Iran missile strikes hit oil markets and tankers")), 1)
++        self.assertEqual(len(self.got("Israeli strikes kill dozens in Gaza as talks stall", "gaza", "Gaza")), 1)
++
++    def test_scan_ignores_trade_truce_and_never_lists_actors(self):
++        places = {"actors": ["United States", "China"], "places": {"United States": ["US"], "China": [], "Iraq": [], "Syria": []},}
++        conflicts = [{"id": "syria", "name": "Syria", "who": "Syria, Iraq and the US", "live": False}]
++        a = rss([("China and US will work to extend trade truce", "https://a/1", "", rfc(1)),
++                 ("China and US trade truce holds", "https://a/2", "", rfc(1)),
++                 ("Drone hits tanker near Iraq's Basra port", "https://a/3", "", rfc(1)),
++                 ("Two tankers hit by drones off Iraq", "https://a/4", "", rfc(1))])
++        b = rss([("Iraq: drone attack on oil port", "https://b/1", "", rfc(1))])
++        cfg = {"settings": {"max_age_days": 7, "pause_s": 0}, "outlets": [
++            {"name": "A", "domain": "a.com", "tier": 1, "enabled": True, "feeds": ["https://a/f"]},
++            {"name": "B", "domain": "b.com", "tier": 1, "enabled": True, "feeds": ["https://b/f"]}]}
++        f = R.Feeds(cfg, fetcher=lambda u, t: {"https://a/f": a, "https://b/f": b}[u], sleep=lambda s: None, now=NOW)
++        rows = {r["place"]: r for r in R.world_scan(f, conflicts, {}, places)["places"]}
++        self.assertNotIn("United States", rows)
++        self.assertNotIn("China", rows)
++        self.assertEqual(rows["Iraq"]["status"], "new")          # named only as a party of the Syria entry: not "reference"
++
++    def test_error_text_is_short(self):
++        import requests
++        r = requests.Response()
++        r.status_code = 403
++        self.assertEqual(R._short(requests.HTTPError("403 Client Error: Forbidden for url: https://x", response=r)), "HTTP 403")
++
++
+ class GoogleNewsReuters(unittest.TestCase):
+     def test_only_reuters_items_and_title_suffix_removed(self):
+         cfg = {"settings": CFG["settings"], "outlets": [{"name": "Reuters", "domain": "reuters.com", "tier": 1, "enabled": True,
