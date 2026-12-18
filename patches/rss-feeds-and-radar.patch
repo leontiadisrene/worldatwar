@@ -1,0 +1,2197 @@
+diff --git a/.github/workflows/add-candidate.yml b/.github/workflows/add-candidate.yml
+new file mode 100644
+index 0000000..4e0be2c
+--- /dev/null
++++ b/.github/workflows/add-candidate.yml
+@@ -0,0 +1,50 @@
++name: Add candidate to map
++# Puts a researched candidate (data/candidates.json, status "ready") on the map as a Flashpoint conflict. It is a human
++# decision: nothing reaches the map without this step. The new conflict is marked "search": "free", so the daily run
++# updates it from news feeds + free search and it costs no Tavily credit.
++on:
++  workflow_dispatch:
++    inputs:
++      place:
++        description: 'Place exactly as written in data/candidates.json (for example: Mozambique)'
++        type: string
++        required: true
++
++concurrency:
++  group: refresh-data
++  cancel-in-progress: false
++
++permissions:
++  contents: write
++
++jobs:
++  add:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@v6
++      - uses: actions/setup-python@v6
++        with:
++          python-version: '3.12'
++          cache: 'pip'
++      - run: pip install -r requirements.txt
++      - name: Add to map
++        env:
++          PLACE: ${{ inputs.place }}
++          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
++          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
++          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
++          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
++          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
++          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
++        run: python scripts/candidates.py approve "$PLACE"
++      - name: Commit
++        env:
++          PLACE: ${{ inputs.place }}
++        run: |
++          git config user.name  "github-actions[bot]"
++          git config user.email "github-actions[bot]@users.noreply.github.com"
++          git add data/conflicts.json
++          git diff --staged --quiet || git commit -m "feat: add candidate to map: $PLACE"
++          git pull --rebase -X ours origin main
++          git push
+diff --git a/.github/workflows/ceasefire-tests.yml b/.github/workflows/ceasefire-tests.yml
+index 758319a..011f606 100644
+--- a/.github/workflows/ceasefire-tests.yml
++++ b/.github/workflows/ceasefire-tests.yml
+@@ -41,3 +41,7 @@ jobs:
+         run: python -m unittest tests.test_warwatch_cases -v
+       - name: Data accuracy tests
+         run: python -m unittest tests.test_data_accuracy -v
++      - name: News feed tests
++        run: python -m unittest tests.test_rss_sources -v
++      - name: Candidate tests
++        run: python -m unittest tests.test_candidates -v
+diff --git a/.github/workflows/rss-check.yml b/.github/workflows/rss-check.yml
+new file mode 100644
+index 0000000..9c1c7e0
+--- /dev/null
++++ b/.github/workflows/rss-check.yml
+@@ -0,0 +1,25 @@
++name: RSS feed check
++# Reads every news feed in config/rss_feeds.json (Guardian, NYT, WELT, Toronto Star, Reuters via Google News) and prints
++# which ones answer, and what each conflict would receive from them. Costs no Tavily credits, needs no secrets and
++# writes nothing to the repository.
++on:
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  check:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@v6
++      - uses: actions/setup-python@v6
++        with:
++          python-version: '3.12'
++          cache: 'pip'
++      - run: pip install -r requirements.txt
++      - name: Check feeds
++        run: |
++          python scripts/rss_sources.py check | tee rss.txt
++          { echo '### RSS feed check'; echo '```'; cat rss.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+diff --git a/config/rss_feeds.json b/config/rss_feeds.json
+new file mode 100644
+index 0000000..95c7c31
+--- /dev/null
++++ b/config/rss_feeds.json
+@@ -0,0 +1,81 @@
++{
++  "_about": "News feeds for Tier 1 outlets that the Tavily search cannot return. Each feed is read once per run and filtered by config/rss_keywords.json. Set \"enabled\": false to switch one off. Run the 'RSS feed check' workflow to see which of these answer.",
++  "settings": {
++    "max_age_days": 7,
++    "max_items_per_conflict": 6,
++    "timeout_s": 12,
++    "pause_s": 1.0,
++    "radar_min_items_new": 3,
++    "radar_min_outlets_new": 2,
++    "radar_min_items_known": 2,
++    "radar_max_places": 25
++  },
++  "outlets": [
++    {
++      "name": "The Guardian",
++      "domain": "theguardian.com",
++      "tier": 1,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://www.theguardian.com/world/rss",
++        "https://www.theguardian.com/world/ukraine/rss",
++        "https://www.theguardian.com/world/middleeast/rss",
++        "https://www.theguardian.com/world/africa/rss",
++        "https://www.theguardian.com/world/asia/rss",
++        "https://www.theguardian.com/world/americas/rss"
++      ]
++    },
++    {
++      "name": "The New York Times",
++      "domain": "nytimes.com",
++      "tier": 1,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
++        "https://rss.nytimes.com/services/xml/rss/nyt/MiddleEast.xml",
++        "https://rss.nytimes.com/services/xml/rss/nyt/Europe.xml",
++        "https://rss.nytimes.com/services/xml/rss/nyt/AsiaPacific.xml",
++        "https://rss.nytimes.com/services/xml/rss/nyt/Africa.xml",
++        "https://rss.nytimes.com/services/xml/rss/nyt/Americas.xml"
++      ]
++    },
++    {
++      "name": "WELT",
++      "domain": "welt.de",
++      "tier": 1,
++      "enabled": true,
++      "official": false,
++      "lang": "de",
++      "note": "German-language. Feed addresses are NOT confirmed: the check workflow shows which one answers.",
++      "feeds": [
++        "https://www.welt.de/feeds/latest.rss",
++        "https://www.welt.de/feeds/section/politik.rss"
++      ]
++    },
++    {
++      "name": "Toronto Star",
++      "domain": "thestar.com",
++      "tier": 1,
++      "enabled": true,
++      "official": false,
++      "note": "Search-style feed listed by feed directories; not documented by the Star. Check before relying on it.",
++      "feeds": [
++        "https://www.thestar.com/search/?f=rss&t=article&c=news/world&l=50&s=start_time&sd=desc"
++      ]
++    },
++    {
++      "name": "Reuters",
++      "domain": "reuters.com",
++      "tier": 1,
++      "enabled": true,
++      "official": false,
++      "note": "Reuters has no public feed. This asks Google News for Reuters articles, one search per conflict. Links go through Google News and open the Reuters article.",
++      "search_template": "https://news.google.com/rss/search?q=site:reuters.com+{query}+when:7d&hl=en-US&gl=US&ceid=US:en"
++    }
++  ],
++  "world_queries": [
++    "(war OR airstrikes OR offensive OR ceasefire OR shelling OR militants OR rebels)"
++  ]
++}
+\ No newline at end of file
+diff --git a/config/rss_keywords.json b/config/rss_keywords.json
+new file mode 100644
+index 0000000..eb09897
+--- /dev/null
++++ b/config/rss_keywords.json
+@@ -0,0 +1,18 @@
++{
++  "_about": "Words that tie a news item to a conflict (lower case, whole words or phrases; German forms for WELT). A conflict not listed here falls back to the words of its name. An item is used only if it names the conflict AND talks about fighting, strikes, ceasefires or talks (see MILITARY_TERMS in scripts/rss_sources.py).",
++  "ukraine": ["ukraine", "ukrainian", "ukrainische", "kyiv", "kiew", "kharkiv", "charkiw", "zelensky", "selenskyj", "donbas", "donbass", "zaporizhzhia", "saporischschja", "odesa", "odessa"],
++  "gaza": ["gaza", "hamas", "rafah", "west bank", "westjordanland"],
++  "iran": ["iran", "iranian", "tehran", "teheran", "hormuz", "houthi", "houthis", "huthi"],
++  "sudan": ["sudan", "sudanese", "khartoum", "darfur", "el fasher", "rapid support forces"],
++  "mali": ["mali", "sahel", "jnim", "burkina faso", "niger", "bamako", "africa corps"],
++  "myanmar": ["myanmar", "burma", "rohingya", "arakan army", "naypyidaw", "junta", "militärjunta"],
++  "venezuela": ["venezuela", "venezuelan", "maduro", "caracas", "machado"],
++  "drc": ["congo", "kongo", "m23", "goma", "kivu", "kinshasa", "bukavu"],
++  "taiwan": ["taiwan", "taiwan strait", "taipei", "taiwanstraße", "pla"],
++  "korea": ["north korea", "nordkorea", "pyongyang", "kim jong", "korean peninsula", "dmz"],
++  "scs": ["south china sea", "südchinesisches meer", "scarborough shoal", "second thomas", "spratly", "paracel", "philippine coast guard"],
++  "kashmir": ["kashmir", "kaschmir", "line of control", "pahalgam", "operation sindoor", "india and pakistan", "indien und pakistan"],
++  "caucasus": ["armenia", "armenien", "azerbaijan", "aserbaidschan", "nagorno", "karabakh", "caucasus", "kaukasus", "abkhazia", "south ossetia"],
++  "thaicambodia": ["cambodia", "kambodscha", "cambodian", "thai-cambodian", "preah vihear"],
++  "horn": ["ethiopia", "äthiopien", "eritrea", "somalia", "somaliland", "tigray", "djibouti", "al-shabaab", "horn of africa"]
++}
+diff --git a/config/rss_places.json b/config/rss_places.json
+new file mode 100644
+index 0000000..4c1017a
+--- /dev/null
++++ b/config/rss_places.json
+@@ -0,0 +1,737 @@
++{
++ "_about": "Place names used by the world scan (scripts/rss_sources.py) to say WHERE a headline is about. Canonical name -> other spellings (German forms for WELT, short forms). Matching is case-sensitive on capitalised words, so 'turkey' the bird or 'chad' the first name are not places. 'actors' are countries that are usually a party, not the place: a headline that names an actor and another place is filed under the other place. Add places freely.",
++ "actors": [
++  "Russia",
++  "United States",
++  "United Kingdom",
++  "France",
++  "Germany",
++  "China"
++ ],
++ "places": {
++  "Ukraine": [
++   "Ukrainian"
++  ],
++  "Russia": [
++   "Russland"
++  ],
++  "Belarus": [
++   "Belarus",
++   "Weißrussland"
++  ],
++  "Moldova": [
++   "Moldau"
++  ],
++  "Armenia": [
++   "Armenien"
++  ],
++  "Azerbaijan": [
++   "Aserbaidschan"
++  ],
++  "Serbia": [
++   "Serbien"
++  ],
++  "Kosovo": [],
++  "Bosnia": [
++   "Bosnien"
++  ],
++  "Syria": [
++   "Syrien"
++  ],
++  "Lebanon": [
++   "Libanon"
++  ],
++  "Israel": [],
++  "Palestine": [
++   "Palästina"
++  ],
++  "Gaza": [],
++  "West Bank": [
++   "Westjordanland"
++  ],
++  "Iraq": [
++   "Irak"
++  ],
++  "Iran": [],
++  "Yemen": [
++   "Jemen"
++  ],
++  "Saudi Arabia": [
++   "Saudi-Arabien"
++  ],
++  "Oman": [],
++  "Jordan": [],
++  "Egypt": [
++   "Ägypten"
++  ],
++  "Libya": [
++   "Libyen"
++  ],
++  "Tunisia": [
++   "Tunesien"
++  ],
++  "Algeria": [
++   "Algerien"
++  ],
++  "Morocco": [
++   "Marokko"
++  ],
++  "Turkey": [
++   "Türkiye",
++   "Türkei"
++  ],
++  "Afghanistan": [],
++  "Pakistan": [],
++  "India": [
++   "Indien"
++  ],
++  "Kashmir": [
++   "Kaschmir"
++  ],
++  "Bangladesh": [],
++  "Myanmar": [],
++  "Nepal": [],
++  "Sri Lanka": [],
++  "Thailand": [],
++  "Cambodia": [
++   "Kambodscha"
++  ],
++  "Laos": [],
++  "Vietnam": [],
++  "Philippines": [
++   "Philippinen"
++  ],
++  "Indonesia": [
++   "Indonesien"
++  ],
++  "Malaysia": [],
++  "Papua New Guinea": [
++   "Papua-Neuguinea"
++  ],
++  "China": [],
++  "Taiwan": [],
++  "North Korea": [
++   "Nordkorea"
++  ],
++  "South Korea": [
++   "Südkorea"
++  ],
++  "Japan": [],
++  "Mongolia": [
++   "Mongolei"
++  ],
++  "Kazakhstan": [
++   "Kasachstan"
++  ],
++  "Uzbekistan": [],
++  "Tajikistan": [
++   "Tadschikistan"
++  ],
++  "Kyrgyzstan": [
++   "Kirgisistan"
++  ],
++  "Sudan": [],
++  "South Sudan": [
++   "Südsudan"
++  ],
++  "Ethiopia": [
++   "Äthiopien"
++  ],
++  "Eritrea": [],
++  "Somalia": [],
++  "Somaliland": [],
++  "Djibouti": [
++   "Dschibuti"
++  ],
++  "Kenya": [
++   "Kenia"
++  ],
++  "Uganda": [],
++  "Rwanda": [
++   "Ruanda"
++  ],
++  "Burundi": [],
++  "Congo": [
++   "Kongo",
++   "DR Congo"
++  ],
++  "Tanzania": [
++   "Tansania"
++  ],
++  "Mozambique": [
++   "Mosambik"
++  ],
++  "Zimbabwe": [
++   "Simbabwe"
++  ],
++  "Angola": [],
++  "Zambia": [
++   "Sambia"
++  ],
++  "Malawi": [],
++  "Nigeria": [],
++  "Niger": [],
++  "Mali": [],
++  "Burkina Faso": [],
++  "Chad": [
++   "Tschad"
++  ],
++  "Cameroon": [
++   "Kamerun"
++  ],
++  "Central African Republic": [
++   "Zentralafrikanische Republik"
++  ],
++  "Guinea": [],
++  "Ivory Coast": [
++   "Elfenbeinküste"
++  ],
++  "Ghana": [],
++  "Senegal": [],
++  "Benin": [],
++  "Togo": [],
++  "Sierra Leone": [],
++  "Liberia": [],
++  "Mauritania": [
++   "Mauretanien"
++  ],
++  "Sahel": [],
++  "Venezuela": [],
++  "Colombia": [
++   "Kolumbien"
++  ],
++  "Ecuador": [],
++  "Peru": [],
++  "Brazil": [
++   "Brasilien"
++  ],
++  "Mexico": [
++   "Mexiko"
++  ],
++  "Haiti": [],
++  "Cuba": [
++   "Kuba"
++  ],
++  "Nicaragua": [],
++  "Honduras": [],
++  "Guatemala": [],
++  "El Salvador": [],
++  "Bolivia": [
++   "Bolivien"
++  ],
++  "Argentina": [
++   "Argentinien"
++  ],
++  "United States": [
++   "US",
++   "U.S.",
++   "USA",
++   "America"
++  ],
++  "United Kingdom": [
++   "Britain",
++   "UK",
++   "Großbritannien"
++  ],
++  "France": [
++   "Frankreich"
++  ],
++  "Germany": [
++   "Deutschland"
++  ],
++  "Poland": [
++   "Polen"
++  ],
++  "Finland": [
++   "Finnland"
++  ],
++  "Estonia": [
++   "Estland"
++  ],
++  "Lithuania": [
++   "Litauen"
++  ],
++  "Latvia": [
++   "Lettland"
++  ],
++  "Romania": [
++   "Rumänien"
++  ],
++  "Greece": [
++   "Griechenland"
++  ],
++  "Cyprus": [
++   "Zypern"
++  ],
++  "Australia": [
++   "Australien"
++  ],
++  "Fiji": []
++ },
++ "coords": {
++  "Ukraine": [
++   49,
++   32
++  ],
++  "Russia": [
++   60,
++   60
++  ],
++  "Belarus": [
++   53.7,
++   27.9
++  ],
++  "Moldova": [
++   47,
++   28.5
++  ],
++  "Armenia": [
++   40.1,
++   45
++  ],
++  "Azerbaijan": [
++   40.4,
++   47.6
++  ],
++  "Serbia": [
++   44,
++   21
++  ],
++  "Kosovo": [
++   42.6,
++   20.9
++  ],
++  "Bosnia": [
++   44,
++   17.8
++  ],
++  "Syria": [
++   35,
++   38.5
++  ],
++  "Lebanon": [
++   33.9,
++   35.9
++  ],
++  "Israel": [
++   31.5,
++   34.9
++  ],
++  "Palestine": [
++   31.9,
++   35.2
++  ],
++  "Gaza": [
++   31.4,
++   34.4
++  ],
++  "West Bank": [
++   32,
++   35.3
++  ],
++  "Iraq": [
++   33,
++   43.7
++  ],
++  "Iran": [
++   32.4,
++   53.7
++  ],
++  "Yemen": [
++   15.5,
++   47.5
++  ],
++  "Saudi Arabia": [
++   24,
++   45
++  ],
++  "Oman": [
++   21,
++   57
++  ],
++  "Jordan": [
++   31,
++   36.5
++  ],
++  "Egypt": [
++   26.8,
++   30.8
++  ],
++  "Libya": [
++   27,
++   17
++  ],
++  "Tunisia": [
++   34,
++   9.5
++  ],
++  "Algeria": [
++   28,
++   2.6
++  ],
++  "Morocco": [
++   31.8,
++   -7
++  ],
++  "Turkey": [
++   39,
++   35
++  ],
++  "Afghanistan": [
++   33.9,
++   67.7
++  ],
++  "Pakistan": [
++   30,
++   69.3
++  ],
++  "India": [
++   22,
++   79
++  ],
++  "Kashmir": [
++   34,
++   76
++  ],
++  "Bangladesh": [
++   23.7,
++   90.4
++  ],
++  "Myanmar": [
++   21.9,
++   95.9
++  ],
++  "Nepal": [
++   28.4,
++   84
++  ],
++  "Sri Lanka": [
++   7.9,
++   80.7
++  ],
++  "Thailand": [
++   15,
++   101
++  ],
++  "Cambodia": [
++   12.6,
++   104.9
++  ],
++  "Laos": [
++   19.9,
++   102.5
++  ],
++  "Vietnam": [
++   16,
++   107.8
++  ],
++  "Philippines": [
++   12.9,
++   121.8
++  ],
++  "Indonesia": [
++   -2.5,
++   118
++  ],
++  "Malaysia": [
++   4.2,
++   102
++  ],
++  "Papua New Guinea": [
++   -6.3,
++   143.9
++  ],
++  "China": [
++   35,
++   103
++  ],
++  "Taiwan": [
++   23.7,
++   121
++  ],
++  "North Korea": [
++   40,
++   127
++  ],
++  "South Korea": [
++   36.5,
++   127.9
++  ],
++  "Japan": [
++   36.2,
++   138.3
++  ],
++  "Mongolia": [
++   46.9,
++   103.8
++  ],
++  "Kazakhstan": [
++   48,
++   67
++  ],
++  "Uzbekistan": [
++   41.4,
++   64.6
++  ],
++  "Tajikistan": [
++   38.9,
++   71.3
++  ],
++  "Kyrgyzstan": [
++   41.2,
++   74.8
++  ],
++  "Sudan": [
++   15.6,
++   30
++  ],
++  "South Sudan": [
++   7.9,
++   29.7
++  ],
++  "Ethiopia": [
++   9,
++   40.5
++  ],
++  "Eritrea": [
++   15.2,
++   39.8
++  ],
++  "Somalia": [
++   5.2,
++   46.2
++  ],
++  "Somaliland": [
++   9.6,
++   44
++  ],
++  "Djibouti": [
++   11.8,
++   42.6
++  ],
++  "Kenya": [
++   0,
++   38
++  ],
++  "Uganda": [
++   1.4,
++   32.3
++  ],
++  "Rwanda": [
++   -2,
++   29.9
++  ],
++  "Burundi": [
++   -3.4,
++   29.9
++  ],
++  "Congo": [
++   -2.9,
++   23.7
++  ],
++  "Tanzania": [
++   -6.4,
++   34.9
++  ],
++  "Mozambique": [
++   -18.7,
++   35.5
++  ],
++  "Zimbabwe": [
++   -19,
++   29.2
++  ],
++  "Angola": [
++   -11.2,
++   17.9
++  ],
++  "Zambia": [
++   -13.1,
++   27.8
++  ],
++  "Malawi": [
++   -13.3,
++   34.3
++  ],
++  "Nigeria": [
++   9.1,
++   8.7
++  ],
++  "Niger": [
++   17.6,
++   8.1
++  ],
++  "Mali": [
++   17.6,
++   -4
++  ],
++  "Burkina Faso": [
++   12.2,
++   -1.6
++  ],
++  "Chad": [
++   15.5,
++   18.7
++  ],
++  "Cameroon": [
++   7.4,
++   12.4
++  ],
++  "Central African Republic": [
++   6.6,
++   20.9
++  ],
++  "Guinea": [
++   9.9,
++   -9.7
++  ],
++  "Ivory Coast": [
++   7.5,
++   -5.5
++  ],
++  "Ghana": [
++   7.9,
++   -1
++  ],
++  "Senegal": [
++   14.5,
++   -14.5
++  ],
++  "Benin": [
++   9.3,
++   2.3
++  ],
++  "Togo": [
++   8.6,
++   0.8
++  ],
++  "Sierra Leone": [
++   8.5,
++   -11.8
++  ],
++  "Liberia": [
++   6.4,
++   -9.4
++  ],
++  "Mauritania": [
++   21,
++   -10.9
++  ],
++  "Sahel": [
++   15,
++   0
++  ],
++  "Venezuela": [
++   6.4,
++   -66.6
++  ],
++  "Colombia": [
++   4.6,
++   -74.1
++  ],
++  "Ecuador": [
++   -1.8,
++   -78.2
++  ],
++  "Peru": [
++   -9.2,
++   -75
++  ],
++  "Brazil": [
++   -14.2,
++   -51.9
++  ],
++  "Mexico": [
++   23.6,
++   -102.5
++  ],
++  "Haiti": [
++   19,
++   -72.4
++  ],
++  "Cuba": [
++   21.5,
++   -77.8
++  ],
++  "Nicaragua": [
++   12.9,
++   -85.2
++  ],
++  "Honduras": [
++   15.2,
++   -86.2
++  ],
++  "Guatemala": [
++   15.8,
++   -90.2
++  ],
++  "El Salvador": [
++   13.8,
++   -88.9
++  ],
++  "Bolivia": [
++   -16.3,
++   -63.6
++  ],
++  "Argentina": [
++   -38.4,
++   -63.6
++  ],
++  "United States": [
++   39.8,
++   -98.6
++  ],
++  "United Kingdom": [
++   54,
++   -2
++  ],
++  "France": [
++   46.6,
++   2.4
++  ],
++  "Germany": [
++   51.2,
++   10.4
++  ],
++  "Poland": [
++   52,
++   19.1
++  ],
++  "Finland": [
++   64,
++   26
++  ],
++  "Estonia": [
++   58.6,
++   25
++  ],
++  "Lithuania": [
++   55.2,
++   23.9
++  ],
++  "Latvia": [
++   56.9,
++   24.6
++  ],
++  "Romania": [
++   45.9,
++   25
++  ],
++  "Greece": [
++   39,
++   22
++  ],
++  "Cyprus": [
++   35.1,
++   33.4
++  ],
++  "Australia": [
++   -25.3,
++   133.8
++  ],
++  "Fiji": [
++   -17.7,
++   178
++  ]
++ }
++}
+\ No newline at end of file
+diff --git a/index.html b/index.html
+index 0b8e76b..ba00256 100644
+--- a/index.html
++++ b/index.html
+@@ -468,7 +468,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     <p><b>Why these definitions:</b> the starting point is the legal classification by War WATCH (Geneva Academy), which says whether an armed conflict is ongoing and what kind it is. The newest news reports then decide the current state: a dot is lowered only when no recent violence is reported (two or more violent events in 30 days keep it where it is), and a dot becomes an Active war only when the reports describe actual fighting. A legal status alone never makes a war. The <span id="info-live-n">15</span> tracked conflicts were originally chosen from the CFR and ICG watch lists named at the bottom of the page.</p>
+ 
+     <h3>Sources searched every day</h3>
+-    <p>Twice a day (00:17 and 12:17 UTC) each of the <b><span id="info-live-n2">15</span> tracked conflicts</b> is searched once, which is <b><span id="info-searches">30</span> searches a day</b>. Each search returns up to 10 articles from the past week, so up to about <b><span id="info-articles">150</span> articles per run</b> (<span id="info-articles-day">300</span> a day) are read. The search is limited to a fixed list of about 50 outlets in three trust levels: <b>Tier 1</b> wire services and major newspapers (Reuters, AP, AFP, BBC and similar), <b>Tier 2</b> institutions and research bodies (UN, ICRC, Crisis Group, human-rights groups and similar), <b>Tier 3</b> regional and specialist outlets. Tier 1 weighs most when sources disagree. Every link shown has to answer when checked; a conflict with fewer than two working links keeps its previous text.</p>
++    <p>Twice a day (00:17 and 12:17 UTC) each of the <b><span id="info-live-n2">15</span> tracked conflicts</b> is searched once, which is <b><span id="info-searches">30</span> searches a day</b>. Each search returns up to 15 articles from the past week, so up to about <b><span id="info-articles">225</span> articles per run</b> (<span id="info-articles-day">450</span> a day) are read. The search is limited to a fixed list of about 50 outlets in three trust levels: <b>Tier 1</b> wire services and major newspapers (Reuters, AP, AFP, BBC and similar), <b>Tier 2</b> institutions and research bodies (UN, ICRC, Crisis Group, human-rights groups and similar), <b>Tier 3</b> regional and specialist outlets. Tier 1 weighs most when sources disagree. Some Tier 1 outlets (The Guardian, The New York Times, WELT, Toronto Star, and Reuters through a Google News search) cannot be reached by the search, so their public news feeds are read as well; from those only headlines and short summaries about the conflict and about fighting, strikes, ceasefires or talks are used. Every link shown has to answer when checked; a conflict with fewer than two working links keeps its previous text.</p>
+     <p>The <span id="info-ref-n">30</span> reference-only entries are not searched; they come from War WATCH.</p>
+     <p><b>Confidence</b> (high / medium / low) reflects the sources found: high needs at least one Tier 1 source, and a conflict reported only by Tier 3 outlets can never be better than low.</p>
+ 
+@@ -690,7 +690,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     var live = CONFLICTS.filter(function(c){ return c && c.live !== false; }).length;
+     var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+     set('info-live-n', live); set('info-live-n2', live);
+-    set('info-searches', live * 2); set('info-articles', live * 10); set('info-articles-day', live * 20);
++    set('info-searches', live * 2); set('info-articles', live * 15); set('info-articles-day', live * 30);
+     set('info-ref-n', CONFLICTS.length - live);
+   }
+ 
+diff --git a/scripts/candidates.py b/scripts/candidates.py
+new file mode 100644
+index 0000000..6cd720a
+--- /dev/null
++++ b/scripts/candidates.py
+@@ -0,0 +1,211 @@
++"""Free research of possible NEW wars found by the world scan (scripts/rss_sources.py), and the step that puts one on the map.
++
++No Tavily credits are used anywhere in this file:
++  evidence  = the news-feed items the world scan collected for the place  +  a free DuckDuckGo news search, kept only if
++              the outlet is on the site's allow-list (same trust rules as every other source);
++  research  = the same two independent researchers and conditional referee as the 15 tracked conflicts;
++  result    = a CANDIDATE record in data/candidates.json. A candidate never reaches the map by itself.
++
++  status 'ready'  two live sources, at least one Tier 1 or 2, and the models describe real fighting (elevated or above)
++  status 'weak'   anything less (kept, shown in the log, re-checked later)
++
++Adding a candidate to the map is a human decision: the 'Add candidate to map' workflow calls `approve` below. It adds the
++place as a normal conflict (tier Flashpoint, never Active war) marked "search": "free", so the daily run keeps updating it
++from feeds + free search and it costs no Tavily credit either.
++
++CLI:  python scripts/candidates.py approve "Mozambique" """
++import json
++import os
++import re
++import sys
++import time
++from datetime import datetime, timezone, timedelta
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, HERE)
++import rss_sources  # noqa: E402
++
++CANDIDATES_FILE = "data/candidates.json"
++MAX_PER_RUN = 2             # free-tier model quotas are shared with the daily run
++RESEARCH_EVERY_DAYS = 3     # a place is re-researched at most this often
++KEEP_DAYS = 21              # a candidate that is no longer on the radar for this long is dropped
++
++
++def ddg_results(query, tier_of, limit=15):
++    """Free news search; only outlets on the allow-list survive. Returns Tavily-shaped dicts. Never raises."""
++    try:
++        try:
++            from ddgs import DDGS
++        except ImportError:
++            from duckduckgo_search import DDGS
++        out = []
++        with DDGS() as d:
++            for r in d.news(query, max_results=limit, timelimit="w"):
++                url = r.get("url") or ""
++                if not url or tier_of(url) is None:
++                    continue
++                out.append({"title": r.get("title") or "", "url": url, "content": (r.get("body") or "")[:500],
++                            "published_date": r.get("date") or "", "origin": "ddg"})
++        return out
++    except Exception as e:
++        print(f"  free search failed for {query!r}: {str(e)[:120]}")
++        return []
++
++
++def merge_results(*lists):
++    seen, out = set(), []
++    for lst in lists:
++        for r in lst:
++            key = (r.get("url") or "").split("?")[0].rstrip("/")
++            if key and key not in seen:
++                seen.add(key)
++                out.append(r)
++    return out
++
++
++def research_place(place, results, u, radar_row=None):
++    """Two researchers + conditional referee over `results`. Returns a candidate record, or None if no model answered."""
++    results = sorted(results, key=lambda x: u.tier_of(x.get("url")) or 9)[:15]
++    for r in results:
++        if r.get("tier_override"):
++            u.TIER_OVERRIDES[r["url"]] = r["tier_override"]
++    pseudo = {"id": re.sub(r"\W+", "-", place.lower()).strip("-"), "name": place, "tier": "flash"}
++    prompt = u.research_prompt(pseudo, results, "None recorded yet (new place).", None, "")
++    taken, a, b, a_src, b_src = set(), None, None, None, None
++    try:
++        a, a_src = u.run_researcher("A", prompt, taken)
++    except Exception as e:
++        print(f"  candidate {place}: researcher A failed: {e}")
++    try:
++        b, b_src = u.run_researcher("B", prompt, taken)
++    except Exception as e:
++        print(f"  candidate {place}: researcher B failed: {e}")
++    if a is None and b is None:
++        return None
++    if a is not None and b is not None:
++        verified = f"{a_src}+{b_src}"
++        final = a
++        flags = u.compare(a, b)
++        if flags:
++            try:
++                final, rev = u.groq_with_fallback_src("openai/gpt-oss-120b", u.review_prompt(pseudo, results, a, b, flags, "None", None),
++                                                      max_tokens=4000, json_mode=False)
++                verified += f"+{rev}-review"
++            except Exception as e:
++                print(f"  candidate {place}: referee failed ({e}); using A")
++    else:
++        final, verified = (a or b), f"{a_src or b_src}-only"
++    if not isinstance(final, dict) or "current" not in final:
++        return None
++    urls = [x["url"] for x in results if x.get("url")]
++    live = [s for s in final.get("sources", []) if isinstance(s, dict) and s.get("url") and u.url_valid(s["url"], urls)]
++    live.sort(key=lambda s: u.tier_of(s.get("url")) or 9)
++    conf, _ = u.adjust_confidence(final.get("confidence") or "low", live)
++    if conf == "high":
++        conf = "medium"                      # a candidate is never "high": it has had no daily re-checks
++    esc = u.escalation.parse_checklist(final.get("escalation")) or {}
++    good_src = any((u.tier_of(s["url"]) or 9) <= 2 for s in live)
++    real_fighting = esc.get("state") in ("elevated", "high", "critical")
++    ready = len(live) >= 2 and good_src and real_fighting and a is not None and b is not None
++    return {"place": place, "status": "ready" if ready else "weak", "current": str(final["current"])[:600],
++            "sources": live[:4], "confidence": conf, "state": esc.get("state"), "verified_by": verified,
++            "researched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
++            "reports": (radar_row or {}).get("items"), "outlets": (radar_row or {}).get("outlets")}
++
++
++def load(path=CANDIDATES_FILE):
++    try:
++        with open(path, encoding="utf-8") as f:
++            d = json.load(f)
++        return d if isinstance(d, dict) and isinstance(d.get("candidates"), list) else {"candidates": []}
++    except (OSError, ValueError):
++        return {"candidates": []}
++
++
++def run(radar, u, path=CANDIDATES_FILE, ddg=ddg_results, today=None, sleep=time.sleep):
++    """Research up to MAX_PER_RUN 'new' radar places that are due. Saves data/candidates.json. Never raises."""
++    try:
++        today = today or datetime.now(timezone.utc)
++        db = load(path)
++        by = {c["place"]: c for c in db["candidates"]}
++        evidence = radar.get("_evidence", {})
++        rows = {r["place"]: r for r in radar.get("places", []) if r["status"] == "new"}
++        due = []
++        for place, row in rows.items():
++            old = by.get(place)
++            if old:
++                try:
++                    if today - datetime.fromisoformat(old["researched"]) < timedelta(days=RESEARCH_EVERY_DAYS):
++                        continue
++                except (KeyError, ValueError):
++                    pass
++            due.append(place)
++        for place in due[:MAX_PER_RUN]:
++            print(f"  candidate: researching {place} (free: feeds + search)")
++            res = merge_results(evidence.get(place, []), ddg(f"{place} war fighting attack", u.tier_of))
++            sleep(2.0)
++            rec = research_place(place, res, u, rows[place]) if len(res) >= 2 else None
++            if rec:
++                by[place] = rec
++                print(f"  candidate: {place} -> {rec['status']} ({rec['confidence']}, {len(rec['sources'])} source(s))")
++        keep = []
++        for place, c in by.items():
++            if place in rows or today - datetime.fromisoformat(c.get("researched") or today.isoformat()) < timedelta(days=KEEP_DAYS):
++                keep.append(c)
++        keep.sort(key=lambda c: (c["status"] != "ready", c["place"]))
++        u.save_if_changed(path, {"note": "Possible new conflicts found by the world scan and researched with free sources. "
++                                          "Not on the map until approved (Actions -> Add candidate to map).",
++                                 "candidates": keep})
++        return keep
++    except Exception as e:
++        print(f"WARN candidates skipped: {e}")
++        return []
++
++
++PROFILE_PROMPT = """From the sources below ONLY, describe the armed conflict in {place}. Return ONLY JSON:
++{{"who": "the parties, like 'A vs B' (max 90 chars)", "what": "what it is about (max 140 chars)",
++ "when": "when it started and key dates (max 140 chars)", "how": "how the fighting is carried out (max 180 chars)"}}
++Use "Not yet established" for anything the sources do not support. No outside knowledge, no opinions.
++
++Briefing: {current}
++Sources: {sources}"""
++
++
++def approve(place, u, conflicts_path="data/conflicts.json", path=CANDIDATES_FILE, places_path=None):
++    """Put a 'ready' candidate on the map as a Flashpoint conflict. Returns the new entry. Raises with a clear message."""
++    cand = next((c for c in load(path)["candidates"] if c["place"].lower() == place.lower()), None)
++    if not cand:
++        raise SystemExit(f"'{place}' is not in {path}. Known candidates: " + ", ".join(c["place"] for c in load(path)["candidates"]))
++    if cand["status"] != "ready":
++        raise SystemExit(f"'{cand['place']}' is only '{cand['status']}': it needs two live sources (one Tier 1 or 2) and real fighting.")
++    places = rss_sources.load_json(places_path or rss_sources.PLACES_FILE)
++    coords = places.get("coords", {}).get(cand["place"])
++    if not coords:
++        raise SystemExit(f"No coordinates for '{cand['place']}': add it to coords in config/rss_places.json first.")
++    with open(conflicts_path, encoding="utf-8") as f:
++        conflicts = json.load(f)
++    slug = re.sub(r"\W+", "-", cand["place"].lower()).strip("-")
++    if any(c.get("id") == slug or c.get("name", "").lower() == cand["place"].lower() for c in conflicts):
++        raise SystemExit(f"'{cand['place']}' is already on the map.")
++    prof = u.groq_with_fallback(u.GPTOSS_MODEL, PROFILE_PROMPT.format(
++        place=cand["place"], current=cand["current"], sources="; ".join(s.get("label", "") for s in cand["sources"])),
++        max_tokens=800, json_mode=False)
++    pick = lambda k, n: (str(prof.get(k) or "Not yet established")[:n]) if isinstance(prof, dict) else "Not yet established"
++    entry = {"id": slug, "name": cand["place"], "lat": str(coords[0]), "lon": str(coords[1]), "tier": "flash",
++             "who": pick("who", 90), "what": pick("what", 140), "when": pick("when", 140), "how": pick("how", 180),
++             "current": cand["current"], "sources": cand["sources"], "confidence": cand["confidence"],
++             "verified_by": cand["verified_by"] + "+candidate", "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
++             "search": "free"}
++    conflicts.append(entry)
++    u.save_if_changed(conflicts_path, conflicts)
++    return entry
++
++
++if __name__ == "__main__":
++    if len(sys.argv) == 3 and sys.argv[1] == "approve":
++        import update as _u
++        e = approve(sys.argv[2], _u)
++        print(f"Added {e['name']} to the map as a Flashpoint ({e['lat']}, {e['lon']}); updated by feeds + free search only.")
++        print(json.dumps({k: e[k] for k in ('who', 'what', 'when', 'how')}, indent=1, ensure_ascii=False))
++    else:
++        print(__doc__)
+diff --git a/scripts/ceasefire_indicator.py b/scripts/ceasefire_indicator.py
+index 27cf068..8b97eb4 100644
+--- a/scripts/ceasefire_indicator.py
++++ b/scripts/ceasefire_indicator.py
+@@ -89,7 +89,7 @@ _VIOL = re.compile(r"\b(?:violat\w+|breach\w*)\b|\bdespite\s+(?:\w+\s+){0,2}" +
+ 
+ WIRES = {"reuters.com": "reuters", "apnews.com": "ap", "afp.com": "afp"}
+ _WIRE_TAG = re.compile(r"\((Reuters|AP|AFP)\)", re.I)
+-_SKIP_FETCH = ("reuters.com", "apnews.com", "nytimes.com", "washingtonpost.com", "bloomberg.com", "wsj.com", "ft.com")
++_SKIP_FETCH = ("reuters.com", "apnews.com", "nytimes.com", "washingtonpost.com", "bloomberg.com", "wsj.com", "ft.com", "news.google.com")   # Google News links are redirects, not articles
+ 
+ 
+ def polarity(sentence: str) -> str | None:
+diff --git a/scripts/rss_sources.py b/scripts/rss_sources.py
+new file mode 100644
+index 0000000..d260d1d
+--- /dev/null
++++ b/scripts/rss_sources.py
+@@ -0,0 +1,391 @@
++"""News feeds (RSS / Atom) for Tier 1 outlets that the Tavily search cannot return.
++
++Why: the Tavily check showed that reuters.com, theguardian.com, nytimes.com, welt.de and thestar.com return nothing
++through Tavily. Their own public feeds (and, for Reuters, a Google News search feed) give headline + short summary +
++date + link, which is what Tavily gives the models for the other outlets too (a ~350 character snippet).
++
++What it does, per conflict, with no API credits and no scraping of article pages:
++  1. every feed in config/rss_feeds.json is read ONCE per run (shared by all conflicts);
++  2. an item is kept only if it is from the last `max_age_days`, names the conflict (config/rss_keywords.json) AND is
++     about fighting, strikes, ceasefires or talks (MILITARY_TERMS);
++  3. a few items (newest first, at most 2 per outlet) are returned in the same dict shape as a Tavily result, so the
++     rest of the pipeline (prompts, source gate, tiers, confidence) treats them exactly like any other source.
++Nothing here can stop a run: a feed that fails, changes format or is blocked is logged and skipped.
++
++CLI:  python scripts/rss_sources.py check     (no credits; prints which feeds answer and what each conflict would get)"""
++import email.utils
++import html
++import json
++import os
++import re
++import sys
++import time
++import xml.etree.ElementTree as ET
++from datetime import datetime, timedelta, timezone
++from urllib.parse import quote_plus
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++FEEDS_FILE = os.path.join(HERE, "..", "config", "rss_feeds.json")
++KEYWORDS_FILE = os.path.join(HERE, "..", "config", "rss_keywords.json")
++PLACES_FILE = os.path.join(HERE, "..", "config", "rss_places.json")
++RADAR_FILE = os.path.join(HERE, "..", "data", "radar.json")
++USER_AGENT = "Mozilla/5.0 (compatible; ConflictMap/1.0)"
++PER_OUTLET_CAP = 2
++
++# What makes a headline relevant to a WAR map (English + German, for WELT). Deliberately broad on the diplomatic side
++# (ceasefire, talks, sanctions) because a truce or a collapsed negotiation changes a conflict's state as much as a strike.
++MILITARY_TERMS = re.compile(
++    r"\b(war|wars|warfare|strike|strikes|struck|airstrike\w*|attack\w*|offensive|invasion|invade\w*|troops?|soldiers?|"
++    r"military|army|armed|forces|navy|naval|warship\w*|coast guard|missiles?|drones?|rockets?|shell(?:ing|ed)|bomb\w*|"
++    r"artillery|clash\w*|fighting|fighters?|killed|kills?|dead|deaths?|casualt\w*|wounded|massacre\w*|hostages?|"
++    r"ceasefire|cease-fire|truce|peace|talks|negotiat\w*|sanctions?|blockade\w*|siege|occupation|insurgen\w*|rebels?|"
++    r"militants?|nuclear|drills?|escalat\w*|"
++    r"krieg|kriege|angriff\w*|angreifen|waffenruhe|waffenstillstand|raketen?|drohnen?|militär\w*|soldaten?|"
++    r"getötet|tote[nr]?|luftangriff\w*|offensive|gefecht\w*|beschuss|friedens\w*|verhandlung\w*|sanktionen|truppen)\b",
++    re.I)
++
++
++# Stricter than MILITARY_TERMS: used by the world scan, where no conflict keyword vouches for the item. Fighting words
++# only (no "talks", "sanctions", "nuclear", plain "attack" or "killed", which are mostly not wars).
++WAR_CORE = re.compile(
++    r"\b(war|wars|warfare|airstrike\w*|air strike\w*|offensive|invasion|invade\w*|troops|shell(?:ing|ed)|bombing|bombed|"
++    r"missiles?|drones?|artillery|clashes|fighting|ceasefire|cease-fire|truce|insurgen\w*|rebels|militants|"
++    r"military operation|coup|"
++    r"krieg|luftangriff\w*|offensive|raketen|drohnen|beschuss|gefechte|waffenruhe|waffenstillstand|rebellen|miliz\w*|putsch)\b",
++    re.I)
++
++
++def _local(tag):
++    return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
++
++
++def _strip_html(s):
++    s = re.sub(r"<[^>]+>", " ", s or "")
++    return re.sub(r"\s+", " ", html.unescape(s)).strip()
++
++
++def _parse_date(v):
++    if not v or not isinstance(v, str):
++        return None
++    v = v.strip()
++    try:
++        dt = email.utils.parsedate_to_datetime(v)
++    except (TypeError, ValueError, IndexError):
++        try:
++            dt = datetime.fromisoformat(v.replace("Z", "+00:00"))
++        except ValueError:
++            return None
++    if dt is None:
++        return None
++    if dt.tzinfo is None:
++        dt = dt.replace(tzinfo=timezone.utc)
++    return dt.astimezone(timezone.utc)
++
++
++def parse_feed(data):
++    """RSS 2.0 or Atom bytes -> list of {title, link, summary, published (aware UTC datetime|None), src_name, src_url}.
++    Raises ValueError for anything that is not a feed (an HTML block page, for example)."""
++    if isinstance(data, str):
++        data = data.encode("utf-8")
++    if b"<!ENTITY" in data:                       # never expand entities from the network
++        raise ValueError("feed declares XML entities")
++    try:
++        root = ET.fromstring(data)
++    except ET.ParseError as e:
++        raise ValueError(f"not XML ({e})")
++    out = []
++    for el in root.iter():
++        kind = _local(el.tag)
++        if kind not in ("item", "entry"):
++            continue
++        f = {"title": "", "link": "", "summary": "", "published": None, "src_name": "", "src_url": ""}
++        for ch in el:
++            t = _local(ch.tag).lower()
++            txt = (ch.text or "").strip()
++            if t == "title":
++                f["title"] = _strip_html(txt)
++            elif t == "link":
++                f["link"] = ch.get("href") or txt or f["link"]
++            elif t in ("description", "summary") and not f["summary"]:
++                f["summary"] = _strip_html(txt)
++            elif t == "content" and not f["summary"]:
++                f["summary"] = _strip_html(txt)
++            elif t in ("pubdate", "published", "updated", "date") and f["published"] is None:
++                f["published"] = _parse_date(txt)
++            elif t == "source":
++                f["src_name"], f["src_url"] = txt, (ch.get("url") or "")
++        if f["title"] and f["link"]:
++            out.append(f)
++    if not out and _local(root.tag) not in ("rss", "feed", "RDF"):
++        raise ValueError("not a feed")
++    return out
++
++
++def fetch(url, timeout=12):
++    import requests
++    r = requests.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT,
++                     "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"})
++    r.raise_for_status()
++    return r.content
++
++
++def load_json(path):
++    with open(path, encoding="utf-8") as f:
++        return json.load(f)
++
++
++def keywords_for(conflict, table):
++    kws = table.get(conflict.get("id")) if isinstance(table, dict) else None
++    if not kws:   # fallback: the words of the name ('Sahel (Mali)' -> sahel, mali)
++        kws = [w for w in re.findall(r"[a-z]{4,}", (conflict.get("name") or "").lower())
++               if w not in ("border", "peninsula", "strait", "conflict")]
++    return [k.lower() for k in kws]
++
++
++def keyword_regex(kws):
++    if not kws:
++        return None
++    return re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(k) for k in sorted(kws, key=len, reverse=True)) + r")(?![\w])", re.I)
++
++
++def relevant(item, kw_re):
++    text = f"{item['title']} {item['summary']}"
++    return bool(kw_re and kw_re.search(text) and MILITARY_TERMS.search(text))
++
++
++class Feeds:
++    """Reads each static feed once and remembers how it went."""
++
++    def __init__(self, cfg, fetcher=fetch, sleep=time.sleep, now=None):
++        self.cfg, self.fetcher, self.sleep = cfg, fetcher, sleep
++        self.settings = cfg.get("settings", {})
++        self.now = now or datetime.now(timezone.utc)
++        self.status = {}        # url -> "ok 37 items" / "ERROR ..."
++        self._static = None
++
++    def _read(self, url):
++        try:
++            items = parse_feed(self.fetcher(url, self.settings.get("timeout_s", 12)))
++            self.status[url] = f"ok {len(items)} items"
++            return items
++        except Exception as e:          # a feed must never stop the run
++            self.status[url] = f"ERROR {str(e)[:90]}"
++            return []
++
++    def static_items(self):
++        if self._static is None:
++            self._static, seen = [], set()
++            for o in self.cfg.get("outlets", []):
++                if not o.get("enabled", True):
++                    continue
++                for url in o.get("feeds", []):
++                    for it in self._read(url):
++                        if it["link"] in seen:
++                            continue
++                        seen.add(it["link"])
++                        self._static.append(dict(it, outlet=o))
++                    self.sleep(self.settings.get("pause_s", 1.0) / 2)
++        return self._static
++
++    def search_items(self, kws):
++        out = []
++        q = "(" + " OR ".join('"%s"' % k if " " in k else k for k in kws[:4]) + ")"
++        for o in self.cfg.get("outlets", []):
++            if not o.get("enabled", True) or not o.get("search_template"):
++                continue
++            url = o["search_template"].replace("{query}", quote_plus(q))
++            for it in self._read_search(url):
++                out.append(dict(it, outlet=o))
++            self.sleep(self.settings.get("pause_s", 1.0))
++        return out
++
++    def world_search_items(self):
++        """General war-news queries (config 'world_queries') for the outlets that have a search template (Reuters)."""
++        out = []
++        for o in self.cfg.get("outlets", []):
++            if not o.get("enabled", True) or not o.get("search_template"):
++                continue
++            for q in self.cfg.get("world_queries", []):
++                url = o["search_template"].replace("{query}", quote_plus(q))
++                for it in self._read_search(url):
++                    out.append(dict(it, outlet=o))
++                self.sleep(self.settings.get("pause_s", 1.0))
++        return out
++
++    def _read_search(self, url):
++        try:
++            items = parse_feed(self.fetcher(url, self.settings.get("timeout_s", 12)))
++            self.status["(search) " + url.split("?")[0]] = f"ok (last query returned {len(items)} items)"
++            return items
++        except Exception as e:
++            self.status["(search) " + url.split("?")[0]] = f"ERROR {str(e)[:90]}"
++            return []
++
++
++def as_result(it):
++    """A feed item as a Tavily-shaped result dict."""
++    o = it["outlet"]
++    title = it["title"]
++    suffix = f" - {it['src_name']}" if it.get("src_name") else ""
++    if suffix and title.endswith(suffix):
++        title = title[: -len(suffix)]
++    content = it["summary"][:500]
++    if o.get("lang") == "de":
++        content = "[German-language source] " + content
++    return {"title": title, "url": it["link"], "content": content,
++            "published_date": email.utils.format_datetime(it["published"]),
++            "origin": "rss", "outlet": o["name"], "tier_override": o.get("tier", 1)}
++
++
++def items_for(conflict, feeds, keyword_table):
++    """Tavily-shaped result dicts for one conflict (possibly none). Never raises."""
++    try:
++        kws = keywords_for(conflict, keyword_table)
++        kw_re = keyword_regex(kws)
++        if not kw_re:
++            return []
++        s = feeds.settings
++        cutoff = feeds.now - timedelta(days=s.get("max_age_days", 7))
++        pool = [it for it in feeds.static_items() if relevant(it, kw_re)]
++        for it in feeds.search_items(kws):
++            if it["src_url"] and it["outlet"]["domain"] not in it["src_url"]:
++                continue        # Google News also returns other publishers: keep only the outlet we asked for
++            if relevant(it, kw_re):     # Google's matching is loose: the same two tests as for the other feeds
++                pool.append(it)
++        pool = [it for it in pool if it["published"] and cutoff <= it["published"] <= feeds.now + timedelta(hours=2)]
++        pool.sort(key=lambda it: it["published"], reverse=True)
++        per, picked, seen_t = {}, [], set()
++        for it in pool:
++            o = it["outlet"]
++            tkey = re.sub(r"\W+", " ", it["title"].lower()).strip()
++            if per.get(o["domain"], 0) >= PER_OUTLET_CAP or tkey in seen_t:
++                continue
++            per[o["domain"]] = per.get(o["domain"], 0) + 1
++            seen_t.add(tkey)
++            picked.append(as_result(it))
++            if len(picked) >= s.get("max_items_per_conflict", 6):
++                break
++        return picked
++    except Exception as e:
++        print(f"  rss: {conflict.get('name')}: skipped ({e})")
++        return []
++
++
++def _place_regexes(places):
++    """canonical name -> compiled case-sensitive regex over its name and aliases."""
++    out = {}
++    for name, aliases in places.items():
++        forms = sorted({name, *aliases}, key=len, reverse=True)
++        out[name] = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(f) for f in forms) + r")(?![\w])")
++    return out
++
++
++def _known_as(place, haystacks):
++    """The tracked / reference conflict whose name, parties or keywords mention this place, else None."""
++    pat = re.compile(r"(?<![\w-])" + re.escape(place) + r"(?![\w])", re.I)
++    for label, text in haystacks:
++        if pat.search(text):
++            return label
++    return None
++
++
++def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today=None):
++    """Where in the world do the feeds report fighting? Not limited to the conflicts on the map.
++
++    Every recent feed item that uses fighting words (WAR_CORE) and names a place is filed under that place. Each place
++    is marked: 'tracked' (a live conflict covers it), 'reference' (a War WATCH reference entry covers it) or 'new'
++    (on neither list: a possible new or escalating war). 'rising' = clearly more reports than the previous run.
++    This is a lead list for a human, built from headlines only; it never changes the map by itself.
++    Returns a dict ready to save as data/radar.json (never raises)."""
++    try:
++        s = feeds.settings
++        today = today or feeds.now
++        cutoff = today - timedelta(days=s.get("max_age_days", 7))
++        places = places_cfg.get("places", {})
++        actors = set(places_cfg.get("actors", []))
++        regs = _place_regexes(places)
++        live = [c for c in conflicts if c.get("live", True) is not False]
++        ref = [c for c in conflicts if c.get("live", True) is False]
++        hay_live = [(c["name"], " ".join([c.get("name", ""), str(c.get("who", "")), " ".join(keywords_for(c, keyword_table))])) for c in live]
++        hay_ref = [(c["name"], " ".join([c.get("name", ""), str(c.get("who", ""))])) for c in ref]
++        pool, seen_links = [], set()
++        for it in feeds.static_items() + feeds.world_search_items():
++            if it["link"] in seen_links or not it["published"] or not (cutoff <= it["published"] <= today + timedelta(hours=2)):
++                continue
++            seen_links.add(it["link"])
++            if it.get("src_url") and it["outlet"]["domain"] not in it["src_url"]:
++                continue
++            if WAR_CORE.search(f"{it['title']} {it['summary']}"):
++                pool.append(it)
++        by_place = {}
++        for it in pool:
++            title_text = it["title"]
++            found = [n for n, rg in regs.items() if rg.search(title_text)]
++            non_actor = [n for n in found if n not in actors]
++            for n in (non_actor or found):
++                by_place.setdefault(n, []).append(it)
++        prev = {p["place"]: p.get("items", 0) for p in (previous or {}).get("places", []) if isinstance(p, dict)}
++        rows = []
++        for n, its in by_place.items():
++            outlets = {i["outlet"]["name"] for i in its}
++            tracked = _known_as(n, hay_live)
++            refd = None if tracked else _known_as(n, hay_ref)
++            status = "tracked" if tracked else "reference" if refd else "new"
++            need_items = s.get("radar_min_items_new", 3) if status == "new" else s.get("radar_min_items_known", 2)
++            if len(its) < need_items or (status == "new" and len(outlets) < s.get("radar_min_outlets_new", 2)):
++                continue
++            its.sort(key=lambda i: i["published"], reverse=True)
++            before = prev.get(n, 0)
++            rows.append({"place": n, "status": status, "conflict": tracked or refd, "items": len(its), "outlets": len(outlets),
++                         "rising": bool(before and len(its) >= 4 and len(its) >= before * 1.5),
++                         "newest": its[0]["published"].date().isoformat(),
++                         "headlines": [{"title": i["title"][:140], "outlet": i["outlet"]["name"], "url": i["link"],
++                                        "date": i["published"].date().isoformat()} for i in its[:3]]})
++        evidence = {r["place"]: [as_result(i) for i in by_place[r["place"]]] for r in rows if r["status"] == "new"}
++        order = {"new": 0, "reference": 1, "tracked": 2}
++        rows.sort(key=lambda r: (order[r["status"]], -r["outlets"], -r["items"]))
++        return {"updated": today.isoformat(timespec="seconds"), "window_days": s.get("max_age_days", 7),
++                "note": "Headlines from news feeds only; unverified. A lead list, not part of the map.",
++                "places": rows[:s.get("radar_max_places", 25)],
++                "_evidence": evidence}      # in-memory only (the full feed items behind 'new' places); never saved
++    except Exception as e:
++        print(f"  radar: skipped ({e})")
++        return {"updated": None, "places": []}
++
++
++def check():
++    cfg, table = load_json(FEEDS_FILE), load_json(KEYWORDS_FILE)
++    conflicts = load_json(os.path.join(HERE, "..", "data", "conflicts.json"))
++    conflicts = conflicts["conflicts"] if isinstance(conflicts, dict) else conflicts
++    live = [c for c in conflicts if c.get("live", True) is not False]
++    feeds = Feeds(cfg)
++    rows = {}
++    for c in live:
++        rows[c["name"]] = items_for(c, feeds, table)
++    items = feeds.static_items()
++    print(f"{'status':<40}feed")
++    for url, st in feeds.status.items():
++        print(f"{st:<40}{url[:110]}")
++    newest = max((i["published"] for i in items if i["published"]), default=None)
++    print(f"\nstatic feed items read: {len(items)}; newest: {newest}")
++    print("\nWhat each conflict would receive (headline | outlet | date):")
++    for name, got in rows.items():
++        print(f"- {name}: {len(got)} item(s)")
++        for g in got:
++            print(f"    {g['outlet']:<20}{g['published_date'][:16]}  {g['title'][:95]}")
++    radar = world_scan(feeds, conflicts, table, load_json(PLACES_FILE))
++    print("\nWorld scan (fighting reported anywhere, not only on the map): place | status | reports | outlets")
++    for r in radar["places"]:
++        print(f"- {r['place']:<18}{r['status']:<10}{r['items']:>3} reports, {r['outlets']} outlet(s){'  RISING' if r['rising'] else ''}"
++              f"{'  (' + r['conflict'] + ')' if r['conflict'] else ''}")
++        for h in r["headlines"][:2]:
++            print(f"      {h['outlet']:<16}{h['date']}  {h['title'][:90]}")
++    dead = [u for u, st in feeds.status.items() if st.startswith("ERROR")]
++    print("\nFeeds that FAILED: " + (", ".join(dead) if dead else "none"))
++
++
++if __name__ == "__main__":
++    if len(sys.argv) > 1 and sys.argv[1] == "check":
++        check()
++    else:
++        print(__doc__)
+diff --git a/scripts/update.py b/scripts/update.py
+index 48ef826..68fa1d5 100644
+--- a/scripts/update.py
++++ b/scripts/update.py
+@@ -33,7 +33,7 @@ Date guards (event insertion, applied in this order):
+   - Guard 3: reject stale events older than 14 days (backstop for wrong-month errors)
+ """
+ import email.utils
+-import json, os, re, time, hashlib, random, requests
++import json, os, re, sys, time, hashlib, random, requests
+ from collections import defaultdict
+ from datetime import date, datetime, timezone, timedelta
+ from urllib.parse import urlparse
+@@ -41,6 +41,8 @@ from urllib.parse import urlparse
+ import ceasefire_indicator as cfi  # scripts/ceasefire_indicator.py (same folder)
+ import warwatch                    # scripts/warwatch.py: War WATCH reference layer (same folder)
+ import escalation                  # scripts/escalation.py: evidence-anchored escalation score (same folder)
++import rss_sources                 # scripts/rss_sources.py: news feeds for Tier 1 outlets Tavily cannot return
++import candidates                  # scripts/candidates.py: free research of possible new wars; free-search conflicts
+ 
+ TAVILY    = os.environ["TAVILY_API_KEY"]
+ GROQ      = os.environ["GROQ_API_KEY"]
+@@ -84,9 +86,13 @@ for _d in TIER_1_DOMAINS: SOURCE_TIERS[_d] = 1
+ for _d in TIER_2_DOMAINS: SOURCE_TIERS[_d] = 2
+ for _d in TIER_3_DOMAINS: SOURCE_TIERS[_d] = 3
+ 
++TIER_OVERRIDES = {}      # url -> tier, for feed items whose link does not show the outlet (Google News links)
++
+ def tier_of(url):
+     if not url or not isinstance(url, str):
+         return None
++    if url in TIER_OVERRIDES:
++        return TIER_OVERRIDES[url]
+     try:
+         host = urlparse(url).hostname or ''
+     except Exception:
+@@ -1282,7 +1288,7 @@ def main():
+     work = [c for c in conflicts if c.get("live", True) is not False]
+     if len(work) != len(conflicts):
+         print(f"{len(conflicts) - len(work)} reference-only conflict(s) (live:false) are not researched")
+-    searches_per_run = len(work)
++    searches_per_run = len([c for c in work if c.get("search") != "free"])   # "search": "free" conflicts use no Tavily credit
+ 
+     usage = load_usage()
+     now = datetime.now(timezone.utc)
+@@ -1312,6 +1318,16 @@ def main():
+     researcher_counts = {"A": defaultdict(int), "B": defaultdict(int)}
+     run_started = time.monotonic()
+     fresh_escalation = {}    # conflict id -> parsed model checklists of THIS run
++    # News feeds for Tier 1 outlets Tavily cannot return (see scripts/rss_sources.py). Off with RSS_FEEDS=0; any
++    # failure here only means "no feed items this run".
++    rss_feeds, rss_keywords = None, {}
++    if os.environ.get("RSS_FEEDS", "1") != "0":
++        try:
++            rss_feeds = rss_sources.Feeds(rss_sources.load_json(rss_sources.FEEDS_FILE))
++            rss_keywords = rss_sources.load_json(rss_sources.KEYWORDS_FILE)
++        except Exception as e:
++            print(f"RSS feeds disabled for this run: {e}")
++            rss_feeds = None
+     for i, c in enumerate(work):
+         if time.monotonic() - run_started > RUN_SOFT_DEADLINE_S:
+             print(f"STOP: time budget of {RUN_SOFT_DEADLINE_S // 60} min reached; the remaining "
+@@ -1328,9 +1344,22 @@ def main():
+                 except (ValueError, TypeError):
+                     prev_escalation = None
+ 
+-            results = tavily(f"{c['name']} conflict latest news", depth=depth)
+-            usage["credits_used"] += (2 if use_adv else 1)
+-            save_usage(usage)
++            if c.get("search") == "free":      # added from the radar: news feeds + free search only, no Tavily credit
++                results = candidates.ddg_results(f"{c['name']} war fighting attack", tier_of)
++            else:
++                results = tavily(f"{c['name']} conflict latest news", depth=depth)
++                usage["credits_used"] += (2 if use_adv else 1)
++                save_usage(usage)
++
++            rss_added = 0
++            if rss_feeds is not None:
++                have = {(x.get("url") or "").split("?")[0].rstrip("/") for x in results}
++                for x in rss_sources.items_for(c, rss_feeds, rss_keywords):
++                    if x["url"].split("?")[0].rstrip("/") in have:
++                        continue
++                    TIER_OVERRIDES[x["url"]] = x["tier_override"]
++                    results.append(x)
++                    rss_added += 1
+ 
+             if not results:
+                 print(f"SKIP {c['name']}: no search results")
+@@ -1339,7 +1368,7 @@ def main():
+             # Tier 1 first (stable, so Tavily's own order is kept inside a tier): the prompts list the results in
+             # this order and the models read the strongest sources first. Nothing is added or removed.
+             results.sort(key=lambda x: tier_of(x.get("url")) or 9)
+-            print(f"  [sources] {c['name']}: results {tier_mix(results)}")
++            print(f"  [sources] {c['name']}: results {tier_mix(results)}" + (f" (incl. {rss_added} from news feeds)" if rss_added else ""))
+ 
+             tavily_urls = [x['url'] for x in results if x.get('url')]
+ 
+@@ -1663,6 +1692,23 @@ def main():
+     except Exception as e:
+         print(f"WARN escalation settle failed (scores left as they were): {e}")
+ 
++    # World scan: where do the news feeds report fighting, on or off the map? Written to data/radar.json as a lead list
++    # (headlines only, unverified); it never changes a dot. Never blocks the run.
++    if rss_feeds is not None:
++        try:
++            prev_radar = rss_sources.load_json("data/radar.json") if os.path.exists("data/radar.json") else None
++            radar = rss_sources.world_scan(rss_feeds, conflicts, rss_keywords, rss_sources.load_json(rss_sources.PLACES_FILE), prev_radar)
++            evidence = radar.pop("_evidence", {})
++            if radar.get("updated"):
++                save_if_changed("data/radar.json", radar)
++                for r in radar["places"][:8]:
++                    print(f"  [radar] {r['place']}: {r['status']}, {r['items']} reports from {r['outlets']} outlet(s)"
++                          f"{', RISING' if r['rising'] else ''}")
++                # possible NEW wars: researched with free sources only (feeds + free search); never put on the map automatically
++                candidates.run(dict(radar, _evidence=evidence), sys.modules[__name__])
++        except Exception as e:
++            print(f"WARN radar skipped: {e}")
++
+     history.sort(key=lambda h: h["date"], reverse=True)
+     c_changed = save_if_changed("data/conflicts.json", conflicts)
+     h_changed = save_if_changed("data/history.json",   history)
+diff --git a/tests/test_candidates.py b/tests/test_candidates.py
+new file mode 100644
+index 0000000..6616fab
+--- /dev/null
++++ b/tests/test_candidates.py
+@@ -0,0 +1,175 @@
++"""Free research of new places + approval (no network, no real models)."""
++import json
++import os
++import shutil
++import sys
++import tempfile
++import unittest
++from datetime import datetime, timedelta, timezone
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
++sys.path.insert(0, HERE)
++for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
++    os.environ.setdefault(k, "t")
++os.environ["RSS_FEEDS"] = "0"
++import candidates as C  # noqa: E402
++import update  # noqa: E402
++import test_update_integration as TI  # noqa: E402
++
++GOOD = [{"title": "Rebels attack Mocimboa", "url": "https://www.bbc.com/news/m1", "content": "x", "published_date": ""},
++        {"title": "Fighting in Cabo Delgado", "url": "https://www.aljazeera.com/m2", "content": "x", "published_date": ""}]
++
++
++def answer(conf="medium", state="high", urls=("https://www.bbc.com/news/m1", "https://www.aljazeera.com/m2")):
++    return {"current": "Fighting continues.", "sources": [{"label": "x", "url": u} for u in urls], "events": [],
++            "confidence": conf, "escalation": {"state": state, "position": "mid",
++                                               "evidence": {"date": "2026-12-16", "what": "attack"}, "note": "Attack in Cabo Delgado"}}
++
++
++class Stubs(unittest.TestCase):
++    NAMES = ("run_researcher", "url_valid", "groq_with_fallback", "groq_with_fallback_src")
++
++    def setUp(self):
++        self.saved = {n: getattr(update, n) for n in self.NAMES}
++        update.url_valid = lambda url, urls: True
++        self.out = {"A": answer(), "B": answer()}
++        update.run_researcher = lambda role, prompt, taken: (self.out[role], "cloudflare" if role == "A" else "groq")
++
++    def tearDown(self):
++        for n, v in self.saved.items():
++            setattr(update, n, v)
++
++
++class Research(Stubs):
++    def test_ready_needs_two_sources_tier_1_or_2_and_real_fighting(self):
++        r = C.research_place("Mozambique", GOOD, update)
++        self.assertEqual((r["status"], r["verified_by"]), ("ready", "cloudflare+groq"))
++
++    def test_weak_when_only_tier_3_or_calm(self):
++        self.out = {"A": answer(urls=("https://www.aljazeera.com/m2", "https://www.dw.com/x")),
++                    "B": answer(urls=("https://www.aljazeera.com/m2", "https://www.dw.com/x"))}
++        self.assertEqual(C.research_place("Mozambique", GOOD, update)["status"], "weak")
++        self.out = {"A": answer(state="simmering"), "B": answer(state="simmering")}
++        self.assertEqual(C.research_place("Mozambique", GOOD, update)["status"], "weak")
++
++    def test_one_researcher_is_never_enough_and_confidence_is_never_high(self):
++        def one(role, prompt, taken):
++            if role == "B":
++                raise RuntimeError("down")
++            return answer(conf="high"), "cloudflare"
++        update.run_researcher = one
++        r = C.research_place("Mozambique", GOOD, update)
++        self.assertEqual(r["status"], "weak")
++        self.assertNotEqual(r["confidence"], "high")
++
++    def test_both_down_gives_nothing(self):
++        def down(role, prompt, taken):
++            raise RuntimeError("down")
++        update.run_researcher = down
++        self.assertIsNone(C.research_place("Mozambique", GOOD, update))
++
++
++class Run(Stubs):
++    def radar(self, *places):
++        return {"places": [{"place": p, "status": "new", "items": 4, "outlets": 3} for p in places],
++                "_evidence": {p: list(GOOD) for p in places}}
++
++    def test_cap_per_run_interval_and_file(self):
++        with tempfile.TemporaryDirectory() as d:
++            path = os.path.join(d, "c.json")
++            now = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
++            ddg = lambda q, t: []
++            got = C.run(self.radar("A1", "B2", "C3"), update, path, ddg, now, lambda s: None)
++            self.assertEqual(len(got), C.MAX_PER_RUN)
++            got = C.run(self.radar("A1", "B2", "C3"), update, path, ddg, now + timedelta(hours=12), lambda s: None)
++            self.assertEqual(sorted(c["place"] for c in got), ["A1", "B2", "C3"])      # third one now; first two not redone
++            self.assertEqual(len(json.load(open(path))["candidates"]), 3)
++
++    def test_gone_from_radar_for_weeks_is_dropped(self):
++        with tempfile.TemporaryDirectory() as d:
++            path = os.path.join(d, "c.json")
++            old = (datetime.now(timezone.utc) - timedelta(days=C.KEEP_DAYS + 2)).isoformat()
++            json.dump({"candidates": [{"place": "Old", "status": "weak", "researched": old, "sources": []}]}, open(path, "w"))
++            self.assertEqual(C.run({"places": [], "_evidence": {}}, update, path, lambda q, t: []), [])
++
++    def test_run_never_raises(self):
++        self.assertEqual(C.run(None, update, "/nonexistent/x.json"), [])
++
++
++class Approve(Stubs):
++    def setUp(self):
++        super().setUp()
++        self.d = tempfile.mkdtemp()
++        self.cp, self.pp, self.fp = (os.path.join(self.d, n) for n in ("c.json", "conf.json", "p.json"))
++        json.dump({"candidates": [
++            {"place": "Mozambique", "status": "ready", "current": "Fighting.", "sources": [{"label": "BBC: x", "url": "https://www.bbc.com/a"}],
++             "confidence": "medium", "verified_by": "cloudflare+groq"},
++            {"place": "Haiti", "status": "weak", "current": "x", "sources": [], "confidence": "low", "verified_by": "x"}]}, open(self.cp, "w"))
++        json.dump([{"id": "ukraine", "name": "Ukraine"}], open(self.pp, "w"))
++        json.dump({"coords": {"Mozambique": [-18.7, 35.5]}}, open(self.fp, "w"))
++        update.groq_with_fallback = lambda m, p, max_tokens=800, json_mode=False: {
++            "who": "Insurgents vs Mozambique army", "what": "Insurgency in the north", "when": "Since 2017", "how": "Raids"}
++
++    def tearDown(self):
++        super().tearDown()
++        shutil.rmtree(self.d, ignore_errors=True)
++
++    def test_ready_candidate_is_added_as_free_flashpoint(self):
++        e = C.approve("mozambique", update, self.pp, self.cp, self.fp)
++        self.assertEqual((e["tier"], e["search"], e["lat"], e["lon"]), ("flash", "free", "-18.7", "35.5"))
++        saved = json.load(open(self.pp))
++        self.assertEqual([c["id"] for c in saved], ["ukraine", "mozambique"])
++        self.assertEqual(saved[1]["who"], "Insurgents vs Mozambique army")
++
++    def test_refuses_weak_unknown_duplicate_and_missing_coordinates(self):
++        for place in ("Haiti", "Atlantis"):
++            with self.assertRaises(SystemExit):
++                C.approve(place, update, self.pp, self.cp, self.fp)
++        C.approve("Mozambique", update, self.pp, self.cp, self.fp)
++        with self.assertRaises(SystemExit):
++            C.approve("Mozambique", update, self.pp, self.cp, self.fp)
++        json.dump({"coords": {}}, open(self.fp, "w"))
++        json.dump([], open(self.pp, "w"))
++        with self.assertRaises(SystemExit):
++            C.approve("Mozambique", update, self.pp, self.cp, self.fp)
++
++
++class FreeSearchConflictInTheDailyRun(unittest.TestCase):
++    load = TI.EndToEnd.load
++    NAMES = ("tavily", "cloudflare", "groq", "url_valid")
++
++    def setUp(self):
++        self.saved = {n: getattr(update, n) for n in self.NAMES}     # before the integration setUp replaces them
++        self.sleep = update.time.sleep
++        TI.EndToEnd.setUp(self)
++
++    def tearDown(self):
++        TI.EndToEnd.tearDown(self)
++        for n, v in self.saved.items():
++            setattr(update, n, v)
++        update.time.sleep = self.sleep
++
++    def test_search_free_conflict_uses_no_tavily_credit(self):
++        ddg = C.ddg_results
++        asked = []
++        orig_tavily = update.tavily
++        update.tavily = lambda q, depth="basic": (asked.append(q), orig_tavily(q, depth))[1]
++        with open("data/conflicts.json") as f:
++            conflicts = json.load(f)
++        for c in conflicts:
++            if c["id"] == "gaza":
++                c["search"] = "free"
++        json.dump(conflicts, open("data/conflicts.json", "w"))
++        C.ddg_results = lambda q, tier_of, limit=15: TI.fake_results("gaza")
++        try:
++            update.main()
++        finally:
++            C.ddg_results = ddg
++        self.assertFalse(any("gaza" in q.lower() for q in asked))
++        self.assertEqual(len(asked), 2)
++        self.assertIn("Test paragraph.", self.load()["gaza"]["current"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_escalation.py b/tests/test_escalation.py
+index 864e01d..2d8c641 100644
+--- a/tests/test_escalation.py
++++ b/tests/test_escalation.py
+@@ -8,6 +8,7 @@ from datetime import date, timedelta
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+ os.environ.setdefault("CEASEFIRE_FETCH", "0")
++os.environ["RSS_FEEDS"] = "0"   # tests must never reach the news feeds
+ for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
+     os.environ.setdefault(k, "test")
+ 
+diff --git a/tests/test_rss_sources.py b/tests/test_rss_sources.py
+new file mode 100644
+index 0000000..8473035
+--- /dev/null
++++ b/tests/test_rss_sources.py
+@@ -0,0 +1,249 @@
++"""News-feed integration (no network: feeds are fake)."""
++import json
++import os
++import sys
++import unittest
++from datetime import datetime, timedelta, timezone
++import email.utils
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
++for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
++    os.environ.setdefault(k, "t")
++import rss_sources as R  # noqa: E402
++import update  # noqa: E402
++
++NOW = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
++
++
++def rfc(days_ago):
++    return email.utils.format_datetime(NOW - timedelta(days=days_ago))
++
++
++def rss(items):
++    body = "".join(f"<item><title>{t}</title><link>{l}</link><description>&lt;p&gt;{d}&lt;/p&gt;</description>"
++                   f"<pubDate>{p}</pubDate></item>" for t, l, d, p in items)
++    return f'<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>{body}</channel></rss>'.encode()
++
++
++CFG = {"settings": {"max_age_days": 7, "max_items_per_conflict": 6, "timeout_s": 1, "pause_s": 0},
++       "outlets": [{"name": "The Guardian", "domain": "theguardian.com", "tier": 1, "enabled": True,
++                    "feeds": ["https://g/world"]},
++                   {"name": "WELT", "domain": "welt.de", "tier": 1, "enabled": True, "lang": "de", "feeds": ["https://w/latest"]}]}
++KW = {"ukraine": ["ukraine", "kyiv"], "gaza": ["gaza", "hamas"]}
++UKR = {"id": "ukraine", "name": "Ukraine"}
++
++
++def feeds_with(pages, cfg=CFG):
++    def fetcher(url, timeout):
++        v = pages[url]
++        if isinstance(v, Exception):
++            raise v
++        return v
++    return R.Feeds(cfg, fetcher=fetcher, sleep=lambda s: None, now=NOW)
++
++
++class Parsing(unittest.TestCase):
++    def test_rss_and_atom(self):
++        got = R.parse_feed(rss([("Strikes hit Kyiv", "https://g/1", "Russia &amp; Ukraine", rfc(1))]))
++        self.assertEqual(got[0]["title"], "Strikes hit Kyiv")
++        self.assertEqual(got[0]["summary"], "Russia & Ukraine")
++        self.assertIsNotNone(got[0]["published"])
++        atom = (b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>A</title><link href="https://a/1"/>'
++                b'<summary>S</summary><updated>2026-12-14T10:00:00Z</updated></entry></feed>')
++        a = R.parse_feed(atom)
++        self.assertEqual((a[0]["link"], a[0]["published"].day), ("https://a/1", 14))
++
++    def test_html_block_page_and_entities_are_rejected(self):
++        with self.assertRaises(ValueError):
++            R.parse_feed(b"<html><body>Access denied</body></html>")
++        with self.assertRaises(ValueError):
++            R.parse_feed(b'<!DOCTYPE x [<!ENTITY a "b">]><rss></rss>')
++
++
++class Relevance(unittest.TestCase):
++    def test_needs_conflict_and_war_words(self):
++        p = {"https://g/world": rss([
++            ("Russian missiles strike Kyiv overnight", "https://g/1", "Dozens killed", rfc(1)),
++            ("Ukraine football team wins cup", "https://g/2", "A sporting night", rfc(1)),
++            ("Gaza ceasefire talks stall", "https://g/3", "Hamas says no", rfc(1)),
++            ("Fashion week opens", "https://g/4", "Paris", rfc(1))]),
++             "https://w/latest": rss([])}
++        got = R.items_for(UKR, feeds_with(p), KW)
++        self.assertEqual([g["url"] for g in got], ["https://g/1"])
++
++    def test_old_and_undated_items_are_dropped(self):
++        p = {"https://g/world": rss([("Kyiv attack", "https://g/1", "x", rfc(9)), ("Kyiv strike", "https://g/2", "x", "")]),
++             "https://w/latest": rss([])}
++        self.assertEqual(R.items_for(UKR, feeds_with(p), KW), [])
++
++    def test_german_item_is_marked_and_whole_words_only(self):
++        p = {"https://g/world": rss([]),
++             "https://w/latest": rss([("Russland greift Kiew an", "https://w/1", "Angriff auf Kyiv, Tote", rfc(0)),
++                                      ("Ukrainian Dance Festival", "https://w/2", "Tanz Krieg", rfc(0))])}
++        kw = {"ukraine": ["ukraine", "kyiv", "kiew"]}
++        got = R.items_for(UKR, feeds_with(p), kw)
++        self.assertEqual(len(got), 1)
++        self.assertTrue(got[0]["content"].startswith("[German-language source]"))
++        self.assertEqual(R.keyword_regex(["niger"]).search("Nigeria floods"), None)
++
++    def test_per_outlet_cap_and_result_shape(self):
++        p = {"https://g/world": rss([(f"Kyiv strike {i}", f"https://g/{i}", "x", rfc(1)) for i in range(5)]),
++             "https://w/latest": rss([])}
++        got = R.items_for(UKR, feeds_with(p), KW)
++        self.assertEqual(len(got), R.PER_OUTLET_CAP)
++        for k in ("title", "url", "content", "published_date", "tier_override"):
++            self.assertIn(k, got[0])
++        self.assertIsNotNone(update.parse_pub_date(got[0]["published_date"]))
++
++    def test_failing_or_blocked_feed_never_raises(self):
++        p = {"https://g/world": RuntimeError("boom"), "https://w/latest": b"<html>blocked</html>"}
++        f = feeds_with(p)
++        self.assertEqual(R.items_for(UKR, f, KW), [])
++        self.assertTrue(all(v.startswith("ERROR") for v in f.status.values()))
++
++    def test_feeds_are_read_once_for_many_conflicts(self):
++        calls = []
++
++        def fetcher(url, timeout):
++            calls.append(url)
++            return rss([])
++        f = R.Feeds(CFG, fetcher=fetcher, sleep=lambda s: None, now=NOW)
++        for c in ({"id": "ukraine", "name": "Ukraine"}, {"id": "gaza", "name": "Gaza"}):
++            R.items_for(c, f, KW)
++        self.assertEqual(sorted(calls), ["https://g/world", "https://w/latest"])
++
++    def test_fallback_keywords_from_name(self):
++        self.assertEqual(R.keywords_for({"id": "x", "name": "Sahel (Mali)"}, {}), ["sahel", "mali"])
++
++
++class GoogleNewsReuters(unittest.TestCase):
++    def test_only_reuters_items_and_title_suffix_removed(self):
++        cfg = {"settings": CFG["settings"], "outlets": [{"name": "Reuters", "domain": "reuters.com", "tier": 1, "enabled": True,
++               "search_template": "https://news.google.com/rss/search?q=site:reuters.com+{query}"}]}
++        xml = (b'<rss version="2.0"><channel>'
++               b'<item><title>Russian drones hit Kyiv - Reuters</title><link>https://news.google.com/rss/articles/AAA</link>'
++               b'<pubDate>' + rfc(1).encode() + b'</pubDate><description>x</description><source url="https://www.reuters.com">Reuters</source></item>'
++               b'<item><title>Other paper strike news - Other</title><link>https://news.google.com/rss/articles/BBB</link>'
++               b'<pubDate>' + rfc(1).encode() + b'</pubDate><source url="https://other.com">Other</source></item></channel></rss>')
++        f = R.Feeds(cfg, fetcher=lambda u, t: xml, sleep=lambda s: None, now=NOW)
++        got = R.items_for(UKR, f, KW)
++        self.assertEqual([g["title"] for g in got], ["Russian drones hit Kyiv"])
++        update.TIER_OVERRIDES[got[0]["url"]] = got[0]["tier_override"]
++        self.assertEqual(update.tier_of(got[0]["url"]), 1)
++
++    def test_google_news_pages_are_never_downloaded(self):
++        import ceasefire_indicator as cfi
++        self.assertIn("news.google.com", cfi._SKIP_FETCH)
++
++
++class Config(unittest.TestCase):
++    def test_shipped_config_is_valid(self):
++        cfg, kw = R.load_json(R.FEEDS_FILE), R.load_json(R.KEYWORDS_FILE)
++        self.assertTrue(all(o.get("feeds") or o.get("search_template") for o in cfg["outlets"]))
++        live = [c["id"] for c in R.load_json(os.path.join(HERE, "..", "data", "conflicts.json")) if c.get("live", True) is not False]
++        self.assertEqual([i for i in live if i not in kw], [], "every live conflict needs keywords")
++        for o in cfg["outlets"]:
++            self.assertIn(o["domain"], update.TIER_1_DOMAINS)
++
++
++class WorldScan(unittest.TestCase):
++    PLACES = {"actors": ["Russia", "United States"],
++              "places": {"Ukraine": [], "Russia": [], "United States": ["US"], "Sudan": [], "Mozambique": [], "Haiti": [],
++                         "Syria": ["Syrien"], "Gaza": [], "Israel": []}}
++    CONFLICTS = [{"id": "ukraine", "name": "Ukraine", "who": "Russia vs Ukraine"},
++                 {"id": "gaza", "name": "Gaza", "who": "Israel vs Hamas"},
++                 {"id": "syria", "name": "Syria", "who": "", "live": False}]
++    KW = {"ukraine": ["ukraine"], "gaza": ["gaza"]}
++
++    def scan(self, pages, previous=None):
++        cfg = {"settings": {"max_age_days": 7, "pause_s": 0, "radar_min_items_new": 3, "radar_min_outlets_new": 2,
++                            "radar_min_items_known": 2, "radar_max_places": 25},
++               "outlets": [{"name": "A", "domain": "a.com", "tier": 1, "enabled": True, "feeds": ["https://a/f"]},
++                           {"name": "B", "domain": "b.com", "tier": 1, "enabled": True, "feeds": ["https://b/f"]}]}
++        f = R.Feeds(cfg, fetcher=lambda u, t: pages[u], sleep=lambda s: None, now=NOW)
++        return {r["place"]: r for r in R.world_scan(f, self.CONFLICTS, self.KW, self.PLACES, previous)["places"]}
++
++    def test_new_places_are_found_and_marked_by_status(self):
++        a = rss([("Rebels launch offensive in Mozambique", "https://a/1", "x", rfc(1)),
++                 ("Mozambique clashes kill dozens as troops advance", "https://a/2", "x", rfc(2)),
++                 ("Russia drone attack on Ukraine", "https://a/3", "x", rfc(1)),
++                 ("Russia missile strikes hit Ukraine again", "https://a/4", "x", rfc(1)),
++                 ("Syrien: Luftangriffe in Damaskus", "https://a/5", "x", rfc(1)),
++                 ("Syria airstrikes continue", "https://a/6", "x", rfc(1)),
++                 ("Local football match ends in fighting", "https://a/7", "x", rfc(1))])
++        b = rss([("Mozambique ceasefire collapses amid shelling", "https://b/1", "x", rfc(1)),
++                 ("Ukraine war: shelling overnight", "https://b/2", "x", rfc(1))])
++        got = self.scan({"https://a/f": a, "https://b/f": b})
++        self.assertEqual(got["Mozambique"]["status"], "new")
++        self.assertEqual((got["Mozambique"]["items"], got["Mozambique"]["outlets"]), (3, 2))
++        self.assertEqual(got["Ukraine"]["status"], "tracked")
++        self.assertEqual(got["Syria"]["status"], "reference")
++        self.assertNotIn("Russia", got)                    # an actor is filed under the place it acts on
++        self.assertEqual(list(got)[0], "Mozambique")       # new places first
++
++    def test_noise_thresholds_and_rising(self):
++        a = rss([("Haiti gangs clash", "https://a/1", "x", rfc(1)), ("Haiti clashes continue", "https://a/2", "x", rfc(1)),
++                 ("Haiti troops deployed", "https://a/3", "x", rfc(1))])
++        self.assertEqual(self.scan({"https://a/f": a, "https://b/f": rss([])}), {})      # 3 reports but ONE outlet
++        a2 = rss([(f"Ukraine drone attack {i}", f"https://a/{i}", "x", rfc(1)) for i in range(5)])
++        prev = {"places": [{"place": "Ukraine", "items": 2}]}
++        self.assertTrue(self.scan({"https://a/f": a2, "https://b/f": rss([])}, prev)["Ukraine"]["rising"])
++
++    def test_scan_never_raises(self):
++        f = R.Feeds({"settings": {}, "outlets": [{"name": "A", "domain": "a.com", "enabled": True, "feeds": ["https://a/f"]}]},
++                    fetcher=lambda u, t: (_ for _ in ()).throw(RuntimeError("down")), sleep=lambda s: None, now=NOW)
++        self.assertEqual(R.world_scan(f, self.CONFLICTS, self.KW, self.PLACES)["places"], [])
++
++    def test_shipped_places_file(self):
++        d = R.load_json(R.PLACES_FILE)
++        self.assertIn("Ukraine", d["places"])
++        self.assertTrue(set(d["actors"]) <= set(d["places"]))
++
++
++sys.path.insert(0, HERE)
++import test_update_integration as TI  # noqa: E402
++
++
++class RunWithFeeds(unittest.TestCase):
++    """update.main() end to end with fake search results AND a fake feed: the feed item must reach the models."""
++    load = TI.EndToEnd.load
++    _NAMES = ("tavily", "cloudflare", "groq", "url_valid")
++
++    def setUp(self):
++        self._saved = {n: getattr(update, n) for n in self._NAMES}
++        self._sleep = update.time.sleep
++        TI.EndToEnd.setUp(self)
++
++    def tearDown(self):
++        TI.EndToEnd.tearDown(self)
++        for n, v in self._saved.items():       # the integration setUp replaces these; never leak them into other tests
++            setattr(update, n, v)
++        update.time.sleep = self._sleep
++
++    def test_feed_item_reaches_the_prompt_and_gets_tier_1(self):
++        prompts = []
++        inner = update.cloudflare
++        update.cloudflare = lambda m, prompt, max_tokens=1200: (prompts.append(prompt), inner(m, prompt, max_tokens))[1]
++        feed = rss([("Israeli strikes hit Gaza City", "https://www.theguardian.com/world/2026/dec/16/gaza-strikes",
++                     "Dozens killed overnight", email.utils.format_datetime(datetime.now(timezone.utc) - timedelta(hours=3)))])
++        real_feeds = R.Feeds
++        R.Feeds = lambda cfg: real_feeds(cfg, fetcher=lambda u, t: feed, sleep=lambda s: None)
++        old_env = os.environ.get("RSS_FEEDS")
++        os.environ["RSS_FEEDS"] = "1"
++        try:
++            update.main()
++        finally:
++            R.Feeds = real_feeds
++            update.cloudflare = inner
++            os.environ["RSS_FEEDS"] = old_env or "0"
++        gaza_prompts = [p for p in prompts if "Conflict: Gaza" in p]
++        self.assertTrue(any("theguardian.com/world/2026/dec/16/gaza-strikes" in p for p in gaza_prompts))
++        self.assertEqual(update.tier_of("https://www.theguardian.com/world/2026/dec/16/gaza-strikes"), 1)
++        self.assertFalse(any("gaza-strikes" in p for p in prompts if "Conflict: Taiwan" in p))     # wrong conflict: not used
++        with open("data/radar.json") as f:                                                   # the world scan ran and saved
++            self.assertIn("places", json.load(f))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_update_hardening.py b/tests/test_update_hardening.py
+index 34fe18e..4079e54 100644
+--- a/tests/test_update_hardening.py
++++ b/tests/test_update_hardening.py
+@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+ for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
+     os.environ.setdefault(k, "test")
+ os.environ["CEASEFIRE_FETCH"] = "0"
++os.environ["RSS_FEEDS"] = "0"   # tests must never reach the news feeds
+ 
+ import update  # noqa: E402
+ 
+diff --git a/tests/test_update_integration.py b/tests/test_update_integration.py
+index b8e7495..e5c0fac 100644
+--- a/tests/test_update_integration.py
++++ b/tests/test_update_integration.py
+@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+ for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
+     os.environ.setdefault(k, "test")
+ os.environ["CEASEFIRE_FETCH"] = "0"
++os.environ["RSS_FEEDS"] = "0"   # tests must never reach the news feeds
+ 
+ import ceasefire_indicator as cfi  # noqa: E402
+ import update  # noqa: E402
