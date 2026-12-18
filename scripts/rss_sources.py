@@ -35,12 +35,12 @@ PER_OUTLET_CAP = 2
 # What makes a headline relevant to a WAR map (English + German, for WELT). Deliberately broad on the diplomatic side
 # (ceasefire, talks, sanctions) because a truce or a collapsed negotiation changes a conflict's state as much as a strike.
 MILITARY_TERMS = re.compile(
-    r"\b(war|wars|warfare|strike|strikes|struck|airstrike\w*|attack\w*|offensive|invasion|invade\w*|troops?|soldiers?|"
-    r"military|army|armed|forces|navy|naval|warship\w*|coast guard|missiles?|drones?|rockets?|shell(?:ing|ed)|bomb\w*|"
+    r"\b(war|wars|warfare|strike|strikes|struck|airstrike\w*|attack\w*|offensive|invasion|invade\w*|troops?|"
+    r"military|army|armed|navy|naval|warship\w*|coast guard|missiles?|drones?|rockets?|shell(?:ing|ed)|bomb\w*|"
     r"artillery|clash\w*|fighting|fighters?|killed|kills?|dead|deaths?|casualt\w*|wounded|massacre\w*|hostages?|"
     r"ceasefire|cease-fire|truce|peace|talks|negotiat\w*|sanctions?|blockade\w*|siege|occupation|insurgen\w*|rebels?|"
     r"militants?|nuclear|drills?|escalat\w*|"
-    r"krieg|kriege|angriff\w*|angreifen|waffenruhe|waffenstillstand|raketen?|drohnen?|militär\w*|soldaten?|"
+    r"krieg|kriege|angriff\w*|angreifen|waffenruhe|waffenstillstand|raketen?|drohnen?|militär\w*|"
     r"getötet|tote[nr]?|luftangriff\w*|offensive|gefecht\w*|beschuss|friedens\w*|verhandlung\w*|sanktionen|truppen)\b",
     re.I)
 
@@ -53,6 +53,22 @@ WAR_CORE = re.compile(
     r"military operation|coup|"
     r"krieg|luftangriff\w*|offensive|raketen|drohnen|beschuss|gefechte|waffenruhe|waffenstillstand|rebellen|miliz\w*|putsch)\b",
     re.I)
+
+
+# Money, courts and sport headlines that merely mention a war ("...rates intensified by Iran war", "Maduro insider
+# trading trial", "US-China trade truce"). Dropped unless the headline itself reports fighting (STRONG_TITLE).
+OFF_TOPIC = re.compile(
+    r"\b(rates?|inflation|stocks?|shares|markets?|coal|ecb|central bank|tariffs?|trade|earnings|economy|economic|gdp|"
+    r"trial|testif\w*|insider|lawsuit|court|election|campaign|football|soccer|culture wars?|"
+    r"handel|zölle|zinsen|prozess|gericht|wahl)\b", re.I)
+STRONG_TITLE = re.compile(
+    r"\b(airstrike\w*|strikes?|struck|missiles?|drones?|shelling|shelled|offensive|invasion|troops|killed|dead|clashes|"
+    r"ceasefire|bombing|bombed|rebels|militants|massacre|wounded|angriff\w*|luftangriff\w*|raketen|drohnen|beschuss)\b", re.I)
+
+
+def off_topic(item):
+    t = item["title"]
+    return bool(OFF_TOPIC.search(t) and not STRONG_TITLE.search(t))
 
 
 def _local(tag):
@@ -121,6 +137,12 @@ def parse_feed(data):
     return out
 
 
+def _short(e):
+    """'HTTP 403' instead of requests' long message (which repeats the whole address)."""
+    code = getattr(getattr(e, "response", None), "status_code", None)
+    return f"HTTP {code}" if code else str(e).split(" for url")[0][:80]
+
+
 def fetch(url, timeout=12):
     import requests
     r = requests.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT,
@@ -150,7 +172,7 @@ def keyword_regex(kws):
 
 def relevant(item, kw_re):
     text = f"{item['title']} {item['summary']}"
-    return bool(kw_re and kw_re.search(text) and MILITARY_TERMS.search(text))
+    return bool(kw_re and kw_re.search(text) and MILITARY_TERMS.search(text) and not off_topic(item))
 
 
 class Feeds:
@@ -169,7 +191,7 @@ class Feeds:
             self.status[url] = f"ok {len(items)} items"
             return items
         except Exception as e:          # a feed must never stop the run
-            self.status[url] = f"ERROR {str(e)[:90]}"
+            self.status[url] = "ERROR " + _short(e)
             return []
 
     def static_items(self):
@@ -218,7 +240,7 @@ class Feeds:
             self.status["(search) " + url.split("?")[0]] = f"ok (last query returned {len(items)} items)"
             return items
         except Exception as e:
-            self.status["(search) " + url.split("?")[0]] = f"ERROR {str(e)[:90]}"
+            self.status["(search) " + url.split("?")[0]] = "ERROR " + _short(e)
             return []
 
 
@@ -307,7 +329,7 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
         live = [c for c in conflicts if c.get("live", True) is not False]
         ref = [c for c in conflicts if c.get("live", True) is False]
         hay_live = [(c["name"], " ".join([c.get("name", ""), str(c.get("who", "")), " ".join(keywords_for(c, keyword_table))])) for c in live]
-        hay_ref = [(c["name"], " ".join([c.get("name", ""), str(c.get("who", ""))])) for c in ref]
+        hay_ref = [(c["name"], c.get("name", "")) for c in ref]      # by NAME only: a party named in 'who' is not the place
         pool, seen_links = [], set()
         for it in feeds.static_items() + feeds.world_search_items():
             if it["link"] in seen_links or not it["published"] or not (cutoff <= it["published"] <= today + timedelta(hours=2)):
@@ -315,7 +337,7 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
             seen_links.add(it["link"])
             if it.get("src_url") and it["outlet"]["domain"] not in it["src_url"]:
                 continue
-            if WAR_CORE.search(f"{it['title']} {it['summary']}"):
+            if WAR_CORE.search(f"{it['title']} {it['summary']}") and not off_topic(it):
                 pool.append(it)
         by_place = {}
         for it in pool:
@@ -327,6 +349,8 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
         prev = {p["place"]: p.get("items", 0) for p in (previous or {}).get("places", []) if isinstance(p, dict)}
         rows = []
         for n, its in by_place.items():
+            if n in actors:
+                continue        # a party, not a place: what it does is filed under the place it acts on
             outlets = {i["outlet"]["name"] for i in its}
             tracked = _known_as(n, hay_live)
             refd = None if tracked else _known_as(n, hay_ref)
@@ -339,7 +363,7 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
             rows.append({"place": n, "status": status, "conflict": tracked or refd, "items": len(its), "outlets": len(outlets),
                          "rising": bool(before and len(its) >= 4 and len(its) >= before * 1.5),
                          "newest": its[0]["published"].date().isoformat(),
-                         "headlines": [{"title": i["title"][:140], "outlet": i["outlet"]["name"], "url": i["link"],
+                         "headlines": [{"title": as_result(i)["title"][:140], "outlet": i["outlet"]["name"], "url": i["link"],
                                         "date": i["published"].date().isoformat()} for i in its[:3]]})
         evidence = {r["place"]: [as_result(i) for i in by_place[r["place"]]] for r in rows if r["status"] == "new"}
         order = {"new": 0, "reference": 1, "tracked": 2}

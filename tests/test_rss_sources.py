@@ -117,6 +117,48 @@ class Relevance(unittest.TestCase):
         self.assertEqual(R.keywords_for({"id": "x", "name": "Sahel (Mali)"}, {}), ["sahel", "mali"])
 
 
+class NoiseFromTheFirstRealRun(unittest.TestCase):
+    """Headlines that the first real feed check let through but are not about fighting."""
+    KW = {"iran": ["iran"], "venezuela": ["venezuela", "maduro"], "gaza": ["gaza"]}
+
+    def got(self, title, cid="iran", name="Iran"):
+        p = {"https://g/world": rss([(title, "https://g/x", "", rfc(1))]), "https://w/latest": rss([])}
+        return R.items_for({"id": cid, "name": name}, feeds_with(p), self.KW)
+
+    def test_money_court_and_trade_headlines_are_dropped(self):
+        for t in ("European Central Bank raises rates by a quarter point to contain inflation intensified by Iran war",
+                  "Iran War Pushed Global Coal Use to a Record High"):
+            self.assertEqual(self.got(t), [], t)
+        self.assertEqual(self.got("US soldier accused of Maduro insider trading testifies at trial", "venezuela", "Venezuela"), [])
+
+    def test_real_fighting_headlines_stay_even_with_money_words(self):
+        self.assertEqual(len(self.got("Iran missile strikes hit oil markets and tankers")), 1)
+        self.assertEqual(len(self.got("Israeli strikes kill dozens in Gaza as talks stall", "gaza", "Gaza")), 1)
+
+    def test_scan_ignores_trade_truce_and_never_lists_actors(self):
+        places = {"actors": ["United States", "China"], "places": {"United States": ["US"], "China": [], "Iraq": [], "Syria": []},}
+        conflicts = [{"id": "syria", "name": "Syria", "who": "Syria, Iraq and the US", "live": False}]
+        a = rss([("China and US will work to extend trade truce", "https://a/1", "", rfc(1)),
+                 ("China and US trade truce holds", "https://a/2", "", rfc(1)),
+                 ("Drone hits tanker near Iraq's Basra port", "https://a/3", "", rfc(1)),
+                 ("Two tankers hit by drones off Iraq", "https://a/4", "", rfc(1))])
+        b = rss([("Iraq: drone attack on oil port", "https://b/1", "", rfc(1))])
+        cfg = {"settings": {"max_age_days": 7, "pause_s": 0}, "outlets": [
+            {"name": "A", "domain": "a.com", "tier": 1, "enabled": True, "feeds": ["https://a/f"]},
+            {"name": "B", "domain": "b.com", "tier": 1, "enabled": True, "feeds": ["https://b/f"]}]}
+        f = R.Feeds(cfg, fetcher=lambda u, t: {"https://a/f": a, "https://b/f": b}[u], sleep=lambda s: None, now=NOW)
+        rows = {r["place"]: r for r in R.world_scan(f, conflicts, {}, places)["places"]}
+        self.assertNotIn("United States", rows)
+        self.assertNotIn("China", rows)
+        self.assertEqual(rows["Iraq"]["status"], "new")          # named only as a party of the Syria entry: not "reference"
+
+    def test_error_text_is_short(self):
+        import requests
+        r = requests.Response()
+        r.status_code = 403
+        self.assertEqual(R._short(requests.HTTPError("403 Client Error: Forbidden for url: https://x", response=r)), "HTTP 403")
+
+
 class GoogleNewsReuters(unittest.TestCase):
     def test_only_reuters_items_and_title_suffix_removed(self):
         cfg = {"settings": CFG["settings"], "outlets": [{"name": "Reuters", "domain": "reuters.com", "tier": 1, "enabled": True,

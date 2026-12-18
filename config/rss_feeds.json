@@ -24,7 +24,9 @@
         "https://www.theguardian.com/world/africa/rss",
         "https://www.theguardian.com/world/asia/rss",
         "https://www.theguardian.com/world/americas/rss"
-      ]
+      ],
+      "search_template": "https://news.google.com/rss/search?q=site:theguardian.com+{query}+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "note": "The Guardian's own feeds answered 403 (Forbidden) from GitHub's servers in the first check, so it is also read through a Google News search, like Reuters. If the feeds start answering, both work and duplicates are dropped."
     },
     {
       "name": "The New York Times",
@@ -46,9 +48,9 @@
       "domain": "welt.de",
       "tier": 1,
       "enabled": true,
-      "official": false,
+      "official": true,
       "lang": "de",
-      "note": "German-language. Feed addresses are NOT confirmed: the check workflow shows which one answers.",
+      "note": "German-language. Feed addresses confirmed by the first check.",
       "feeds": [
         "https://www.welt.de/feeds/latest.rss",
         "https://www.welt.de/feeds/section/politik.rss"
