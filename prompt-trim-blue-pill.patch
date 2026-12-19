@@ -1,0 +1,524 @@
+From 2e899ca8aa8f3586be1a58150bf076202fe83063 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Sat, 19 Dec 2026 18:27:01 +0200
+Subject: [PATCH] Groq: resend a shorter prompt when too large; ended conflicts
+ get a blue tier pill
+
+---
+ .github/workflows/ceasefire-tests.yml |   2 +
+ index.html                            |  23 ++-
+ scripts/update.py                     | 110 ++++++++++--
+ tests/test_prompt_trim.py             | 236 ++++++++++++++++++++++++++
+ 4 files changed, 356 insertions(+), 15 deletions(-)
+ create mode 100644 tests/test_prompt_trim.py
+
+diff --git a/.github/workflows/ceasefire-tests.yml b/.github/workflows/ceasefire-tests.yml
+index 011f606..e4c9386 100644
+--- a/.github/workflows/ceasefire-tests.yml
++++ b/.github/workflows/ceasefire-tests.yml
+@@ -45,3 +45,5 @@ jobs:
+         run: python -m unittest tests.test_rss_sources -v
+       - name: Candidate tests
+         run: python -m unittest tests.test_candidates -v
++      - name: Prompt trim tests (Groq "request too large")
++        run: python -m unittest tests.test_prompt_trim -v
+diff --git a/index.html b/index.html
+index ba00256..cdf3052 100644
+--- a/index.html
++++ b/index.html
+@@ -617,6 +617,19 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+             why: 'ended ' + yr + '-' + (mo < 10 ? '0' : '') + mo + ' (' + (months < 1 ? 'less than a month' : Math.floor(months) + ' month' + (Math.floor(months) === 1 ? '' : 's')) + ' ago)'};
+   }
+ 
++  // The tier pill and the selected-filter chip use the same colour as the dot: an ended conflict is blue, the rest follow the tier.
++  // The text colour is whichever of white or dark navy reads better on that colour.
++  function pillColours(c){
++    var meta = TIER_META[c.tier] || TIER_META.watch, i = DORMANT[c.id];
++    if (!i) return {bg: meta.bg, text: meta.text};
++    var rgb = /^#/.test(i.colour) ? [1, 3, 5].map(function(k){ return parseInt(i.colour.substr(k, 2), 16); })
++                                  : (i.colour.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
++    var lin = rgb.map(function(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
++    var L = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
++    var onWhite = 1.05 / (L + 0.05), onNavy = (L + 0.05) / 0.0676;      // contrast ratios (navy #0B2540 has luminance 0.0176)
++    return {bg: i.colour, text: onWhite >= onNavy ? '#FFFFFF' : '#0B2540'};
++  }
++
+   function dotRadius(d){
+     var base = d.live === false ? 5 : 7, i = DORMANT[d.id];
+     if (!i) return base;
+@@ -1233,9 +1246,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     document.getElementById('title').textContent = conflict.name;
+     var badge = document.getElementById('badge');
+     var meta = TIER_META[conflict.tier];
++    var pill = pillColours(conflict);
+     badge.textContent = meta.label;
+-    badge.style.background = meta.bg;
+-    badge.style.color = meta.text;
++    badge.style.background = pill.bg;
++    badge.style.color = pill.text;
+ 
+     document.getElementById('current-state').textContent = conflict.current;
+ 
+@@ -1637,8 +1651,9 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+       var isActive = (selectedFilterConflict === c.id);
+       chip.className = 'chip' + (isActive ? ' chip-active' : '');
+       if (isActive){
+-        chip.style.background = TIER_META[c.tier].bg;
+-        chip.style.color = TIER_META[c.tier].text;
++        var chipColours = pillColours(c);
++        chip.style.background = chipColours.bg;
++        chip.style.color = chipColours.text;
+       }
+       chip.textContent = c.name;
+       chip.addEventListener('click', function(){
+diff --git a/scripts/update.py b/scripts/update.py
+index 68fa1d5..635c406 100644
+--- a/scripts/update.py
++++ b/scripts/update.py
+@@ -683,6 +683,21 @@ def _backoff_seconds(attempt, retry_after=None):
+     return min(GROQ_MAX_BACKOFF, base * jitter)
+ 
+ 
++class PromptTooLarge(RuntimeError):
++    """Groq answered HTTP 413 "request too large" (its tokens-per-minute limit counts the prompt PLUS max_tokens).
++    `limit` and `requested` are read from Groq's own message when it gives them."""
++    def __init__(self, message, limit=None, requested=None):
++        super().__init__(message)
++        self.limit, self.requested = limit, requested
++
++    @property
++    def over(self):
++        """How many tokens too large the request was (None when Groq did not say)."""
++        if self.limit and self.requested and self.requested > self.limit:
++            return self.requested - self.limit
++        return None
++
++
+ def groq(model, prompt, max_tokens=900, json_mode=True,
+          retries=GROQ_MAX_ATTEMPTS - 1, total_timeout=GROQ_TOTAL_DEADLINE):
+     """Call Groq with resilient handling for transient 429/5xx/network errors.
+@@ -755,6 +770,11 @@ def groq(model, prompt, max_tokens=900, json_mode=True,
+                 continue
+             raise last_error
+ 
++        if r.status_code == 413:
++            m = re.search(r"Limit\s+(\d+),\s*Requested\s+(\d+)", r.text or "")
++            raise PromptTooLarge(f"Groq {model} HTTP 413: {r.text[:200]}",
++                                 *((int(m.group(1)), int(m.group(2))) if m else ()))
++
+         if not r.ok:
+             # Do not retry permanent request/model errors.
+             raise RuntimeError(f"Groq {model} HTTP {r.status_code}: {r.text[:200]}")
+@@ -925,11 +945,72 @@ def gemini_chain(prompt, max_tokens=900, json_mode=True):
+                        else "all Gemini models were unavailable earlier in this run")
+ 
+ 
+-def groq_with_fallback_src(model, prompt, max_tokens=900, json_mode=True):
++# ---------- shorter prompt when Groq says "request too large" ----------
++# Groq's free tier limits ONE request to about 8,000 tokens (prompt + the answer space we ask for). A normal request is
++# sent exactly as before. Only when Groq answers 413 do we rebuild the prompt a little shorter and send it again,
++# trying these steps in order and stopping at the first one that is small enough:
++#   (characters kept of each article's text, most articles kept). Titles and links are never cut, and every
++#   Tier 1 and Tier 2 article is always kept; only the lowest-ranked Tier 3 articles can be left out.
++TRIM_LEVELS = [(250, None), (180, None), (180, 12), (150, 9)]
++CHARS_PER_TOKEN = 4.0          # typical for English text; if it is off, Groq's next answer says so and we go one step deeper
++TRIM_STATS = {"calls": 0}
++
++
++def trim_results(results, keep):
++    """Keep at most `keep` articles: all Tier 1/2 first, then the best-ranked others, in the original order."""
++    if not keep or len(results) <= keep:
++        return list(results)
++    strong = {i for i, r in enumerate(results) if tier_of((r or {}).get("url")) in (1, 2)}
++    room = max(keep, len(strong)) - len(strong)
++    chosen = set(strong)
++    for i in range(len(results)):
++        if room <= 0:
++            break
++        if i not in chosen:
++            chosen.add(i)
++            room -= 1
++    return [r for i, r in enumerate(results) if i in chosen]
++
++
++def make_shrinker(build, results):
++    """build(results, snippet_chars) -> prompt. Returns shrink(prompt, over_tokens, level) -> (shorter_prompt, next_level)
++    or None when nothing shorter is left to try."""
++    def shrink(prompt, over, level):
++        while level < len(TRIM_LEVELS):
++            snippet, keep = TRIM_LEVELS[level]
++            level += 1
++            cand = build(trim_results(results, keep), snippet)
++            saved = (len(prompt) - len(cand)) / CHARS_PER_TOKEN
++            enough = over is None or saved >= over * 1.1
++            if (enough or level == len(TRIM_LEVELS)) and len(cand) < len(prompt):
++                return cand, level
++        return None
++    return shrink
++
++
++def groq_fit(model, prompt, shrink=None, **kw):
++    """groq(), but when Groq says the request is too large and a `shrink` function is given, send a shorter prompt."""
++    level = 0
++    while True:
++        try:
++            return groq(model, prompt, **kw)
++        except PromptTooLarge as e:
++            got = shrink(prompt, e.over, level) if shrink else None
++            if not got:
++                raise
++            shorter, level = got
++            TRIM_STATS["calls"] += 1
++            print(f"  [trim] {model}: request too large"
++                  + (f" by {e.over} tokens" if e.over else "")
++                  + f"; retrying with shorter article text ({len(prompt):,} -> {len(shorter):,} characters)")
++            prompt = shorter
++
++
++def groq_with_fallback_src(model, prompt, max_tokens=900, json_mode=True, shrink=None):
+     """Like groq_with_fallback() but returns (result, source) with source 'groq' or 'gemini', so the
+     published provenance label names the model that actually answered."""
+     try:
+-        return groq(model, prompt, max_tokens=max_tokens, json_mode=json_mode), "groq"
++        return groq_fit(model, prompt, shrink=shrink, max_tokens=max_tokens, json_mode=json_mode), "groq"
+     except Exception as e:
+         print(f"  groq {model} failed: {e}; trying Gemini fallback")
+         try:
+@@ -960,20 +1041,20 @@ GPTOSS_MODEL = "openai/gpt-oss-120b"
+ FAMILY = {"cloudflare": "llama", "groq": "qwen", "gemini": "gemini", "gpt-oss": "gpt-oss"}
+ 
+ 
+-def run_researcher(role, prompt, taken):
++def run_researcher(role, prompt, taken, shrink=None):
+     """Run researcher A or B; returns (result_dict, source). Raises if every option failed.
+ 
+     A: Cloudflare Llama  -> Gemini        -> Groq gpt-oss
+     B: Groq Qwen         -> Gemini        -> Groq gpt-oss
+     Families already used for this conflict (`taken`) are skipped, so A and B can never be the same model;
+     the chosen family is added to `taken`."""
+-    gptoss = lambda: groq(GPTOSS_MODEL, prompt, max_tokens=2500, json_mode=False, retries=1, total_timeout=90)
++    gptoss = lambda: groq_fit(GPTOSS_MODEL, prompt, shrink=shrink, max_tokens=2500, json_mode=False, retries=1, total_timeout=90)
+     if role == "A":
+         steps = [("cloudflare", lambda: cloudflare(CF_MODEL, prompt)),
+                  ("gemini", lambda: gemini_chain(prompt, max_tokens=1200)),
+                  ("gpt-oss", gptoss)]
+     else:
+-        steps = [("groq", lambda: groq(QWEN_MODEL, prompt, max_tokens=900)),
++        steps = [("groq", lambda: groq_fit(QWEN_MODEL, prompt, shrink=shrink, max_tokens=900)),
+                  ("gemini", lambda: gemini_chain(prompt, max_tokens=900)),
+                  ("gpt-oss", gptoss)]
+     errors = []
+@@ -1126,9 +1207,9 @@ EVENT NEUTRALITY & SAME-INCIDENT RULES:
+   rather than presenting contested assertions as unattributed fact.
+ """
+ 
+-def research_prompt(conflict, results, recent_events, previous_escalation, cf_block=""):
++def research_prompt(conflict, results, recent_events, previous_escalation, cf_block="", snippet=350):
+     ctx = "\n".join(
+-        f"- {x['title']} — {x.get('content','')[:350]} ({x['url']})"
++        f"- {x['title']} — {x.get('content','')[:snippet]} ({x['url']})"
+         for x in results
+     )
+     return f"""Today is {date.today().isoformat()}.
+@@ -1165,9 +1246,9 @@ Other rules:
+   not already recorded above. Each title must be a short unique label.
+ - Every string under 400 characters."""
+ 
+-def review_prompt(conflict, results, a, b, flags, recent_events, previous_escalation):
++def review_prompt(conflict, results, a, b, flags, recent_events, previous_escalation, snippet=350):
+     ctx = "\n".join(
+-        f"- {x['title']} — {x.get('content','')[:350]} ({x['url']})"
++        f"- {x['title']} — {x.get('content','')[:snippet]} ({x['url']})"
+         for x in results
+     )
+     return f"""Today is {date.today().isoformat()}.
+@@ -1419,13 +1500,15 @@ def main():
+                                                 subject=(cf_entry or {}).get("subject"))
+                 cf_block = cfi.prompt_block(cf_evid)
+             prompt = research_prompt(c, results, recent, prev_escalation, cf_block)
++            shrink_research = make_shrinker(
++                lambda rs, sn: research_prompt(c, rs, recent, prev_escalation, cf_block, snippet=sn), results)
+ 
+             # Researchers A and B come from different model families (see run_researcher). If Cloudflare is
+             # out of daily quota, A is Gemini (or Groq gpt-oss) instead; the label below names who answered.
+             taken = set()
+             a, a_src = None, None
+             try:
+-                a, a_src = run_researcher("A", prompt, taken)
++                a, a_src = run_researcher("A", prompt, taken, shrink=shrink_research)
+                 researcher_counts["A"][a_src] += 1
+                 time.sleep(1.0)
+             except Exception as e:
+@@ -1433,7 +1516,7 @@ def main():
+ 
+             b, b_src = None, None
+             try:
+-                b, b_src = run_researcher("B", prompt, taken)
++                b, b_src = run_researcher("B", prompt, taken, shrink=shrink_research)
+                 researcher_counts["B"][b_src] += 1
+                 time.sleep(8.0)
+             except Exception as e:
+@@ -1459,6 +1542,9 @@ def main():
+                             review_prompt(c, results, a, b, flags, recent, prev_escalation),
+                             max_tokens=4000,
+                             json_mode=False,
++                            shrink=make_shrinker(
++                                lambda rs, sn: review_prompt(c, rs, a, b, flags, recent, prev_escalation, snippet=sn),
++                                results),
+                         )
+                         time.sleep(8.0)
+                         verified = f"{pair}+{rev_src}-review"
+@@ -1771,6 +1857,8 @@ def main():
+     for role in ("A", "B"):
+         counts = ", ".join(f"{k} {v}" for k, v in sorted(researcher_counts[role].items())) or "none"
+         print(f"Researcher {role} answered by: {counts}")
++    if TRIM_STATS["calls"]:
++        print(f"Prompt trims: {TRIM_STATS['calls']} Groq request(s) were too large and were resent with shorter article text")
+     print(f"Cloudflare: {CF_STATE['calls']} call(s), about {cloudflare_neurons_used():,.0f} of "
+           f"{CF_DAILY_NEURONS:,} free neurons/day used by this run"
+           + (f"; STOPPED: {CF_STATE['dead']}" if CF_STATE["dead"] else ""))
+diff --git a/tests/test_prompt_trim.py b/tests/test_prompt_trim.py
+new file mode 100644
+index 0000000..5bede39
+--- /dev/null
++++ b/tests/test_prompt_trim.py
+@@ -0,0 +1,236 @@
++"""When Groq says "request too large" (its free tier allows about 8,000 tokens per request), the pipeline resends a
++slightly shorter prompt instead of dropping to the fallback model. A normal request must be sent exactly as before.
++No network, no keys. Run: python -m unittest discover -s tests -v"""
++import os
++import sys
++import unittest
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
++for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
++    os.environ.setdefault(k, "test")
++os.environ["CEASEFIRE_FETCH"] = "0"
++os.environ["RSS_FEEDS"] = "0"
++
++import update  # noqa: E402
++
++T1 = sorted(update.TIER_1_DOMAINS)[:7]
++T3 = sorted(update.TIER_3_DOMAINS)[:14]
++
++
++def make_results():
++    out = []
++    for i, d in enumerate(T1):
++        out.append({"title": f"Tier one story {i}", "content": ("Fighting reported near the city. " * 20)[:600],
++                    "url": f"https://www.{d}/world/story-{i}"})
++    for i, d in enumerate(T3):
++        out.append({"title": f"Tier three story {i}", "content": ("Locals describe the situation. " * 20)[:600],
++                    "url": f"https://www.{d}/news/story-{i}"})
++    return out
++
++
++CONFLICT = {"name": "Iran", "tier": "war"}
++RESULTS = make_results()
++
++
++def build(rs, sn):
++    return update.research_prompt(CONFLICT, rs, "- none", {}, "", snippet=sn)
++
++
++class FakeResponse:
++    def __init__(self, status, text="", body=None):
++        self.status_code, self.text, self._body = status, text, body
++        self.ok = 200 <= status < 300
++        self.headers = {}
++
++    def json(self):
++        return self._body
++
++
++def too_large(limit=8000, requested=8774):
++    return FakeResponse(413, '{"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization '
++                             '`org_x` service tier `on_demand` on tokens per minute (TPM): Limit %d, Requested %d, '
++                             'please reduce your message size and try again."}}' % (limit, requested))
++
++
++def ok(content='{"current": "x"}'):
++    return FakeResponse(200, body={"choices": [{"message": {"content": content}}]})
++
++
++class PromptTooLargeFromGroq(unittest.TestCase):
++    def setUp(self):
++        self.saved = update.requests.post
++
++    def tearDown(self):
++        update.requests.post = self.saved
++
++    def test_413_reads_the_numbers_from_groqs_message(self):
++        update.requests.post = lambda *a, **k: too_large(8000, 8774)
++        with self.assertRaises(update.PromptTooLarge) as cm:
++            update.groq("openai/gpt-oss-120b", "p", retries=0)
++        self.assertEqual((cm.exception.limit, cm.exception.requested, cm.exception.over), (8000, 8774, 774))
++        self.assertIn("HTTP 413", str(cm.exception))          # same text the logs showed before
++
++    def test_413_without_numbers_still_raises_the_same_kind(self):
++        update.requests.post = lambda *a, **k: FakeResponse(413, "payload too large")
++        with self.assertRaises(update.PromptTooLarge) as cm:
++            update.groq("m", "p", retries=0)
++        self.assertIsNone(cm.exception.over)
++
++    def test_other_client_errors_are_unchanged(self):
++        update.requests.post = lambda *a, **k: FakeResponse(400, "bad")
++        with self.assertRaises(RuntimeError) as cm:
++            update.groq("m", "p", retries=0)
++        self.assertNotIsInstance(cm.exception, update.PromptTooLarge)
++
++
++class Trimming(unittest.TestCase):
++    def test_keeps_every_tier_1_and_2_and_only_drops_the_tail(self):
++        kept = update.trim_results(RESULTS, 9)
++        self.assertEqual(len(kept), 9)
++        self.assertTrue(all(r in kept for r in RESULTS[:7]), "all Tier 1 articles stay")
++        self.assertEqual(kept, [r for r in RESULTS if r in kept], "original order kept")
++        self.assertEqual(update.trim_results(RESULTS, 3), RESULTS[:7], "never below the number of Tier 1/2 articles")
++        self.assertEqual(update.trim_results(RESULTS, None), RESULTS)
++
++    def test_snippet_length_is_the_only_thing_that_changes_for_the_default(self):
++        full = update.research_prompt(CONFLICT, RESULTS, "- none", {}, "")
++        same = update.research_prompt(CONFLICT, RESULTS, "- none", {}, "", snippet=350)
++        self.assertEqual(full, same)
++        self.assertLess(len(build(RESULTS, 180)), len(full))
++
++    def test_review_prompt_takes_the_same_option(self):
++        a = b = {"current": "x"}
++        full = update.review_prompt(CONFLICT, RESULTS, a, b, ["f"], "- none", {})
++        short = update.review_prompt(CONFLICT, RESULTS, a, b, ["f"], "- none", {}, snippet=180)
++        self.assertLess(len(short), len(full))
++
++    def test_small_overage_takes_the_gentlest_step_big_overage_goes_deeper(self):
++        shrink = update.make_shrinker(build, RESULTS)
++        full = build(RESULTS, 350)
++        small, lvl_small = shrink(full, 200, 0)
++        big, lvl_big = shrink(full, 1500, 0)
++        self.assertEqual(lvl_small, 1)
++        self.assertGreater(lvl_big, 1)
++        self.assertLess(len(big), len(small))
++        # the step is big enough: estimated saving covers the overage with a margin
++        self.assertGreaterEqual((len(full) - len(small)) / update.CHARS_PER_TOKEN, 200 * 1.1)
++        # titles and links are never cut
++        for r in RESULTS[:7]:
++            self.assertIn(r["title"], big)
++            self.assertIn(r["url"], big)
++
++    def test_unknown_overage_takes_the_first_step(self):
++        shrink = update.make_shrinker(build, RESULTS)
++        _, lvl = shrink(build(RESULTS, 350), None, 0)
++        self.assertEqual(lvl, 1)
++
++    def test_runs_out_of_steps(self):
++        shrink = update.make_shrinker(build, RESULTS)
++        self.assertIsNone(shrink(build(RESULTS, 350), 5000, len(update.TRIM_LEVELS)))
++
++
++class GroqFit(unittest.TestCase):
++    def setUp(self):
++        self.saved = update.requests.post
++        self.sent = []
++        update.TRIM_STATS["calls"] = 0
++
++    def tearDown(self):
++        update.requests.post = self.saved
++        update.TRIM_STATS["calls"] = 0
++
++    def script(self, *responses):
++        queue = list(responses)
++
++        def post(url, headers=None, json=None, timeout=None):
++            self.sent.append(json["messages"][0]["content"])
++            return queue.pop(0)
++        update.requests.post = post
++
++    def test_a_normal_request_is_sent_exactly_as_built(self):
++        full = build(RESULTS, 350)
++        self.script(ok())
++        out = update.groq_fit("m", full, shrink=update.make_shrinker(build, RESULTS), max_tokens=900)
++        self.assertEqual(out, {"current": "x"})
++        self.assertEqual(self.sent, [full])
++        self.assertEqual(update.TRIM_STATS["calls"], 0)
++
++    def test_too_large_is_resent_shorter_and_succeeds(self):
++        full = build(RESULTS, 350)
++        self.script(too_large(8000, 8774), ok())
++        out = update.groq_fit("m", full, shrink=update.make_shrinker(build, RESULTS), max_tokens=2500, retries=0)
++        self.assertEqual(out, {"current": "x"})
++        self.assertEqual(len(self.sent), 2)
++        self.assertEqual(self.sent[0], full)
++        self.assertLess(len(self.sent[1]), len(self.sent[0]))
++        self.assertEqual(update.TRIM_STATS["calls"], 1)
++
++    def test_still_too_large_goes_one_step_deeper_then_gives_up(self):
++        full = build(RESULTS, 350)
++        self.script(*[too_large(8000, 9500)] * 6)
++        with self.assertRaises(update.PromptTooLarge):
++            update.groq_fit("m", full, shrink=update.make_shrinker(build, RESULTS), max_tokens=2500, retries=0)
++        sizes = [len(p) for p in self.sent]
++        self.assertEqual(sizes, sorted(sizes, reverse=True))
++        self.assertLessEqual(len(self.sent), len(update.TRIM_LEVELS) + 1)
++
++    def test_without_a_shrinker_it_fails_as_before(self):
++        self.script(too_large())
++        with self.assertRaises(update.PromptTooLarge):
++            update.groq_fit("m", "prompt", max_tokens=900, retries=0)
++        self.assertEqual(len(self.sent), 1)
++
++    def test_fallback_to_gemini_still_happens_when_trimming_cannot_help(self):
++        saved = update.gemini_chain
++        update.gemini_chain = lambda p, max_tokens=900, json_mode=True: {"current": "gemini"}
++        try:
++            self.script(*[too_large(8000, 20000)] * 6)
++            res, src = update.groq_with_fallback_src("m", build(RESULTS, 350), max_tokens=900,
++                                                     shrink=update.make_shrinker(build, RESULTS))
++        finally:
++            update.gemini_chain = saved
++        self.assertEqual((res, src), ({"current": "gemini"}, "gemini"))
++
++    def test_the_referee_path_trims_too(self):
++        full = build(RESULTS, 350)
++        self.script(too_large(8000, 8453), ok('{"current": "ref"}'))
++        res, src = update.groq_with_fallback_src("m", full, max_tokens=4000, json_mode=False,
++                                                 shrink=update.make_shrinker(build, RESULTS))
++        self.assertEqual((res, src), ({"current": "ref"}, "groq"))
++        self.assertLess(len(self.sent[1]), len(full))
++
++
++class ResearcherB(unittest.TestCase):
++    def setUp(self):
++        self.saved = (update.cloudflare, update.groq, update.gemini_chain)
++        update.CF_STATE.update({"dead": "", "calls": 0, "tokens_in": 0, "tokens_out": 0})
++        update.TRIM_STATS["calls"] = 0
++
++    def tearDown(self):
++        update.cloudflare, update.groq, update.gemini_chain = self.saved
++        update.CF_STATE.update({"dead": "", "calls": 0, "tokens_in": 0, "tokens_out": 0})
++        update.TRIM_STATS["calls"] = 0
++
++    def test_qwen_too_large_is_retried_on_groq_not_given_to_gemini(self):
++        seen = []
++
++        def groq(m, p, max_tokens=900, json_mode=True, retries=2, total_timeout=None):
++            seen.append(len(p))
++            if len(seen) == 1:
++                raise update.PromptTooLarge("Groq HTTP 413", 6000, 6600)
++            return {"current": "qwen"}
++        update.groq = groq
++        update.gemini_chain = lambda *a, **k: (_ for _ in ()).throw(AssertionError("Gemini must not be used"))
++        full = build(RESULTS, 350)
++        res, src = update.run_researcher("B", full, set(), shrink=update.make_shrinker(build, RESULTS))
++        self.assertEqual((res, src), ({"current": "qwen"}, "groq"))
++        self.assertLess(seen[1], seen[0])
++
++    def test_existing_three_argument_call_still_works(self):
++        update.groq = lambda *a, **k: {"current": "qwen"}
++        self.assertEqual(update.run_researcher("B", "p", set())[1], "groq")
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.43.0
+
