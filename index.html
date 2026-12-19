@@ -617,6 +617,19 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
             why: 'ended ' + yr + '-' + (mo < 10 ? '0' : '') + mo + ' (' + (months < 1 ? 'less than a month' : Math.floor(months) + ' month' + (Math.floor(months) === 1 ? '' : 's')) + ' ago)'};
   }
 
+  // The tier pill and the selected-filter chip use the same colour as the dot: an ended conflict is blue, the rest follow the tier.
+  // The text colour is whichever of white or dark navy reads better on that colour.
+  function pillColours(c){
+    var meta = TIER_META[c.tier] || TIER_META.watch, i = DORMANT[c.id];
+    if (!i) return {bg: meta.bg, text: meta.text};
+    var rgb = /^#/.test(i.colour) ? [1, 3, 5].map(function(k){ return parseInt(i.colour.substr(k, 2), 16); })
+                                  : (i.colour.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+    var lin = rgb.map(function(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    var L = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+    var onWhite = 1.05 / (L + 0.05), onNavy = (L + 0.05) / 0.0676;      // contrast ratios (navy #0B2540 has luminance 0.0176)
+    return {bg: i.colour, text: onWhite >= onNavy ? '#FFFFFF' : '#0B2540'};
+  }
+
   function dotRadius(d){
     var base = d.live === false ? 5 : 7, i = DORMANT[d.id];
     if (!i) return base;
@@ -1233,9 +1246,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     document.getElementById('title').textContent = conflict.name;
     var badge = document.getElementById('badge');
     var meta = TIER_META[conflict.tier];
+    var pill = pillColours(conflict);
     badge.textContent = meta.label;
-    badge.style.background = meta.bg;
-    badge.style.color = meta.text;
+    badge.style.background = pill.bg;
+    badge.style.color = pill.text;
 
     document.getElementById('current-state').textContent = conflict.current;
 
@@ -1637,8 +1651,9 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       var isActive = (selectedFilterConflict === c.id);
       chip.className = 'chip' + (isActive ? ' chip-active' : '');
       if (isActive){
-        chip.style.background = TIER_META[c.tier].bg;
-        chip.style.color = TIER_META[c.tier].text;
+        var chipColours = pillColours(c);
+        chip.style.background = chipColours.bg;
+        chip.style.color = chipColours.text;
       }
       chip.textContent = c.name;
       chip.addEventListener('click', function(){

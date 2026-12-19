@@ -683,6 +683,21 @@ def _backoff_seconds(attempt, retry_after=None):
     return min(GROQ_MAX_BACKOFF, base * jitter)
 
 
+class PromptTooLarge(RuntimeError):
+    """Groq answered HTTP 413 "request too large" (its tokens-per-minute limit counts the prompt PLUS max_tokens).
+    `limit` and `requested` are read from Groq's own message when it gives them."""
+    def __init__(self, message, limit=None, requested=None):
+        super().__init__(message)
+        self.limit, self.requested = limit, requested
+
+    @property
+    def over(self):
+        """How many tokens too large the request was (None when Groq did not say)."""
+        if self.limit and self.requested and self.requested > self.limit:
+            return self.requested - self.limit
+        return None
+
+
 def groq(model, prompt, max_tokens=900, json_mode=True,
          retries=GROQ_MAX_ATTEMPTS - 1, total_timeout=GROQ_TOTAL_DEADLINE):
     """Call Groq with resilient handling for transient 429/5xx/network errors.
@@ -754,6 +769,11 @@ def groq(model, prompt, max_tokens=900, json_mode=True,
                 time.sleep(wait)
                 continue
             raise last_error
+
+        if r.status_code == 413:
+            m = re.search(r"Limit\s+(\d+),\s*Requested\s+(\d+)", r.text or "")
+            raise PromptTooLarge(f"Groq {model} HTTP 413: {r.text[:200]}",
+                                 *((int(m.group(1)), int(m.group(2))) if m else ()))
 
         if not r.ok:
             # Do not retry permanent request/model errors.
@@ -925,11 +945,72 @@ def gemini_chain(prompt, max_tokens=900, json_mode=True):
                        else "all Gemini models were unavailable earlier in this run")
 
 
-def groq_with_fallback_src(model, prompt, max_tokens=900, json_mode=True):
+# ---------- shorter prompt when Groq says "request too large" ----------
+# Groq's free tier limits ONE request to about 8,000 tokens (prompt + the answer space we ask for). A normal request is
+# sent exactly as before. Only when Groq answers 413 do we rebuild the prompt a little shorter and send it again,
+# trying these steps in order and stopping at the first one that is small enough:
+#   (characters kept of each article's text, most articles kept). Titles and links are never cut, and every
+#   Tier 1 and Tier 2 article is always kept; only the lowest-ranked Tier 3 articles can be left out.
+TRIM_LEVELS = [(250, None), (180, None), (180, 12), (150, 9)]
+CHARS_PER_TOKEN = 4.0          # typical for English text; if it is off, Groq's next answer says so and we go one step deeper
+TRIM_STATS = {"calls": 0}
+
+
+def trim_results(results, keep):
+    """Keep at most `keep` articles: all Tier 1/2 first, then the best-ranked others, in the original order."""
+    if not keep or len(results) <= keep:
+        return list(results)
+    strong = {i for i, r in enumerate(results) if tier_of((r or {}).get("url")) in (1, 2)}
+    room = max(keep, len(strong)) - len(strong)
+    chosen = set(strong)
+    for i in range(len(results)):
+        if room <= 0:
+            break
+        if i not in chosen:
+            chosen.add(i)
+            room -= 1
+    return [r for i, r in enumerate(results) if i in chosen]
+
+
+def make_shrinker(build, results):
+    """build(results, snippet_chars) -> prompt. Returns shrink(prompt, over_tokens, level) -> (shorter_prompt, next_level)
+    or None when nothing shorter is left to try."""
+    def shrink(prompt, over, level):
+        while level < len(TRIM_LEVELS):
+            snippet, keep = TRIM_LEVELS[level]
+            level += 1
+            cand = build(trim_results(results, keep), snippet)
+            saved = (len(prompt) - len(cand)) / CHARS_PER_TOKEN
+            enough = over is None or saved >= over * 1.1
+            if (enough or level == len(TRIM_LEVELS)) and len(cand) < len(prompt):
+                return cand, level
+        return None
+    return shrink
+
+
+def groq_fit(model, prompt, shrink=None, **kw):
+    """groq(), but when Groq says the request is too large and a `shrink` function is given, send a shorter prompt."""
+    level = 0
+    while True:
+        try:
+            return groq(model, prompt, **kw)
+        except PromptTooLarge as e:
+            got = shrink(prompt, e.over, level) if shrink else None
+            if not got:
+                raise
+            shorter, level = got
+            TRIM_STATS["calls"] += 1
+            print(f"  [trim] {model}: request too large"
+                  + (f" by {e.over} tokens" if e.over else "")
+                  + f"; retrying with shorter article text ({len(prompt):,} -> {len(shorter):,} characters)")
+            prompt = shorter
+
+
+def groq_with_fallback_src(model, prompt, max_tokens=900, json_mode=True, shrink=None):
     """Like groq_with_fallback() but returns (result, source) with source 'groq' or 'gemini', so the
     published provenance label names the model that actually answered."""
     try:
-        return groq(model, prompt, max_tokens=max_tokens, json_mode=json_mode), "groq"
+        return groq_fit(model, prompt, shrink=shrink, max_tokens=max_tokens, json_mode=json_mode), "groq"
     except Exception as e:
         print(f"  groq {model} failed: {e}; trying Gemini fallback")
         try:
@@ -960,20 +1041,20 @@ GPTOSS_MODEL = "openai/gpt-oss-120b"
 FAMILY = {"cloudflare": "llama", "groq": "qwen", "gemini": "gemini", "gpt-oss": "gpt-oss"}
 
 
-def run_researcher(role, prompt, taken):
+def run_researcher(role, prompt, taken, shrink=None):
     """Run researcher A or B; returns (result_dict, source). Raises if every option failed.
 
     A: Cloudflare Llama  -> Gemini        -> Groq gpt-oss
     B: Groq Qwen         -> Gemini        -> Groq gpt-oss
     Families already used for this conflict (`taken`) are skipped, so A and B can never be the same model;
     the chosen family is added to `taken`."""
-    gptoss = lambda: groq(GPTOSS_MODEL, prompt, max_tokens=2500, json_mode=False, retries=1, total_timeout=90)
+    gptoss = lambda: groq_fit(GPTOSS_MODEL, prompt, shrink=shrink, max_tokens=2500, json_mode=False, retries=1, total_timeout=90)
     if role == "A":
         steps = [("cloudflare", lambda: cloudflare(CF_MODEL, prompt)),
                  ("gemini", lambda: gemini_chain(prompt, max_tokens=1200)),
                  ("gpt-oss", gptoss)]
     else:
-        steps = [("groq", lambda: groq(QWEN_MODEL, prompt, max_tokens=900)),
+        steps = [("groq", lambda: groq_fit(QWEN_MODEL, prompt, shrink=shrink, max_tokens=900)),
                  ("gemini", lambda: gemini_chain(prompt, max_tokens=900)),
                  ("gpt-oss", gptoss)]
     errors = []
@@ -1126,9 +1207,9 @@ EVENT NEUTRALITY & SAME-INCIDENT RULES:
   rather than presenting contested assertions as unattributed fact.
 """
 
-def research_prompt(conflict, results, recent_events, previous_escalation, cf_block=""):
+def research_prompt(conflict, results, recent_events, previous_escalation, cf_block="", snippet=350):
     ctx = "\n".join(
-        f"- {x['title']} — {x.get('content','')[:350]} ({x['url']})"
+        f"- {x['title']} — {x.get('content','')[:snippet]} ({x['url']})"
         for x in results
     )
     return f"""Today is {date.today().isoformat()}.
@@ -1165,9 +1246,9 @@ Other rules:
   not already recorded above. Each title must be a short unique label.
 - Every string under 400 characters."""
 
-def review_prompt(conflict, results, a, b, flags, recent_events, previous_escalation):
+def review_prompt(conflict, results, a, b, flags, recent_events, previous_escalation, snippet=350):
     ctx = "\n".join(
-        f"- {x['title']} — {x.get('content','')[:350]} ({x['url']})"
+        f"- {x['title']} — {x.get('content','')[:snippet]} ({x['url']})"
         for x in results
     )
     return f"""Today is {date.today().isoformat()}.
@@ -1419,13 +1500,15 @@ def main():
                                                 subject=(cf_entry or {}).get("subject"))
                 cf_block = cfi.prompt_block(cf_evid)
             prompt = research_prompt(c, results, recent, prev_escalation, cf_block)
+            shrink_research = make_shrinker(
+                lambda rs, sn: research_prompt(c, rs, recent, prev_escalation, cf_block, snippet=sn), results)
 
             # Researchers A and B come from different model families (see run_researcher). If Cloudflare is
             # out of daily quota, A is Gemini (or Groq gpt-oss) instead; the label below names who answered.
             taken = set()
             a, a_src = None, None
             try:
-                a, a_src = run_researcher("A", prompt, taken)
+                a, a_src = run_researcher("A", prompt, taken, shrink=shrink_research)
                 researcher_counts["A"][a_src] += 1
                 time.sleep(1.0)
             except Exception as e:
@@ -1433,7 +1516,7 @@ def main():
 
             b, b_src = None, None
             try:
-                b, b_src = run_researcher("B", prompt, taken)
+                b, b_src = run_researcher("B", prompt, taken, shrink=shrink_research)
                 researcher_counts["B"][b_src] += 1
                 time.sleep(8.0)
             except Exception as e:
@@ -1459,6 +1542,9 @@ def main():
                             review_prompt(c, results, a, b, flags, recent, prev_escalation),
                             max_tokens=4000,
                             json_mode=False,
+                            shrink=make_shrinker(
+                                lambda rs, sn: review_prompt(c, rs, a, b, flags, recent, prev_escalation, snippet=sn),
+                                results),
                         )
                         time.sleep(8.0)
                         verified = f"{pair}+{rev_src}-review"
@@ -1771,6 +1857,8 @@ def main():
     for role in ("A", "B"):
         counts = ", ".join(f"{k} {v}" for k, v in sorted(researcher_counts[role].items())) or "none"
         print(f"Researcher {role} answered by: {counts}")
+    if TRIM_STATS["calls"]:
+        print(f"Prompt trims: {TRIM_STATS['calls']} Groq request(s) were too large and were resent with shorter article text")
     print(f"Cloudflare: {CF_STATE['calls']} call(s), about {cloudflare_neurons_used():,.0f} of "
           f"{CF_DAILY_NEURONS:,} free neurons/day used by this run"
           + (f"; STOPPED: {CF_STATE['dead']}" if CF_STATE["dead"] else ""))
