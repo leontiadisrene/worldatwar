@@ -47,3 +47,6 @@ jobs:
         run: python -m unittest tests.test_candidates -v
       - name: Prompt trim tests (Groq "request too large")
         run: python -m unittest tests.test_prompt_trim -v
+
+      - name: Check identity, lifecycle and browser state offline
+        run: python -m unittest tests.test_lifecycle -v

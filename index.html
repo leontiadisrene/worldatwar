@@ -476,7 +476,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     <p>The bar shows how violent a conflict is <b>right now</b> on one scale shared by all conflicts. It is not a prediction. The AI systems do not write a number. They pick a state: <b>frozen</b> (0&ndash;20), <b>simmering</b> (21&ndash;40), <b>elevated</b> (41&ndash;60), <b>high</b> (61&ndash;80) or <b>critical</b> (81&ndash;100), and must name the dated event behind it. The code then compares that with this site's own event log: how many days had violence, how many deaths were reported (counted only when a number is stated) and how recent they were. The score cannot be far above or below what the events support, and it moves gradually from run to run. The line under the bar says what the number rests on, and the arrow compares the last 7 days with that conflict's own earlier rhythm.</p>
 
     <h3>Dashed and blue dots</h3>
-    <p><span class="dot-key ref" style="display:inline-block;vertical-align:middle"></span> <b>Dashed dots</b> are reference entries from War WATCH. They have a legal classification and background but no live news tracking, so they show no escalation score. Their colour follows the tier rules above.</p>
+    <p><span class="dot-key ref" style="display:inline-block;vertical-align:middle"></span> <b>Dashed dots</b> are reference entries from War WATCH. They have a legal classification and background but no live news tracking, so they show no escalation score. They stay dashed when their fill turns blue.</p>
     <p><span class="dot-key" style="display:inline-block;vertical-align:middle;width:38px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1E9BFF 0%,#8CCBFF 22%,#5B9BE6 33%,#14305C 100%)"></span> <b>Blue dots</b> are conflicts that have ended. Every part of the conflict has to be over. Ended less than 12 months ago is azure, 12 months or more is blue, and 36 months or more is dark blue, with the colour changing gradually in between. The dot also gets smaller with age. If new violence is recorded after the end date, the dot returns to its normal colour. A conflict whose end is unknown is never treated as ended.</p>
 
     <h3>The AI systems behind the site</h3>
@@ -544,12 +544,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   // Ended conflicts are shown in blue, graded by how long ago they ended (worked out in the page on every load,
   // so old and new conflicts are treated alike and dots change colour by themselves as the months pass):
   //   under 12 months  azure -> light blue      12 months  blue      36+ months  dark blue (and smaller)
-  // A conflict counts as ended when EVERY part of it has ended (War WATCH's sub-conflicts), when War WATCH's
-  // timeline ends with a ceasefire/end and lists no parts, or when the conflict itself carries an "ended" date
-  // (c.ended, e.g. "2025-03" or "March 2025": the way to mark a conflict that is not in War WATCH).
-  // Our own reporting can overrule it: a tracked conflict whose newest violent event is AFTER the end date is
-  // still active, so it keeps its normal colour. Not knowing of any escalation is never read as "ended".
-  var DORMANT = {};
+  var DORMANT = Object.create(null);
   var mapK = 1;
   var relayoutMarkers = null;
   var mapTools = null;
@@ -559,17 +554,6 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   ];
   var END_FULL_SMALL_MONTHS = 36;     // from 12 months the dot shrinks gradually; from 36 months it is at its smallest
   var DORMANT_MONTH_NAMES = ['january','february','march','april','may','june','july','august','september','october','november','december'];
-
-  function looseDate(s){
-    if (!s) return null;
-    s = String(s);
-    var m = s.match(/(?:(\d{1,2})\s+)?(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})/i);
-    if (m) return new Date(Date.UTC(+m[3], DORMANT_MONTH_NAMES.indexOf(m[2].toLowerCase()), m[1] ? +m[1] : 28));
-    m = s.match(/\b(\d{4})-(\d{2})(?:-(\d{2}))?/);
-    if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, m[3] ? +m[3] : 28));
-    m = s.match(/\b(1[89]\d{2}|20\d{2})\b/);
-    return m ? new Date(Date.UTC(+m[1], 11, 31)) : null;
-  }
 
   function endColour(months){
     var i, a, b, t, h = function(x, k){ return parseInt(x.substr(1 + 2 * k, 2), 16); };
@@ -583,38 +567,87 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     return END_STOPS[END_STOPS.length - 1][1];
   }
 
-  function dormantInfo(c, today){
-    var hostile = null, endDate = null, lastItem = null, ended = false;
-    function later(a, d){ return (d && (!a || d > a)) ? d : a; }
-    var ref = c.reference;
-    if (ref && typeof ref === 'object'){
-      (ref.timeline || []).forEach(function(t){
-        var d = t && looseDate(t.date);
-        if (!d) return;
-        if (/^(first_hostilities|escalation|reclassification|occupation_start)$/.test(t.kind)) hostile = later(hostile, d);
-        if (!lastItem || d > lastItem.d) lastItem = {d: d, kind: t.kind};
+  // Month precision uses the last possible day for comparisons only.
+  function boundary(value, today){
+    var s = String(value || '').trim().replace(/^ended\s+/i, '');
+    var iso = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s);
+    var words = /^(?:(\d{1,2})\s+)?([a-z]+)\s+(\d{4})$/i.exec(s);
+    if (!iso && !words) return null;
+    var year = +(iso ? iso[1] : words[3]);
+    var month = iso ? +iso[2] : DORMANT_MONTH_NAMES.indexOf(words[2].toLowerCase()) + 1;
+    var day = +(iso ? iso[3] : words[1]);
+    if (month < 1 || month > 12 || year < 1000) return null;
+    if (isNaN(day)) day = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    var d = new Date(Date.UTC(year, month - 1, day));
+    return d.getUTCMonth() === month - 1 && d <= today ? d : null;
+  }
+
+  function legalState(row, today){
+    if (!row || row.hedged || (row.status === 'ended' && row.reported_ended === false)) return 'unknown';
+    if (row.status === 'ongoing' || row.status === 'upcoming') return row.status;
+    return row.status === 'ended' && boundary(row.end, today) ? 'ended' : 'unknown';
+  }
+
+  function visualState(c, today, history){
+    var ref = c.reference || {};
+    var rows = Array.isArray(ref.conflicts) ? ref.conflicts.filter(function(r){ return !r || !r.separate; }) : [];
+    var state = {dashed: c.live === false, status: 'unknown', tier: c.tier, ended: null, renewed: []};
+    var complete = !ref.incomplete && (!ref.scope || (Array.isArray(ref.scope) && ref.scope.length === rows.length &&
+      new Set(ref.scope).size === rows.length &&
+      ref.scope.every(function(id){ return id && rows.filter(function(r){ return r && r.owner === id; }).length === 1; })));
+    if (!c.reference && c.ended) rows = [{status:'ended', end:c.ended}];
+    var ends = [];
+    var events = (Array.isArray(ref.timeline) ? ref.timeline : []).concat(history || []);
+    rows.forEach(function(r){
+      var legal = legalState(r, today);
+      if (legal === 'ongoing') state.status = 'ongoing';
+      if (legal !== 'ended') return;
+      var end = boundary(r.end, today);
+      ends.push(end);
+      var renewed = events.some(function(e){
+        if (!e || e.ownership_review || (e.conflict_id && e.conflict_id !== c.id)) return false;
+        if (e.owner ? e.owner !== r.owner : !(rows.length === 1 && e.conflict_id === c.id)) return false;
+        return (e.verified_hostilities === true ||
+          (e.verified === 'models' && /^(first_hostilities|escalation)$/.test(e.kind))) &&
+          boundary(e.date, today) > end;
       });
-      var subs = Array.isArray(ref.conflicts) ? ref.conflicts : [];
-      if (subs.length){
-        ended = subs.every(function(x){ return x && (x.status === 'ended' || x.end); });
-        if (ended) subs.forEach(function(x){ endDate = later(endDate, looseDate(x && x.end)); });
-      } else if (lastItem && lastItem.kind === 'end'){
-        ended = true; endDate = lastItem.d;
-      } else if (ref.status === 'ended'){
-        ended = true;
-      }
+      if (renewed) state.renewed.push(r.owner || c.id);
+    });
+    if (state.renewed.length){
+      state.status = 'renewed';
+      return state;
     }
-    if (c.ended){ ended = true; endDate = looseDate(c.ended) || endDate; }
-    if (!ended) return null;
-    if (!endDate) endDate = hostile;              // ended, but no end date given: the last known fighting date
-    if (!endDate) return null;
-    var ev = c.escalation && c.escalation.evidence, lastViolent = ev && ev.last_violent ? looseDate(ev.last_violent) : null;
-    if (lastViolent && lastViolent > endDate) return null;      // our own reports still show violence after the end
-    var months = (today.getTime() - endDate.getTime()) / (30.4375 * 86400000);
-    if (months < 0) months = 0;
-    var yr = endDate.getUTCFullYear(), mo = endDate.getUTCMonth() + 1;
-    return {months: months, colour: endColour(months),
-            why: 'ended ' + yr + '-' + (mo < 10 ? '0' : '') + mo + ' (' + (months < 1 ? 'less than a month' : Math.floor(months) + ' month' + (Math.floor(months) === 1 ? '' : 's')) + ' ago)'};
+    if (!complete || !rows.length || ends.length !== rows.length ||
+        (ref.status && ref.status !== 'ended')) return state;
+    var endDate = new Date(Math.max.apply(null, ends));
+    var ev = c.escalation && c.escalation.evidence;
+    var last = ev && boundary(ev.last_violent, today);
+    // Entry-wide activity can block blue but cannot establish which party resumed fighting.
+    if (last && last > endDate){
+      state.status = 'review';
+      return state;
+    }
+    var months = (today - endDate) / (30.4375 * 86400000);
+    state.status = 'ended';
+    state.ended = {months: months, colour: endColour(months),
+      why: 'ended ' + endDate.toISOString().slice(0, 7) + ' (' + (months < 1 ? 'less than a month' :
+        Math.floor(months) + ' month' + (Math.floor(months) === 1 ? '' : 's')) + ' ago)'};
+    return state;
+  }
+
+  var STATES = Object.create(null);
+  function stateLabel(c){
+    var s = STATES[c.id];
+    var label = s.ended ? s.ended.why : (TIER_META[c.tier] || TIER_META.watch).label;
+    if (s.status === 'unknown') label += ' · lifecycle unknown';
+    if (s.status === 'review') label += ' · later activity under review';
+    if (s.status === 'renewed') label += ' · later violence reported';
+    return label + (s.dashed ? ' · reference only' : '');
+  }
+
+  function historyColours(e){
+    var c = CONFLICTS.find(function(x){ return e.conflict_id ? x.id === e.conflict_id : x.name === e.conflict; });
+    return c ? pillColours(c) : TIER_META[e.tier] || TIER_META.watch;
   }
 
   // The tier pill and the selected-filter chip use the same colour as the dot: an ended conflict is blue, the rest follow the tier.
@@ -654,12 +687,12 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     if (!el || !Array.isArray(CONFLICTS) || !CONFLICTS.length) return;
     var n = {war:0, flash:0, watch:0}, ref = 0;
     CONFLICTS.forEach(function(c){
-      if (c && n[c.tier] !== undefined) n[c.tier]++;
+      if (c && !DORMANT[c.id] && n[c.tier] !== undefined) n[c.tier]++;
       if (c && c.live === false) ref++;
     });
     var live = CONFLICTS.length - ref;
     el.textContent = CONFLICTS.length + ' conflicts: ' + n.war + ' active war' + (n.war === 1 ? '' : 's') + ', ' + n.flash + ' flashpoint'
-      + (n.flash === 1 ? '' : 's') + ', ' + n.watch + ' on the watchlist. '
+      + (n.flash === 1 ? '' : 's') + ', ' + n.watch + ' on the watchlist, ' + Object.keys(DORMANT).length + ' ended. '
       + (ref ? live + ' are checked against current reporting twice a day; ' + ref + ' are legal-reference entries from War WATCH (dashed dots) without live tracking.'
              : 'Verified against current reporting.');
     var lg = document.getElementById('legend-ref');
@@ -759,9 +792,6 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
         .style('stroke', 'var(--paper)')
         .style('stroke-width', 0.6);
 
-      var today = new Date();
-      DORMANT = {};
-      CONFLICTS.forEach(function(c){ var i = dormantInfo(c, today); if (i) DORMANT[c.id] = i; });
       var anyDormant = Object.keys(DORMANT).length > 0;
       var lgd = document.getElementById('legend-dormant');
       if (lgd) lgd.style.display = anyDormant ? 'inline-flex' : 'none';
@@ -775,7 +805,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
         .attr('class', 'marker')
         .attr('tabindex', 0)
         .attr('role', 'button')
-        .attr('aria-label', function(d){ return d.name + (d.live === false ? ', reference entry' : '') + (DORMANT[d.id] ? ', ended' : '') + (TIER_META[d.tier] ? ', ' + TIER_META[d.tier].label : ''); })
+        .attr('aria-label', function(d){ return d.name + ', ' + stateLabel(d); })
         .style('cursor', 'pointer')
         .attr('transform', function(d){ var p = projection([d.lon, d.lat]); return 'translate(' + p[0] + ',' + p[1] + ')'; });
       // small quiet dots underneath, reference dots next, tracked conflicts on top
@@ -787,13 +817,12 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       groups.append('circle').attr('class', 'hit').attr('r', function(d){ return DORMANT[d.id] ? Math.max(9, dotRadius(d) + 5) : (d.live === false ? 12 : 16); }).attr('fill', 'transparent');
       groups.append('circle').attr('class', 'dot')
         .attr('r', dotRadius)
-        .attr('fill', function(d){ return DORMANT[d.id] ? DORMANT[d.id].colour : TIER_META[d.tier].bg; })
+        .attr('fill', function(d){ return pillColours(d).bg; })
         .attr('stroke', '#FFFFFF')
         .attr('stroke-width', 1.5)
-        .attr('stroke-dasharray', function(d){ return (d.live === false && !DORMANT[d.id]) ? '1.7 1.5' : null; });
+        .attr('stroke-dasharray', function(d){ return STATES[d.id].dashed ? '1.7 1.5' : null; });
       groups.append('title').text(function(d){
-        var t = d.live === false ? d.name + ' (War WATCH reference entry)' : d.name;
-        return DORMANT[d.id] ? t + ' \u2014 ' + DORMANT[d.id].why : t;
+        return d.name + ' · ' + stateLabel(d);
       });
       groups.on('click', function(event, d){ selectConflict(d.id); });
       groups.on('keydown', function(event, d){
@@ -851,11 +880,11 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   // --- Search + filter chips for the map. Non-matching dots fade out (they stay in place, so positions never jump). ---
   var MF_GROUPS = [
     ['all', 'All', function(){ return true; }],
-    ['war', 'Active war', function(c){ return c.tier === 'war'; }],
-    ['flash', 'Flashpoint', function(c){ return c.tier === 'flash'; }],
-    ['watch', 'Watchlist', function(c){ return c.tier === 'watch'; }],
+    ['war', 'Active war', function(c){ return !DORMANT[c.id] && c.tier === 'war'; }],
+    ['flash', 'Flashpoint', function(c){ return !DORMANT[c.id] && c.tier === 'flash'; }],
+    ['watch', 'Watchlist', function(c){ return !DORMANT[c.id] && c.tier === 'watch'; }],
     ['live', 'Live tracked', function(c){ return c.live !== false; }],
-    ['ref', 'Reference only', function(c){ return c.live === false && !DORMANT[c.id]; }],
+    ['ref', 'Reference only', function(c){ return STATES[c.id].dashed; }],
     ['ended', 'Ended', function(c){ return !!DORMANT[c.id]; }]
   ];
   function mfGroupFn(){ return MF_GROUPS.filter(function(g){ return g[0] === mfState.group; })[0][2]; }
@@ -914,8 +943,11 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
         var li = document.createElement('li'); li.setAttribute('role', 'option');
         var b = document.createElement('button'); b.type = 'button'; b.className = 'mf-item';
         var dot = document.createElement('span'); dot.className = 'dot-key';
-        dot.style.background = DORMANT[c.id] ? DORMANT[c.id].colour : (TIER_META[c.tier] ? TIER_META[c.tier].bg : '#999');
+        dot.style.background = pillColours(c).bg;
         var nm = document.createElement('span'); nm.textContent = c.name;
+        b.title = c.name + ' · ' + stateLabel(c);
+        b.setAttribute('aria-label', b.title);
+        if (STATES[c.id].dashed) dot.style.outline = '1px dashed currentColor';
         b.appendChild(dot); b.appendChild(nm);
         b.addEventListener('click', function(){ closeList(); focusConflict(c.id); });
         li.appendChild(b); list.appendChild(li);
@@ -1019,7 +1051,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     return a;
   }
   function wwTag(e, cls){
-    var cb = Array.isArray(e.corroborated_by) ? e.corroborated_by.filter(function(x){ return x && x.source === 'War WATCH'; })[0] : null;
+    var cb = Array.isArray(e.corroborated_by) ? e.corroborated_by.filter(function(x){ return x && x.owner && x.source === 'War WATCH'; })[0] : null;
     if (e.source !== 'warwatch' && !cb) return null;
     var p = document.createElement('p');
     p.className = cls;
@@ -1048,6 +1080,13 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     return (e.approx ? 'c. ' : '') + s;
   }
   function wwP(cls, text){ var p = document.createElement('p'); p.className = cls; p.textContent = text; return p; }
+  function displayWhen(c){
+    if (c.live !== false || !c.reference) return c.when;
+    return (c.reference.conflicts || []).filter(function(r){ return !r.separate; }).map(function(r){
+      return r.title + ' · ' + (legalState(r, new Date()) === 'ended' ? r.end : r.start || legalState(r, new Date()));
+    }).join(' / ') || 'Dates awaiting attribution';
+  }
+
   function renderReference(conflict){
     var box = document.getElementById('ww-block');
     if (!box) return;
@@ -1085,11 +1124,14 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       item.className = 'ww-item' + (c.separate ? ' ww-separate' : '');
       var line = document.createElement('p');
       line.className = 'ww-line';
-      var st = c.status === 'ended' ? 'Ended' : c.status === 'upcoming' ? 'Upcoming' : 'Ongoing';
+      var legal = legalState(c, new Date());
+      var st = legal.charAt(0).toUpperCase() + legal.slice(1);
       line.textContent = (c.title || 'Conflict') + ' · ' + st
-        + (c.start ? ' · ' + c.start : '') + (c.status === 'ended' && c.end ? ' · ' + c.end : '')
+        + (c.start ? ' · ' + c.start : '') + (legal === 'ended' && c.end ? ' · ' + c.end : '')
         + (c.hedged ? ' · the War WATCH data flag still says ongoing' : '')
-        + (c.separate ? ' · a separate conflict on the same War WATCH page, not part of this entry' : '');
+        + (c.review ? ' · legal evidence under review' : '')
+        + (STATES[conflict.id].renewed.indexOf(c.owner) !== -1 ? ' · later hostilities reported' : '')
+        + (c.scope_review ? ' · membership under review' : c.separate ? ' · a separate conflict on the same War WATCH page, not part of this entry' : '');
       item.appendChild(line);
       var parts = [];
       if (Array.isArray(c.state_parties) && c.state_parties.length) parts.push('States: ' + c.state_parties.join(', '));
@@ -1108,17 +1150,30 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       body.appendChild(item);
     });
 
-    var tl = Array.isArray(ref.timeline) ? ref.timeline.filter(function(e){ return e && wwFmt(e); }) : [];
+    var owners = Object.create(null);
+    ref.conflicts.forEach(function(r){ if (!r.separate && r.owner) owners[r.owner] = r.title; });
+    var all = Array.isArray(ref.timeline) ? ref.timeline : [];
+    var tl = all.filter(function(e){ return e && owners[e.owner] && wwFmt(e); });
+    var pending = (ref.review || []).concat(all.filter(function(e){ return e && !owners[e.owner]; }));
+    if (ref.incomplete) body.appendChild(wwP('ww-diff', 'Some records or conflict associations need review.'));
+    if (pending.length){
+      var review = document.createElement('details');
+      var summary = document.createElement('summary');
+      summary.textContent = 'Situation evidence awaiting attribution (' + pending.length + ')';
+      review.appendChild(summary);
+      pending.forEach(function(e){ review.appendChild(wwP('ww-meta', wwFmt(e) + ' · ' + (e.quote || e.label))); });
+      body.appendChild(review);
+    }
     var first = tl.filter(function(e){ return e.kind === 'first_hostilities'; })[0];
     var others = tl.filter(function(e){ return e.kind === 'reclassification' || e.kind === 'escalation'; });
-    if (first && others.length){
+    if (Object.keys(owners).length === 1 && first && others.length){
       body.appendChild(wwP('ww-start', 'War WATCH dates the first hostilities to ' + wwFmt(first)
         + '. Later dates in its timeline mark ' + (others.some(function(e){ return e.kind === 'reclassification'; }) ? 'a change of legal classification' : 'an escalation')
         + ', not a new start of the fighting.'));
     }
 
     (Array.isArray(ref.disagreements) ? ref.disagreements : []).forEach(function(d){
-      if (!d || !d.text) return;
+      if (!d || !d.text || (d.field === 'start' && !ref.scope)) return;
       body.appendChild(wwP('ww-diff', 'Where this page and War WATCH differ: ' + d.text));
     });
 
@@ -1142,7 +1197,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
         var d = document.createElement('span'); d.className = 'ww-tl-date'; d.textContent = wwFmt(e); li.appendChild(d);
         var k = document.createElement('span');
         k.className = 'ww-tl-kind' + (e.kind === 'first_hostilities' ? ' first' : e.kind === 'reclassification' ? ' reclass' : '');
-        k.textContent = e.label || e.kind;
+        k.textContent = owners[e.owner] + ' · ' + (e.label || e.kind);
         li.appendChild(k);
         var src = document.createElement('span');
         src.className = 'ww-tl-src';
@@ -1186,7 +1241,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       rl.forEach(function(r){
         var li = document.createElement('li');
         li.appendChild(wwUrl(r.url) ? wwLink(r.conflict, r.url) : document.createTextNode(r.conflict));
-        li.appendChild(document.createTextNode(' · ' + (r.status === 'ended' ? 'ended' + (r.end ? ' (' + r.end + ')' : '') : 'ongoing')
+        li.appendChild(document.createTextNode(' · ' + (r.status === 'ended' ? 'ended' + (r.end ? ' (' + r.end + ')' : '') : r.status === 'ongoing' ? 'ongoing' : 'unknown')
           + (r.why ? ' · ' + r.why : '') + (r.situation && !r.same_page ? ' · War WATCH situation: ' + r.situation : '')));
         ur.appendChild(li);
       });
@@ -1245,13 +1300,13 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
 
     document.getElementById('title').textContent = conflict.name;
     var badge = document.getElementById('badge');
-    var meta = TIER_META[conflict.tier];
     var pill = pillColours(conflict);
-    badge.textContent = meta.label;
+    badge.textContent = stateLabel(conflict);
     badge.style.background = pill.bg;
     badge.style.color = pill.text;
 
-    document.getElementById('current-state').textContent = conflict.current;
+    document.getElementById('current-state').textContent = conflict.live === false ?
+      'War WATCH legal reference · ' + stateLabel(conflict) : conflict.current;
 
     // --- "Last update" line (only shown when Tavily returned a source publish time) ---
     var lastUpdateEl = document.getElementById('last-update');
@@ -1416,7 +1471,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     // --- Facts ---
     document.getElementById('who').textContent = conflict.who;
     document.getElementById('what').textContent = conflict.what;
-    document.getElementById('when').textContent = conflict.when;
+    document.getElementById('when').textContent = displayWhen(conflict);
     document.getElementById('how').textContent = conflict.how;
 
     // --- Perspective block (above Sources) ---
@@ -1536,9 +1591,9 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     var prompt = 'You are a careful, even-handed geopolitical analyst. Here is a current briefing on the "' + conflict.name + '" conflict:\n' +
       'Who: ' + conflict.who + '\n' +
       'What: ' + conflict.what + '\n' +
-      'When: ' + conflict.when + '\n' +
+      'When: ' + displayWhen(conflict) + '\n' +
       'How: ' + conflict.how + '\n' +
-      'Current state: ' + conflict.current + '\n\n' +
+      'Current state: ' + (conflict.live === false ? stateLabel(conflict) : conflict.current) + '\n\n' +
       'Search the web for what has happened with this conflict most recently, then in 3-5 sentences give an updated analysis: what is new since the briefing above, the likely near-term trajectory, and what to watch for next. Cite roughly when your information is from if you can tell. Plain prose, no headers or bullet points, no preamble.';
 
     fetch('https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent', {
@@ -1586,7 +1641,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       arr.push({
         date: dateStr,
         conflict: conflict.name,
-        conflictId: conflict.id,
+        conflictId: conflict.id, conflict_id: conflict.id,
         tier: conflict.tier,
         title: 'Gemini analysis requested',
         description: text,
@@ -1609,7 +1664,15 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       var raw = localStorage.getItem(GENERATED_HISTORY_STORAGE);
       if (raw) extra = JSON.parse(raw) || [];
     } catch(e){ extra = []; }
-    historyEntries = SEED_HISTORY.concat(extra);
+    historyEntries = SEED_HISTORY.concat(extra).map(function(e){
+      var c = CONFLICTS.find(function(x){ return x.id === (e.conflict_id || e.conflictId); });
+      if (c) e = Object.assign({}, e, {conflict:c.name, conflict_id:c.id});
+      if (e.owner && c && c.reference && c.reference.scope && c.reference.scope.indexOf(e.owner) < 0)
+        e = Object.assign({}, e, {ownership_review:true});
+      if (e.ownership_review || (e.source === 'warwatch' && !e.owner))
+        e = Object.assign({}, e, {title:'[Ownership under review] ' + e.title});
+      return e;
+    });
   }
 
   function getConflictNameById(id){
@@ -1655,7 +1718,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
         chip.style.background = chipColours.bg;
         chip.style.color = chipColours.text;
       }
-      chip.textContent = c.name;
+      chip.textContent = c.name; chip.title = stateLabel(c);
       chip.addEventListener('click', function(){
         setFilter(selectedFilterConflict === c.id ? null : c.id);
       });
@@ -1673,7 +1736,8 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     }
 
     var entries = historyEntries.filter(function(e){
-      return e.conflict === conflictName;
+      return e.conflict_id ? e.conflict_id === (containerId === 'map-conflict-history' ? currentConflictId : selectedFilterConflict)
+        : e.conflict === conflictName;
     }).sort(function(a, b){
       return b.date.localeCompare(a.date);
     });
@@ -1803,18 +1867,18 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
 
       var allEntries = byDate[dateStr] || [];
       var entries = filterName
-        ? allEntries.filter(function(e){ return e.conflict === filterName; })
+        ? allEntries.filter(function(e){ return e.conflict_id ? e.conflict_id === selectedFilterConflict : e.conflict === filterName; })
         : allEntries;
 
       if (entries && entries.length){
         var dotsWrap = document.createElement('span');
         dotsWrap.className = 'cal-dots';
         var seenTiers = {};
-        entries.forEach(function(e){ seenTiers[e.tier] = true; });
+        entries.forEach(function(e){ seenTiers[historyColours(e).bg] = true; });
         Object.keys(seenTiers).forEach(function(t){
           var dot = document.createElement('span');
           dot.className = 'cal-dot';
-          dot.style.background = (TIER_META[t] || TIER_META.watch).bg;
+          dot.style.background = t;
           dotsWrap.appendChild(dot);
         });
         cell.appendChild(dotsWrap);
@@ -1857,7 +1921,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
 
       var badge = document.createElement('span');
       badge.className = 'day-item-badge';
-      var meta = TIER_META[e.tier] || TIER_META.watch;
+      var meta = historyColours(e);
       badge.style.background = meta.bg;
       badge.style.color = meta.text;
       badge.textContent = e.conflict || '';
@@ -1916,6 +1980,11 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     SEED_HISTORY = results[1];
     WORLD_TOPOLOGY = results[2];
 
+    var today = new Date();
+    CONFLICTS.forEach(function(c){
+      var state = STATES[c.id] = visualState(c, today, SEED_HISTORY);
+      if (state.ended) DORMANT[c.id] = state.ended;
+    });
     loadHistoryEntries();
     updateSubtitle();
     updateUpdatedLine();

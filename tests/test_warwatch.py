@@ -220,6 +220,22 @@ class Fetching(unittest.TestCase):
         self.assertEqual(ukr["versions"]["986"]["page"]["updated"], "2023-07-01")
         self.assertEqual(d["meta"]["licence"], "CC BY 4.0")
 
+    def test_refresh_archives_missing_quotes_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, out, *_ = self.go(tmp)
+            self.assertEqual(rc, 0)
+            data = w.load_json(out)
+            lin = data["lineages"]["986"]
+            lin["timeline"].append({"date": "2012-01-01", "quote": "Prior wording", "kind": "other"})
+            for _ in range(2):
+                lin["incomplete"] = True  # force an actual re-parse
+                rc, out, *_ = self.go(tmp, prev=data)
+                self.assertEqual(rc, 0)
+                data = w.load_json(out)
+                lin = data["lineages"]["986"]
+                self.assertEqual([e.get("archived") for e in lin["review"] if e["quote"] == "Prior wording"], [True])
+                self.assertFalse(any(e["quote"] == "Prior wording" for e in lin["timeline"]))
+
     def test_sitemap_lastmod_is_never_used_to_skip_a_page(self):
         with tempfile.TemporaryDirectory() as tmp:
             rc, out, sess, _ = self.go(tmp)
@@ -372,7 +388,7 @@ class Tiers(unittest.TestCase):
     def test_recently_ended_is_a_flashpoint_old_is_watchlist(self):
         self.assertEqual(self.tier(["iac"], ended=True, label="Ended January 2026"), "flash")   # 10 months
         self.assertEqual(self.tier(["iac"], ended=True, label="Ended May 2025"), "watch")       # 18 months
-        self.assertEqual(self.tier(["iac"], ended=True, label=""), "watch")
+        self.assertIsNone(self.tier(["iac"], ended=True, label=""))
 
     def test_future_or_empty_gives_no_tier(self):
         c = S.conf("c", "F", ["niac"], ["A"], future=True)
@@ -396,7 +412,7 @@ def ww_from_site():
         return json.load(open(out))
 
 
-WW = ww_from_site()
+WW = S.reviewed_fixture(ww_from_site())
 
 
 def conflict(**kw):
@@ -442,7 +458,7 @@ class Reference(unittest.TestCase):
         lin = copy.deepcopy(WW["lineages"]["986"])
         lin["timeline"] = [e for e in lin["timeline"] if e["kind"] != "first_hostilities"] + [
             {"date": "2010-01-01", "precision": "year", "approx": False, "kind": "first_hostilities", "label": "Hostilities begin",
-             "quote": "q", "basis": "text", "verified": "rule"}]
+             "quote": "q", "basis": "text", "verified": "rule", "source_id": "c-ukr"}]
         ww2 = {"meta": WW["meta"], "lineages": {"986": lin}}
         r = w.build_reference(conflict(when="Since 2014"), ww2, RULE, TODAY)
         d = {x["field"]: x["text"] for x in r["disagreements"]}
@@ -465,7 +481,7 @@ class Reference(unittest.TestCase):
     def test_party_aliases_and_missing_party(self):
         r = self.ref(who="Russia vs Ukraine", name="Ukraine")
         self.assertNotIn("parties", {x["field"] for x in r["disagreements"]})
-        r = self.ref(who="Ukraine and its allies", what="War", current="", how="")
+        r = w.build_reference(conflict(who="Ukraine and its allies"), WW, {"lineages": ["986"]}, TODAY)
         self.assertIn("parties", {x["field"] for x in r["disagreements"]})
 
 

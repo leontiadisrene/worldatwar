@@ -45,7 +45,7 @@ CACHE_WW = CACHE_DIR + "/warwatch.json"
 CACHE_PLAN = CACHE_DIR + "/plan.json"
 CACHE_REPORT = CACHE_DIR + "/report.md"
 
-PLAN_VERSION = 2
+PLAN_VERSION = 3
 IMPORT_REFRESH_DAYS = 28            # imported situations are re-read about monthly by the weekly job
 DEFAULTS = {"tiers": ["war", "flash", "watch"], "ended_within_months": 36, "retier": True, "max_new": 120}
 TIER_NAMES = {"war": "Active war", "flash": "Flashpoint", "watch": "Watchlist"}
@@ -59,7 +59,7 @@ def capped(tier):
 
 def incomplete(lin):
     """True when the newest page of a situation could not be read in this run (a dropped connection, say)."""
-    return not w.latest_version(lin).get("page")
+    return w.incomplete_scope([lin], {})
 EXIT_DONE, EXIT_TOO_MANY = 3, 4
 
 
@@ -116,10 +116,10 @@ def unique_name(name, taken_names, lin):
 def months_since_end(lin, today):
     """None while anything is ongoing (or no end date is known); else months since the MOST RECENT end."""
     confs = usable_conflicts(lin)
-    if not confs or any(not c["ended"] for c in confs):
+    if incomplete(lin) or w.lc.summary(confs, today) != "ended":
         return None
-    ago = [w._end_months_ago(c["end_label"], today) for c in confs]
-    ago = [a for a in ago if a is not None]
+    dates = [w.lc.boundary(c["end_label"], today) for c in confs]
+    ago = [(today.year - d.year) * 12 + today.month - d.month for d in dates]
     return min(ago) if ago else None
 
 
@@ -160,7 +160,7 @@ def candidates_for(lin, entries):
     for e in entries:
         point = codes & e.point
         text_geo = codes & e.text_codes
-        hits = [n for n in states + non_state if w.party_hit(n, e.tokens, e.norm)]
+        hits = [n for n in states + non_state if w.named_party(n, e.norm)]
         if not (point or (text_geo and hits) or len(hits) >= 2):
             continue
         out.append({"id": e.id, "name": e.name, "virtual": e.virtual, "point": bool(point), "hits": hits[:6],
@@ -176,7 +176,6 @@ def decide(cands, ans, how):
         return "new", None, "no existing conflict shares a country with it or names one of its parties", "rules"
     by_id = {c["id"]: c for c in cands}
     very = [c for c in cands if c["very"]]
-    strong = [c for c in cands if c["strong"]]
     if ans not in (None, "none") and ans not in by_id:
         ans, how = None, "none"
     if how == "models":
@@ -185,27 +184,20 @@ def decide(cands, ans, how):
                 return ("review", None, f"both models say it is a different conflict, but it lies in the same country as and names "
                         f"both sides of “{very[0]['name']}”", "models")
             return "new", None, "both models say it is a different conflict from every candidate", "models"
-        return "link", ans, f"both models agree it is the same conflict as “{by_id[ans]['name']}”", "models"
+        if ans and len(very) == 1 and very[0]["id"] == ans:
+            return "link", ans, f"both models and both parties support {by_id[ans]['name']}", "models"
+        return "review", None, "agreement lacks a unique match on geography and parties", how
     if how == "single":
-        if ans == "none":
-            if strong:
-                return "review", None, f"one model says new, but geography and a named party point to “{strong[0]['name']}”", "single"
-            return "new", None, "the one model that answered says it is a different conflict, and nothing else points to a match", "single"
-        if by_id[ans]["strong"]:
-            return "link", ans, f"one model says it is “{by_id[ans]['name']}” and geography plus a named party agree", "single"
-        return "review", None, f"one model suggests “{by_id[ans]['name']}” but the geography/party evidence is weak", "single"
-    if how == "none" and len(very) == 1:
-        c = very[0]
-        return "link", c["id"], f"no model answered; it lies in the same country as “{c['name']}” and names both sides", "rules"
+        return "review", None, "only one independent answer", how
     why = "the two models disagree" if how == "disagree" else "no model answered and the evidence is not decisive"
     return "review", None, f"{why}; candidates: " + ", ".join(f"“{c['name']}”" for c in cands), how
 
 
-def lineage_facts(lin, geo):
+def lineage_facts(lin, geo, today):
     states, non_state = _parties(lin)
     confs = usable_conflicts(lin)
     return {"title": lin["title"], "classification": sorted({t for c in confs for t in c["types"]}),
-            "status": "ended" if confs and all(c["ended"] for c in confs) else "ongoing",
+            "status": w.lc.summary(confs, today),
             "state_parties": states[:6], "non_state_parties": non_state[:6],
             "countries": [geo.name(c) for c in lin["countries"] if geo.name(c)][:8], "summary": (lin.get("glance") or "")[:240]}
 
@@ -254,7 +246,10 @@ def build_draft(cid, name, lins, tier, reasons, geo, taken_pos, today, ww_date):
     cen = geo.centroid(loc) if loc else None
     lat, lon, moved = _place_new(cen, taken_pos) if cen else (0.0, 0.0, False)
     taken_pos.append((lat, lon))
-    timeline = sorted([e for l in lins for e in (l.get("timeline") or [])], key=lambda e: (e["date"], e["kind"]))
+    owners = {w.lc.identity(l, c) for l in lins for c in usable_conflicts(l)} - {None}
+    timeline = sorted([e for l in lins for e in w.lc.validated_events(l)
+                       if len(owners) == 1 and e["owner"] in owners and
+                       (e["kind"] != "end" or e["basis"] == "data")], key=lambda e: (e["date"], e["kind"]))
     pick = ([e for e in timeline if e["kind"] == "first_hostilities"][:1] + [e for e in timeline if e["kind"] == "reclassification"][:1]
             + [e for e in timeline if e["kind"] == "escalation"][-1:] + [e for e in timeline if e["kind"] == "end"][-1:])
     seen, parts = set(), []
@@ -263,7 +258,7 @@ def build_draft(cid, name, lins, tier, reasons, geo, taken_pos, today, ww_date):
         if k not in seen:
             seen.add(k)
             parts.append(f"{e['label']} {tl.fmt(e)}")
-    when = ("War WATCH: " + " · ".join(parts)) if parts else "Start date not stated by War WATCH"
+    when = ("War WATCH: " + " · ".join(parts)) if parts else "See individual legal records for dates"
     reviewed = max([(w.latest_version(l).get("page") or {}).get("updated") or "" for l in lins] or [""]) or None
     how = next((l.get("glance") for l in lins if l.get("glance")), None) or \
         next(((w.latest_version(l).get("page") or {}).get("background") for l in lins if (w.latest_version(l).get("page") or {}).get("background")), None) \
@@ -295,6 +290,13 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
     rules = cfg.get("conflicts") or {}
     lineages = ww["lineages"]
     mapping = w.wanted_lineages(lineages, rules)
+    # A fuzzy country match can nominate candidates, never authorize a link.
+    for cid, matched in mapping.items():
+        if rules[cid].get("lineages"):
+            continue
+        entry = next((x for x in conflicts if x["id"] == cid), None)
+        mapping[cid] = [k for k in matched if entry and len(usable_conflicts(lineages[k])) == 1
+                        and w.split_rows([lineages[k]], w.own_text(entry))[0]]
     by_key = {}
     for cid, keys in mapping.items():
         for k in keys:
@@ -319,15 +321,21 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
             d.update(action="skip", why="War WATCH lists it as forthcoming (not yet an armed conflict)")
         elif not confs:
             d.update(action="skip", why="no usable conflict entry in War WATCH's data")
+        elif tier is None and not by_key.get(k):
+            d.update(action="review", method="rules", why="missing lifecycle evidence")
+        elif incomplete(lin) and not by_key.get(k):
+            d.update(action="skip", incomplete=True, why="incomplete situation, run the preview again before adding it")
+        elif k in overrides["new"] and by_key.get(k) and not any(
+                k in rules[cid].get("lineages", []) for cid in by_key[k]):
+            pending.append(k)
+        elif k in overrides["link"] and k in rules.get(overrides["link"][k], {}).get("exclude_lineages", []):
+            d.update(action="review", method="override", why="explicit exclusion conflicts with link")
         elif k in overrides["link"]:
             tgt = overrides["link"][k]
             if tgt in existing_ids:
                 d.update(action="link", targets=[tgt], method="override", why=f"set by config/warwatch_import_overrides.json → {tgt}")
             else:
                 d.update(action="skip", why=f"override points to a conflict id that does not exist: {tgt}")
-        elif incomplete(lin) and not by_key.get(k):
-            d.update(action="skip", incomplete=True,
-                     why="its War WATCH page could not be read in this run (network error); run the preview again before it is added")
         elif by_key.get(k):
             d.update(action="link", targets=sorted(by_key[k]), method="config",
                      why="already mapped to our conflict in config/warwatch_map.json: " + ", ".join(sorted(by_key[k])))
@@ -347,6 +355,7 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
         d = decisions[k]
         forced_new = k in overrides["new"]
         cands = [] if forced_new else candidates_for(lin, entries)
+        cands = [x for x in cands if k not in rules.get(x["id"], {}).get("exclude_lineages", [])]
         d["candidates"] = cands
         if d.get("filtered") and not any(c["strong"] for c in cands):
             d.update(action="skip", why=d["filtered"])                 # not added, and nothing of ours it could duplicate
@@ -359,12 +368,14 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
         ans, how = (None, "none")
         if same_judge:
             try:
-                res = same_judge([{"ww": lineage_facts(lin, geo),
+                res = same_judge([{"ww": lineage_facts(lin, geo, today),
                                    "candidates": [entry_facts(next(e for e in entries if e.id == c["id"])) for c in cands]}])
                 ans, how = res[0] if res else (None, "none")
             except Exception as e:
                 log(f"  same-conflict judge failed for {lin['title']}: {str(e)[:120]}")
         act, tgt, why, method = decide(cands, ans, how)
+        if act == "link" and len(usable_conflicts(lin)) != 1:
+            act, why = "review", "multiple legal identities need an explicit scope"
         d["models"] = {"answer": ans, "how": how}
         if act == "new" and d.get("filtered"):
             d.update(action="skip", why=d["filtered"] + "; and it is not a duplicate of anything you have")
@@ -387,17 +398,20 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
             continue
         lins = [lineages[k] for k in ks]
         reference_only = c.get("live") is False
-        tier_ww, reasons = w.derive_tier(lins, today, parties_text=None if reference_only else w.own_text(c))
+        tier_ww, reasons = w.derive_tier(lins, today, parties_text=None if reference_only else w.own_text(c), rule=rules.get(c["id"]))
         pins = overrides.get("tier") or {}
         forced = pins.get(c["id"]) or next((pins[k] for k in ks if k in pins), None)
         if forced:
             tier, note = forced, "set by config/warwatch_import_overrides.json"
-        elif any(incomplete(l) for l in lins):
-            tier, note = c.get("tier"), "kept: a War WATCH page for it could not be read in this run"
+        elif w.incomplete_scope(lins, rules.get(c["id"], {})) or not tier_ww:
+            tier, note = c.get("tier"), "kept: page could not be read or membership or status is unresolved"
         elif reference_only:
             tier, note = capped(tier_ww), (CAP_NOTE if tier_ww == "war" else None)
         else:
-            tier, note = w.settle_tier(c.get("tier"), tier_ww, w.recent_violence(history, c["name"], today))
+            selected, _ = w.split_rows(lins, w.own_text(c), rules.get(c["id"]))
+            owners = {w.lc.identity(l, r) for l, r in selected}
+            violence = w.recent_violence(history, c["name"], today, conflict_id=c["id"], owners=owners)
+            tier, note = w.settle_tier(c.get("tier"), tier_ww, violence)
         targets.append({"id": c["id"], "name": c["name"], "new": False, "lineages": ks, "old_tier": c.get("tier"), "tier": tier,
                         "tier_ww": tier_ww, "note": note, "tier_reasons": ([note] if note else []) + reasons,
                         "retier": bool(opts["retier"] and tier and tier != c.get("tier"))})
@@ -449,7 +463,7 @@ def _commit(d, act, tgt, why, method, lin, entries, new_items, geo):
                 if e.id == tgt:
                     s, n = _parties(lin)
                     e.tokens |= set(w.words(" ".join(s + n)))
-                    e.norm = " " + " ".join(sorted(e.tokens)) + " "
+                    e.norm += " ".join(w.words(" ".join(s + n))) + " "
                     e.text_codes |= set(lin["countries"])
         d.update(action="link", targets=[tgt], why=why, method=method)
         return
@@ -482,6 +496,8 @@ def apply_plan(plan, conflicts, history, cfg, ww, today, log=print):
                 raise ValueError(f"id {t['id']} already exists")
             conflicts.append(copy.deepcopy(t["draft"]))
             rules[t["id"]] = {"match": [], "lineages": list(t["lineages"]), "refresh_days": IMPORT_REFRESH_DAYS,
+                              "members": {key: [c["id"] for c in usable_conflicts(ww["lineages"][key])]
+                                          for key in t["lineages"]},
                               "note": "added by the one-time War WATCH import (reference-only, no live news job)"}
             stats["new"] += 1
             continue
@@ -586,6 +602,13 @@ def render_report(plan, conflicts_after, today):
                 L.append(f"- **{cc['name']}** ↔ {r['conflict']} ({r['status']}{', ' + r['end'] if r.get('end') else ''}), situation “{r['situation']}”: {r['why']}")
         if not n:
             L.append("None found.")
+        L.extend(["", "## 8. Evidence awaiting review"])
+        for cc in conflicts_after:
+            ref = cc.get("reference") or {}
+            if ref.get("incomplete") or ref.get("review") or any(r.get("review") for r in ref.get("conflicts", [])):
+                L.append(f"- {cc['id']} · {len(ref.get('review', []))} unassigned dates · "
+                         f"scope incomplete {bool(ref.get('incomplete'))} · legal status {ref.get('status')}")
+
     return "\n".join(L) + "\n"
 
 
@@ -671,7 +694,7 @@ def run(mode, opts, only=None, limit=None, force=False, no_judge=False, log=prin
         return 2
     overrides = load_overrides()
     geo = warwatch_geo.load(GEO_PATH)
-    h = inputs_hash(cfg, overrides, opts)
+    h = inputs_hash(cfg, overrides, dict(opts, entries=conflicts, history=history))
 
     plan = ww = None
     if mode == "apply":                                     # use exactly what the preview showed, when it is still valid

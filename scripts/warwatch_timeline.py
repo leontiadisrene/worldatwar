@@ -20,7 +20,7 @@ from datetime import date
 import warwatch as w
 
 IAC, NIAC, OCC = "International armed conflict", "Non-international armed conflict", "Military occupation"
-KINDS = ("first_hostilities", "reclassification", "escalation", "occupation_start", "occupation_end", "end", "other")
+KINDS = ("first_hostilities", "reclassification", "escalation", "occupation_start", "occupation_end", "end", "ceasefire", "other")
 ABBR = {IAC: "IAC", NIAC: "NIAC", OCC: "occupation"}
 
 _MONTH_RX = "|".join(sorted((m for m in w._MONTHS), key=len, reverse=True))
@@ -149,7 +149,7 @@ def classify_mention(sent, window_before):
         return ("occupation_end" if occ else "end"), None
     if (_TRUCE.search(low) and _TRUCE_DONE.search(low) and not _TRUCE_NOT.search(low)
             and (window_before.strip().lower() in ("", "on", "in", "by", "from") or _TRUCE.search(window_before))):
-        return "end", None                        # 'On 27 December 2025, a ceasefire agreement was signed' / 'signed a ceasefire on <date>'
+        return "ceasefire", None                  # 'On 27 December 2025, a ceasefire agreement was signed' / 'signed a ceasefire on <date>'
     rg = _REGAIN.search(low)                      # 'On 26 April 2025, Russia reported restoring authority over ...'
     if rg and window_before.strip().lower() in ("", "on", "in", "by", "from") \
             and not re.search(r"took control|seized|captured|occupied", low[:rg.start()]):
@@ -174,7 +174,7 @@ def label_for(kind, to_type=None):
     if kind == "reclassification":
         return f"Reclassified as {ABBR[to_type]}" if to_type in ABBR and to_type != OCC else "Legal classification changes"
     return {"first_hostilities": "Hostilities begin", "escalation": "Escalation (not a new conflict)",
-            "occupation_start": "Occupation begins", "occupation_end": "Occupation ends", "end": "Ceasefire or end",
+            "occupation_start": "Occupation begins", "occupation_end": "Occupation ends", "end": "Conflict ends", "ceasefire": "Ceasefire",
             "other": "Dated development"}[kind]
 
 
@@ -218,16 +218,16 @@ def heading_candidates(sections, today):
 def end_label_entries(conflicts, today):
     out, seen = [], set()
     for c in conflicts:
-        if not c.get("ended") or not c.get("end_label"):
+        if w.lc.legal(c, today) != "ended":
             continue
-        ms = mentions(c["end_label"], today)
-        if not ms:
-            continue
-        key = (c.get("title"), ms[0]["iso"])
+        end = w.lc.boundary(c["end_label"], today)
+        month = bool(re.fullmatch(r"(?:Ended )?(?:[A-Za-z]+ [0-9]{4}|[0-9]{4}-[0-9]{2})", c["end_label"].strip(), re.I))
+        iso = (end.replace(day=1) if month else end).isoformat()
+        key = (c.get("id"), c.get("title"), iso)
         if key in seen:
             continue
         seen.add(key)
-        out.append({"date": ms[0]["iso"], "precision": ms[0]["precision"], "approx": False, "kind": "end", "to_type": None,
+        out.append({"source_id": c.get("id"), "date": iso, "precision": "month" if month else "day", "approx": False, "kind": "end", "to_type": None,
                     "quote": w._cut(f"{c.get('title') or 'Conflict'}: {c['end_label']}", 200), "heading": "", "basis": "data"})
     return out
 
@@ -254,11 +254,11 @@ def version_diff_entries(versions):
                                f"{new.get('version_date') or '?'}", 260)
                 if core_old != core_new:               # IAC <-> NIAC: a change of legal classification
                     to_type = NIAC if NIAC in core_new and IAC not in core_new else IAC if IAC in core_new else None
-                    out.append({"date": when, "precision": "month", "approx": True, "kind": "reclassification", "to_type": to_type,
+                    out.append({"source_id": c["id"], "date": when, "precision": "month", "approx": True, "kind": "reclassification", "to_type": to_type,
                                 "label": "Classification changed between versions", "quote": quote, "heading": "", "basis": "version-diff"})
                 else:                                   # only the occupation label appeared / disappeared
                     added = OCC in c["types"]
-                    out.append({"date": when, "precision": "month", "approx": True, "kind": "occupation_start" if added else "occupation_end",
+                    out.append({"source_id": c["id"], "date": when, "precision": "month", "approx": True, "kind": "occupation_start" if added else "occupation_end",
                                 "to_type": OCC if added else None,
                                 "label": "Occupation listed between versions" if added else "Occupation no longer listed between versions",
                                 "quote": quote, "heading": "", "basis": "version-diff"})
@@ -267,37 +267,23 @@ def version_diff_entries(versions):
 
 # --------------------------------------------------------------------------- assembling
 
-_PREC = {"day": 3, "month": 2, "year": 1}
-
 
 def _merge(entries):
-    """One entry per (kind, period): the most precise evidence wins, and a year-only entry is dropped when a finer
-    entry of the same kind exists in that year."""
-    out = []
-    for e in sorted(entries, key=lambda x: (-_PREC[x["precision"]], x["basis"] != "data")):
-        dup = False
-        for o in out:
-            if o["kind"] != e["kind"] or o["date"][:4] != e["date"][:4]:
-                continue
-            if "year" in (e["precision"], o["precision"]) or o["date"][:7] == e["date"][:7]:
-                dup = True
-                break
-        if not dup:
-            out.append(e)
-    return sorted(out, key=lambda x: (x["date"], x["kind"]))
+    """Deduplicate exact evidence only. Two parties can end on the same day."""
+    return sorted(_dedupe_candidates(entries), key=lambda x: (x["date"], x["kind"]))
 
 
 def _dedupe_candidates(cands):
     seen, out = set(), []
     for c in cands:
-        key = (c["date"], c["kind"], w.norm_text(c["quote"])[:70])
+        key = (c["date"], c["kind"], c.get("source_id"), c.get("heading"), c["quote"])
         if key not in seen:
             seen.add(key)
             out.append(c)
     return out
 
 
-def build_timeline(sections_list, versions, today, judge=None, log=print):
+def build_timeline(sections_list, versions, today, judge=None, log=print, review=None):
     """-> list of timeline entries, oldest first.
     sections_list: the parsed sections of each page version, newest first (a single list of sections is accepted too);
     versions: the version records (oldest first) used for the data-based entries."""
@@ -305,7 +291,12 @@ def build_timeline(sections_list, versions, today, judge=None, log=print):
         sections_list = [sections_list]
     cands = []
     for secs in sections_list or []:
-        cands += text_candidates(secs, today) + heading_candidates(secs, today)
+        for sec in secs:
+            chunk = text_candidates([sec], today) + heading_candidates([sec], today)
+            if sec.get("version"):
+                for event in chunk:
+                    event["version"] = sec["version"]
+            cands.extend(chunk)
     cands = _dedupe_candidates(cands)
     for c in cands:
         c["verified"] = "rule"
@@ -319,7 +310,9 @@ def build_timeline(sections_list, versions, today, judge=None, log=print):
             for c, r in zip(cands, res):
                 lab, how = r if isinstance(r, tuple) else (r, "models")
                 if lab in (None, "unclear", "other"):
-                    continue                          # no agreement, or not a milestone: drop it, do not guess
+                    if review is not None:
+                        review.append(dict(c, verified=how, reason="unconfirmed classification"))
+                    continue
                 if lab not in KINDS:
                     raise ValueError(f"unknown label {lab!r}")
                 if lab != c["kind"]:
@@ -333,7 +326,8 @@ def build_timeline(sections_list, versions, today, judge=None, log=print):
             log(f"  timeline judge unavailable ({str(e)[:120]}); keeping rule labels")
     for c in cands:
         c["label"] = label_for(c["kind"], c.get("to_type"))
-    data = end_label_entries(versions[-1]["conflicts"] if versions else [], today) + version_diff_entries(versions)
+    current = next((v for v in versions if v.get("latest")), versions[-1] if versions else {})
+    data = end_label_entries(current.get("conflicts", []), today) + version_diff_entries(versions)
     for d in data:
         d["verified"] = "data"
         d.setdefault("label", label_for(d["kind"], d.get("to_type")))

@@ -169,6 +169,11 @@ def _jaccard(a, b):
     return len(a & b) / len(a | b)
 
 def _is_duplicate_pair(a, b):
+    if a.get("source") == "warwatch" or b.get("source") == "warwatch":
+        return False  # War WATCH deduplicates by owner and source in its own pass
+    if a.get('owner') != b.get('owner') or (a.get('conflict_id') and b.get('conflict_id')
+                                              and a['conflict_id'] != b['conflict_id']):
+        return False
     if a.get('conflict') != b.get('conflict'):
         return False
     try:
@@ -220,7 +225,7 @@ def find_same_day_groups(history, days_back=21):
             continue
         if ed < cutoff:
             continue
-        key = (e.get('conflict', ''), e.get('date', ''))
+        key = (e.get('conflict_id') or e.get('conflict', ''), e.get('owner'), e.get('date', ''))
         by_key[key].append(idx)
     return [indices for indices in by_key.values() if len(indices) >= 2]
 
@@ -400,6 +405,7 @@ def apply_merges(history, merges):
             "title": final_title,
             "description": final_desc,
             "source": "merged",
+            **{k: best[k] for k in ("conflict_id", "owner") if k in best},
         }
         if best.get('time') and best.get('time_verified'):
             merged["time"] = best["time"]
@@ -1213,7 +1219,8 @@ def research_prompt(conflict, results, recent_events, previous_escalation, cf_bl
         for x in results
     )
     return f"""Today is {date.today().isoformat()}.
-Conflict: {conflict['name']} (tier: {conflict['tier']}).
+Conflict: {conflict['name']} (tier: {conflict['tier']}). Parties: {conflict.get('who', '')}.
+Exclude events about other disputes in the same place. Omit uncertain associations.
 
 Verified search results from the last 10 days:
 {ctx}
@@ -1684,7 +1691,7 @@ def main():
                     # Do NOT reject — queue for free-API date verification
                     # (scripts/verify_dates_free.py: DDG / GDELT / GNews).
                     pending_events.append({
-                        "conflict": c["name"],
+                        "conflict": c["name"], "conflict_id": c["id"],
                         "tier": c["tier"],
                         "title": ev.get("title", ""),
                         "description": ev.get("description", ""),
@@ -1739,7 +1746,7 @@ def main():
                     continue
                 candidate = {
                     "id": eid, "date": ev["date"],
-                    "conflict": c["name"], "tier": c["tier"],
+                    "conflict": c["name"], "conflict_id": c["id"], "tier": c["tier"],
                     "title": ev["title"], "description": ev.get("description",""),
                     "source": "auto",
                 }
@@ -1816,6 +1823,8 @@ def main():
             pt = _tokens(p.get("title", ""))
             for e in existing_list:
                 if not isinstance(e, dict):
+                    continue
+                if e.get("conflict_id") not in (None, p.get("conflict_id")) or e.get("owner") != p.get("owner"):
                     continue
                 if e.get("conflict") != p["conflict"]:
                     continue

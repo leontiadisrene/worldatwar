@@ -47,7 +47,7 @@ def crawl():
         return json.load(open(out))
 
 
-WW = crawl()
+WW = S.reviewed_fixture(crawl())
 NO_OVERRIDES = {"ignore": set(), "new": set(), "link": {}}
 
 
@@ -72,8 +72,9 @@ class Decide(unittest.TestCase):
     def test_no_candidate_means_new(self):
         self.assertEqual(imp.decide([], None, "none")[0], "new")
 
-    def test_models_agree_same(self):
-        self.assertEqual(imp.decide([self.A, self.B], "b", "models")[:2], ("link", "b"))
+    def test_models_need_independent_support(self):
+        self.assertEqual(imp.decide([self.A, self.B], "b", "models")[:2], ("review", None))
+        self.assertEqual(imp.decide([self.A, self.B], "a", "models")[:2], ("link", "a"))
 
     def test_models_agree_none_is_new_unless_both_sides_and_country_match(self):
         self.assertEqual(imp.decide([self.B], "none", "models")[0], "new")
@@ -82,14 +83,14 @@ class Decide(unittest.TestCase):
     def test_models_disagree_goes_to_review_never_guessed(self):
         self.assertEqual(imp.decide([self.A], None, "disagree")[0], "review")
 
-    def test_one_model_only_needs_the_evidence_to_agree(self):
-        self.assertEqual(imp.decide([self.A], "a", "single")[0], "link")
+    def test_one_answer_requires_review(self):
+        self.assertEqual(imp.decide([self.A], "a", "single")[0], "review")
         self.assertEqual(imp.decide([self.B], "b", "single")[0], "review")
-        self.assertEqual(imp.decide([self.B], "none", "single")[0], "new")
+        self.assertEqual(imp.decide([self.B], "none", "single")[0], "review")
         self.assertEqual(imp.decide([self.A], "none", "single")[0], "review")
 
-    def test_no_model_at_all_links_only_a_single_decisive_candidate(self):
-        self.assertEqual(imp.decide([self.A, self.B], None, "none")[:2], ("link", "a"))
+    def test_missing_models_never_auto_link(self):
+        self.assertEqual(imp.decide([self.A, self.B], None, "none")[:2], ("review", None))
         self.assertEqual(imp.decide([self.B], None, "none")[0], "review")
         self.assertEqual(imp.decide([self.A, dict(self.A, id="c")], None, "none")[0], "review")
 
@@ -140,10 +141,10 @@ class Plan(unittest.TestCase):
         self.assertEqual(d["action"], "review")
         self.assertNotIn("760", {l for t in p["targets"] for l in t["lineages"]})       # nothing is written for it
 
-    def test_without_any_model_the_decisive_case_is_still_merged(self):
+    def test_without_any_model_matching_parties_require_review(self):
         p = plan(None)
-        self.assertEqual(by_key(p)["760"]["targets"], ["caucasus"])
-        self.assertEqual(by_key(p)["760"]["method"], "rules")
+        self.assertEqual(by_key(p)["760"]["action"], "review")
+        self.assertEqual(by_key(p)["760"]["method"], "none")
 
     def test_dot_colours_come_from_war_watch_once(self):
         p = plan(judge_always("none"))
@@ -208,7 +209,8 @@ class Plan(unittest.TestCase):
         p = plan(j, ww=ww)
         self.assertTrue(any(i.startswith("new:") for i in seen), seen)              # the Syria draft was offered as a candidate
         syria = [t for t in p["targets"] if t["new"] and "700" in t["lineages"]][0]
-        self.assertIn("790", syria["lineages"])                                     # and the second situation joined it
+        self.assertNotIn("790", syria["lineages"])
+        self.assertEqual(by_key(p)["790"]["action"], "review")
         self.assertEqual(len([t for t in p["targets"] if t["new"]]), 3)
 
     def test_drafts_are_honest_complete_and_placed(self):
@@ -232,7 +234,7 @@ class Plan(unittest.TestCase):
         def j(items):
             raise RuntimeError("quota")
         p = plan(j)
-        self.assertEqual(by_key(p)["760"]["method"], "rules")
+        self.assertEqual(by_key(p)["760"]["method"], "none")
 
 
 class ApplyPlan(unittest.TestCase):

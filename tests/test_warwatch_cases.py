@@ -71,32 +71,32 @@ class SplitAndTier(unittest.TestCase):
         self.assertEqual([c["title"] for _, c in rel], ["Cambodia vs Thailand"])
         self.assertEqual([c["title"] for _, c in other], ["Thailand vs BRN"])
 
-    def test_without_matching_parties_nothing_is_filtered_away(self):
+    def test_without_matching_parties_no_automatic_attachment(self):
         rel, other = w.split_rows([thai()], "completely unrelated text")
-        self.assertEqual((len(rel), other), (2, []))
+        self.assertEqual((len(rel), len(other)), (0, 2))
 
-    def test_the_southern_insurgency_no_longer_makes_the_border_war_an_active_war(self):
-        tier_all, _ = w.derive_tier([thai()], TODAY)
-        self.assertEqual(tier_all, "war")                                       # the old, wrong answer: the BRN conflict is ongoing
-        tier, reasons = w.derive_tier([thai()], TODAY, parties_text=w.own_text(OURS_TC))
-        self.assertEqual(tier, "flash")
-        self.assertIn("ended per War WATCH's text (27 December 2025)", " ".join(reasons))
-
-    def test_the_text_end_needs_an_end_after_the_last_hostility(self):
-        self.assertEqual(w.text_end_date(thai()), "2025-12-27")
-        self.assertIsNone(w.text_end_date(thai(with_end=False)))
+    def test_each_border_and_insurgency_row_is_evaluated_independently(self):
         lin = thai()
-        lin["timeline"].append(tl("2026-02-01", "escalation"))                  # fighting after the ceasefire: not ended
-        self.assertIsNone(w.text_end_date(lin))
-        tier, _ = w.derive_tier([thai(with_end=False)], TODAY, parties_text=w.own_text(OURS_TC))
-        self.assertEqual(tier, "war")                                           # the data flag stands when the text says nothing
+        tier, reasons = w.derive_tier([lin], TODAY, parties_text=w.own_text(OURS_TC))
+        self.assertEqual(tier, "war")
+        self.assertFalse(any("BRN" in reason for reason in reasons))
+        row = w.latest_version(lin)["conflicts"][0]
+        row.update(ended=True, end_label="Ended December 2025")
+        self.assertEqual(w.derive_tier([lin], TODAY)[0], "war")
+        self.assertEqual(w.derive_tier([lin], TODAY, parties_text=w.own_text(OURS_TC))[0], "flash")
 
-    def test_the_reference_box_shows_the_border_war_as_ended_and_the_insurgency_as_separate(self):
+    def test_text_alone_cannot_end_an_ongoing_conflict(self):
+        for lin in (thai(), thai(with_end=False)):
+            self.assertEqual(w.derive_tier([lin], TODAY, parties_text=w.own_text(OURS_TC))[0], "war")
+            lin["timeline"].append(tl("2026-02-01", "escalation"))
+            self.assertEqual(w.build_reference(OURS_TC, world(lin), {"lineages": ["3071"]}, TODAY)["status"], "ongoing")
+
+    def test_border_war_stays_ongoing_and_insurgency_is_separate(self):
         ref = w.build_reference(OURS_TC, world(thai()), {"lineages": ["3071"]}, TODAY)
-        self.assertEqual(ref["status"], "ended")
+        self.assertEqual(ref["status"], "ongoing")
         self.assertEqual(ref["types"], ["International armed conflict"])
         first, second = ref["conflicts"]
-        self.assertEqual((first["status"], first.get("hedged"), first.get("separate")), ("ended", True, None))
+        self.assertEqual((first["status"], first.get("hedged"), first.get("separate")), ("ongoing", None, None))
         self.assertTrue(second["separate"])
         self.assertEqual(second["status"], "ongoing")
         rel = ref["related"]
@@ -152,15 +152,15 @@ class TruceCues(unittest.TestCase):
         i = sent.index(date_text)
         return w_tl.classify_mention(sent, sent[max(0, i - 45):i])[0]
 
-    def test_a_signed_ceasefire_is_an_end_but_a_collapsed_or_proposed_one_is_not(self):
-        self.assertEqual(self.kind("On 27 December 2025, a ceasefire agreement was signed between Thailand and Cambodia.", "27 December 2025"), "end")
-        self.assertEqual(self.kind("Thailand and Cambodia signed a ceasefire agreement on 27 December 2025.", "27 December 2025"), "end")
-        self.assertEqual(self.kind("In August 2025, a Malaysia-brokered ceasefire brought temporary calm.", "August 2025"), "end")
+    def test_a_signed_ceasefire_is_distinct_but_a_collapsed_or_proposed_one_is_not(self):
+        self.assertEqual(self.kind("On 27 December 2025, a ceasefire agreement was signed between Thailand and Cambodia.", "27 December 2025"), "ceasefire")
+        self.assertEqual(self.kind("Thailand and Cambodia signed a ceasefire agreement on 27 December 2025.", "27 December 2025"), "ceasefire")
+        self.assertEqual(self.kind("In August 2025, a Malaysia-brokered ceasefire brought temporary calm.", "August 2025"), "ceasefire")
         self.assertEqual(self.kind("On 12 March 2025, talks on a ceasefire collapsed after renewed fighting.", "12 March 2025"), "escalation")
         self.assertIsNone(self.kind("On 3 May 2025, the ceasefire was violated by artillery fire.", "3 May 2025"))
         self.assertIsNone(self.kind("On 9 June 2025, the minister proposed a ceasefire agreement.", "9 June 2025"))
 
-    def test_the_cambodia_thailand_page_reads_as_ended_through_its_own_dates(self):
+    def test_the_cambodia_thailand_page_records_a_truce(self):
         import warwatch_timeline as t
         secs = [{"heading": "Historical background", "paras": [
             "On 24 July 2025, significant armed force was used between the two States.",
@@ -169,10 +169,10 @@ class TruceCues(unittest.TestCase):
             "On 31 December 2025, Thailand repatriated the eighteen remaining Cambodian soldiers."]}]
         entries = t.build_timeline([secs], [], TODAY, judge=None, log=lambda *_: None)
         kinds = {(e["date"], e["kind"]) for e in entries}
-        self.assertIn(("2025-12-27", "end"), kinds)
+        self.assertIn(("2025-12-27", "ceasefire"), kinds)
         lin = thai(with_end=False)
         lin["timeline"] = entries
-        self.assertEqual(w.text_end_date(lin), "2025-12-27")
+        self.assertEqual(w.build_reference(OURS_TC, world(lin), {"lineages": ["3071"]}, TODAY)["status"], "ongoing")
 
 
 class Related(unittest.TestCase):

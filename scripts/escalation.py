@@ -289,7 +289,11 @@ def settle(c, history, today, fresh=None, smooth=True):
     from this run (list of parse_checklist results); without it the last stored AI judgement is re-checked against
     the newest events. Returns (record, previous_score, ai_level)."""
     old = c.get("escalation") if isinstance(c.get("escalation"), dict) else {}
-    f = features(history, c.get("name"), today)
+    scoped = [dict(e, conflict=c.get("name")) if e.get("conflict_id") else e for e in history
+              if (not e.get("conflict_id") or e["conflict_id"] == c.get("id"))
+              and not e.get("ownership_review")
+              and (not e.get("owner") or e["owner"] in (c.get("reference") or {}).get("scope", []))]
+    f = features(scoped, c.get("name"), today)
     E = evidence_level(f)
     prev = old.get("score") if old.get("method") == METHOD and isinstance(old.get("score"), (int, float)) else None
 

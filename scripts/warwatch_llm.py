@@ -22,7 +22,7 @@ BATCH = 10                 # items per prompt
 MAX_ROUNDS = 40            # model rounds (one round = both models answer one prompt) per judge per run
 PAUSE_S = 2.5              # polite pause between rounds (Groq / Gemini free-tier rate limits)
 
-KIND_LABELS = ("first_hostilities", "reclassification", "escalation", "occupation_start", "occupation_end", "end",
+KIND_LABELS = ("first_hostilities", "reclassification", "escalation", "occupation_start", "occupation_end", "end", "ceasefire",
                "other", "unclear")
 
 KIND_PROMPT = """You label dated statements taken from War WATCH (Geneva Academy), a legal database of armed conflicts.
@@ -32,7 +32,8 @@ For each item decide what KIND of date the statement gives:
   international, or the reverse). It is NOT the start of the fighting.
 - escalation: a major escalation, new offensive or invasion INSIDE a conflict that already existed.
 - occupation_start / occupation_end: when a military occupation began / ended.
-- end: the conflict (or a phase of it) ended, a ceasefire or peace agreement took effect.
+- end: the specific armed conflict terminated.
+- ceasefire: a truce or ceasefire was signed or took effect. Exclude negotiations and proposals.
 - other: a dated event that is none of the above, or a reporting period.
 - unclear: the statement alone does not tell.
 Use ONLY the statement; no outside knowledge. If the statement does not say which kind it is, answer unclear.
@@ -43,8 +44,9 @@ Items:
 
 SAME_PROMPT = """Our website lists armed conflicts, one entry each. War WATCH (Geneva Academy) lists legal "situations".
 For each item decide whether the War WATCH situation is part of the SAME real-world conflict as ONE of our candidate
-entries, meaning our entry is the natural place to describe it: the same war, the same front, an earlier or later
-phase of it, or the same dispute between the same main parties.
+entries. Require evidence of the same dispute, opposing parties and historical continuity.
+A related front, a common source page or a shared armed group alone is insufficient.
+An escalation or a change of legal classification alone does not create a new identity.
 Two different wars are NOT the same just because they are in one country or share one state.
 Answer with the candidate id, or "none" when no candidate fits. Use ONLY the facts given; no outside knowledge.
 Return ONLY JSON: {"results":[{"i":0,"match":"<candidate id or none>","why":"<max 12 words>"}, ...]} with exactly one

@@ -109,13 +109,14 @@ class Timeline(unittest.TestCase):
         t = tl.build_timeline(secs, [], TODAY, log=lambda *_: None)
         self.assertEqual([(e["kind"], e["date"], e["basis"]) for e in t], [("first_hostilities", "2011-01-01", "heading")])
 
-    def test_end_label_is_data_and_beats_text_of_the_same_month(self):
+    def test_end_label_preserves_text_of_the_same_month(self):
         confs = [{"id": "c", "title": "IAC X", "types": [tl.IAC], "ended": True, "end_label": "Ended March 2025"}]
         secs = [{"heading": "", "paras": ["The conflict ended in March 2025 after a ceasefire took effect."]}]
         t = tl.build_timeline(secs, [{"version_date": "2025-04-01", "conflicts": confs}], TODAY, log=lambda *_: None)
         ends = [e for e in t if e["kind"] == "end"]
-        self.assertEqual(len(ends), 1)
-        self.assertEqual(ends[0]["basis"], "data")
+        self.assertEqual(len(ends), 2)
+        self.assertEqual({e["basis"] for e in ends}, {"data", "text"})
+        self.assertEqual(next(e["source_id"] for e in ends if e["basis"] == "data"), "c")
 
     def test_type_change_between_versions_is_a_reclassification_between_those_dates(self):
         v1 = {"version_date": "2023-07-01", "conflicts": [{"id": "c", "title": "X", "types": [tl.NIAC], "ended": False, "end_label": ""}]}

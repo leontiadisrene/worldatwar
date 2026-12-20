@@ -111,9 +111,11 @@ def relevant(hit_title, event_kw):
 def _tokens(s):
     return set(re.sub(r"[^\w\s]", " ", (s or "").lower()).split())
 
-def is_duplicate(conflict, d, title, history):
+def is_duplicate(conflict, d, title, history, conflict_id=None, owner=None):
     ta = _tokens(title)
     for h in history:
+        if h.get("owner") != owner or (conflict_id and h.get("conflict_id") not in (None, conflict_id)):
+            continue
         if h.get("conflict") != conflict:
             continue
         try:
@@ -635,8 +637,8 @@ def main():
 
         if chosen:
             new_id = hashlib.sha1(
-                f"{conflict}|{chosen.isoformat()}|{title}".encode()).hexdigest()[:12]
-            if new_id in known_ids or is_duplicate(conflict, chosen, title, history):
+                f"{item.get('conflict_id') or conflict}|{item.get('owner', '')}|{chosen.isoformat()}|{title}".encode()).hexdigest()[:12]
+            if new_id in known_ids or is_duplicate(conflict, chosen, title, history, item.get("conflict_id"), item.get("owner")):
                 item["status"] = "duplicate"
                 item["resolved_date"] = chosen.isoformat()
                 stats["duplicates"] += 1
@@ -646,6 +648,7 @@ def main():
                     "id": new_id,
                     "date": chosen.isoformat(),
                     "conflict": conflict,
+                    **{k: item[k] for k in ("conflict_id", "owner") if k in item},
                     "tier": item.get("tier", "war"),
                     "title": title,
                     "description": item.get("description", ""),

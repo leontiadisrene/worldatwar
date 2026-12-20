@@ -41,10 +41,11 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
 import requests
+import lifecycle as lc
 
 BASE = "https://warwatch.ch"
 UA = "worldatwar-reference-bot/1.0 (+https://github.com/leontiadisrene/worldatwar; credits War WATCH, CC BY 4.0)"
-PARSER_VERSION = 2
+PARSER_VERSION = 3
 SCHEMA_VERSION = 2
 DEFAULT_DELAY = 10.0             # robots.txt says Crawl-delay: 10; the larger of the two is used
 OUT_PATH = "data/warwatch.json"
@@ -533,7 +534,7 @@ def norm_conflict(c):
         "state_parties": _names(c.get("state_parties")),
         "non_state_parties": _names(c.get("non_state_parties")),
         "coalitions": _names(c.get("coalitions")),
-        "ended": bool(c.get("is_ended")),
+        "ended": c["is_ended"] if isinstance(c.get("is_ended"), bool) else None,
         "future": bool(c.get("is_future")),
         "start_label": clean_ws(str(c.get("status_start_label") or "")),
         "end_label": clean_ws(str(c.get("status_end_label") or "")),
@@ -646,9 +647,9 @@ def _num(x):
 
 
 def group_lineages(sits):
-    """Group situation objects that are versions of the same situation. Three independent links, any one is enough:
-    same lineage_root_id; the same conflict id (only if their countries agree); the same normalised URL slug."""
+    """Explicit roots take priority. A URL stub cannot bridge two unrelated roots."""
     parent = {sid: sid for sid in sits}
+    anchor = {sid: s.get("lineage") for sid, s in sits.items()}
 
     def find(x):
         while parent[x] != x:
@@ -659,7 +660,10 @@ def group_lineages(sits):
     def union(a, b):
         ra, rb = find(a), find(b)
         if ra != rb:
+            if anchor[ra] and anchor[rb] and anchor[ra] != anchor[rb]:
+                return
             parent[rb] = ra
+            anchor[ra] = anchor[ra] or anchor[rb]
 
     by = {}
     for sid, s in sits.items():
@@ -673,10 +677,17 @@ def group_lineages(sits):
         for c in s.get("conflicts") or []:
             if c.get("id"):
                 by.setdefault(("conf", c["id"]), []).append(sid)
-    for (kind, _), ids in by.items():
+    for (kind, _), ids in sorted(by.items(), key=lambda pair: pair[0][0] != "lin"):
         if len(ids) < 2:
             continue
         for other in ids[1:]:
+            left, right = sits[ids[0]], sits[other]
+            if kind != "lin" and left.get("lineage") and right.get("lineage") and left["lineage"] != right["lineage"]:
+                continue
+            if kind == "slug" and left.get("conflicts") and right.get("conflicts"):
+                a_ids = {c["id"] for c in left["conflicts"] if c.get("id")}
+                if not any(c.get("id") in a_ids for c in right["conflicts"]):
+                    continue
             if kind == "conf":
                 a, b = set(sits[ids[0]]["countries"]), set(sits[other]["countries"])
                 if a and b and a != b:
@@ -687,9 +698,12 @@ def group_lineages(sits):
         groups.setdefault(find(sid), []).append(sid)
     out = {}
     for ids in groups.values():
-        nums = [_num(i) for i in ids] + [_num(sits[i].get("lineage")) for i in ids]
+        roots = {sits[i]["lineage"] for i in ids if sits[i].get("lineage")}
+        nums = [_num(i) for i in ids] + [_num(r) for r in roots]
         nums = [n for n in nums if n >= 0]
         key = str(min(nums)) if nums else sorted(ids)[0]
+        if len(roots) == 1:
+            key = next(iter(roots))
         out[key] = [sits[i] for i in sorted(ids, key=lambda i: (_num(i), i))]
     return out
 
@@ -716,8 +730,7 @@ def make_lineage(key, members, latest_ids):
 def fingerprint(lin):
     """What the JSON data says about a lineage (not its page text): lets a refresh skip pages whose data did not change."""
     raw = json.dumps([lin["latest"], sorted(lin["versions"]), bool(lin.get("violations")),
-                      [[c["id"], sorted(c["types"]), c["ended"], c["future"], c["end_label"]]
-                       for v in sorted(lin["versions"]) for c in lin["versions"][v]["conflicts"]]], sort_keys=True)
+                      [lin["versions"][v]["conflicts"] for v in sorted(lin["versions"])]], sort_keys=True)
     return hashlib.sha1(raw.encode()).hexdigest()[:16]
 
 
@@ -727,7 +740,7 @@ def lineage_as_sit(lin):
 
 
 def latest_version(lin):
-    return lin["versions"].get(lin["latest"]) or next(iter(lin["versions"].values()), {})
+    return lin["versions"].get(lin["latest"]) or {}
 
 
 # --------------------------------------------------------------------------- discovery
@@ -866,19 +879,34 @@ def crawl_lineage(f, lin, prev_lin, today, log=print, judge=None, max_versions=1
                              "latest": False, "conflicts": [], "page": None}
             queue.append(sid)
     ordered = sorted(versions.values(), key=lambda v: ((v.get("version_date") or (v.get("page") or {}).get("updated") or "9999"), _num(v["id"])))
-    sections_list = [v["page"]["_sections"] for v in reversed(ordered) if v.get("page") and v["page"].get("_sections") and v["page"].get("updated")]
-    vlist = [{"id": v["id"], "version_date": v.get("version_date"), "updated": (v.get("page") or {}).get("updated"),
+    sections_list = [[dict(section, version=v["id"]) for section in v["page"]["_sections"]]
+                     for v in reversed(ordered) if v.get("page") and v["page"].get("_sections") and v["page"].get("updated")]
+    vlist = [{"id": v["id"], "latest": v["id"] == lin["latest"], "version_date": v.get("version_date"), "updated": (v.get("page") or {}).get("updated"),
               "conflicts": v["conflicts"]} for v in ordered]
-    lin["timeline"] = tl.build_timeline(sections_list, vlist, today, judge=judge, log=log) if (sections_list or vlist) else []
+    lin["review"] = []
+    lin["timeline"] = tl.build_timeline(sections_list, vlist, today, judge=judge, log=log, review=lin["review"]) if (sections_list or vlist) else []
+    # Preserve quotes and version URLs even if a successful re-parse no longer
+    # finds them. Archived material never participates in current classifications.
+    if prev_lin:
+        def key(e):
+            return lc.event_key(lin, e), e.get("source_id"), e.get("version"), e.get("kind")
+        seen_quotes = {key(e) for e in lin["timeline"] + lin["review"]}
+        for e in prev_lin.get("timeline", []) + prev_lin.get("review", []):
+            if key(e) not in seen_quotes:
+                lin["review"].append(dict(e, archived=True))
+                seen_quotes.add(key(e))
+        for vid, version in prev_lin.get("versions", {}).items():
+            if vid not in versions:
+                versions[vid] = dict(version, latest=False, archived=True)
     events, seen_ev = [], set()
     for v in sorted(ordered, key=lambda v: (not v["latest"], v["id"])):
         for e in (v.get("page") or {}).get("events") or []:
-            key = (e["date"], norm_text(e["text"])[:60])
+            key = (e.get("source_id"), e.get("heading"), e["date"], e["text"])
             if key not in seen_ev:
                 seen_ev.add(key)
                 events.append(dict(e, version=v["id"]))
     events.sort(key=lambda e: e["date"], reverse=True)
-    lin["events"] = events[:120]
+    lin["events"] = events
     lin["glance"] = (latest_version(lin).get("page") or {}).get("glance")
     for v in versions.values():                                   # keep the file small: no sections, no per-page events
         pg = v.get("page")
@@ -936,7 +964,7 @@ def can_reuse(lin, prev_lin, refresh_days, now):
     """A lineage whose JSON data is unchanged and whose pages were read recently is carried over instead of
     re-fetched (the site's crawl delay makes a full crawl take about an hour). Page TEXT can change without the
     JSON changing, so every lineage is re-read at least every `refresh_days` - 1 days."""
-    if not prev_lin or prev_lin.get("fingerprint") != lin.get("fingerprint"):
+    if not prev_lin or prev_lin.get("incomplete") or prev_lin.get("fingerprint") != lin.get("fingerprint"):
         return False
     for v in prev_lin.get("versions", {}).values():
         pg = v.get("page")
@@ -1007,7 +1035,17 @@ def run_fetch(probe=False, fetcher=None, out_path=OUT_PATH, map_path=MAP_PATH, t
                 out_lins[k] = keep
                 reused += 1
                 continue
-            failed += crawl_lineage(f, lin, prev_lins.get(k), today, log, judge, max_versions)
+            failures = crawl_lineage(f, lin, prev_lins.get(k), today, log, judge, max_versions)
+            failed += failures
+            old = prev_lins.get(k)
+            old_page = (latest_version(old).get("page") or {}) if old else {}
+            page = latest_version(lin).get("page") or {}
+            if old and (failures or not page or (old_page.get("updated") and not page.get("updated"))
+                        or lost_rows(old, lin)):
+                log(f"{k}: incomplete refresh or missing identities, retaining prior evidence for review")
+                lin = dict(old, incomplete=True, pending_rows=latest_version(lin).get("conflicts", []))
+            elif failures:
+                lin["incomplete"] = True
             out_lins[k] = lin
             lv = latest_version(lin)
             pg = lv.get("page") or {}
@@ -1044,6 +1082,11 @@ def run_fetch(probe=False, fetcher=None, out_path=OUT_PATH, map_path=MAP_PATH, t
                  "scope": scope, "years": list(years), "parser": PARSER_VERSION, "pages_failed": failed},
         "lineages": out_lins,
     }
+    retained = wanted_lineages(prev_lins, rules) if scope != "all" else {}
+    for key in sorted(prev_lins.keys() - out_lins.keys()):
+        if scope == "all" or any(key in keys for keys in retained.values()):
+            out_lins[key] = dict(prev_lins[key], incomplete=True)
+            log(f"{key}: situation missing from discovery, retained for review")
     write_json_atomic(out_path, out)
     log(f"Wrote {out_path}: {len(out_lins)} lineage(s), {len(failed)} failure(s), {f.count} request(s).")
     return 0
@@ -1145,30 +1188,14 @@ def party_mentioned(name, own_tokens, own_norm):
     return not sig and key not in _ALIASES
 
 
-def _status(confs):
-    live = [c for c in confs if not c["future"]]
-    if any(not c["ended"] for c in live):
-        return "ongoing"
-    if live and all(c["ended"] for c in live):
-        return "ended"
-    return "unknown"
-
-
-def _end_months_ago(label, today):
-    ms = [m for m in _month_year(label)]
-    if not ms:
-        return None
-    y, mo = max(ms)
-    return (today.year - y) * 12 + (today.month - mo)
-
-
-def _month_year(label):
-    out = []
-    for m in re.finditer(r"([A-Za-z]{3,9})\.?\s+((?:19|20)\d{2})", label or ""):
-        mo = _MONTHS.get(m.group(1).lower())
-        if mo:
-            out.append((int(m.group(2)), mo))
-    return out
+def lost_rows(old, new):
+    before = {x["id"]: x for x in latest_version(old)["conflicts"]}
+    after = {x["id"]: x for x in latest_version(new)["conflicts"]}
+    return any(k not in after or after[k].get("ended") is None
+               or any(x.get(field) and not after[k].get(field) for field in
+                      ("types", "state_parties", "non_state_parties", "coalitions", "start_label"))
+               or (x.get("end_label") and after[k].get("ended") and not after[k].get("end_label"))
+               for k, x in before.items())
 
 
 def _usable_rows(lins):
@@ -1176,64 +1203,63 @@ def _usable_rows(lins):
             if not c["future"] and (c["types"] or c["title"])]
 
 
-def split_rows(lins, parties_text):
-    """One War WATCH situation can hold several unrelated conflicts (Cambodia-Thailand AND the southern Thailand
-    insurgency). -> (relevant, other) lists of (lineage, conflict) for a conflict of ours described by `parties_text`:
-    a sub-conflict is relevant when at least two of its parties (or all of them, if it has fewer) are named in that
-    text. If that would leave nothing, everything is relevant (the old behaviour)."""
-    rows = _usable_rows(lins)
-    if not parties_text:
-        return rows, []
-    toks, norm = set(words(parties_text)), " " + " ".join(words(parties_text)) + " "
+def split_rows(lins, parties_text, rule=None):
+    """Explicit row selectors win. Never expand a failed match to a whole page."""
+    selectors = (rule or {}).get("members", {})
     rel, other = [], []
-    for lin, c in rows:
-        names = c["state_parties"] + c["non_state_parties"]
-        hits = [n for n in names if party_hit(n, toks, norm)]
-        (rel if names and len(hits) >= min(2, len(names)) else other).append((lin, c))
-    return (rel, other) if rel else (rows, [])
+    text = " " + " ".join(words(parties_text or "")) + " "
+    for lin, c in _usable_rows(lins):
+        if lin["key"] in selectors:
+            match = c["id"] in selectors[lin["key"]]
+        elif parties_text is None or (len(lins) == 1 and len(_usable_rows([lin])) == 1
+                                      and lin["key"] in (rule or {}).get("lineages", [])):
+            match = True
+        else:
+            names = c["state_parties"] + c["non_state_parties"]
+            match = len({n for n in names if named_party(n, text)}) >= 2
+        (rel if match else other).append((lin, c))
+    return rel, other
 
 
-def text_end_date(lin):
-    """ISO date on which War WATCH's own TEXT reports an end (ceasefire, peace agreement, ...) later than every
-    hostility it dates, else None. War WATCH's data flag and its prose can disagree for a while after a ceasefire."""
-    tl = [e for e in lin.get("timeline") or [] if e.get("basis") != "version-diff"]
-    ends = [e["date"] for e in tl if e.get("kind") == "end"]
-    if not ends:
-        return None
-    hostile = [e["date"] for e in tl if e.get("kind") in ("first_hostilities", "escalation", "reclassification", "occupation_start")]
-    return max(ends) if not hostile or max(ends) > max(hostile) else None
+def named_party(name, text):
+    base = " ".join(words(re.sub(r"\(.*?\)", "", name)))
+    abbreviations = [v for v in _ALIASES.get(base, []) if len(v) <= 3]
+    return lc.named_party(name, text) or any(" " + v + " " in text for v in abbreviations)
 
 
-def effective(lin, c):
-    """The conflict as War WATCH's text describes it today: an international armed conflict whose data flag says
-    'ongoing' but whose text reports its end is treated as ended (and says so)."""
-    if c["ended"] or c["future"]:
-        return c
-    t = set(c["types"])
-    if IAC_LABEL in t and NIAC_LABEL not in t and OCC_LABEL not in t:
-        d = text_end_date(lin)
-        if d:
-            try:
-                shown = date.fromisoformat(d).strftime("%d %B %Y").lstrip("0")
-            except ValueError:
-                return c
-            return dict(c, ended=True, hedged=True, end_date=d, end_label=f"ended per War WATCH's text ({shown})")
-    return c
+def incomplete_scope(lins, rule):
+    expected = set(rule.get("lineages", [])) - set(rule.get("exclude_lineages", []))
+    if expected - {l["key"] for l in lins}:
+        return True
+    for lin in lins:
+        lv = latest_version(lin)
+        ids = [r.get("id") for r in lv.get("conflicts") or []]
+        selected = (rule.get("members") or {}).get(lin["key"], [])
+        if (lin.get("incomplete") or lin["latest"] not in lin["versions"] or not lv.get("page") or not ids or not all(ids)
+                or any(not (r.get("title") or r.get("types")) for r in lv["conflicts"])
+                or len(set(ids)) != len(ids) or set(selected) - set(ids)):
+            return True
+    return False
 
 
-def derive_tier(lins, today, flash_months=12, parties_text=None):
+def derive_tier(lins, today, flash_months=12, parties_text=None, rule=None):
     """War WATCH status -> our dot colour, with the reasons (shown in the import preview).
       war   = an ongoing NIAC; or an ongoing IAC without occupation; or an ongoing IAC+occupation WITH a civilian-harm
               section (documented hostilities, e.g. Ukraine).
       flash = ongoing but frozen: IAC+occupation without documented hostilities (e.g. Cyprus), occupation only, or a
-              conflict that ended less than `flash_months` months ago (also when only its text says it ended).
+              conflict that ended less than `flash_months` months ago.
       watch = everything ended longer ago.
     With `parties_text` only the sub-conflicts that belong to that conflict count (see split_rows).
     Returns (tier|None, reasons)."""
-    reasons, hostile, frozen, recent, old, total = [], False, False, False, False, 0
-    rel, _ = split_rows(lins, parties_text)
+    reasons, hostile, frozen, recent, total = [], False, False, False, 0
+    rel, _ = split_rows(lins, parties_text, rule)
+    if any(not any(l is member for member, _ in rel) for l in lins if _usable_rows([l])
+           and l["key"] not in (rule or {}).get("members", {})):
+        return None, ["unresolved conflict membership"]
     for lin, c in rel:
-        c = effective(lin, c)
+        if lc.legal(c, today) == "unknown":
+            reasons.append(f"{c['title']}: insufficient status evidence")
+            continue
         t = set(c["types"])
         total += 1
         name = c["title"] or lin["title"]
@@ -1251,17 +1277,16 @@ def derive_tier(lins, today, flash_months=12, parties_text=None):
                 frozen = True
                 reasons.append(f"{name}: ongoing but no documented hostilities (occupation / frozen)")
         else:
-            ago = _end_months_ago(c["end_label"], today)
-            if c.get("end_date"):                       # a day-precise end: count whole months, not calendar months
-                ago = int((today - date.fromisoformat(c["end_date"])).days / 30.44)
-            if ago is not None and ago < flash_months:
+            ago = int((today - lc.boundary(c["end_label"], today)).days / 30.44)
+            if ago < flash_months:
                 recent = True
                 reasons.append(f"{name}: {c['end_label']} ({ago} months ago)")
             else:
-                old = True
                 reasons.append(f"{name}: {c['end_label'] or 'ended'}")
     if not total:
-        return None, ["no usable conflict entries"]
+        return None, reasons or ["no usable conflict entries"]
+    if total < len(rel) and not hostile:
+        return None, reasons
     tier = "war" if hostile else "flash" if (frozen or recent) else "watch"
     return tier, reasons[:8]
 
@@ -1271,14 +1296,17 @@ _VIOLENT = re.compile(r"\b(?:kill\w*|dead|deaths?|died|casualt\w*|air ?strikes?|
                       r"massacre\w*|gunfire|invasion|invaded|ambush\w*)\b", re.I)
 
 
-def recent_violence(history, name, today, days=30, minimum=2):
+def recent_violence(history, name, today, days=30, minimum=2, conflict_id=None, owners=None):
     """Titles of this conflict's own calendar events of the last `days` days that report deaths, strikes or shelling.
     This is the 'current state' evidence the newest reports give; War WATCH's legal status never overrides it.
     One such event is not enough (a single stray report, or one filed under the wrong conflict, must not freeze a dot);
     below `minimum` events the answer is empty."""
     out = []
     for e in history or []:
-        if e.get("conflict") != name or e.get("source") == "warwatch":
+        if e.get("owner") and owners is not None and e["owner"] not in owners:
+            continue
+        same = e["conflict_id"] == conflict_id if conflict_id and e.get("conflict_id") else e.get("conflict") == name
+        if not same or e.get("source") == "warwatch" or e.get("ownership_review"):
             continue
         try:
             age = (today - date.fromisoformat(str(e.get("date"))[:10])).days
@@ -1334,14 +1362,13 @@ def related_conflicts(own_lins, rel_rows, other_rows, ww, today, limit=8, months
     main = main or core
 
     def fresh(c):
-        if not c["ended"]:
+        if lc.legal(c, today) != "ended":
             return True
-        ago = _end_months_ago(c["end_label"], today)
-        return ago is not None and ago < months
+        return (today - lc.boundary(c["end_label"], today)).days / 30.44 < months
 
     def item(lin, c, why, same_page):
         return {"situation": lin["title"], "url": latest_version(lin).get("url"), "conflict": c["title"] or lin["title"],
-                "types": c["types"], "status": "ended" if c["ended"] else "ongoing", "end": c["end_label"] if c["ended"] else "",
+                "types": c["types"], "status": lc.legal(c, today), "end": c["end_label"] if c["ended"] else "",
                 "why": why, "same_page": same_page}
     out = []
     for lin, c in other_rows:
@@ -1365,7 +1392,7 @@ def related_conflicts(own_lins, rel_rows, other_rows, ww, today, limit=8, months
 
 
 def own_text(conflict):
-    return " ".join(str(conflict.get(k) or "") for k in ("name", "who", "what", "current", "how"))
+    return " ".join(str(conflict.get(k) or "") for k in ("name", "who"))
 
 
 def disagreements(conflict, confs, status, reviewed, timeline=None):
@@ -1406,18 +1433,22 @@ def disagreements(conflict, confs, status, reviewed, timeline=None):
     return out
 
 
-_KIND_PRIORITY = {"first_hostilities": 0, "reclassification": 1, "occupation_start": 2, "occupation_end": 2, "end": 3, "escalation": 4}
-
-
 def build_reference(conflict, ww, rule, today=None):
     """The per-conflict 'reference' object shown in the 'Legal classification (War WATCH)' box,
     or None when War WATCH does not cover this conflict."""
-    import warwatch_timeline as tl
     lins = matching_lineages(rule, ww) if rule else []
-    if not lins:
+    if not lins or any(not latest_version(l) for l in lins):
         return None
     live = conflict.get("live") is not False
-    rel_rows, other_rows = split_rows(lins, own_text(conflict) if live else None)
+    today = today or datetime.now(timezone.utc).date()
+    parties = own_text(conflict) if live or not rule.get("lineages") else None
+    rel_rows, other_rows = split_rows(lins, parties, rule)
+    incomplete = incomplete_scope(lins, rule)
+    ambiguous = {l["key"] for l in lins if not any(l is member for member, _ in rel_rows)
+                 and l["key"] not in rule.get("members", {})}
+    incomplete = incomplete or bool(ambiguous)
+    row_keys, review = {}, []
+    owners = {lc.identity(l, c) for l, c in rel_rows} - {None}
     rel_ids = {id(c) for _, c in rel_rows}
     confs, separate, pages, versions, timeline, tabs = [], [], [], [], [], {}
     for lin in lins:
@@ -1425,8 +1456,9 @@ def build_reference(conflict, ww, rule, today=None):
         for c in lv.get("conflicts") or []:
             if not (c["title"] or c["types"]):
                 continue
-            if c["future"] or id(c) in rel_ids:
-                confs.append(effective(lin, c))
+            row_keys[id(c)] = lc.identity(lin, c)
+            if id(c) in rel_ids:
+                confs.append(c)
             else:
                 separate.append(c)                  # another conflict on the same page: shown, never counted for this one
         pg = lv.get("page") or {}
@@ -1437,49 +1469,55 @@ def build_reference(conflict, ww, rule, today=None):
         for v in lin["versions"].values():
             versions.append({"date": v.get("version_date"), "title": v["title"], "url": v["url"],
                              "reviewed": (v.get("page") or {}).get("updated"), "latest": bool(v.get("latest"))})
-        timeline += lin.get("timeline") or []
+        review.extend(dict(e, lineage=lin["key"]) for e in lin.get("review", []))
+        for event in lc.validated_events(lin, rule):
+            if event["owner"] in owners:
+                timeline.append(event)
+            elif not event["owner"]:
+                review.append(event)
     rev = [p["updated"] for p in pages if p.get("updated")] or [(v.get("page") or {}).get("updated") for l in lins
                                                                   for v in l["versions"].values() if (v.get("page") or {}).get("updated")]
     reviewed = max(rev) if rev else None
     background = next((p["background"] for p in pages if p.get("background")), None)
     glance = next((l.get("glance") for l in lins if l.get("glance")), None)
-    status = _status(confs)
+    status = lc.summary(confs, today, incomplete)
     types = []
     for c in confs:
         for t in c["types"]:
             if t not in types:
                 types.append(t)
     timeline = sorted(timeline, key=lambda e: (e["date"], e["kind"]))
-    if len(timeline) > 16:
-        keep = sorted(timeline, key=lambda e: (_KIND_PRIORITY.get(e["kind"], 9), e["date"]))[:16]
-        timeline = sorted(keep, key=lambda e: (e["date"], e["kind"]))
     versions.sort(key=lambda v: (v["date"] or "", v["url"]), reverse=True)
     return {
         "source": PRODUCT, "url": lins[0]["versions"][lins[0]["latest"]]["url"] if lins[0]["latest"] in lins[0]["versions"] else lins[0]["title"],
-        "situations": [{"title": l["title"], "url": latest_version(l).get("url"), "reviewed": (latest_version(l).get("page") or {}).get("updated")}
-                       for l in lins][:6],
-        "versions": versions[:10],
-        "types": types, "status": status,
+        "situations": [{"lineage": l["key"], "title": l["title"], "url": latest_version(l).get("url"), "reviewed": (latest_version(l).get("page") or {}).get("updated")}
+                       for l in lins],
+        "versions": versions,
+        "types": types, "status": status, "incomplete": incomplete, "review": review,
+        "scope": sorted(owners), "unresolved_lineages": sorted(ambiguous),
         "conflicts": [dict({
             "title": c["title"], "types": c["types"],
-            "status": "upcoming" if c["future"] else ("ended" if c["ended"] else "ongoing"),
+            "status": lc.legal(c, today), "owner": row_keys[id(c)], "reported_ended": c.get("ended"),
+            "scope_review": sep and bool(row_keys[id(c)] and row_keys[id(c)].split("/")[0] in ambiguous),
+            "live": live if not sep else None,
+            "review": lc.legal(c, today) == "unknown" or bool(c["end_label"] and not c["ended"]),
             "start": c["start_label"], "end": c["end_label"],
-            "state_parties": c["state_parties"][:10],
-            "non_state_parties": c["non_state_parties"][:8], "non_state_total": len(c["non_state_parties"]),
-            "coalitions": c["coalitions"][:6],
-        }, **({"hedged": True} if c.get("hedged") else {}), **({"separate": True} if sep else {}))
-            for sep, c in [(False, c) for c in confs] + [(True, c) for c in separate]][:8],
-        "timeline": [{k: e.get(k) for k in ("date", "precision", "approx", "kind", "label", "quote", "basis", "verified")} for e in timeline],
+            "state_parties": c["state_parties"],
+            "non_state_parties": c["non_state_parties"], "non_state_total": len(c["non_state_parties"]),
+            "coalitions": c["coalitions"],
+        }, **({"separate": True} if sep else {}))
+            for sep, c in [(False, c) for c in confs] + [(True, c) for c in separate]],
+        "timeline": timeline,
         "reviewed": reviewed, "reviewed_tabs": tabs or None,
         "retrieved": str(ww["meta"]["retrieved"])[:10],
         "background": background, "glance": glance,
-        "disagreements": disagreements(conflict, confs, status, reviewed, timeline),
+        "disagreements": disagreements(conflict, confs, status, reviewed, timeline if len(owners) == 1 else []),
         "related": related_conflicts(lins, rel_rows, other_rows, ww, today or datetime.now(timezone.utc).date(),
                                      parties_text=own_text(conflict) if live else None),
     }
 
 
-def _selected_events(lins, today):
+def _selected_events(lins, today, rule=None):
     """Dated sentences from every version plus day-precise timeline milestones (labelled with their kind)."""
     evs, seen = [], set()
     for lin in lins:
@@ -1489,17 +1527,18 @@ def _selected_events(lins, today):
                     continue
             except (ValueError, KeyError, TypeError):
                 continue
-            key = (e["date"], norm_text(e["text"])[:60])
-            if key not in seen:
+            e = lc.attribute(lin, e, rule)
+            key = (e["owner"], e["date"], norm_text(e["text"]))
+            if e["owner"] and key not in seen:
                 seen.add(key)
-                evs.append(dict(e, url=latest_version(lin).get("url")))
-        for t in lin.get("timeline") or []:
-            if t.get("precision") != "day" or t.get("basis") != "text" or t["kind"] == "other":
+                evs.append(e)
+        for t in lc.validated_events(lin, rule):
+            if not t["owner"] or not lc.boundary(t.get("date"), today) or t.get("precision") != "day" or t.get("basis") != "text" or t["kind"] == "other":
                 continue
-            if any(x["date"] == t["date"] and similarity(x["text"], t["quote"])[0] >= SIMILARITY_THRESHOLD for x in evs):
+            if any(x["owner"] == t["owner"] and x["date"] == t["date"] and similarity(x["text"], t["quote"])[0] >= SIMILARITY_THRESHOLD for x in evs):
                 continue
-            evs.append({"date": t["date"], "text": t["quote"], "label": t.get("label"), "heading": t.get("heading", ""),
-                        "url": latest_version(lin).get("url")})
+            evs.append({"owner": t["owner"], "date": t["date"], "text": t["quote"], "label": t.get("label"), "heading": t.get("heading", ""),
+                        "url": t["url"]})
     evs.sort(key=lambda e: e["date"], reverse=True)
     return evs
 
@@ -1524,30 +1563,60 @@ def apply(conflicts, history, today=None, ww_path=OUT_PATH, cfg_path=MAP_PATH, d
         add_events = bool(cfg.get("add_events", True))
 
         history = copy.deepcopy(history)                      # work on a copy; commit only if everything succeeded
-        for e in history:                                     # recomputed from scratch every run
-            if isinstance(e.get("corroborated_by"), list):
-                e["corroborated_by"] = [x for x in e["corroborated_by"] if x.get("source") != PRODUCT]
-                if not e["corroborated_by"]:
-                    del e["corroborated_by"]
-        history = [e for e in history if e.get("source") != "warwatch"]
-
+        prior = {e["id"]: e for e in history if e.get("source") == "warwatch"}
+        # Preserve evidence even when a refresh drops a page or the cap changes.
+        # Unowned legacy events remain visible as review items, never corroboration.
+        for e in prior.values():
+            if not e.get("owner"):
+                e["ownership_review"] = True
         refs = {}
         for c in conflicts:
             rule = rules.get(c.get("id"))
             if rule is None:
                 continue
             ref = build_reference(c, ww, rule, today)
+            previous = c.get("reference") or {}
+            if (not ref or incomplete_scope(matching_lineages(rule, ww), rule)) and previous.get("conflicts"):
+                refs[c["id"]] = dict(previous, incomplete=True, status="unknown",
+                                     previous_status=previous.get("previous_status", previous.get("status")))
+                continue
+            if ref:
+                # Carry old quotes that disappeared or moved out of scope as
+                # evidence for review. Do not feed them back into the lifecycle.
+                def evidence_key(e):
+                    return e.get("date"), e.get("quote"), e.get("basis")
+                seen = {evidence_key(e) for e in ref["timeline"] + ref["review"]}
+                for e in (previous.get("timeline") or []) + (previous.get("review") or []):
+                    if evidence_key(e) not in seen:
+                        ref["review"].append(dict(e, archived=True))
+                        seen.add(evidence_key(e))
             refs[c["id"]] = ref
             if not ref:
                 continue
             stats["references"] += 1
             lins = matching_lineages(rule, ww)
-            mine = [e for e in history if e.get("conflict") == c.get("name")]
+            mine = [e for e in history if e.get("source") != "warwatch"
+                    and (e.get("conflict_id") == c["id"] if e.get("conflict_id") else e.get("conflict") == c.get("name"))]
+            for e in mine:
+                if e.get("corroborated_by"):
+                    old_links = [x for x in e["corroborated_by"] if x.get("source") == PRODUCT and not x.get("owner")]
+                    if old_links:
+                        e["review_links"] = old_links
+                    e["corroborated_by"] = [x for x in e["corroborated_by"] if x.get("source") != PRODUCT]
+                    if not e["corroborated_by"]:
+                        del e["corroborated_by"]
+            for e in prior.values():
+                if e.get("conflict_id") == c["id"] and e.get("owner") not in ref["scope"]:
+                    e["ownership_review"] = True
             chosen = []
             limit = ref_cap if c.get("live") is False else cap
-            for ev in _selected_events(lins, today):
+            for ev in _selected_events(lins, today, rule):
+                if ref["incomplete"] or ev["owner"] not in ref["scope"]:
+                    continue
                 best = None
                 for e in mine:
+                    if e.get("owner") != ev["owner"] and (e.get("owner") or len(ref["scope"]) != 1):
+                        continue
                     coef, ok = is_same_event(ev, e)
                     if not ok and dup_fn:
                         try:
@@ -1559,16 +1628,23 @@ def apply(conflicts, history, today=None, ww_path=OUT_PATH, cfg_path=MAP_PATH, d
                         best = (coef, e)
                 if best:
                     best[1].setdefault("corroborated_by", []).append(
-                        {"source": PRODUCT, "url": ev["url"], "date": ev["date"], "similarity": round(best[0], 2)})
+                        {"source": PRODUCT, "owner": ev["owner"], "url": ev["url"], "date": ev["date"], "similarity": round(best[0], 2)})
                     stats["corroborated"] += 1
                 elif add_events and len(chosen) < limit:
                     title = _cut(f"{ev['label']}: {ev['text']}" if ev.get("label") else ev["text"], 90)
                     cand = {"date": ev["date"], "title": title, "description": _cut(ev["text"], 320)}
-                    if not any(_chosen_dup(cand, x, dup_fn, c["name"]) for x in chosen):
-                        chosen.append(dict(cand, text=ev["text"], url=ev["url"]))
+                    if not any(x["owner"] == ev["owner"] and _chosen_dup(cand, x, dup_fn, c["name"]) for x in chosen):
+                        chosen.append(dict(cand, owner=ev["owner"], text=ev["text"], url=ev["url"]))
             for ev in chosen:
+                eid = hashlib.sha1(f"warwatch|{c['id']}|{ev['owner']}|{ev['date']}|{ev['text']}".encode()).hexdigest()[:12]
+                legacy = hashlib.sha1(f"warwatch|{c['id']}|{ev['date']}|{ev['text']}".encode()).hexdigest()[:12]
+                if legacy in prior and not prior[legacy].get("owner"):
+                    prior[legacy].update(owner=ev["owner"], conflict_id=c["id"])
+                    prior[legacy].pop("ownership_review", None)
+                if eid in prior or (legacy in prior and prior[legacy].get("owner") == ev["owner"]):
+                    continue
                 history.append({
-                    "id": hashlib.sha1(f"warwatch|{c['id']}|{ev['date']}|{ev['text']}".encode()).hexdigest()[:12],
+                    "id": eid, "conflict_id": c["id"], "owner": ev["owner"],
                     "date": ev["date"], "conflict": c["name"], "tier": c.get("tier", "watch"),
                     "title": ev["title"], "description": ev["description"], "source": "warwatch", "url": ev["url"],
                 })

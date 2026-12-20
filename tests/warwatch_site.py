@@ -173,3 +173,13 @@ def fetcher(w, rts=None, delay=10.0, cls=None):
     ck = Clock()
     sess = FakeSession(rts if rts is not None else routes())
     return (cls or w.Fetcher)(session=sess, sleep=ck.sleep, clock=ck.now, log=lambda *_: None, delay=delay), sess, ck
+
+
+def reviewed_fixture(world):
+    """Provide explicit ownership for synthetic events used in downstream tests.
+    The raw crawl and parser tests continue to exercise unannotated prose.
+    """
+    lin = world["lineages"]["986"]
+    for event in lin["events"] + lin["timeline"]:
+        event["source_id"] = "c-ukr"
+    return world

@@ -1,0 +1,465 @@
+{
+  "entries": [
+    {
+      "id": "ww_yemen",
+      "name": "Yemen",
+      "tier": "flash",
+      "who": "States: Israel, Yemen, United Kingdom (UK), United States of America (US) · Non-state parties: The Houthis, Al-Qaeda in the Arabian Peninsula (AQAP)",
+      "live": false
+    },
+    {
+      "id": "ww_india",
+      "name": "India",
+      "tier": "flash",
+      "who": "States: India · Non-state parties: The Communist Party of India-Maoist",
+      "live": false
+    }
+  ],
+  "rules": {
+    "ww_india": {
+      "match": [],
+      "lineages": [
+        "3600"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    },
+    "ww_yemen": {
+      "match": [],
+      "lineages": [
+        "3395"
+      ],
+      "refresh_days": 28,
+      "note": "added by the one-time War WATCH import (reference-only, no live news job)"
+    }
+  },
+  "warwatch": {
+    "meta": {
+      "source": "Geneva Academy of International Humanitarian Law and Human Rights",
+      "product": "War WATCH",
+      "url": "https://warwatch.ch/",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved": "2026-12-14T05:29:30+00:00",
+      "schema": 2,
+      "scope": "covered",
+      "years": [
+        2023,
+        2026
+      ],
+      "parser": 2,
+      "pages_failed": []
+    },
+    "lineages": {
+      "3600": {
+        "key": "3600",
+        "title": "Non-international armed conflict in India",
+        "slug": "non-international-armed-conflicts-in-india",
+        "countries": [
+          "356"
+        ],
+        "violations": false,
+        "forthcoming": false,
+        "latest": "3600",
+        "versions": {
+          "3600": {
+            "id": "3600",
+            "title": "Non-international armed conflict in India",
+            "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-india/",
+            "version_date": null,
+            "latest": true,
+            "conflicts": [
+              {
+                "id": "3593",
+                "title": "India vs the Communist Party of India-Maoist",
+                "types": [
+                  "Non-international armed conflict"
+                ],
+                "state_parties": [
+                  "India"
+                ],
+                "non_state_parties": [
+                  "The Communist Party of India-Maoist"
+                ],
+                "coalitions": [],
+                "ended": true,
+                "future": false,
+                "start_label": "",
+                "end_label": "Ended March 2026"
+              }
+            ],
+            "page": {
+              "title": "Non-international armed conflicts in India - WAR WATCH",
+              "updated": "2026-06-16",
+              "updated_tabs": {
+                "classification": "2026-06-16"
+              },
+              "updated_marks": [
+                {
+                  "date": "2026-06-16",
+                  "tab": "classification"
+                }
+              ],
+              "background": "Across India, insurgency has combined Left Wing Extremist violence in the so-called red corridor, conflict with Pakistan over Jammu and Kashmir, and multiple ethnic separatist movements in the North Eastern Region. Rooted in the Naxalite movement, the Communist Party of India-Maoist (CPI-Maoist) formed in 2004 and expanded attacks on security forces and strategic infrastructure, alongside kidnapping, within mineral-rich forested areas. Confrontations with the Government of India persisted at sustained levels over decades, causing many fatalities and large-scale displacement. The Indian government institutionalized a Left-Wing Extremist Division, combined security deployments and policing modernization with development initiatives, created Commando Battalion for Resolute Action (CoBRA) units, listed the group under the Unlawful Activities (Prevention) Act 1967, and implemented surrender and reintegration schemes. Insurgency emerged in 1988 in a context of India–Pakistan contestation, with Pakistan shifting to support armed groups after earlier wars in 1947 and 1965. Militancy diversified from secessionist Jammu and Kashmir Liberation Front (JKLF) to pro-Pakistan armed groups…",
+              "glance": null,
+              "headings": [
+                "Classification",
+                "Historical Background",
+                "The Communist Party of India Maoist (CPI-Maoist)",
+                "Jammu and Kashmir (J&K )",
+                "North Eastern Insurgency",
+                "Key Developments (2023–May 2026)",
+                "Non-International Armed Conflict",
+                "India vs the Communist Party of India-Maoist",
+                "Parties to the Conflict(s)",
+                "State Part ies",
+                "Non-State Parties",
+                "Other Main Actors",
+                "Other Non-State Actors Involved:",
+                "Foreign Involvement"
+              ],
+              "version_links": [],
+              "blocks": 41,
+              "fetched": "2026-12-12T14:34:14+00:00",
+              "parser": 2
+            }
+          }
+        },
+        "events": [],
+        "timeline": [
+          {
+            "date": "2023-05-01",
+            "precision": "month",
+            "approx": false,
+            "kind": "escalation",
+            "to_type": null,
+            "quote": "Manipur’s crisis : Violence rooted in the Kuki – Meiteidivide escalated from May 2023.",
+            "heading": "Key Developments (2023–May 2026)",
+            "basis": "text",
+            "verified": "rule+model",
+            "label": "Escalation (not a new conflict)"
+          },
+          {
+            "date": "2026-03-01",
+            "precision": "month",
+            "approx": false,
+            "kind": "end",
+            "to_type": null,
+            "quote": "India vs the Communist Party of India-Maoist: Ended March 2026",
+            "heading": "",
+            "basis": "data",
+            "verified": "data",
+            "label": "Ceasefire or end"
+          }
+        ],
+        "glance": null,
+        "fingerprint": "6d02d7386d541e9e"
+      },
+      "3395": {
+        "key": "3395",
+        "title": "Armed conflicts in Yemen",
+        "slug": "armed-conflicts-in-yemen",
+        "countries": [
+          "887"
+        ],
+        "violations": true,
+        "forthcoming": false,
+        "latest": "3395",
+        "versions": {
+          "3395": {
+            "id": "3395",
+            "title": "Armed conflicts in Yemen",
+            "url": "https://warwatch.ch/situations/armed-conflicts-in-yemen/",
+            "version_date": null,
+            "latest": true,
+            "conflicts": [
+              {
+                "id": "3391",
+                "title": "Israel vs the Houthis",
+                "types": [
+                  "Non-international armed conflict"
+                ],
+                "state_parties": [
+                  "Israel"
+                ],
+                "non_state_parties": [
+                  "The Houthis"
+                ],
+                "coalitions": [],
+                "ended": false,
+                "future": false,
+                "start_label": "",
+                "end_label": ""
+              },
+              {
+                "id": "3379",
+                "title": "Yemen vs the Houthis",
+                "types": [
+                  "Non-international armed conflict"
+                ],
+                "state_parties": [
+                  "Yemen"
+                ],
+                "non_state_parties": [
+                  "The Houthis"
+                ],
+                "coalitions": [],
+                "ended": false,
+                "future": false,
+                "start_label": "",
+                "end_label": ""
+              },
+              {
+                "id": "3374",
+                "title": "Yemen vs Israel",
+                "types": [
+                  "International armed conflict"
+                ],
+                "state_parties": [
+                  "Yemen",
+                  "Israel"
+                ],
+                "non_state_parties": [],
+                "coalitions": [],
+                "ended": false,
+                "future": false,
+                "start_label": "",
+                "end_label": ""
+              },
+              {
+                "id": "3383",
+                "title": "Yemen vs AQAP",
+                "types": [
+                  "Non-international armed conflict"
+                ],
+                "state_parties": [
+                  "Yemen"
+                ],
+                "non_state_parties": [
+                  "Al-Qaeda in the Arabian Peninsula (AQAP)"
+                ],
+                "coalitions": [],
+                "ended": false,
+                "future": false,
+                "start_label": "",
+                "end_label": ""
+              },
+              {
+                "id": "3389",
+                "title": "The Houthis vs the US and the UK (and supporting forces)",
+                "types": [
+                  "Non-international armed conflict"
+                ],
+                "state_parties": [
+                  "United Kingdom (UK)",
+                  "United States of America (US)"
+                ],
+                "non_state_parties": [
+                  "The Houthis"
+                ],
+                "coalitions": [],
+                "ended": false,
+                "future": false,
+                "start_label": "",
+                "end_label": ""
+              }
+            ],
+            "page": {
+              "title": "Armed conflicts in Yemen - WAR WATCH",
+              "updated": "2026-03-27",
+              "updated_tabs": {
+                "snapshot": "2026-03-27",
+                "classification": "2026-03-27",
+                "civilian_harm": "2026-03-27"
+              },
+              "updated_marks": [
+                {
+                  "date": "2026-03-27",
+                  "tab": "snapshot"
+                },
+                {
+                  "date": "2026-03-27",
+                  "tab": "classification"
+                },
+                {
+                  "date": "2026-03-27",
+                  "tab": "civilian_harm"
+                }
+              ],
+              "background": "Following Yemen’s 1990 unification under President Ali Abdullah Saleh, renewed north and south grievances after the 1994 secession attempt and the re-emergence of the Southern Movement in 2007 compounded political fragmentation. In parallel, Saleh’s marginalization of Zaydi Shiites and the spread of Wahhabi influence contributed to the formation of the Houthi movement, which fought six rounds of hostilities with Saleh aligned forces between 2004 and 2010, while al-Qaeda in the Arabian Peninsula (AQAP) surged after 2009. The 2011 uprising led to a Gulf Cooperation Council (GCC) brokered transition and Abdrabbuh Mansur Hadi’s assumption of power in 2012, but the National Dialogue Conference (NDC) stalled and key constituencies, including the Houthis and southern actors, remained excluded. The Houthis expanded militarily, allied with Saleh, seized Sana’a in September 2014, and subsequently pressured Hadi, who relocated to Aden and sought external military support. A coalition led by Saudi Arabia intervened in March 2015 to restore the Aden-based authorities. Fighting intensified, a partial reversal of Houthi territorial gains was later reported, while intra coalition dynamics and…",
+              "glance": "Since unification in 1990, Yemen has experienced deepening fragmentation driven by northern and southern grievances, the rise of the Houthi movement, al-Qaeda in the Arabian Peninsula (AQAP) expansion and the collapse of the post-2011 transition government. After the Houthis seized Sana’a in 2014, the internationally recognised government (IRG) was forced into exile and a Saudi-led coalition intervened in 2015, while the conflict further fragmented through the emergence of the Southern Transitional Council (STC) and shifting regional alignments. Although the Houthis control less territory than the IRG, they govern most of the country’s population, although as things stand the Aden-based…",
+              "headings": [
+                "Snapshot",
+                "At a glance",
+                "The armed conflicts",
+                "Civilian Harm",
+                "Classification",
+                "Historical Background",
+                "Origins and early conflict dynamics",
+                "Breakdown of the transition and outbreak of wider hostilities",
+                "External intervention and fragmentation",
+                "Territorial control, competing claims, and government status",
+                "Key Developments (2023–2025)",
+                "International Armed Conflict",
+                "Yemen vs Israel",
+                "Non-International Armed Conflicts",
+                "Israel vs the Houthis",
+                "Yemen vs the Houthis",
+                "Yemen vs AQAP",
+                "The Houthis vs the US and the UK (and supporting forces)",
+                "Parties to the Conflict(s)",
+                "State Parties",
+                "Non-State Parties",
+                "Civilian Harm",
+                "ATTACKS ON CIVILIANS",
+                "ATTACKS ON CIVILIAN INFRASTRUCTURE",
+                "VIOLATIONS AGAINST PERSONS IN THE HANDS OF THE ENEMY"
+              ],
+              "version_links": [],
+              "blocks": 145,
+              "fetched": "2026-12-12T14:33:41+00:00",
+              "parser": 2
+            }
+          }
+        },
+        "events": [],
+        "timeline": [
+          {
+            "date": "2009-01-01",
+            "precision": "year",
+            "approx": false,
+            "kind": "first_hostilities",
+            "to_type": null,
+            "quote": "Since 2009, the United States has conducted regular strikes with the apparent consent of Yemen and, in light of those operations together with its expanded operational support, must be regarded as a party to the armed conflict opposing Yemen and the group…",
+            "heading": "Yemen vs AQAP",
+            "basis": "text",
+            "verified": "models",
+            "label": "Hostilities begin"
+          },
+          {
+            "date": "2022-04-01",
+            "precision": "month",
+            "approx": false,
+            "kind": "end",
+            "to_type": null,
+            "quote": "A United Nations (UN)-brokered truce from April 2022 generally reduced violence despite episodic confrontations.",
+            "heading": "External intervention and fragmentation",
+            "basis": "text",
+            "verified": "rule+model",
+            "label": "Ceasefire or end"
+          },
+          {
+            "date": "2023-10-01",
+            "precision": "month",
+            "approx": true,
+            "kind": "first_hostilities",
+            "to_type": null,
+            "quote": "Active engagement began in late October 2023, when United States (US) forces intercepted Houthi drones and cruise missiles launched toward Israel.",
+            "heading": "The Houthis vs the US and the UK (and supporting forces)",
+            "basis": "text",
+            "verified": "models",
+            "label": "Hostilities begin"
+          },
+          {
+            "date": "2023-10-07",
+            "precision": "day",
+            "approx": false,
+            "kind": "escalation",
+            "to_type": null,
+            "quote": "Houthi armed forces conducted numerous attacks against commercial and military vessels in the Red Sea, Gulf of Aden, and Indian Ocean, with Houthi figures indicating that attacks have increased since 7 October 2023.",
+            "heading": "ATTACKS ON CIVILIAN INFRASTRUCTURE",
+            "basis": "text",
+            "verified": "models",
+            "label": "Escalation (not a new conflict)"
+          },
+          {
+            "date": "2023-12-01",
+            "precision": "month",
+            "approx": false,
+            "kind": "escalation",
+            "to_type": null,
+            "quote": "The United States established ‘Operation Prosperity Guardian’ as a collective naval coalition composed of twenty States in December 2023, and the confrontation escalated through direct engagements at sea and the widening use of airstrikes against Houthi…",
+            "heading": "The Houthis vs the US and the UK (and supporting forces)",
+            "basis": "text",
+            "verified": "models",
+            "label": "Escalation (not a new conflict)"
+          },
+          {
+            "date": "2024-07-01",
+            "precision": "month",
+            "approx": false,
+            "kind": "escalation",
+            "to_type": null,
+            "quote": "Foreign involvement also intensified through repeated Israeli strikes on Yemeni territory from July 2024 and sustained hostilities involving the Houthis, Israel, the United States and the United Kingdom, while renewed fighting in Hadramout culminated in the…",
+            "heading": "At a glance",
+            "basis": "text",
+            "verified": "models",
+            "label": "Escalation (not a new conflict)"
+          },
+          {
+            "date": "2024-09-01",
+            "precision": "month",
+            "approx": true,
+            "kind": "escalation",
+            "to_type": null,
+            "quote": "Further strikes followed in late September 2024 and in December 2024, including attacks on energy infrastructure and on Sana’a International Airport, Red Sea ports, and power stations, prompting calls for de-escalation.",
+            "heading": "Yemen vs Israel",
+            "basis": "text",
+            "verified": "models",
+            "label": "Escalation (not a new conflict)"
+          },
+          {
+            "date": "2024-12-01",
+            "precision": "month",
+            "approx": false,
+            "kind": "escalation",
+            "to_type": null,
+            "quote": "Further strikes followed in late September 2024 and in December 2024, including attacks on energy infrastructure and on Sana’a International Airport, Red Sea ports, and power stations, prompting calls for de-escalation.",
+            "heading": "Yemen vs Israel",
+            "basis": "text",
+            "verified": "models",
+            "label": "Escalation (not a new conflict)"
+          },
+          {
+            "date": "2025-01-01",
+            "precision": "month",
+            "approx": false,
+            "kind": "escalation",
+            "to_type": null,
+            "quote": "Houthi attacks temporarily subsided after the January 2025 Gaza ceasefire, but resumed following its collapse, prompting the United States to launch ‘Operation Rough Rider’ and carry out renewed intensive strikes, while a proposed collective anti-Houthi…",
+            "heading": "The Houthis vs the US and the UK (and supporting forces)",
+            "basis": "text",
+            "verified": "models",
+            "label": "Escalation (not a new conflict)"
+          },
+          {
+            "date": "2025-10-01",
+            "precision": "month",
+            "approx": false,
+            "kind": "end",
+            "to_type": null,
+            "quote": "Hostilities paused with the January 2025 Gaza ceasefire, resumed after its collapse, and intensified in 2025 through missile attacks, Israeli strikes in Yemen, and leadership targeting, before ending with the October 2025 Gaza ceasefire.",
+            "heading": "Israel vs the Houthis",
+            "basis": "text",
+            "verified": "models",
+            "label": "Ceasefire or end"
+          },
+          {
+            "date": "2025-12-01",
+            "precision": "month",
+            "approx": false,
+            "kind": "escalation",
+            "to_type": null,
+            "quote": "Tensions and sporadic clashes in Hadramout Province : Competition between the STC, backed by the UAE, and Saudi-aligned tribal and government forces – the PLC – escalated into armed clashes, oil field disruptions, and the STC seizure of most of south-east of…",
+            "heading": "Key Developments (2023–2025)",
+            "basis": "text",
+            "verified": "models",
+            "label": "Escalation (not a new conflict)"
+          }
+        ],
+        "glance": "Since unification in 1990, Yemen has experienced deepening fragmentation driven by northern and southern grievances, the rise of the Houthi movement, al-Qaeda in the Arabian Peninsula (AQAP) expansion and the collapse of the post-2011 transition government. After the Houthis seized Sana’a in 2014, the internationally recognised government (IRG) was forced into exile and a Saudi-led coalition intervened in 2015, while the conflict further fragmented through the emergence of the Southern Transitional Council (STC) and shifting regional alignments. Although the Houthis control less territory than the IRG, they govern most of the country’s population, although as things stand the Aden-based…",
+        "fingerprint": "25168b1dc0c4227f"
+      }
+    }
+  }
+}

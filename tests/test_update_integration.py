@@ -245,7 +245,7 @@ class EndToEnd(unittest.TestCase):
         os.makedirs("config", exist_ok=True)
         with open("config/warwatch_map.json", "w") as f:
             json.dump({"add_events": True, "max_events_per_conflict": 25,
-                       "conflicts": {"ukraine": {"match": [["ukraine"]]}, "gaza": {"match": []}, "taiwan": {"match": []}}}, f)
+                       "conflicts": {"ukraine": {"lineages": ["10"]}, "gaza": {"match": []}, "taiwan": {"match": []}}}, f)
         conf = {"id": "c1", "title": "Russia - Ukraine", "types": ["International armed conflict"], "state_parties": ["Russian Federation", "Ukraine"],
                 "non_state_parties": [], "coalitions": [], "ended": False, "future": False, "start_label": "", "end_label": ""}
         page = {"updated": updated, "updated_tabs": {"classification": updated}, "parser": 2, "fetched": "2026-11-27T01:02:03+00:00",
@@ -255,7 +255,7 @@ class EndToEnd(unittest.TestCase):
                "forthcoming": False, "latest": "10", "fingerprint": "x", "glance": None, "timeline": [],
                "versions": {"10": {"id": "10", "title": "Russia - Ukraine", "url": url, "version_date": None, "latest": True,
                                    "conflicts": [conf], "page": page}},
-               "events": [{"date": "2022-02-24", "text": "Russian forces launched a full-scale invasion of Ukraine from several directions.", "heading": "h"}]}
+               "events": [{"source_id": "c1", "date": "2022-02-24", "text": "Russian forces launched a full-scale invasion of Ukraine from several directions.", "heading": "h"}]}
         with open("data/warwatch.json", "w") as f:
             json.dump({"meta": {"retrieved": "2026-11-27T01:02:03+00:00", "schema": 2}, "schema": 2, "lineages": {"10": lin}}, f)
 
