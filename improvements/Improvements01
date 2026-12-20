@@ -33,3 +33,9 @@ Show "updated X hours ago" instead of only a date. It also reveals when a daily 
 
 The repo root has 7 .patch files and "File Structure.txt". Moving them into a patches/ folder is safe.
 Check that tests-frozen-fixtures.patch is applied. I couldn't confirm it. Without it, the War WATCH import tests will fail again after every refresh.
+
+
+The model judge was not available. The log says "no model judge available ('TAVILY_API_KEY')". 
+The weekly War WATCH workflow doesn't pass that key, so timeline labels only use keyword rules. It was already like this before the patch. 
+After the patch it matters less, because text-based labels can't end a conflict. Turning the judge on would use free Groq and Gemini quota but no Tavily credits. 
+I'd leave it off for now and decide after seeing tonight's results.
