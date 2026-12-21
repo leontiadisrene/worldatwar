@@ -37,6 +37,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     --card:#FFFFFF;
     --land:#B9B6AC;
     --war:#B23A2E;
+    --pop-red:#B23A2E;
     --flash:#C97A3D;
     --watch:#C9A227;
     --good:#2E7D32;
@@ -47,11 +48,11 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --paper:#171614; --ink:#F1EFE9; --muted:#9C988E; --line:#332F29; --card:#221F1B; --land:#4A463E; --good:#66BB6A; --select-bg:#1E3A5F;
+      --paper:#171614; --ink:#F1EFE9; --muted:#9C988E; --line:#332F29; --card:#221F1B; --land:#4A463E; --good:#66BB6A; --select-bg:#1E3A5F; --pop-red:#E8574A;
     }
   }
   :root[data-theme="dark"]{
-    --paper:#171614; --ink:#F1EFE9; --muted:#9C988E; --line:#332F29; --card:#221F1B; --land:#4A463E; --good:#66BB6A; --select-bg:#1E3A5F;
+    --paper:#171614; --ink:#F1EFE9; --muted:#9C988E; --line:#332F29; --card:#221F1B; --land:#4A463E; --good:#66BB6A; --select-bg:#1E3A5F; --pop-red:#E8574A;
   }
   html{ scroll-padding-top:env(safe-area-inset-top,0px); }
   *{box-sizing:border-box;}
@@ -92,6 +93,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     #tab-info .tier-row,#tab-info p,#tab-info li{break-inside:avoid;}
   }
   h1{font-size:22px;font-weight:600;margin:0 0 6px;letter-spacing:-0.01em;}
+  /* The words "world", "at" and "war" pop up in red when the page loads. */
+  .title-pop{display:inline-block;color:var(--pop-red);animation:titlepop .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.18s * var(--i));}
+  @keyframes titlepop{0%{opacity:0;transform:translateY(10px) scale(.6);}60%{opacity:1;transform:translateY(-3px) scale(1.18);}100%{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion: reduce){ .title-pop{animation:none;} }
   .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
   .head h1{flex:1;min-width:0;}
   .theme-switch{
@@ -136,7 +141,9 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   @keyframes fadein{from{opacity:0;}to{opacity:1;}}
   @media (prefers-reduced-motion: reduce){ .tab-panel.active{animation:none;} }
 
-  .map-wrap{position:relative;}
+  /* Free strips on both sides of the map: touching or scrolling there moves the page, not the map. */
+  .map-wrap{position:relative;margin:0 16px;}
+  @media (min-width:1100px){ .map-wrap{margin:0 40px;} }
   #map{width:100%;touch-action:none;}
   .zoom-controls{position:absolute;bottom:10px;right:10px;display:flex;flex-direction:column;gap:5px;}
   .zoom-btn{
@@ -357,7 +364,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
 <body>
 <div class="wrap">
   <div class="head">
-    <h1>Where the world is at war</h1>
+    <h1>Where the <span class="title-pop" style="--i:1">world</span> is <span class="title-pop" style="--i:2">at</span> <span class="title-pop" style="--i:3">war</span></h1>
     <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Daylight mode" title="Switch to daylight mode">
       <span class="ts-label" aria-hidden="true">Daylight</span>
       <span class="ts-track" aria-hidden="true"><span class="ts-knob">
