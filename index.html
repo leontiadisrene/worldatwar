@@ -136,6 +136,16 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   .tab-btn + .tab-btn{margin-left:14px;}
   .tab-btn.tab-right{margin-left:auto;}
   .tab-btn.active{color:var(--ink);border-bottom-color:var(--ink);}
+  /* History tab: a small, quiet search box between History and Info. */
+  .tab-search{display:none;flex:1 1 auto;min-width:120px;max-width:300px;align-self:center;margin:0 0 2px 18px;
+    appearance:none;font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:16px;padding:5px 12px;}
+  .tab-search::placeholder{color:var(--muted);opacity:.85;}
+  .tab-search:focus{outline:none;border-color:var(--ink);}
+  .tabs[data-active="history"] .tab-search{display:block;}
+  @media (max-width:640px){
+    .tabs{flex-wrap:wrap;}
+    .tabs .tab-search{order:9;flex:1 1 100%;max-width:none;margin:6px 0 8px;}
+  }
   .tab-panel{display:none;}
   .tab-panel.active{display:block;animation:fadein .2s ease;}
   @keyframes fadein{from{opacity:0;}to{opacity:1;}}
@@ -328,6 +338,25 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     width:38px;height:38px;border-radius:8px;font-size:15px;cursor:pointer;
   }
   #cal-label{font-size:15px;font-weight:600;}
+  /* Click the month and year to type a year, a month or a date. */
+  .cal-title{flex:1;text-align:center;}
+  .cal-label-btn{appearance:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:none;border:none;border-bottom:1px dotted var(--muted);border-radius:0;padding:6px 4px;cursor:pointer;}
+  .cal-label-btn:hover{border-bottom-style:solid;}
+  .cal-label-btn:focus-visible,.cal-jump:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .cal-label-btn[hidden],.cal-jump[hidden],.cal-jump-hint[hidden]{display:none;}
+  .cal-jump{appearance:none;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--ink);border-radius:8px;padding:7px 10px;width:200px;max-width:100%;text-align:center;}
+  .cal-jump[aria-invalid="true"]{border-color:var(--war);}
+  .cal-jump-hint{margin:-4px 0 10px;font-size:12.5px;color:var(--war);text-align:center;}
+  .search-results{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  #tab-history.searching .search-results{display:block;}
+  #tab-history.searching #day-detail,#tab-history.searching #conflict-history{display:none !important;}
+  .search-results .sr-item{appearance:none;display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:none;border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer;}
+  .search-results .sr-item:last-child{border-bottom:none;}
+  .search-results .sr-item:hover .sr-title{text-decoration:underline;}
+  .search-results .sr-item:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .sr-title{display:block;margin:2px 0 4px;font-size:13.5px;font-weight:600;}
+  .sr-desc{display:block;font-size:13px;line-height:1.55;}
+  @media (min-width:1100px){ .search-results .sr-list{column-count:2;column-gap:36px;} .search-results .sr-item{break-inside:avoid;} }
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
   .cal-dow{text-align:center;font-size:12px;color:var(--muted);font-weight:600;padding-bottom:4px;}
   .cal-cell{
@@ -389,9 +418,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   <p class="sub" id="sub-text">Active wars, high-tension flashpoints and watchlist conflicts, verified against current reporting.</p>
   <p class="updated" id="updated-text">Loading…</p>
 
-  <div class="tabs">
+  <div class="tabs" data-active="map">
     <button type="button" class="tab-btn active" data-tab="map">Map</button>
     <button type="button" class="tab-btn" data-tab="history">History</button>
+    <input type="search" class="tab-search" id="hist-search" placeholder="Search for events, dates or details!" aria-label="Search for events, dates or details" autocomplete="off" spellcheck="false" maxlength="80">
     <button type="button" class="tab-btn tab-right" data-tab="info">Info</button>
   </div>
 
@@ -497,14 +527,19 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     <div class="cal-col">
     <div class="cal-nav">
       <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">‹</button>
-      <span id="cal-label"></span>
+      <span class="cal-title">
+        <button type="button" id="cal-label" class="cal-label-btn" aria-label="Month and year. Click to type a year, a month or a date" title="Click to type a year or a month, for example 2024 or November 2026"></button>
+        <input type="text" id="cal-jump" class="cal-jump" placeholder="2024 or November 2026" aria-label="Go to a year, month or date" autocomplete="off" enterkeyhint="go" maxlength="30" hidden>
+      </span>
       <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">›</button>
     </div>
+    <p class="cal-jump-hint" id="cal-jump-hint" role="status" hidden></p>
     <div class="cal-grid" id="cal-grid"></div>
     </div>
     <div class="hist-col">
     <div class="day-detail" id="day-detail"></div>
     <div class="conflict-history" id="conflict-history"></div>
+    <div class="search-results" id="search-results" aria-live="polite"></div>
     </div>
     <p class="hint" id="history-hint">Pick a conflict above to see its full timeline below. Times shown are verified across sources — approximate times are marked with ~.</p>
   </div>
@@ -815,6 +850,8 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
         btn.classList.add('active');
         document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
         document.getElementById('tab-' + target).classList.add('active');
+        var bar = document.querySelector('.tabs');
+        if (bar) bar.setAttribute('data-active', target);
       });
     });
   }
@@ -1756,6 +1793,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     renderConflictHistory();
     var detail = document.getElementById('day-detail');
     if (detail){ detail.style.display = 'none'; detail.innerHTML = ''; }
+    if (searchOn()) renderSearch();
   }
 
   function renderConflictFilter(){
@@ -1903,6 +1941,199 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     renderConflictTimeline('conflict-history', name);
   }
 
+  // ---- History: jump to a year, month or date, and search the events.
+  function parseDateText(text){
+    var t = String(text || '').toLowerCase().replace(/[,.]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!t) return null;
+    var m, y = null, mo = null, d = null;
+    if ((m = /^(\d{4})[-\/](\d{1,2})(?:[-\/](\d{1,2}))?$/.exec(t))){ y = +m[1]; mo = +m[2] - 1; d = m[3] ? +m[3] : null; }
+    else if ((m = /^(\d{1,2})[-\/](\d{4})$/.exec(t))){ y = +m[2]; mo = +m[1] - 1; }
+    else {
+      var toks = t.split(' ');
+      for (var i = 0; i < toks.length; i++){
+        var tk = toks[i];
+        if (tk === 'of') continue;
+        if (/^\d{4}$/.test(tk)){ if (y !== null) return null; y = +tk; }
+        else if (/^\d{1,2}(st|nd|rd|th)?$/.test(tk)){ if (d !== null) return null; d = parseInt(tk, 10); }
+        else if (/^[a-z]{3,9}$/.test(tk)){
+          if (mo !== null) return null;
+          var found = -1;
+          for (var k = 0; k < 12; k++){ if (MONTH_NAMES[k].toLowerCase().indexOf(tk) === 0){ found = k; break; } }
+          if (found < 0 && tk === 'sept') found = 8;
+          if (found < 0) return null;
+          mo = found;
+        } else return null;
+      }
+    }
+    if (y === null && mo === null) return null;
+    if (y !== null && (y < 1900 || y > 2100)) return null;
+    if (mo !== null && (mo < 0 || mo > 11)) return null;
+    if (d !== null){
+      if (mo === null) return null;
+      if (d < 1 || d > new Date(y === null ? 2000 : y, mo + 1, 0).getDate()) return null;
+    }
+    return { y: y, m: mo, d: d };
+  }
+
+  function entriesOnDay(dateStr){
+    var filterName = selectedFilterConflict ? getConflictNameById(selectedFilterConflict) : null;
+    return historyEntries.filter(function(e){
+      if (!e || e.date !== dateStr) return false;
+      return !filterName || (e.conflict_id ? e.conflict_id === selectedFilterConflict : e.conflict === filterName);
+    });
+  }
+
+  function selectDate(dateStr){
+    viewYear = +dateStr.slice(0, 4); viewMonth = +dateStr.slice(5, 7) - 1;
+    var ents = entriesOnDay(dateStr);
+    selectedDateStr = ents.length ? dateStr : null;
+    renderCalendar();
+    if (ents.length){ showDayDetail(dateStr, ents); }
+    else { var dd = document.getElementById('day-detail'); if (dd){ dd.style.display = 'none'; dd.innerHTML = ''; } }
+  }
+
+  function jumpTo(text){
+    var p = parseDateText(text);
+    if (!p) return false;
+    var y = p.y !== null ? p.y : viewYear;
+    var m = p.m !== null ? p.m : viewMonth;
+    if (p.d !== null){ selectDate(y + '-' + pad2(m + 1) + '-' + pad2(p.d)); }
+    else { viewYear = y; viewMonth = m; renderCalendar(); }
+    return true;
+  }
+
+  function initCalendarJump(){
+    var btn = document.getElementById('cal-label'), inp = document.getElementById('cal-jump'), hint = document.getElementById('cal-jump-hint');
+    if (!btn || !inp || !hint) return;
+    var closeTimer = null;
+    function close(){ clearTimeout(closeTimer); inp.hidden = true; btn.hidden = false; hint.hidden = true; inp.removeAttribute('aria-invalid'); }
+    btn.addEventListener('click', function(){ clearTimeout(closeTimer); btn.hidden = true; inp.hidden = false; inp.value = ''; hint.hidden = true; inp.focus(); });
+    inp.addEventListener('keydown', function(ev){
+      if (ev.key === 'Escape'){ close(); btn.focus(); return; }
+      if (ev.key !== 'Enter') return;
+      ev.preventDefault();
+      if (!inp.value.trim()){ close(); btn.focus(); return; }
+      if (jumpTo(inp.value)){ close(); btn.focus(); }
+      else { inp.setAttribute('aria-invalid', 'true'); hint.hidden = false; hint.textContent = 'Not understood. Try 2024, November 2026 or 2026-11-17.'; }
+    });
+    inp.addEventListener('blur', function(){ closeTimer = setTimeout(close, 150); });
+  }
+
+  var SR_FIRST = 20, SR_STEP = 20, srShown = SR_FIRST, srQuery = '';
+  function searchOn(){ var t = document.getElementById('tab-history'); return !!(t && t.classList.contains('searching')); }
+  function clearSearch(){
+    var i = document.getElementById('hist-search'); if (i) i.value = '';
+    var t = document.getElementById('tab-history'); if (t) t.classList.remove('searching');
+    var b = document.getElementById('search-results'); if (b) b.innerHTML = '';
+    srQuery = '';
+  }
+  function entryHaystack(e){
+    var parts = [e.conflict, e.title, e.description, e.date, e.time];
+    var d = new Date(e.date + 'T00:00:00');
+    if (!isNaN(d.getTime())){
+      var mn = MONTH_NAMES[d.getMonth()].toLowerCase(), ma = mn.slice(0, 3), dd = d.getDate(), yy = d.getFullYear();
+      parts.push(dd + ' ' + mn + ' ' + yy, mn + ' ' + dd + ' ' + yy, ma + ' ' + dd + ' ' + yy, mn + ' ' + yy, ma + ' ' + yy);
+    }
+    return parts.filter(Boolean).join(' ').toLowerCase();
+  }
+  function searchEntries(q){
+    var filterName = selectedFilterConflict ? getConflictNameById(selectedFilterConflict) : null;
+    var pool = historyEntries.filter(function(e){
+      if (!e || !e.date) return false;
+      return !filterName || (e.conflict_id ? e.conflict_id === selectedFilterConflict : e.conflict === filterName);
+    });
+    var p = parseDateText(q), out;
+    if (p && p.y !== null){            // a year, a month and year, or a full date: match by date
+      out = pool.filter(function(e){
+        if (+e.date.slice(0, 4) !== p.y) return false;
+        if (p.m !== null && +e.date.slice(5, 7) - 1 !== p.m) return false;
+        if (p.d !== null && +e.date.slice(8, 10) !== p.d) return false;
+        return true;
+      });
+    } else {                            // otherwise every word must appear in the event or its date
+      var tokens = q.toLowerCase().split(' ').filter(Boolean);
+      out = pool.filter(function(e){ var h = entryHaystack(e); return tokens.every(function(t){ return h.indexOf(t) !== -1; }); });
+    }
+    return out.sort(function(a, b){ return b.date.localeCompare(a.date); });
+  }
+  function renderSearch(){
+    var inp = document.getElementById('hist-search'), box = document.getElementById('search-results'), tab = document.getElementById('tab-history');
+    if (!inp || !box || !tab) return;
+    var q = inp.value.trim().replace(/\s+/g, ' ');
+    if (q.length < 2){ tab.classList.remove('searching'); box.innerHTML = ''; srQuery = ''; return; }
+    if (q !== srQuery){ srQuery = q; srShown = SR_FIRST; }
+    var res = searchEntries(q);
+    var filterName = selectedFilterConflict ? getConflictNameById(selectedFilterConflict) : null;
+    tab.classList.add('searching');
+    box.innerHTML = '';
+    var head = document.createElement('div');
+    head.className = 'conflict-history-heading';
+    head.textContent = res.length + (res.length === 1 ? ' result' : ' results') + ' for \u201c' + q + '\u201d' + (filterName ? ' in ' + filterName : '');
+    box.appendChild(head);
+    if (!res.length){
+      var none = document.createElement('p');
+      none.className = 'conflict-history-empty';
+      none.textContent = 'Nothing found. Try a place or a name, a month and year such as November 2026, or a date such as 2026-11-17.';
+      box.appendChild(none);
+      return;
+    }
+    var list = document.createElement('div');
+    list.className = 'sr-list';
+    res.slice(0, srShown).forEach(function(e){
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'sr-item';
+      var meta = historyColours(e);
+      var badge = document.createElement('span');
+      badge.className = 'day-item-badge';
+      badge.style.background = meta.bg; badge.style.color = meta.text;
+      badge.textContent = e.conflict || '';
+      item.appendChild(badge);
+      var dt = new Date(e.date + 'T00:00:00');
+      var dEl = document.createElement('span');
+      dEl.className = 'conflict-history-date';
+      dEl.textContent = isNaN(dt.getTime()) ? e.date : dt.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      item.appendChild(dEl);
+      var tEl = document.createElement('span');
+      tEl.className = 'sr-title'; tEl.textContent = e.title || '';
+      item.appendChild(tEl);
+      if (e.description){
+        var sEl = document.createElement('span');
+        sEl.className = 'sr-desc'; sEl.textContent = e.description;
+        item.appendChild(sEl);
+      }
+      item.addEventListener('click', function(){
+        clearSearch();
+        selectDate(e.date);
+        var dd = document.getElementById('day-detail');
+        if (dd && dd.scrollIntoView) dd.scrollIntoView({ block: 'nearest' });
+      });
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+    if (res.length > srShown){
+      var row = document.createElement('div');
+      row.className = 'tl-more-row';
+      var more = document.createElement('button');
+      more.type = 'button'; more.className = 'tl-more';
+      more.textContent = 'Show ' + Math.min(SR_STEP, res.length - srShown) + ' more \u00b7 ' + (res.length - srShown) + ' left';
+      more.addEventListener('click', function(){ srShown += SR_STEP; renderSearch(); });
+      row.appendChild(more);
+      var all = document.createElement('button');
+      all.type = 'button'; all.className = 'tl-more';
+      all.textContent = 'Show all ' + res.length;
+      all.addEventListener('click', function(){ srShown = res.length; renderSearch(); });
+      row.appendChild(all);
+      box.appendChild(row);
+    }
+  }
+  function initHistorySearch(){
+    var inp = document.getElementById('hist-search');
+    if (!inp) return;
+    inp.addEventListener('input', renderSearch);
+    inp.addEventListener('keydown', function(ev){ if (ev.key === 'Escape'){ clearSearch(); } });
+  }
+
   function initCalendarNav(){
     var now = new Date();
     viewYear = now.getFullYear();
@@ -1983,7 +2214,8 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
 
         cell.addEventListener('click', (function(dStr, ents){
           return function(){
-            var wasSelected = (dStr === selectedDateStr);
+            var wasSelected = (dStr === selectedDateStr) && !searchOn();
+            clearSearch();
             document.querySelectorAll('.cal-cell.cal-selected').forEach(function(el){
               el.classList.remove('cal-selected');
             });
@@ -2098,6 +2330,8 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     initTabs();
     initMap();
     initCalendarNav();
+    initCalendarJump();
+    initHistorySearch();
     renderCalendar();
     updateAskAreaVisibility();
     bindAskHandlers();
