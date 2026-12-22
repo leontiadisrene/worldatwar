@@ -1,0 +1,126 @@
+From 484ba8506f627656963c8cbf803b98e43000f33d Mon Sep 17 00:00:00 2001
+From: c <c@c>
+Date: Tue, 22 Dec 2026 14:03:36 +0200
+Subject: [PATCH] Title: capital W; recorded events load 10 at a time with Show
+ all; Info: how the site decides what appears
+
+---
+ index.html | 60 ++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 58 insertions(+), 2 deletions(-)
+
+diff --git a/index.html b/index.html
+index b9686f7..b6c40f7 100644
+--- a/index.html
++++ b/index.html
+@@ -180,6 +180,15 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+   @media (max-width:640px){ .zoom-btn,.cal-nav-btn{width:44px;height:44px;} }
+   .info h2{font-size:17px;font-weight:600;margin:0 0 6px;}
+   .info h3{font-size:14px;font-weight:600;margin:22px 0 6px;}
++  .flow{list-style:none;margin:12px 0 8px;padding:0;break-inside:avoid;}
++  .info .flow > li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 50px;margin:0 0 24px;font-size:13px;line-height:1.5;}
++  .info .flow > li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);font-size:17px;line-height:1;color:var(--muted);}
++  .flow-n{position:absolute;left:13px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;}
++  .flow-t{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px;}
++  .flow-split{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
++  .flow-split > div{flex:1 1 150px;border:1px solid var(--line);border-left-width:3px;border-radius:8px;padding:8px 10px;background:var(--paper);font-size:12.5px;line-height:1.45;}
++  .flow-split b{display:block;font-size:12.5px;}
++  .flow-split .ok{border-left-color:var(--good);} .flow-split .maybe{border-left-color:var(--flash);} .flow-split .no{border-left-color:var(--muted);}
+   .info p,.info li{font-size:13.5px;line-height:1.6;margin:0 0 8px;}
+   .info ul{margin:0 0 8px;padding-left:18px;}
+   .info .lead{color:var(--muted);}
+@@ -356,6 +365,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+   .conflict-history-date{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;letter-spacing:0.02em;font-variant-numeric:tabular-nums;}
+   .conflict-history-title{margin:0 0 4px;font-size:13.5px;font-weight:600;}
+   .conflict-history-desc{margin:0;font-size:13px;line-height:1.55;color:var(--ink);}
++  .tl-more-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding-top:12px;border-top:1px solid var(--line);margin-top:2px;column-span:all;}
++  .tl-more{appearance:none;font:inherit;font-size:13px;font-weight:500;padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;}
++  .tl-more:hover{border-color:var(--ink);}
++  .tl-more:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+ 
+   .hint{margin-top:16px;font-size:13px;color:var(--muted);text-align:center;line-height:1.6;}
+   .cal-empty-state{font-size:12.5px;color:var(--muted);text-align:center;padding:24px 0;}
+@@ -364,7 +377,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+ <body>
+ <div class="wrap">
+   <div class="head">
+-    <h1>Where the <span class="title-pop" style="--i:1">world</span> is <span class="title-pop" style="--i:2">at</span> <span class="title-pop" style="--i:3">war</span></h1>
++    <h1>Where the <span class="title-pop" style="--i:1">World</span> is <span class="title-pop" style="--i:2">at</span> <span class="title-pop" style="--i:3">War</span></h1>
+     <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Daylight mode" title="Switch to daylight mode">
+       <span class="ts-label" aria-hidden="true">Daylight</span>
+       <span class="ts-track" aria-hidden="true"><span class="ts-knob">
+@@ -518,6 +531,20 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     <p><span class="dot-key ref" style="display:inline-block;vertical-align:middle"></span> <b>Dashed dots</b> are reference entries from War WATCH. They have a legal classification and background but no live news tracking, so they show no escalation score. They stay dashed when their fill turns blue.</p>
+     <p><span class="dot-key" style="display:inline-block;vertical-align:middle;width:38px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1E9BFF 0%,#8CCBFF 22%,#5B9BE6 33%,#14305C 100%)"></span> <b>Blue dots</b> are conflicts that have ended. Every part of the conflict has to be over. Ended less than 12 months ago is azure, 12 months or more is blue, and 36 months or more is dark blue, with the colour changing gradually in between. The dot also gets smaller with age. If new violence is recorded after the end date, the dot returns to its normal colour. A conflict whose end is unknown is never treated as ended.</p>
+ 
++    <h3>How the site decides what appears</h3>
++    <ol class="flow">
++      <li><span class="flow-n">1</span><span class="flow-t">Collect</span>Twice a day the site gathers fresh reports about each tracked conflict from trusted news outlets, news feeds and think tanks. The legal status (ongoing or ended) comes from War WATCH once a week.</li>
++      <li><span class="flow-n">2</span><span class="flow-t">Read separately</span>Two different AI systems read the same articles, each on its own. Neither sees the other&rsquo;s answer.
++        <div class="flow-split"><div><b>Reader 1</b>summary, dated events, indicators, confidence</div><div><b>Reader 2</b>summary, dated events, indicators, confidence</div></div></li>
++      <li><span class="flow-n">3</span><span class="flow-t">Compare</span>Do the two readings agree?
++        <div class="flow-split"><div class="ok"><b>Yes</b>Both are kept and merged.</div><div class="maybe"><b>No</b>A third AI system, the referee, re-reads the raw articles and keeps only what the evidence supports.</div></div></li>
++      <li><span class="flow-n">4</span><span class="flow-t">Check with plain code</span>Ordinary code, not AI, checks every link, date, duplicate and confidence level against the evidence. The escalation score can only move a little per update, so no single answer can swing it.</li>
++      <li><span class="flow-n">5</span><span class="flow-t">Sort by evidence</span>
++        <div class="flow-split"><div class="ok"><b>Confirmed</b>Reported by several independent sources.</div><div class="maybe"><b>Unconfirmed</b>Thin or disputed coverage. Shown, and marked as unconfirmed.</div><div class="no"><b>Dropped</b>Fails a check, such as a broken link, a wrong date or a duplicate. Not shown.</div></div></li>
++      <li><span class="flow-n">6</span><span class="flow-t">Published</span>The result appears on the map with its sources, the date of the newest report and a &ldquo;verified by&rdquo; line. Where outlets describe events differently, the Perspective box shows both views.</li>
++    </ol>
++    <p class="note">A news report alone never turns a dot into an Active war. The legal status and reports of real fighting are both needed.</p>
++
+     <h3>The AI systems behind the site</h3>
+     <p><b>Four different AI systems</b> work behind the site. They come from different makers, so agreement between them means something. All are used within free usage limits.</p>
+     <ul>
+@@ -1766,6 +1793,9 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     });
+   }
+ 
++  // Long timelines show the newest events first and load more on request.
++  var TL_FIRST = 10, TL_STEP = 10, tlShown = {};
++
+   function renderConflictTimeline(containerId, conflictName){
+     var container = document.getElementById(containerId);
+     if (!container) return;
+@@ -1798,7 +1828,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+       return;
+     }
+ 
+-    entries.forEach(function(e){
++    var tlKey = containerId + '|' + conflictName;
++    var shown = Math.min(entries.length, tlShown[tlKey] || TL_FIRST);
++
++    entries.slice(0, shown).forEach(function(e){
+       var item = document.createElement('div');
+       item.className = 'conflict-history-item';
+ 
+@@ -1835,6 +1868,29 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+ 
+       container.appendChild(item);
+     });
++
++    if (entries.length > TL_FIRST){
++      var row = document.createElement('div');
++      row.className = 'tl-more-row';
++      function addBtn(label, count){
++        var b = document.createElement('button');
++        b.type = 'button';
++        b.className = 'tl-more';
++        b.textContent = label;
++        b.addEventListener('click', function(){
++          tlShown[tlKey] = count;
++          renderConflictTimeline(containerId, conflictName);
++        });
++        row.appendChild(b);
++      }
++      if (shown < entries.length){
++        var next = Math.min(entries.length, shown + TL_STEP);
++        addBtn('Show ' + (next - shown) + ' more \u00b7 ' + (entries.length - shown) + ' older left', next);
++        addBtn('Show all ' + entries.length, entries.length);
++      }
++      if (shown > TL_FIRST) addBtn('Show only the latest ' + TL_FIRST, TL_FIRST);
++      container.appendChild(row);
++    }
+   }
+ 
+   function renderConflictHistory(){
+-- 
+2.43.0
+
