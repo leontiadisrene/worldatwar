@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RH9Ib1y61aqrGdJn3SMIcU2rdPTPMuudNGUg6v5Mo1w=' 'unsafe-eval' http: https: app:; worker-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-eval' https://chatgpt.com/unauth-mweb/assets/dil-worker/; worker-src data:"></head><body><script>
+"use strict";
+// The evaluator and its lazy chunks share a trusted directory, which can be
+// hosted on a different origin from this frame.
+const entry = new URL("evaluator-D2YTUzoM.js", location.href).href;
+const policy = document.createElement("meta");
+policy.httpEquiv = "Content-Security-Policy";
+policy.content = "script-src 'unsafe-eval' " + new URL("./", entry).href + "; worker-src data:";
+document.head.appendChild(policy);
+window.addEventListener("message", function initialize(event) {
+  if (event.source !== parent || event.ports.length !== 2) {
+    return;
+  }
+  window.removeEventListener("message", initialize);
+  const [messages, errors] = event.ports;
+  const url = "data:text/javascript," + encodeURIComponent(["\nasync function start() {\n  try {\n    await import(", JSON.stringify(entry), ");\n    postMessage(null);\n  } catch (error) {\n    // Surface module-load failures through Worker.onerror, including before initialization.\n    setTimeout(() => { throw error; });\n  }\n}\nvoid start();\n"].join(""));
+  try {
+    const worker = new Worker(url, { type: "module", credentials: "omit" });
+    messages.addEventListener("message", (event) => worker.postMessage(event.data, event.ports));
+    // The evaluator only responds to requests; its first message is bootstrap readiness.
+    worker.onmessage = () => {
+      worker.onmessage = (event) => messages.postMessage(event.data, event.ports);
+      messages.start();
+    };
+    worker.onmessageerror = () => errors.postMessage({ type: "messageerror" });
+    worker.onerror = (event) => errors.postMessage({ type: "error", message: event.message, filename: event.filename, lineno: event.lineno, colno: event.colno });
+  } catch (error) {
+    errors.postMessage({ type: "error", message: error.message });
+  }
+});
+</script></body></html>
