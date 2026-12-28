@@ -1,5 +1,55 @@
 [
   {
+    "id": "c5a7657d60e5",
+    "date": "2026-12-27",
+    "conflict": "Ukraine",
+    "conflict_id": "ukraine",
+    "tier": "war",
+    "title": "Russian Drone Strikes",
+    "description": "Russian drone strikes killed one person in Kyiv and six others elsewhere in Ukraine.",
+    "source": "auto"
+  },
+  {
+    "id": "503d99fdacc6",
+    "date": "2026-12-27",
+    "conflict": "Gaza",
+    "conflict_id": "gaza",
+    "tier": "war",
+    "title": "Israeli strikes kill 11 Palestinians",
+    "description": "The Palestinian Health Ministry said Israeli airstrikes killed 11 Palestinians in Gaza over the past 24 hours, including ten who died recently and one who succumbed to earlier wounds.",
+    "source": "auto"
+  },
+  {
+    "id": "67cd9c6b834d",
+    "date": "2026-12-27",
+    "conflict": "Iran",
+    "conflict_id": "iran",
+    "tier": "war",
+    "title": "US asks Iran for direct talks",
+    "description": "A senior Iranian official said the United States has requested direct diplomatic talks with Tehran.",
+    "source": "auto"
+  },
+  {
+    "id": "144cb4d9a2dd",
+    "date": "2026-12-27",
+    "conflict": "Sudan",
+    "conflict_id": "sudan",
+    "tier": "war",
+    "title": "RSF Cross-Border Attack",
+    "description": "The RSF launched a cross-border attack from Ethiopia, according to the Sudanese government.",
+    "source": "auto"
+  },
+  {
+    "id": "4d55b417a1b9",
+    "date": "2026-12-27",
+    "conflict": "Horn of Africa",
+    "conflict_id": "horn",
+    "tier": "flash",
+    "title": "Ethiopia Denies Attacks",
+    "description": "Ethiopia's Foreign Ministry denied that attacks had originated from its territory and called for an immediate ceasefire and negotiated settlement.",
+    "source": "auto"
+  },
+  {
     "id": "fccb6c6dd491",
     "date": "2026-12-26",
     "conflict": "Ukraine",
@@ -10,14 +60,14 @@
     "source": "auto"
   },
   {
-    "id": "caa5309243ba",
+    "id": "ceea3a1dabc1",
     "date": "2026-12-26",
     "conflict": "Gaza",
-    "conflict_id": "gaza",
     "tier": "war",
-    "title": "Israeli strikes kill five in Gaza",
-    "description": "Israeli strikes killed five people in the Gaza Strip, according to rescue workers.",
-    "source": "auto"
+    "title": "Israeli strikes in Gaza kill 4–5 Palestinians",
+    "description": "Rescue workers said five people were killed, while the health ministry reported at least four Palestinians dead in the same Israeli strikes on Gaza.",
+    "source": "merged",
+    "conflict_id": "gaza"
   },
   {
     "id": "928a20efa35b",
@@ -60,16 +110,6 @@
     "source": "auto"
   },
   {
-    "id": "d2263318c6ec",
-    "date": "2026-12-26",
-    "conflict": "Gaza",
-    "conflict_id": "gaza",
-    "tier": "war",
-    "title": "Israeli strikes kill four Palestinians",
-    "description": "Israeli strikes killed at least four Palestinians in Gaza, according to the health ministry.",
-    "source": "auto"
-  },
-  {
     "id": "5314b103aaf8",
     "date": "2026-12-26",
     "conflict": "Sudan",
@@ -100,6 +140,36 @@
     "source": "auto"
   },
   {
+    "id": "391212a7def5",
+    "date": "2026-12-26",
+    "conflict": "Ukraine",
+    "conflict_id": "ukraine",
+    "tier": "war",
+    "title": "Russian Ballistic Missile Attack",
+    "description": "Russia launched ballistic missile attacks on Kyiv, killing 11 people and injuring others.",
+    "source": "auto"
+  },
+  {
+    "id": "91052aeaa6bf",
+    "date": "2026-12-26",
+    "conflict": "Korean peninsula",
+    "conflict_id": "korea",
+    "tier": "flash",
+    "title": "South Korea Advances Nuclear Submarine Plan",
+    "description": "South Korean President Lee Jae Myung announced that the country has begun preparations to build its first nuclear-powered submarine.",
+    "source": "auto"
+  },
+  {
+    "id": "12be0b9dc7df",
+    "date": "2026-12-26",
+    "conflict": "Kashmir",
+    "conflict_id": "kashmir",
+    "tier": "flash",
+    "title": "Snowfall Disrupts Kashmir",
+    "description": "Heavy snowfall disrupted transport across the Himalayan region, officials said.",
+    "source": "auto"
+  },
+  {
     "id": "00b0b1773be9",
     "date": "2026-12-25",
     "conflict": "Iran",
@@ -110,14 +180,14 @@
     "source": "auto"
   },
   {
-    "id": "3dcc121c2783",
+    "id": "773cdf3d70c6",
     "date": "2026-12-25",
     "conflict": "Sudan",
-    "conflict_id": "sudan",
     "tier": "war",
-    "title": "Clashes near Ethiopian border",
-    "description": "Sudan's army and the RSF engaged in heavy fighting near the Ethiopian frontier, raising fears of regional spill‑over.",
-    "source": "auto"
+    "title": "Border fighting as RSF attacks from Ethiopia, Sudan army repels",
+    "description": "Sudan’s army and the RSF engaged in heavy fighting near the Ethiopian frontier; the army says it repelled an RSF attack launched from Ethiopia, killing three attackers with drone strikes in Gedaref.",
+    "source": "merged",
+    "conflict_id": "sudan"
   },
   {
     "id": "2fbc5e17602d",
@@ -180,14 +250,14 @@
     "source": "auto"
   },
   {
-    "id": "bf515b7b085c",
+    "id": "1e0f46054978",
     "date": "2026-12-25",
     "conflict": "Horn of Africa",
-    "conflict_id": "horn",
     "tier": "flash",
-    "title": "Sudan-Ethiopia Border Clashes",
-    "description": "Sudan's military accused Ethiopia of backing the RSF, which Ethiopia denies. Clashes occurred along the border.",
-    "source": "auto"
+    "title": "Sudan‑Ethiopia border clash as RSF fighters cross into Gedaref",
+    "description": "Sudan’s military accused Ethiopia of backing the RSF, which Ethiopia denies, while the Sudanese army reported clashes with RSF fighters that crossed the border, leading to fighting in Gedaref state.",
+    "source": "merged",
+    "conflict_id": "horn"
   },
   {
     "id": "9838ac14b903",
@@ -200,23 +270,13 @@
     "source": "auto"
   },
   {
-    "id": "53d41c4adf8f",
+    "id": "ecd3d5b023eb",
     "date": "2026-12-25",
     "conflict": "Sudan",
     "conflict_id": "sudan",
     "tier": "war",
-    "title": "RSF attack from Ethiopia",
-    "description": "The Sudanese army says it repelled an RSF attack from Ethiopia, resulting in three deaths from drone strikes in Gedaref.",
-    "source": "auto"
-  },
-  {
-    "id": "50d8ef61c1a9",
-    "date": "2026-12-25",
-    "conflict": "Horn of Africa",
-    "conflict_id": "horn",
-    "tier": "flash",
-    "title": "Sudan-Ethiopia Border Clash",
-    "description": "Sudan's army clashed with RSF fighters who crossed the border from Ethiopia, leading to fighting in the Gedaref state.",
+    "title": "Border Clashes",
+    "description": "Fighting broke out between the Sudanese army and the RSF near the Ethiopian border.",
     "source": "auto"
   },
   {
@@ -340,6 +400,16 @@
     "source": "auto"
   },
   {
+    "id": "99ec1a05d772",
+    "date": "2026-12-24",
+    "conflict": "Sahel (Mali)",
+    "conflict_id": "mali",
+    "tier": "war",
+    "title": "Jihadist attack on Niger's main airport and military base",
+    "description": "Niger's defence ministry said 11 of its soldiers had been killed in Thursday's jihadist attack on its main airport and military base.",
+    "source": "auto"
+  },
+  {
     "id": "72f1062c28ec",
     "date": "2026-12-23",
     "conflict": "Myanmar",
@@ -360,12 +430,12 @@
     "source": "auto"
   },
   {
-    "id": "bc58a7e67b68",
+    "id": "80000d9f4757",
     "date": "2026-12-23",
     "conflict": "Sahel (Mali)",
     "tier": "war",
-    "title": "AES summit in Ouagadougou pledges defence of alliance",
-    "description": "Leaders of Mali, Burkina Faso and Niger met in Ouagadougou and issued a joint communiqué pledging to defend the Alliance of Sahel States against destabilising attempts. The statement came as regional violence continues to worsen.",
+    "title": "AES summit in Ouagadougou pledges defence of Sahel alliance",
+    "description": "Leaders of Mali, Burkina Faso and Niger met in Ouagadougou and issued a joint communiqué pledging to defend the Alliance of Sahel States against external destabilisation attempts, amid worsening regional violence.",
     "source": "merged",
     "conflict_id": "mali"
   },
@@ -510,16 +580,6 @@
     "source": "auto"
   },
   {
-    "id": "a1677e757c6c",
-    "date": "2026-12-23",
-    "conflict": "Sahel (Mali)",
-    "conflict_id": "mali",
-    "tier": "war",
-    "title": "AES summit in Ouagadougou",
-    "description": "Leaders of Mali, Burkina Faso and Niger met and vowed to defend the Alliance of Sahel States against external destabilisation attempts.",
-    "source": "auto"
-  },
-  {
     "id": "107832da0157",
     "date": "2026-12-23",
     "conflict": "Korean peninsula",
@@ -537,6 +597,16 @@
     "tier": "flash",
     "title": "Second Ceasefire Reached",
     "description": "The second round of heavy fighting lasted 20 days until another ceasefire was reached on December 27.",
+    "source": "auto"
+  },
+  {
+    "id": "9b811a50c66e",
+    "date": "2026-12-23",
+    "conflict": "Taiwan Strait",
+    "conflict_id": "taiwan",
+    "tier": "flash",
+    "title": "China launches ‘special law‑enforcement’ operation east of Taiwan",
+    "description": "Beijing deployed rescue and enforcement vessels in waters east of the island, citing Japan‑Philippines boundary talks as infringing on its sovereignty.",
     "source": "auto"
   },
   {
@@ -697,6 +767,46 @@
     "tier": "war",
     "title": "Fighting resumes in Ituri province",
     "description": "Fighting resumed in Ituri province, an area already affected by the Ebola outbreak.",
+    "source": "auto"
+  },
+  {
+    "id": "cf2f0e9cb33c",
+    "date": "2026-12-22",
+    "conflict": "Gaza",
+    "conflict_id": "gaza",
+    "tier": "war",
+    "title": "Eisenkot meets Board of Peace",
+    "description": "Israel’s new prime minister Yoav Eisenkot met the Board of Peace to discuss the Gaza peace plan ahead of his scheduled meeting with U.S. President Trump.",
+    "source": "auto"
+  },
+  {
+    "id": "b09d23648d30",
+    "date": "2026-12-22",
+    "conflict": "Iran",
+    "conflict_id": "iran",
+    "tier": "war",
+    "title": "Trump says no immediate plan for new action against Iran",
+    "description": "President Donald Trump told reporters that neither the United States nor Israel have an immediate plan to launch new military operations against Iran.",
+    "source": "auto"
+  },
+  {
+    "id": "6519dbf9939d",
+    "date": "2026-12-22",
+    "conflict": "Venezuela",
+    "conflict_id": "venezuela",
+    "tier": "war",
+    "title": "US Treasury Secretary meeting",
+    "description": "US Treasury Secretary Scott Bessent attends a meeting between US President Donald Trump and Israeli Prime Minister Gadi Eisenkot in Florida.",
+    "source": "auto"
+  },
+  {
+    "id": "b2b579b1108f",
+    "date": "2026-12-22",
+    "conflict": "E. DR Congo",
+    "conflict_id": "drc",
+    "tier": "war",
+    "title": "WHO Chief Calls for Humanitarian Truce",
+    "description": "WHO Chief Tedros Adhanom Ghebreyesus called for a humanitarian truce to allow health workers to safely operate in the region.",
     "source": "auto"
   },
   {
@@ -1378,14 +1488,14 @@
     "source": "auto"
   },
   {
-    "id": "fbc505a3bd09",
+    "id": "bdcaa1c5eedb",
     "date": "2026-12-19",
     "conflict": "Sahel (Mali)",
-    "conflict_id": "mali",
     "tier": "war",
-    "title": "Drone strike kills civilians",
-    "description": "A drone strike killed 10 civilians, including a 10-day-old baby, in the Taoudénit region of northern Mali as they were fleeing towards the Mauritanian border.",
-    "source": "auto"
+    "title": "Drone strike kills 10 civilians in Taoudénit, Mali",
+    "description": "Local officials and humanitarian groups reported that a drone strike in Mali’s Taoudénit region killed ten civilians, including a 10‑day‑old infant, as they fled toward the Mauritanian border.",
+    "source": "merged",
+    "conflict_id": "mali"
   },
   {
     "id": "8811622b0757",
@@ -1415,16 +1525,6 @@
     "tier": "war",
     "title": "Drone attacks in Minembwe",
     "description": "The Front for the Refoundation of the Nation (FRN) reported drone bombardments in Minembwe and Rugezi that killed at least 12 people and injured 35, attributing the attacks to Burundi.",
-    "source": "auto"
-  },
-  {
-    "id": "6d056ed3fc0a",
-    "date": "2026-12-19",
-    "conflict": "Sahel (Mali)",
-    "conflict_id": "mali",
-    "tier": "war",
-    "title": "Drone strike kills civilians in northern Mali",
-    "description": "A drone strike in the Taoudénit region killed ten civilians, including a 10‑day‑old infant, as they fled toward the Mauritanian border.",
     "source": "auto"
   },
   {
@@ -2566,6 +2666,16 @@
     "description": "The government said it issued a blanket amnesty freeing over 1,000 detainees, including political prisoners, and began physically releasing them Monday night into Tuesday morning, with families gathering in Caracas plazas.",
     "source": "merged",
     "conflict_id": "venezuela"
+  },
+  {
+    "id": "4d8ac1b94931",
+    "date": "2026-12-14",
+    "conflict": "E. DR Congo",
+    "conflict_id": "drc",
+    "tier": "war",
+    "title": "Congolese Government Agrees to Humanitarian Truce Proposal",
+    "description": "The Congolese government agreed in principle to a UN proposal for a humanitarian truce while saying any pause must be coordinated through existing peace mechanisms and must prevent armed groups from regrouping.",
+    "source": "auto"
   },
   {
     "id": "300eab3f6f3c",
