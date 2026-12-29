@@ -1,13 +1,43 @@
 [
   {
-    "id": "c5a7657d60e5",
+    "id": "ab46c4f03481",
+    "date": "2026-12-28",
+    "conflict": "Gaza",
+    "conflict_id": "gaza",
+    "tier": "war",
+    "title": "Israeli strikes kill five",
+    "description": "Rescue workers reported that Israeli strikes killed five people in the Gaza Strip.",
+    "source": "auto"
+  },
+  {
+    "id": "e515bed99347",
+    "date": "2026-12-28",
+    "conflict": "Iran",
+    "conflict_id": "iran",
+    "tier": "war",
+    "title": "Iran blames US for drone strike",
+    "description": "Iran blamed the US for a rare drone strike in Iraq that killed three Iranians and an Iraqi, a new escalation in the simmering regional conflict.",
+    "source": "auto"
+  },
+  {
+    "id": "a79cd9fc1085",
+    "date": "2026-12-28",
+    "conflict": "Venezuela",
+    "conflict_id": "venezuela",
+    "tier": "war",
+    "title": "US military action in Venezuela",
+    "description": "The US has taken military action in Venezuela, capturing the country's leader and launching boat strikes.",
+    "source": "auto"
+  },
+  {
+    "id": "c3b75033bafb",
     "date": "2026-12-27",
     "conflict": "Ukraine",
-    "conflict_id": "ukraine",
     "tier": "war",
-    "title": "Russian Drone Strikes",
-    "description": "Russian drone strikes killed one person in Kyiv and six others elsewhere in Ukraine.",
-    "source": "auto"
+    "title": "Russian drone strikes resume, killing at least one in Kyiv",
+    "description": "Reports say Russian drones struck Kyiv and other parts of Ukraine after the two‑day Christmas truce ended, killing at least one person in Kyiv and six elsewhere, and knocking out the city’s water supply.",
+    "source": "merged",
+    "conflict_id": "ukraine"
   },
   {
     "id": "503d99fdacc6",
@@ -30,14 +60,14 @@
     "source": "auto"
   },
   {
-    "id": "144cb4d9a2dd",
+    "id": "974e91d00869",
     "date": "2026-12-27",
     "conflict": "Sudan",
-    "conflict_id": "sudan",
     "tier": "war",
-    "title": "RSF Cross-Border Attack",
-    "description": "The RSF launched a cross-border attack from Ethiopia, according to the Sudanese government.",
-    "source": "auto"
+    "title": "RSF cross‑border attack on Gallabat repelled, thousands flee",
+    "description": "The Rapid Support Forces launched a cross‑border assault from Ethiopia into the Sudanese town of Gallabat, but the Sudanese army repelled the attack, prompting thousands of residents to flee.",
+    "source": "merged",
+    "conflict_id": "sudan"
   },
   {
     "id": "4d55b417a1b9",
@@ -50,16 +80,6 @@
     "source": "auto"
   },
   {
-    "id": "406ecc513cb6",
-    "date": "2026-12-27",
-    "conflict": "Ukraine",
-    "conflict_id": "ukraine",
-    "tier": "war",
-    "title": "Russian Strikes Resume",
-    "description": "Russia resumed strikes across Ukraine after a two-day Christmas truce expired, killing at least one person and knocking out water supply in Kyiv.",
-    "source": "auto"
-  },
-  {
     "id": "450dbe33ed5b",
     "date": "2026-12-27",
     "conflict": "Iran",
@@ -67,16 +87,6 @@
     "tier": "war",
     "title": "Drone strike in Iraq",
     "description": "A drone strike in Iraq killed three Iranians and an Iraqi, prompting Iran to blame the US and vow revenge.",
-    "source": "auto"
-  },
-  {
-    "id": "e5bfd2438e9d",
-    "date": "2026-12-27",
-    "conflict": "Sudan",
-    "conflict_id": "sudan",
-    "tier": "war",
-    "title": "RSF Attack on Gallabat",
-    "description": "The Sudanese army repelled an RSF attack on Gallabat, with thousands of people fleeing the town.",
     "source": "auto"
   },
   {
@@ -100,12 +110,32 @@
     "source": "auto"
   },
   {
-    "id": "9b08df336511",
+    "id": "7c1346c45c4b",
+    "date": "2026-12-27",
+    "conflict": "Iran",
+    "conflict_id": "iran",
+    "tier": "war",
+    "title": "Hezbollah rebuilt with aid of ousted Assad's regime's arms in Syria",
+    "description": "Hezbollah used the wreckage of the regime to rebuild, according to a Times investigation.",
+    "source": "auto"
+  },
+  {
+    "id": "eb7a5b9a7654",
+    "date": "2026-12-27",
+    "conflict": "Sudan",
+    "conflict_id": "sudan",
+    "tier": "war",
+    "title": "RSF attack on Gallabat",
+    "description": "The Sudanese army accused the RSF of launching a cross-border attack from Ethiopia on Gallabat, which was repelled by the army.",
+    "source": "auto"
+  },
+  {
+    "id": "82cdacd5cd1e",
     "date": "2026-12-26",
     "conflict": "Ukraine",
     "tier": "war",
-    "title": "Russian ballistic missile attacks on Kyiv before Christmas truce",
-    "description": "Russian forces launched ballistic missile strikes on Kyiv overnight, killing at least seven people according to some reports and injuring 11 as the city’s military administration said; other sources claimed 11 fatalities. The attacks occurred hours before a scheduled Christmas cease‑fire.",
+    "title": "Russian missile strikes hit Kyiv around Christmas truce",
+    "description": "Russian missile and ballistic missile attacks struck Kyiv just before and as the Christmas cease‑fire began, killing between one and eleven people and injuring several others.",
     "source": "merged",
     "conflict_id": "ukraine"
   },
@@ -200,16 +230,6 @@
     "source": "auto"
   },
   {
-    "id": "d6ac030a9132",
-    "date": "2026-12-26",
-    "conflict": "Ukraine",
-    "conflict_id": "ukraine",
-    "tier": "war",
-    "title": "Russian Missiles Hit Kyiv",
-    "description": "Russian missiles hit Kyiv as the Christmas truce ended, killing at least one person and injuring multiple others.",
-    "source": "auto"
-  },
-  {
     "id": "c0b56151d4a2",
     "date": "2026-12-26",
     "conflict": "Venezuela",
@@ -227,6 +247,16 @@
     "tier": "war",
     "title": "WHO Chief Calls for Humanitarian Truce",
     "description": "The World Health Organization chief called for humanitarian truces to allow health workers to safely operate in the region.",
+    "source": "auto"
+  },
+  {
+    "id": "c8df63cc8081",
+    "date": "2026-12-26",
+    "conflict": "Ukraine",
+    "conflict_id": "ukraine",
+    "tier": "war",
+    "title": "Resumption of Russian missile and drone strikes after ceasefire expiry",
+    "description": "Minutes after the 23:00 cease‑fire deadline on Friday night, Russian ballistic missiles struck Kyiv, killing at least one civilian and cutting water supply to a large part of the city; simultaneous attacks hit energy and transport infrastructure in other regions.",
     "source": "auto"
   },
   {
@@ -310,12 +340,12 @@
     "source": "auto"
   },
   {
-    "id": "1e0f46054978",
+    "id": "7c6bbdd6344c",
     "date": "2026-12-25",
     "conflict": "Horn of Africa",
     "tier": "flash",
-    "title": "Sudan‑Ethiopia border clash as RSF fighters cross into Gedaref",
-    "description": "Sudan’s military accused Ethiopia of backing the RSF, which Ethiopia denies, while the Sudanese army reported clashes with RSF fighters that crossed the border, leading to fighting in Gedaref state.",
+    "title": "Sudan‑Ethiopia border clash over RSF crossing into Gedaref",
+    "description": "Sudan’s army said RSF fighters crossed from Ethiopia into Gedaref state, sparking clashes; Sudan accused Ethiopia of backing the RSF and of drone incursions, which Ethiopia denied.",
     "source": "merged",
     "conflict_id": "horn"
   },
@@ -336,7 +366,7 @@
     "conflict_id": "horn",
     "tier": "flash",
     "title": "Sudan-Ethiopia Border Clash",
-    "description": "Sudan said drones from Ethiopia crossed into the country's airspace, which Ethiopia denies.",
+    "description": "Sudan said its army was clashing with RSF fighters who had crossed the border from Ethiopia.",
     "source": "auto"
   },
   {
@@ -480,6 +510,16 @@
     "source": "auto"
   },
   {
+    "id": "534fc404e265",
+    "date": "2026-12-24",
+    "conflict": "Venezuela",
+    "conflict_id": "venezuela",
+    "tier": "war",
+    "title": "Video of storm in Venezuela",
+    "description": "A video of a storm in Venezuela was shared on social media, but it was actually from 2025, not from recent floods in Peru.",
+    "source": "auto"
+  },
+  {
     "id": "72f1062c28ec",
     "date": "2026-12-23",
     "conflict": "Myanmar",
@@ -610,14 +650,14 @@
     "source": "auto"
   },
   {
-    "id": "037c92df658b",
+    "id": "c0352b72bab5",
     "date": "2026-12-23",
     "conflict": "Venezuela",
-    "conflict_id": "venezuela",
     "tier": "war",
-    "title": "US Military Drills Near Cuba",
-    "description": "The US held military drills near Cuba, fueling tensions and speculation about a potential military operation.",
-    "source": "auto"
+    "title": "US naval drills near Cuba raise regional tensions",
+    "description": "Large‑scale U.S. naval exercises were conducted near Cuba, prompting heightened tensions and speculation about possible military actions in the Western Hemisphere.",
+    "source": "merged",
+    "conflict_id": "venezuela"
   },
   {
     "id": "11365a2e233e",
@@ -680,13 +720,13 @@
     "source": "auto"
   },
   {
-    "id": "67e8844354bb",
+    "id": "4693bed7b585",
     "date": "2026-12-23",
-    "conflict": "Venezuela",
-    "conflict_id": "venezuela",
-    "tier": "war",
-    "title": "US Naval Drills",
-    "description": "Large‑scale U.S. naval exercises near Cuba increased tensions in the Western Hemisphere.",
+    "conflict": "Taiwan Strait",
+    "conflict_id": "taiwan",
+    "tier": "flash",
+    "title": "China launches maritime operation",
+    "description": "China launched a 'special law enforcement' operation and rescue drills east of Taiwan, escalating tensions in the region.",
     "source": "auto"
   },
   {
@@ -907,6 +947,16 @@
     "tier": "war",
     "title": "Israeli strikes hit across Gaza",
     "description": "AP News noted that Israeli airstrikes hit three locations in Gaza on Tuesday, with residents saying they had been warned to leave the previous night.",
+    "source": "auto"
+  },
+  {
+    "id": "f645f3b994d3",
+    "date": "2026-12-22",
+    "conflict": "Iran",
+    "conflict_id": "iran",
+    "tier": "war",
+    "title": "Iran says no talks with US unless sanctions lifted",
+    "description": "Iran said it would not hold talks with the US unless sanctions were lifted and a naval blockade was ended.",
     "source": "auto"
   },
   {
