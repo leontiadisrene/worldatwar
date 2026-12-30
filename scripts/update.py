@@ -1115,7 +1115,7 @@ def groq_with_fallback(model, prompt, max_tokens=900, json_mode=True):
 
 
 # ---------- researchers A and B ----------
-RUN_SOFT_DEADLINE_S = 22 * 60   # stop starting new conflicts after this; data is saved after the loop
+RUN_SOFT_DEADLINE_S = 30 * 60   # stop starting new conflicts after this; data is saved after the loop
 QWEN_MODEL = "qwen/qwen3.8-27b"
 GPTOSS_MODEL = "openai/gpt-oss-120b"
 # Independent model lineages. A and B must come from DIFFERENT families for the same conflict, otherwise
@@ -1549,7 +1549,7 @@ def main():
     for i, c in enumerate(work):
         if time.monotonic() - run_started > RUN_SOFT_DEADLINE_S:
             print(f"STOP: time budget of {RUN_SOFT_DEADLINE_S // 60} min reached; the remaining "
-                  f"{len(work) - i} conflict(s) keep their previous data (the job timeout is 30 min)")
+                  f"{len(work) - i} conflict(s) keep their previous data (the job timeout is 60 min)")
             break
         use_adv = c["id"] in advanced_ids
         depth = "advanced" if use_adv else "basic"
