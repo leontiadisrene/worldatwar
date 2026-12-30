@@ -10,8 +10,8 @@ No Tavily credits are used anywhere in this file:
   status 'weak'   anything less (kept, shown in the log, re-checked later)
 
 Adding a candidate to the map is a human decision: the 'Add candidate to map' workflow calls `approve` below. It adds the
-place as a normal conflict (tier Flashpoint, never Active war) marked "search": "free", so the daily run keeps updating it
-from feeds + free search and it costs no Tavily credit either.
+place as a normal conflict (tier Flashpoint, never Active war), with its news keywords and War WATCH rule. It then shares
+the monthly Tavily credits evenly with the other conflicts (see tavily_share in update.py); the total spent does not grow.
 
 CLI:  python scripts/candidates.py approve "Mozambique" """
 import json
@@ -26,6 +26,7 @@ sys.path.insert(0, HERE)
 import rss_sources  # noqa: E402
 
 CANDIDATES_FILE = "data/candidates.json"
+WARWATCH_MAP_FILE = os.path.join(HERE, "..", "config", "warwatch_map.json")
 MAX_PER_RUN = 2             # free-tier model quotas are shared with the daily run
 RESEARCH_EVERY_DAYS = 3     # a place is re-researched at most this often
 KEEP_DAYS = 21              # a candidate that is no longer on the radar for this long is dropped
@@ -171,7 +172,33 @@ Briefing: {current}
 Sources: {sources}"""
 
 
-def approve(place, u, conflicts_path="data/conflicts.json", path=CANDIDATES_FILE, places_path=None):
+def add_settings(slug, place, aliases=(), keywords_path=rss_sources.KEYWORDS_FILE, map_path=WARWATCH_MAP_FILE):
+    """Give a new conflict its news keywords and War WATCH matching rule. Existing entries are never touched.
+    The War WATCH rule matches only a situation named for this place: no box is better than a wrong one."""
+    words = list(dict.fromkeys(w.lower() for w in [place, *aliases] if w))
+    low = place.lower()
+    wanted = ((keywords_path, None, words),
+              (map_path, "conflicts", {"match": [[f"armed conflicts in {low}"], [f"armed conflict in {low}"]],
+                                       "note": "added with the map entry"}))
+    for file, section, value in wanted:
+        with open(file, encoding="utf-8") as f:
+            text = f.read()
+        data = json.loads(text)
+        table = data[section] if section else data
+        if slug in table:
+            continue
+        table[slug] = value
+        if section:
+            new = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+        else:                                     # one line per conflict, like the rest of that file
+            new = text.rstrip().rstrip("}").rstrip() + f",\n  {json.dumps(slug)}: {json.dumps(value, ensure_ascii=False)}\n}}\n"
+        json.loads(new)
+        with open(file, "w", encoding="utf-8") as f:
+            f.write(new)
+
+
+def approve(place, u, conflicts_path="data/conflicts.json", path=CANDIDATES_FILE, places_path=None,
+            keywords_path=None, map_path=None):
     """Put a 'ready' candidate on the map as a Flashpoint conflict. Returns the new entry. Raises with a clear message."""
     cand = next((c for c in load(path)["candidates"] if c["place"].lower() == place.lower()), None)
     if not cand:
@@ -191,13 +218,14 @@ def approve(place, u, conflicts_path="data/conflicts.json", path=CANDIDATES_FILE
         place=cand["place"], current=cand["current"], sources="; ".join(s.get("label", "") for s in cand["sources"])),
         max_tokens=800, json_mode=False)
     pick = lambda k, n: (str(prof.get(k) or "Not yet established")[:n]) if isinstance(prof, dict) else "Not yet established"
-    entry = {"id": slug, "name": cand["place"], "lat": str(coords[0]), "lon": str(coords[1]), "tier": "flash",
+    entry = {"id": slug, "name": cand["place"], "lat": float(coords[0]), "lon": float(coords[1]), "tier": "flash",
              "who": pick("who", 90), "what": pick("what", 140), "when": pick("when", 140), "how": pick("how", 180),
              "current": cand["current"], "sources": cand["sources"], "confidence": cand["confidence"],
-             "verified_by": cand["verified_by"] + "+candidate", "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "search": "free"}
+             "verified_by": cand["verified_by"] + "+candidate", "updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     conflicts.append(entry)
     u.save_if_changed(conflicts_path, conflicts)
+    add_settings(slug, cand["place"], places.get("places", {}).get(cand["place"], []),
+                 keywords_path or rss_sources.KEYWORDS_FILE, map_path or WARWATCH_MAP_FILE)
     return entry
 
 
@@ -205,7 +233,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "approve":
         import update as _u
         e = approve(sys.argv[2], _u)
-        print(f"Added {e['name']} to the map as a Flashpoint ({e['lat']}, {e['lon']}); updated by feeds + free search only.")
+        print(f"Added {e['name']} to the map as a Flashpoint ({e['lat']}, {e['lon']}); news keywords and War WATCH rule added.")
         print(json.dumps({k: e[k] for k in ('who', 'what', 'when', 'how')}, indent=1, ensure_ascii=False))
     else:
         print(__doc__)

@@ -168,6 +168,13 @@ class Settle(unittest.TestCase):
         rec, *_ = es.settle(c, [ev(1, "China conducts coastal drills")], TODAY)
         self.assertEqual(rec["score"], 48)
 
+    def test_political_news_alone_cannot_make_a_dot_elevated(self):
+        c = conflict(tier="flash", score=48)
+        log = [ev(1, "Leaders condemn each other at the United Nations"), ev(2, "Parliament votes on new sanctions")]
+        for _ in range(4):
+            rec, *_ = es.settle(c, log, TODAY)
+        self.assertEqual(rec["score"], es.POLITICS_CEILING)
+
     def test_a_watch_dot_with_heavy_violence_is_flagged_not_hidden(self):
         c = conflict(tier="watch", score=70)
         rec, *_ = es.settle(c, war_log(), TODAY)

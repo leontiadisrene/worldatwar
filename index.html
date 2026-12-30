@@ -235,7 +235,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   .escalation-note{font-size:12.5px;color:var(--muted);margin:0 0 14px;font-style:italic;line-height:1.5;}
   .escalation-trend{flex:none;min-width:14px;text-align:center;font-weight:700;color:var(--muted);cursor:help;}
   .escalation-trend.up{color:var(--war);} .escalation-trend.down{color:var(--watch);}
-  .escalation-basis{font-size:12.5px;color:var(--muted);margin:-10px 0 14px;line-height:1.5;}
+  .escalation-basis{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5;}
+  .esc-more{margin:-8px 0 14px;}
+  .esc-facts{margin:6px 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.6;}
+  .pol-toggle{margin:0 0 10px;}
 
   .perspective-block{margin:0 0 16px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;}
   .perspective-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:600;}
@@ -266,6 +269,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   .ww-meta{font-size:13px;color:var(--muted);margin:2px 0 0;line-height:1.5;}
   .ww-diff{margin:8px 0 0;padding:7px 10px;border-left:3px solid var(--flash);background:var(--card);font-size:12px;line-height:1.5;color:var(--ink);}
   .ww-more summary{cursor:pointer;font-size:13px;color:var(--muted);margin:8px 0 0;}
+  .world-scan{margin:10px 0 4px;}
+  .ws-row{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--ink);}
+  .ws-row span{color:var(--muted);}
+  .ws-row a{display:block;color:var(--ink);font-size:12.5px;margin:2px 0 0;overflow-wrap:anywhere;}
   .ww-bg{font-size:12.5px;line-height:1.6;color:var(--ink);margin:6px 0 0;}
   .ww-credit{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5;}
   .ww-credit a,.ww-tag a{color:var(--ink);}
@@ -447,6 +454,11 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       <span id="legend-ref" style="display:none"><span class="dot-key ref"></span>Dashed: War WATCH reference entry (no live news tracking)</span>
       <span id="legend-dormant" style="display:none"><span class="dot-key" id="legend-dormant-key" style="width:38px;height:8px;border-radius:4px"></span>Blue: ended &mdash; azure under 12 months, blue 12+, dark blue 36+ (smaller with age)</span>
     </div>
+    <details class="ww-more world-scan" id="world-scan" style="display:none;">
+      <summary>World scan: fighting reported anywhere</summary>
+      <p class="ww-meta" id="world-scan-note"></p>
+      <div id="world-scan-list"></div>
+    </details>
     <div class="panel" id="panel">
       <p class="placeholder" id="placeholder">Tap a marker on the map, or search above. Pinch, scroll or use the +/− buttons to zoom in.</p>
       <div id="content" style="display:none;">
@@ -471,7 +483,11 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
           <span class="escalation-trend" id="escalation-trend" style="display:none;"></span>
         </div>
         <p class="escalation-note" id="escalation-note" style="display:none;"></p>
-        <p class="escalation-basis" id="escalation-basis" style="display:none;"></p>
+        <details class="ww-more esc-more" id="esc-more" style="display:none;">
+          <summary>Level and facts</summary>
+          <ul class="esc-facts" id="esc-facts"></ul>
+          <p class="escalation-basis" id="escalation-basis"></p>
+        </details>
 
         <div class="facts">
           <div class="row"><p class="label">Who</p><p class="value" id="who"></p></div>
@@ -488,6 +504,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
           </div>
           <p class="perspective-subtitle" id="perspective-subtitle"></p>
           <p class="perspective-text" id="perspective-text"></p>
+          <details class="ww-more" id="perspective-sources" style="display:none;">
+            <summary>Sources read for this comparison</summary>
+            <ul class="esc-facts" id="perspective-source-list"></ul>
+          </details>
         </div>
 
         </div><div class="pcol">
@@ -549,21 +569,23 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     <p class="lead">Everything here is collected and checked automatically. This page explains what the dots, colours and numbers mean and how they are produced.</p>
 
     <h3>The three tiers</h3>
-    <div class="tier-row"><span class="dot-key" style="background:var(--war)"></span><p><b>Active war</b> &mdash; armed conflict that is ongoing <em>and</em> in which fighting is going on now: an ongoing armed conflict between states or with armed groups, with deaths, strikes or shelling in the latest reports.</p></div>
+    <div class="tier-row"><span class="dot-key" style="background:var(--war)"></span><p><b>Active war</b> &mdash; armed conflict that is ongoing <em>and</em> in which fighting is going on now: an ongoing armed conflict between states or with armed groups, with deaths, strikes or shelling in the latest reports. A followed flashpoint turns into an active war by itself when fighting is logged on 3 of the last 14 days with at least 25 reported deaths, and turns back when it stops.</p></div>
     <div class="tier-row"><span class="dot-key" style="background:var(--flash)"></span><p><b>Flashpoint</b> &mdash; a conflict that is not at full-scale fighting but could flare up: a frozen conflict, an occupation without active hostilities, a tense standoff, or a conflict that ended less than 12 months ago.</p></div>
     <div class="tier-row"><span class="dot-key" style="background:var(--watch)"></span><p><b>Watchlist</b> &mdash; a conflict that ended longer ago or is currently quiet but kept in view because it could return.</p></div>
     <p><b>Why these definitions:</b> the starting point is the legal classification by War WATCH (Geneva Academy), which says whether an armed conflict is ongoing and what kind it is. The newest news reports then decide the current state: a dot is lowered only when no recent violence is reported (two or more violent events in 30 days keep it where it is), and a dot becomes an Active war only when the reports describe actual fighting. A legal status alone never makes a war. The <span id="info-live-n">15</span> tracked conflicts were originally chosen from the CFR and ICG watch lists named at the bottom of the page.</p>
 
     <h3>Sources searched every day</h3>
-    <p>Twice a day (00:17 and 12:17 UTC) each of the <b><span id="info-live-n2">15</span> tracked conflicts</b> is searched once, which is <b><span id="info-searches">30</span> searches a day</b>. Each search returns up to 15 articles from the past week, so up to about <b><span id="info-articles">225</span> articles per run</b> (<span id="info-articles-day">450</span> a day) are read. The search is limited to a fixed list of about 50 outlets in three trust levels: <b>Tier 1</b> wire services and major newspapers (Reuters, AP, AFP, BBC and similar), <b>Tier 2</b> institutions and research bodies (UN, ICRC, Crisis Group, human-rights groups and similar), <b>Tier 3</b> regional and specialist outlets. Tier 1 weighs most when sources disagree. Some Tier 1 outlets (The Guardian, The New York Times, WELT, Toronto Star, and Reuters through a Google News search) cannot be reached by the search, so their public news feeds are read as well; from those only headlines and short summaries about the conflict and about fighting, strikes, ceasefires or talks are used. Every link shown has to answer when checked; a conflict with fewer than two working links keeps its previous text.</p>
+    <p>Twice a day (00:17 and 12:17 UTC) each of the <b><span id="info-live-n2">15</span> tracked conflicts</b> is updated. A paid web search with a fixed monthly allowance is shared evenly between them; when it is not a conflict&rsquo;s turn, a free search is used instead. The search is limited to a fixed list of about 50 outlets in three trust levels: <b>Tier 1</b> wire services and major newspapers (Reuters, AP, AFP, BBC and similar), <b>Tier 2</b> institutions and research bodies (UN, ICRC, Crisis Group, human-rights groups and similar), <b>Tier 3</b> regional and specialist outlets. Tier 1 weighs most when sources disagree. Public news feeds are read for every conflict as well, from leading outlets (such as BBC, AP, Reuters, The Guardian and The New York Times) and regional ones (such as Al Jazeera, Africanews, Sudan Tribune and Dawn); from those only headlines and short summaries are used. The same feeds feed the <b>World scan</b>, which lists places anywhere where fighting is being reported, on the map or not. Every link shown has to answer when checked; a conflict with fewer than two working links keeps its previous text.</p>
     <p>The <span id="info-ref-n">30</span> reference-only entries are not searched; they come from War WATCH.</p>
     <p><b>Confidence</b> (high / medium / low) reflects the sources found: high needs at least one Tier 1 source, and a conflict reported only by Tier 3 outlets can never be better than low.</p>
 
     <h3>The escalation score (0&ndash;100)</h3>
-    <p>The bar shows how violent a conflict is <b>right now</b> on one scale shared by all conflicts. It is not a prediction. The AI systems do not write a number. They pick a state: <b>frozen</b> (0&ndash;20), <b>simmering</b> (21&ndash;40), <b>elevated</b> (41&ndash;60), <b>high</b> (61&ndash;80) or <b>critical</b> (81&ndash;100), and must name the dated event behind it. The code then compares that with this site's own event log: how many days had violence, how many deaths were reported (counted only when a number is stated) and how recent they were. The score cannot be far above or below what the events support, and it moves gradually from run to run. The line under the bar says what the number rests on, and the arrow compares the last 7 days with that conflict's own earlier rhythm.</p>
+    <p>The bar shows how violent a conflict is <b>right now</b> on one scale shared by all conflicts. It is not a prediction. The AI systems do not write a number. They pick a state: <b>frozen</b> (0&ndash;20), <b>simmering</b> (21&ndash;40), <b>elevated</b> (41&ndash;60), <b>high</b> (61&ndash;80) or <b>critical</b> (81&ndash;100), and must name the dated event behind it. The code then compares that with this site's own event log: how many days had violence, how many deaths were reported (counted only when a number is stated) and how recent they were. The score cannot be far above or below what the events support, and it moves gradually from run to run. Open <b>Level and facts</b> under the bar to see what the number rests on; the arrow compares the last 7 days with that conflict's own earlier rhythm.</p>
+    <p><b>Only fighting is counted.</b> Each entry is sorted by plain rules: fighting, military news, politics, or unrelated. Diplomacy, statements, court cases, elections, sanctions and economy sit behind each conflict&rsquo;s <b>Politics</b> button and never count. Disasters, weather, disease and accidents are not shown. Running totals and ages are not read as death tolls, and one incident logged twice counts once. Rules can still misread a headline.</p>
 
     <h3>Dashed and blue dots</h3>
     <p><span class="dot-key ref" style="display:inline-block;vertical-align:middle"></span> <b>Dashed dots</b> are reference entries from War WATCH. They have a legal classification and background but no live news tracking, so they show no escalation score. They stay dashed when their fill turns blue.</p>
+    <p>For these entries the site also reads the free monthly counts of <a href="https://ucdp.uu.se/downloads/" target="_blank" rel="noopener noreferrer">UCDP</a> (Uppsala University, CC BY 4.0), which run about a month behind. An entry is shown as an Active war when UCDP records at least 25 deaths, in at least two of its newest three months.</p>
     <p><span class="dot-key" style="display:inline-block;vertical-align:middle;width:38px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1E9BFF 0%,#8CCBFF 22%,#5B9BE6 33%,#14305C 100%)"></span> <b>Blue dots</b> are conflicts that have ended. Every part of the conflict has to be over. Ended less than 12 months ago is azure, 12 months or more is blue, and 36 months or more is dark blue, with the colour changing gradually in between. The dot also gets smaller with age. If new violence is recorded after the end date, the dot returns to its normal colour. A conflict whose end is unknown is never treated as ended.</p>
 
     <h3>How the site decides what appears</h3>
@@ -576,7 +598,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       <li><span class="flow-n">4</span><span class="flow-t">Check with plain code</span>Ordinary code, not AI, checks every link, date, duplicate and confidence level against the evidence. The escalation score can only move a little per update, so no single answer can swing it.</li>
       <li><span class="flow-n">5</span><span class="flow-t">Sort by evidence</span>
         <div class="flow-split"><div class="ok"><b>Confirmed</b>Reported by several independent sources.</div><div class="maybe"><b>Unconfirmed</b>Thin or disputed coverage. Shown, and marked as unconfirmed.</div><div class="no"><b>Dropped</b>Fails a check, such as a broken link, a wrong date or a duplicate. Not shown.</div></div></li>
-      <li><span class="flow-n">6</span><span class="flow-t">Published</span>The result appears on the map with its sources, the date of the newest report and a &ldquo;verified by&rdquo; line. Where outlets describe events differently, the Perspective box shows both views.</li>
+      <li><span class="flow-n">6</span><span class="flow-t">Published</span>The result appears on the map with its sources, the date of the newest report and a &ldquo;verified by&rdquo; line. The Perspective box shows how far outlets differ only when two checks agree on sources from at least two tiers.</li>
     </ol>
     <p class="note">A news report alone never turns a dot into an Active war. The legal status and reports of real fighting are both needed.</p>
 
@@ -724,7 +746,9 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     var ev = c.escalation && c.escalation.evidence;
     var last = ev && boundary(ev.last_violent, today);
     // Entry-wide activity can block blue but cannot establish which party resumed fighting.
-    if (last && last > endDate){
+    // The site's own rule: two or more fighting events in 30 days. Between states, both sides must be named.
+    var renewedCount = ev && (ev.renewed_30 !== undefined ? ev.renewed_30 : ev.violent_events_30);
+    if (last && last > endDate && !(renewedCount < 2)){
       state.status = 'review';
       return state;
     }
@@ -832,6 +856,35 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     el.classList.toggle('stale', stale);
     if (stale) el.textContent += ' \u2014 older than expected; the next refresh may be delayed';
   }
+
+  // headline leads from the news feeds (data/radar.json). Shown on request; counts in no dot and no score.
+  function renderWorldScan(scan){
+    var box = document.getElementById('world-scan'), list = document.getElementById('world-scan-list');
+    if (!box || !list || !scan || !Array.isArray(scan.places)) return;
+    var rows = scan.places.filter(function(p){ return p && p.fighting >= 2; });
+    if (!rows.length) return;
+    var label = { 'new': 'not on the map', reference: 'reference entry on the map', tracked: 'followed on the map' };
+    document.getElementById('world-scan-note').textContent = 'Unverified headlines from the last ' + (scan.window_days || 7) +
+      ' days, as of ' + String(scan.updated || '').slice(0, 10) + '. They change no dot and no score.';
+    list.textContent = '';
+    rows.forEach(function(p){
+      var row = document.createElement('div'); row.className = 'ws-row';
+      var name = document.createElement('b'); name.textContent = p.place;
+      var meta = document.createElement('span');
+      meta.textContent = ' \u00b7 ' + p.fighting + ' fighting reports, ' + p.outlets + ' outlet' + (p.outlets === 1 ? '' : 's') +
+        ' \u00b7 ' + (label[p.status] || p.status) + (p.rising ? ' \u00b7 rising' : '');
+      row.appendChild(name); row.appendChild(meta);
+      (p.headlines || []).slice(0, 2).forEach(function(h){
+        if (!/^https?:\/\//i.test(h.url || '')) return;
+        var a = document.createElement('a'); a.href = h.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = h.title + ' \u2014 ' + h.outlet;
+        row.appendChild(a);
+      });
+      list.appendChild(row);
+    });
+    box.style.display = '';
+  }
+  fetch('data/radar.json').then(function(r){ return r.json(); }).then(renderWorldScan).catch(function(){});
 
   function fillInfo(){
     var live = CONFLICTS.filter(function(c){ return c && c.live !== false; }).length;
@@ -1184,8 +1237,51 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     return (e.approx ? 'c. ' : '') + s;
   }
   function wwP(cls, text){ var p = document.createElement('p'); p.className = cls; p.textContent = text; return p; }
+  function renderScoreFacts(conflict, score){
+    var box = document.getElementById('esc-more'), list = document.getElementById('esc-facts');
+    var basis = document.getElementById('escalation-basis');
+    var esc = conflict.escalation, ev = esc.evidence || {};
+    var band = score <= 20 ? 'Frozen (0\u201320)' : score <= 40 ? 'Simmering (21\u201340)' : score <= 60 ? 'Elevated (41\u201360)'
+             : score <= 80 ? 'High (61\u201380)' : 'Critical (81\u2013100)';
+    var day = function(d){
+      var t = new Date(d);
+      return isNaN(t) ? d : t.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+    };
+    var rows = ['Level: ' + band];
+    if (ev.violent_days_14 !== undefined) rows.push('Days with fighting: ' + ev.violent_days_14 + ' of the last 14');
+    if (ev.deaths_14) rows.push('Deaths reported in those days: at least ' + ev.deaths_14 + (ev.once ? ' (each incident counted once)' : ''));
+    rows.push('Last fighting recorded: ' + (ev.last_violent ? day(ev.last_violent) : 'none'));
+    (conflict.indicators || []).forEach(function(i){
+      if (i && i.id === 'ceasefire') rows.push('Ceasefire: ' + (i.state === 'yes' ? 'in force' + (i.violations ? ', violations reported' : '')
+        : i.state === 'no' ? 'not in force' : 'unconfirmed'));
+    });
+    if (esc.trend) rows.push('Against its own recent pattern: ' + (esc.trend === 'up' ? 'rising' : esc.trend === 'down' ? 'easing' : 'steady'));
+    if (esc.evaluated) rows.push('Worked out: ' + day(esc.evaluated));
+    list.innerHTML = '';
+    rows.forEach(function(text){ var li = document.createElement('li'); li.textContent = text; list.appendChild(li); });
+    basis.textContent = esc.basis ? 'Basis: ' + esc.basis + '.' : '';
+    box.open = false;
+    box.style.display = 'block';
+  }
+
+  // "day 1,650+" written once goes stale: count it from the start date named in the same line.
+  function countedDays(text){
+    var m = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}), (\d{4})/.exec(text || '');
+    if (!m) return text;
+    var month = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[1]);
+    var days = Math.floor((Date.now() - Date.UTC(+m[3], month, +m[2])) / 86400000) + 1;
+    return text.replace(/\bday [\d,]+\+?/i, 'day ' + days.toLocaleString('en-US'));
+  }
+
+  // A background line that speaks of calm while fighting is being reported says so.
+  function backgroundText(c){
+    var ev = c.escalation && c.escalation.evidence;
+    var stale = /\b(pause|calm|quiet|lull|on hold)\b/i.test(c.what || '') && ev && ev.violent_events_30 >= 5;
+    return c.what + (stale ? ' (Older background line: fighting has been reported since.)' : '');
+  }
+
   function displayWhen(c){
-    if (c.live !== false || !c.reference) return c.when;
+    if (c.live !== false || !c.reference) return countedDays(c.when);
     return (c.reference.conflicts || []).filter(function(r){ return !r.separate; }).map(function(r){
       return r.title + ' · ' + (legalState(r, new Date()) === 'ended' ? r.end : r.start || legalState(r, new Date()));
     }).join(' / ') || 'Dates awaiting attribution';
@@ -1277,7 +1373,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     }
 
     (Array.isArray(ref.disagreements) ? ref.disagreements : []).forEach(function(d){
-      if (!d || !d.text || (d.field === 'start' && !ref.scope)) return;
+      if (!d || !d.text || (d.field === 'start' && !ref.scope) || (d.field === 'status' && DORMANT[conflict.id])) return;
       body.appendChild(wwP('ww-diff', 'Where this page and War WATCH differ: ' + d.text));
     });
 
@@ -1557,24 +1653,18 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       } else {
         escTrend.style.display = 'none';
       }
-      // How the number was reached, in plain words (from the site's own event log)
-      var escBasis = document.getElementById('escalation-basis');
-      if (conflict.escalation.basis){
-        escBasis.style.display = 'block';
-        escBasis.textContent = 'Basis: ' + conflict.escalation.basis + '.';
-      } else {
-        escBasis.style.display = 'none';
-      }
+      // Level and facts behind the number (from the site's own event log), folded under an arrow
+      renderScoreFacts(conflict, s);
     } else {
       escRow.style.display = 'none';
       escNote.style.display = 'none';
-      document.getElementById('escalation-basis').style.display = 'none';
+      document.getElementById('esc-more').style.display = 'none';
       document.getElementById('escalation-trend').style.display = 'none';
     }
 
     // --- Facts ---
     document.getElementById('who').textContent = conflict.who;
-    document.getElementById('what').textContent = conflict.what;
+    document.getElementById('what').textContent = backgroundText(conflict);
     document.getElementById('when').textContent = displayWhen(conflict);
     document.getElementById('how').textContent = conflict.how;
 
@@ -1584,7 +1674,8 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       pBlock.style.display = 'block';
       document.getElementById('perspective-text').textContent = conflict.perspective.dominant_frame;
 
-      var div = conflict.perspective.divergence || 'low';
+      var persp = conflict.perspective;
+      var div = Array.isArray(persp.compared) ? persp.divergence : null;      // older records were never measured
       var divDot = document.getElementById('perspective-div');
       var divLabel = document.getElementById('perspective-div-label');
       var subtitle = document.getElementById('perspective-subtitle');
@@ -1597,11 +1688,35 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
         divDot.style.background = 'var(--flash)';
         divLabel.textContent = 'moderate divergence';
         subtitle.textContent = 'Sources emphasise different facts from the same events.';
-      } else {
+      } else if (div === 'low'){
         divDot.style.background = 'var(--good)';
         divLabel.textContent = 'low divergence';
-        subtitle.textContent = 'All sources tell the same story.';
+        subtitle.textContent = 'The sources compared tell a similar story.';
+      } else {
+        divDot.style.background = 'var(--muted)';
+        divLabel.textContent = 'not measured';
+        subtitle.textContent = persp.unmeasured === 'sources' ? 'Only one kind of source was found, so no comparison is claimed.'
+          : persp.unmeasured === 'disagree' ? 'Two separate checks disagreed on how far the sources differ.'
+          : persp.unmeasured === 'one_check' ? 'Only one check answered, so no level is shown.'
+          : 'A measured comparison will appear after the next update.';
       }
+
+      var more = document.getElementById('perspective-sources'), ul = document.getElementById('perspective-source-list');
+      var compared = Array.isArray(persp.compared) ? persp.compared : [];
+      ul.innerHTML = '';
+      compared.forEach(function(src){
+        var li = document.createElement('li');
+        li.appendChild(document.createTextNode(src.outlet + ' (Tier ' + src.tier + '): '));
+        if (/^https?:\/\//i.test(src.url || '')){
+          var link = document.createElement('a');
+          link.href = src.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          link.textContent = src.title || 'article';
+          li.appendChild(link);
+        }
+        ul.appendChild(li);
+      });
+      more.open = false;
+      more.style.display = compared.length ? 'block' : 'none';
     } else {
       pBlock.style.display = 'none';
     }
@@ -1629,6 +1744,16 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
         prov.textContent = 'Reference entry from War WATCH' + (og.added ? ', added ' + wwDate(og.added) : '')
           + ' \u00b7 not refreshed by the daily news job'
           + (og.location ? ' \u00b7 dot position ' + og.location : '');
+        var act = conflict.activity;
+        if (act && act.through){
+          var link = document.createElement('a');
+          link.href = 'https://ucdp.uu.se/downloads/'; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          link.textContent = 'UCDP counts';
+          prov.appendChild(document.createTextNode(' \u00b7 '));
+          prov.appendChild(link);
+          prov.appendChild(document.createTextNode(', ' + act.months + ' months to ' + act.through + ': ' + act.deaths
+            + ' deaths in ' + act.events + ' recorded events'));
+        }
       } else if (conflict.verified_by && conflict.updated){
         prov.textContent = 'Verified ' + new Date(conflict.updated).toLocaleString()
           + ' \u00b7 ' + conflict.verified_by
@@ -1832,7 +1957,9 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   }
 
   // Long timelines show the newest events first and load more on request.
-  var TL_FIRST = 10, TL_STEP = 10, tlShown = {};
+  var TL_FIRST = 10, TL_STEP = 10, tlShown = {}, tlPolitics = {};
+  // Each entry carries a kind (scripts/event_kind.py). Politics sits behind its own button; unrelated news is not shown.
+  function warEntry(e){ return !!e && e.kind !== 'politics' && e.kind !== 'unrelated'; }
 
   function renderConflictTimeline(containerId, conflictName){
     var container = document.getElementById(containerId);
@@ -1853,10 +1980,29 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     container.style.display = 'block';
     container.innerHTML = '';
 
+    var baseKey = containerId + '|' + conflictName;
+    var politics = entries.filter(function(e){ return e.kind === 'politics'; });
+    var showPolitics = !!tlPolitics[baseKey] && politics.length > 0;
+    entries = showPolitics ? politics : entries.filter(warEntry);
+
     var heading = document.createElement('div');
     heading.className = 'conflict-history-heading';
-    heading.textContent = conflictName + ' \u2014 ' + entries.length + ' recorded ' + (entries.length === 1 ? 'event' : 'events');
+    heading.textContent = conflictName + ' \u2014 ' + entries.length + (showPolitics ? ' political ' : ' recorded ')
+      + (entries.length === 1 ? 'event' : 'events');
     container.appendChild(heading);
+
+    if (politics.length){
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'tl-more pol-toggle';
+      toggle.setAttribute('aria-pressed', showPolitics ? 'true' : 'false');
+      toggle.textContent = showPolitics ? 'Back to war events' : 'Politics (' + politics.length + ')';
+      toggle.addEventListener('click', function(){
+        tlPolitics[baseKey] = !showPolitics;
+        renderConflictTimeline(containerId, conflictName);
+      });
+      container.appendChild(toggle);
+    }
 
     if (entries.length === 0){
       var empty = document.createElement('p');
@@ -1866,7 +2012,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       return;
     }
 
-    var tlKey = containerId + '|' + conflictName;
+    var tlKey = baseKey + (showPolitics ? '|politics' : '');
     var shown = Math.min(entries.length, tlShown[tlKey] || TL_FIRST);
 
     entries.slice(0, shown).forEach(function(e){
@@ -1978,7 +2124,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   function entriesOnDay(dateStr){
     var filterName = selectedFilterConflict ? getConflictNameById(selectedFilterConflict) : null;
     return historyEntries.filter(function(e){
-      if (!e || e.date !== dateStr) return false;
+      if (!warEntry(e) || e.date !== dateStr) return false;
       return !filterName || (e.conflict_id ? e.conflict_id === selectedFilterConflict : e.conflict === filterName);
     });
   }
@@ -2039,7 +2185,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   function searchEntries(q){
     var filterName = selectedFilterConflict ? getConflictNameById(selectedFilterConflict) : null;
     var pool = historyEntries.filter(function(e){
-      if (!e || !e.date) return false;
+      if (!warEntry(e) || !e.date) return false;
       return !filterName || (e.conflict_id ? e.conflict_id === selectedFilterConflict : e.conflict === filterName);
     });
     var p = parseDateText(q), out;
@@ -2166,7 +2312,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
 
     var byDate = {};
     historyEntries.forEach(function(e){
-      if (!e || !e.date) return;
+      if (!warEntry(e) || !e.date) return;
       if (!byDate[e.date]) byDate[e.date] = [];
       byDate[e.date].push(e);
     });

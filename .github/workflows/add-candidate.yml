@@ -1,7 +1,7 @@
 name: Add candidate to map
 # Puts a researched candidate (data/candidates.json, status "ready") on the map as a Flashpoint conflict. It is a human
-# decision: nothing reaches the map without this step. The new conflict is marked "search": "free", so the daily run
-# updates it from news feeds + free search and it costs no Tavily credit.
+# decision: nothing reaches the map without this step. Its news keywords and War WATCH rule are added with it, and it
+# shares the monthly Tavily credits with the other conflicts (the total spent does not grow).
 on:
   workflow_dispatch:
     inputs:
@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/conflicts.json
+          git add data/conflicts.json config/rss_keywords.json config/warwatch_map.json
           git diff --staged --quiet || git commit -m "feat: add candidate to map: $PLACE"
           git pull --rebase -X ours origin main
           git push

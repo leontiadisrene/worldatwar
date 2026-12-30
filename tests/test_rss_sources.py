@@ -185,8 +185,9 @@ class Config(unittest.TestCase):
         self.assertTrue(all(o.get("feeds") or o.get("search_template") for o in cfg["outlets"]))
         live = [c["id"] for c in R.load_json(os.path.join(HERE, "..", "data", "conflicts.json")) if c.get("live", True) is not False]
         self.assertEqual([i for i in live if i not in kw], [], "every live conflict needs keywords")
-        for o in cfg["outlets"]:
-            self.assertIn(o["domain"], update.TIER_1_DOMAINS)
+        allowed = {1: update.TIER_1_DOMAINS, 2: update.TIER_2_DOMAINS, 3: update.TIER_3_DOMAINS}
+        for o in cfg["outlets"]:                      # every feed is from the allow-list, at its own tier
+            self.assertIn(o["domain"], allowed[o.get("tier", 1)])
 
 
 class WorldScan(unittest.TestCase):

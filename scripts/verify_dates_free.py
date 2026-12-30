@@ -40,6 +40,8 @@ from datetime import date, datetime, timezone, timedelta
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
+import event_kind                                           # noqa: E402  (same folder)
+
 GNEWS_KEY = os.environ.get("GNEWS_API_KEY", "")   # optional
 GROQ_KEY  = os.environ.get("GROQ_API_KEY", "")    # enables article reading
 GROQ_MODEL = "openai/gpt-oss-120b"
@@ -678,6 +680,7 @@ def main():
         remaining.append(item)
         time.sleep(1.5)
 
+    event_kind.tag(history)
     history.sort(key=lambda h: h.get("date", ""), reverse=True)
     h_changed = save_if_changed(HISTORY_FILE, history)
     p_changed = save_if_changed(PENDING_FILE, remaining)

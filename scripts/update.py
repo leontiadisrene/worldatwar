@@ -41,8 +41,11 @@ from urllib.parse import urlparse
 import ceasefire_indicator as cfi  # scripts/ceasefire_indicator.py (same folder)
 import warwatch                    # scripts/warwatch.py: War WATCH reference layer (same folder)
 import escalation                  # scripts/escalation.py: evidence-anchored escalation score (same folder)
+import calendar
 import rss_sources                 # scripts/rss_sources.py: news feeds for Tier 1 outlets Tavily cannot return
 import candidates                  # scripts/candidates.py: free research of possible new wars; free-search conflicts
+import event_kind                  # scripts/event_kind.py: fighting / military / politics / unrelated (rules, free)
+import activity                    # scripts/activity.py: UCDP monthly counts for reference-only entries (free)
 
 TAVILY    = os.environ["TAVILY_API_KEY"]
 GROQ      = os.environ["GROQ_API_KEY"]
@@ -229,6 +232,29 @@ def find_same_day_groups(history, days_back=21):
         by_key[key].append(idx)
     return [indices for indices in by_key.values() if len(indices) >= 2]
 
+def find_incident_groups(history, days_back=21):
+    """The same incident logged on neighbouring days (same conflict, same death figure, same place): reviewed by the
+    same merge step as same-day groups. -> list of index lists."""
+    cutoff = datetime.now(timezone.utc).date() - timedelta(days=days_back)
+    rows = []
+    for idx, e in enumerate(history):
+        if e.get('source') in ('gemini', 'warwatch') or str(e.get('date', '')) < cutoff.isoformat():
+            continue
+        deaths = escalation.parse_deaths(f"{e.get('title') or ''}. {e.get('description') or ''}")
+        if deaths:
+            rows.append(dict(idx=idx, key=(e.get('conflict_id') or e.get('conflict', ''), e.get('owner')),
+                             date=e.get('date', ''), title=e.get('title', ''),
+                             description=e.get('description', ''), deaths=deaths))
+    groups = []
+    for row in sorted(rows, key=lambda r: r['date']):
+        for g in groups:
+            if g[0]['key'] == row['key'] and event_kind.same_incident(g[0], row):
+                g.append(row)
+                break
+        else:
+            groups.append([row])
+    return [[r['idx'] for r in g] for g in groups if len({r['date'] for r in g}) >= 2]
+
 # The merge prompt used to carry EVERY same-day group in a single call. With
 # dozens of groups the reply came back cut off / malformed, the whole merge
 # failed, and the groups piled up run after run. They are now reviewed in
@@ -282,7 +308,7 @@ def _merge_batch(groups, history, label=""):
         })
 
     prompt = f"""You are consolidating a conflict-tracker's event log.
-Below are groups of events recorded on the SAME day for the SAME conflict.
+Below are groups of events recorded on the same or neighbouring days for the SAME conflict.
 Some groups contain duplicates or opposing/different-side accounts of the SAME
 incident; others contain genuinely distinct events that happened on the same day.
 
@@ -512,6 +538,7 @@ def load_usage():
             "advanced_days_done": 0,
             "last_advanced_date": None,
             "last_updated": now.isoformat(),
+            "paid": {},
         }
     data.setdefault("advanced_days_done", 0)
     data.setdefault("last_advanced_date", None)
@@ -564,6 +591,55 @@ def compute_advanced_this_run(usage, now, is_second_run, searches_per_run):
         "progress": progress, "spare": spare,
         "advanced_days_total": advanced_days_total,
     }
+
+def runs_remaining(now):
+    """Scheduled runs left this month, this one included (two a day, before and after 12:00 UTC)."""
+    days_after = calendar.monthrange(now.year, now.month)[1] - now.day
+    return days_after * 2 + (1 if now.hour >= 12 else 2)
+
+def tavily_share(usage, now, ids):
+    """The conflicts that get a Tavily search this run. What is left of the month is split evenly over the runs
+    that remain; when that is fewer searches than there are conflicts, they take turns (longest without one first).
+    The others are still updated, from free search and the news feeds."""
+    left = max(0, usage["cycle_budget"] - SAFETY_BUFFER - usage["credits_used"])
+    n = min(len(ids), left // runs_remaining(now))
+    done = usage.setdefault("paid", {})          # conflict id -> paid searches this month
+    floor = min(done.values(), default=0)
+    for i in ids:
+        done.setdefault(i, floor)                # a conflict added mid-month starts level with the rest
+    return sorted(ids, key=lambda i: done[i])[:n]
+
+def backstop_event(c, checklists, live, url_to_pub_date, history, today):
+    """The models saw fighting but listed no event for it: log the incident they cite, but only when the sources back
+    it (two working links, one Tier 1 or 2, one of them dated within a day of the incident). -> event or None."""
+    if len(live) < 2 or not any((tier_of(s.get("url")) or 9) <= 2 for s in live):
+        return None
+    dated = []
+    for s in live:
+        u = str(s.get("url") or "")
+        d = extract_date_from_url(re.sub(r"/(20\d\d)/(\d\d)/(\d\d)/", r"/\1-\2-\3/", u)) or url_to_pub_date.get(u.split("?")[0].rstrip("/"))
+        if d:
+            dated.append(d)
+    for x in checklists:
+        ev = x.get("evidence") or {}
+        what = str(ev.get("what") or "").strip()
+        try:
+            d = date.fromisoformat(str(ev.get("date")))
+        except ValueError:
+            continue
+        if x.get("state") not in ("elevated", "high", "critical") or not 0 <= (today - d).days <= 14:
+            continue
+        if event_kind.kind(what) != "fighting" or not any(abs((p - d).days) <= 1 for p in dated):
+            continue
+        near = [h for h in history if h.get("conflict") == c["name"] and h.get("source") != "warwatch"
+                and abs((date.fromisoformat(str(h["date"])[:10]) - d).days) <= 2
+                and event_kind.kind(h.get("title"), h.get("description")) == "fighting"]
+        if near:
+            return None
+        return {"id": hashlib.sha1(f"{c['id']}|{d}|{what[:140]}".encode()).hexdigest()[:12], "date": d.isoformat(),
+                "conflict": c["name"], "conflict_id": c["id"], "tier": c["tier"], "title": what[:140],
+                "description": what, "source": "auto"}
+    return None
 
 # ---------- tolerant JSON parse ----------
 def parse_json(text):
@@ -1211,6 +1287,9 @@ EVENT NEUTRALITY & SAME-INCIDENT RULES:
   explicitly attribute claims ("X claimed", "Y reported", "according to Z")
   and include available counter-claims or denials from the search results
   rather than presenting contested assertions as unattributed fact.
+- CONFLICT ONLY: "current" and "events" are about the armed conflict itself.
+  Leave out disasters, weather, disease, accidents, sport and market news.
+  Judge "escalation" only on fighting and military action: statements, votes, vetoes, sanctions or talks do not count.
 """
 
 def research_prompt(conflict, results, recent_events, previous_escalation, cf_block="", snippet=350):
@@ -1292,6 +1371,42 @@ Output ONLY JSON in this shape:
 
 If results don't resolve the dispute, confidence = "low"."""
 
+# ---------- perspective: how far sources differ, shown only when it can be backed ----------
+def build_perspective(final, a, b, results, today):
+    """The models describe the framing; code decides whether a difference level may be shown: the sources must come
+    from at least two tiers AND both model answers must give the same level. Nothing is assumed when it is missing."""
+    p = final.get("perspective") if isinstance(final, dict) else None
+    if not (isinstance(p, dict) and p.get("dominant_frame")):
+        return None
+    compared, seen = [], set()
+    for r in results or []:
+        url, title = str(r.get("url") or ""), str(r.get("title") or "")
+        tier = tier_of(url)
+        outlet = (urlparse(url).hostname or "").lower().replace("www.", "", 1)
+        if outlet == "news.google.com" and " - " in title:
+            outlet = title.rsplit(" - ", 1)[-1]
+        if tier and outlet and outlet not in seen:
+            seen.add(outlet)
+            compared.append({"outlet": outlet, "tier": tier, "url": url, "title": title[:120]})
+    votes = []
+    for m in (a, b):
+        q = m.get("perspective") if isinstance(m, dict) else None
+        v = str(q.get("divergence") or "").strip().lower() if isinstance(q, dict) else ""
+        if v in ("low", "moderate", "high"):
+            votes.append(v)
+    level, why = None, None
+    if len(compared) < 2 or len({s["tier"] for s in compared}) < 2:
+        why = "sources"
+    elif len(votes) < 2:
+        why = "one_check"
+    elif votes[0] != votes[1]:
+        why = "disagree"
+    else:
+        level = votes[0]
+    shown = compared[:4] + [s for s in compared[4:] if s["tier"] not in {x["tier"] for x in compared[:4]}]
+    return {"dominant_frame": str(p["dominant_frame"])[:600], "divergence": level, "unmeasured": why,
+            "compared": shown[:6], "checked": today.isoformat()}
+
 # ---------- structural comparison ----------
 def compare(a, b):
     flags = []
@@ -1344,10 +1459,20 @@ def save_if_changed(path, data):
 def main():
     with open("data/conflicts.json") as f:
         conflicts = json.load(f)
+    for c in conflicts:                         # an older add-candidate step saved coordinates as text
+        for k in ("lat", "lon"):
+            if isinstance(c.get(k), str):
+                try:
+                    c[k] = float(c[k])
+                except ValueError:
+                    pass
     with open("data/history.json") as f:
         history = json.load(f)
 
-    merge_groups = find_same_day_groups(history)
+    incidents = find_incident_groups(history)
+    taken_ids = {i for g in incidents for i in g}          # an entry is only ever in one group
+    merge_groups = incidents + [rest for g in find_same_day_groups(history)
+                                if len(rest := [i for i in g if i not in taken_ids]) >= 2]
     if merge_groups:
         print(f"Found {len(merge_groups)} same-day group(s) to review for merging")
         reviewed = load_reviewed()
@@ -1376,18 +1501,23 @@ def main():
     work = [c for c in conflicts if c.get("live", True) is not False]
     if len(work) != len(conflicts):
         print(f"{len(conflicts) - len(work)} reference-only conflict(s) (live:false) are not researched")
-    searches_per_run = len([c for c in work if c.get("search") != "free"])   # "search": "free" conflicts use no Tavily credit
+    work.sort(key=lambda c: str(c.get("updated") or ""))   # longest-waiting first: a cut-short run never starves the same ones
+    searches_per_run = len(work)          # every conflict on the map shares the same monthly credits
 
     usage = load_usage()
     now = datetime.now(timezone.utc)
     is_second_run = (now.hour >= 12)
     advanced_count, info = compute_advanced_this_run(usage, now, is_second_run, searches_per_run)
+    paid = tavily_share(usage, now, [c["id"] for c in work])
+    paid_in_order = [c["id"] for c in work if c["id"] in paid]
+    advanced_ids = set(paid_in_order[:advanced_count])
+    advanced_count = len(advanced_ids)
 
     print(f"Tavily cycle {usage['cycle']}: {usage['credits_used']}/{usage['cycle_budget']} used")
     print(f"Run type: {'SECOND' if is_second_run else 'FIRST'}")
     print(f"Source tiers: {len(TIER_1_DOMAINS)} Tier 1 / {len(TIER_2_DOMAINS)} Tier 2 / {len(TIER_3_DOMAINS)} Tier 3")
-    print(f"Plan: {advanced_count} advanced + {searches_per_run - advanced_count} basic "
-          f"= {advanced_count*2 + (searches_per_run - advanced_count)} credits")
+    print(f"Plan: {advanced_count} advanced + {len(paid) - advanced_count} basic "
+          f"= {advanced_count + len(paid)} credits; {searches_per_run - len(paid)} conflict(s) use free search this run")
     print(f"Reason: {info['reason']}")
     print("")
 
@@ -1421,7 +1551,7 @@ def main():
             print(f"STOP: time budget of {RUN_SOFT_DEADLINE_S // 60} min reached; the remaining "
                   f"{len(work) - i} conflict(s) keep their previous data (the job timeout is 30 min)")
             break
-        use_adv = (i < advanced_count)
+        use_adv = c["id"] in advanced_ids
         depth = "advanced" if use_adv else "basic"
         try:
             # Load previous escalation score (for stability anchoring)
@@ -1432,12 +1562,17 @@ def main():
                 except (ValueError, TypeError):
                     prev_escalation = None
 
-            if c.get("search") == "free":      # added from the radar: news feeds + free search only, no Tavily credit
+            results = None
+            if c["id"] in paid:
+                try:
+                    results = tavily(f"{c['name']} conflict latest news", depth=depth)
+                    usage["credits_used"] += (2 if use_adv else 1)
+                    usage["paid"][c["id"]] += 1
+                    save_usage(usage)
+                except Exception as e:                 # e.g. credits used up elsewhere: the conflict is still updated
+                    print(f"  Tavily failed for {c['name']} ({str(e)[:100]}); using free search")
+            if results is None:                        # not this conflict's turn: free search + news feeds
                 results = candidates.ddg_results(f"{c['name']} war fighting attack", tier_of)
-            else:
-                results = tavily(f"{c['name']} conflict latest news", depth=depth)
-                usage["credits_used"] += (2 if use_adv else 1)
-                save_usage(usage)
 
             rss_added = 0
             if rss_feeds is not None:
@@ -1606,13 +1741,10 @@ def main():
                       f"{len(cf_evid)} candidate sentences); shown={shown.get('state', 'hidden')}"
                       f"{' (' + str(shown.get('basis')) + ')' if shown.get('basis') else ''}")
 
-            # --- Perspective (no smoothing, save as-is if model returned it) ---
-            persp = final.get("perspective")
-            if isinstance(persp, dict) and persp.get("dominant_frame"):
-                c["perspective"] = {
-                    "dominant_frame": str(persp["dominant_frame"])[:600],
-                    "divergence": persp.get("divergence") or "low",
-                }
+            # --- Perspective: the level is shown only when two checks agree on sources from two tiers ---
+            persp = build_perspective(final, a, b, results, datetime.now(timezone.utc).date())
+            if persp:
+                c["perspective"] = persp
 
             # --- Escalation: keep the models' CHECKLIST answers (state + position + the event behind it).
             #     The published score is settled after the run, once this run's events are in the log
@@ -1764,6 +1896,12 @@ def main():
                 seen.add(eid)
                 history.append(candidate)
 
+            extra = backstop_event(c, fresh, live, url_to_pub_date, history, datetime.now(timezone.utc).date())
+            if extra and extra["id"] not in seen and not is_duplicate_event(extra, history):
+                seen.add(extra["id"])
+                history.append(extra)
+                print(f"  logged the incident the models cited for {c['name']}: {extra['title'][:60]} ({extra['date']})")
+
             print(f"OK {c['name']} ({depth}, {len(live)} src, {c['confidence']})")
 
         except Exception as e:
@@ -1792,8 +1930,14 @@ def main():
             prev_radar = rss_sources.load_json("data/radar.json") if os.path.exists("data/radar.json") else None
             radar = rss_sources.world_scan(rss_feeds, conflicts, rss_keywords, rss_sources.load_json(rss_sources.PLACES_FILE), prev_radar)
             evidence = radar.pop("_evidence", {})
-            if radar.get("updated"):
+            if radar.get("updated") and radar.get("feeds_ok") == 0:
+                print("WARN World scan: no news feed answered; the previous list is kept")
+            elif radar.get("updated"):
                 save_if_changed("data/radar.json", radar)
+                print(f"World scan ran: {radar.get('reports_read')} recent reports read, {len(radar['places'])} place(s) listed; "
+                      f"{radar.get('feeds_ok')} feed(s) answered, {len(radar.get('feeds_failed') or [])} failed")
+                for u in radar.get("feeds_failed") or []:
+                    print(f"  [radar] feed failed: {u[:100]}")
                 for r in radar["places"][:8]:
                     print(f"  [radar] {r['place']}: {r['status']}, {r['items']} reports from {r['outlets']} outlet(s)"
                           f"{', RISING' if r['rising'] else ''}")
@@ -1801,6 +1945,14 @@ def main():
                 candidates.run(dict(radar, _evidence=evidence), sys.modules[__name__])
         except Exception as e:
             print(f"WARN radar skipped: {e}")
+
+    # What each entry is (the page shows politics separately and hides unrelated news). Rules only: costs nothing.
+    print(f"Event kinds updated on {event_kind.tag(history)} entr(ies)")
+    # Reference-only dots: is there fighting now? UCDP monthly counts, free. Never blocks the run.
+    try:
+        print(f"UCDP status check: {activity.apply(conflicts)} dot(s) changed")
+    except Exception as e:
+        print(f"WARN UCDP status check skipped (dots left as they were): {e}")
 
     history.sort(key=lambda h: h["date"], reverse=True)
     c_changed = save_if_changed("data/conflicts.json", conflicts)

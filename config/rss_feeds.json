@@ -75,9 +75,107 @@
       "official": false,
       "note": "Reuters has no public feed. This asks Google News for Reuters articles, one search per conflict. Links go through Google News and open the Reuters article.",
       "search_template": "https://news.google.com/rss/search?q=site:reuters.com+{query}+when:7d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "BBC",
+      "domain": "bbc.com",
+      "tier": 1,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
+        "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
+        "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
+        "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml",
+        "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"
+      ]
+    },
+    {
+      "name": "Associated Press",
+      "domain": "apnews.com",
+      "tier": 1,
+      "enabled": true,
+      "official": false,
+      "note": "AP has no public feed; read through a Google News search, like Reuters.",
+      "search_template": "https://news.google.com/rss/search?q=site:apnews.com+{query}+when:7d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Al Jazeera",
+      "domain": "aljazeera.com",
+      "tier": 3,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://www.aljazeera.com/xml/rss/all.xml"
+      ]
+    },
+    {
+      "name": "Africanews",
+      "domain": "africanews.com",
+      "tier": 3,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://www.africanews.com/feed/rss"
+      ]
+    },
+    {
+      "name": "AllAfrica (conflict)",
+      "domain": "allafrica.com",
+      "tier": 3,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://allafrica.com/tools/headlines/rdf/conflict/headlines.rdf"
+      ]
+    },
+    {
+      "name": "Sudan Tribune",
+      "domain": "sudantribune.com",
+      "tier": 3,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://sudantribune.com/feed/"
+      ]
+    },
+    {
+      "name": "Middle East Eye",
+      "domain": "middleeasteye.net",
+      "tier": 3,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://www.middleeasteye.net/rss"
+      ]
+    },
+    {
+      "name": "Dawn",
+      "domain": "dawn.com",
+      "tier": 3,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://www.dawn.com/feeds/world"
+      ]
+    },
+    {
+      "name": "Kyiv Independent",
+      "domain": "kyivindependent.com",
+      "tier": 3,
+      "enabled": true,
+      "official": true,
+      "feeds": [
+        "https://kyivindependent.com/news-archive/rss/"
+      ]
     }
   ],
   "world_queries": [
-    "(war OR airstrikes OR offensive OR ceasefire OR shelling OR militants OR rebels)"
+    "(war OR airstrikes OR offensive OR ceasefire OR shelling OR militants OR rebels)",
+    "(airstrike OR shelling OR \"drone attack\")",
+    "(rebels OR militants OR jihadists) killed",
+    "(clashes OR offensive) army",
+    "(\"military strike\" OR \"border clash\" OR \"gunmen kill\")"
   ]
 }

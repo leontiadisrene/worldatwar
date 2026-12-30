@@ -385,7 +385,7 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
             _commit(d, act, tgt, why, method, lin, entries, new_items, geo)
 
     # tiers, targets and drafts
-    targets, taken_pos = [], [(c["lat"], c["lon"]) for c in conflicts if c.get("lat") is not None]
+    targets, taken_pos = [], [(float(c["lat"]), float(c["lon"])) for c in conflicts if c.get("lat") is not None]
     linked = {}
     for k, d in decisions.items():
         if d["action"] == "link":

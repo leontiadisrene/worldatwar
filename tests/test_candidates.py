@@ -117,7 +117,7 @@ class Approve(Stubs):
 
     def test_ready_candidate_is_added_as_free_flashpoint(self):
         e = C.approve("mozambique", update, self.pp, self.cp, self.fp)
-        self.assertEqual((e["tier"], e["search"], e["lat"], e["lon"]), ("flash", "free", "-18.7", "35.5"))
+        self.assertEqual((e["tier"], e.get("search"), e["lat"], e["lon"]), ("flash", None, -18.7, 35.5))
         saved = json.load(open(self.pp))
         self.assertEqual([c["id"] for c in saved], ["ukraine", "mozambique"])
         self.assertEqual(saved[1]["who"], "Insurgents vs Mozambique army")
@@ -150,25 +150,41 @@ class FreeSearchConflictInTheDailyRun(unittest.TestCase):
             setattr(update, n, v)
         update.time.sleep = self.sleep
 
-    def test_search_free_conflict_uses_no_tavily_credit(self):
+    def test_tavily_failure_falls_back_to_free_search(self):
         ddg = C.ddg_results
         asked = []
         orig_tavily = update.tavily
-        update.tavily = lambda q, depth="basic": (asked.append(q), orig_tavily(q, depth))[1]
-        with open("data/conflicts.json") as f:
-            conflicts = json.load(f)
-        for c in conflicts:
-            if c["id"] == "gaza":
-                c["search"] = "free"
-        json.dump(conflicts, open("data/conflicts.json", "w"))
+
+        def flaky(q, depth="basic"):
+            asked.append(q)
+            if "gaza" in q.lower():
+                raise RuntimeError("432 plan limit")
+            return orig_tavily(q, depth)
+        update.tavily = flaky
         C.ddg_results = lambda q, tier_of, limit=15: TI.fake_results("gaza")
         try:
             update.main()
         finally:
             C.ddg_results = ddg
-        self.assertFalse(any("gaza" in q.lower() for q in asked))
-        self.assertEqual(len(asked), 2)
+        self.assertEqual(len(asked), 3)
         self.assertIn("Test paragraph.", self.load()["gaza"]["current"])
+
+
+class TavilyShare(unittest.TestCase):
+    def test_conflicts_take_turns_and_the_month_is_never_overspent(self):
+        ids = [f"c{i}" for i in range(17)]
+        usage = {"cycle_budget": 1000, "credits_used": 0, "paid": {}}
+        counts = dict.fromkeys(ids, 0)
+        for day in range(1, 32):
+            for hour in (1, 13):
+                now = datetime(2027, 1, day, hour, tzinfo=timezone.utc)
+                for i in update.tavily_share(usage, now, ids):
+                    usage["credits_used"] += 1
+                    usage["paid"][i] += 1
+                    counts[i] += 1
+        self.assertLessEqual(usage["credits_used"], 950)
+        self.assertLessEqual(max(counts.values()) - min(counts.values()), 1)
+        self.assertGreaterEqual(min(counts.values()), 55)
 
 
 if __name__ == "__main__":

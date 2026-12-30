@@ -141,6 +141,7 @@ class Geo:
     def countries_at(self, lat, lon, margin=0.0):
         """Codes of the countries containing the point, plus (if margin > 0) those with a border vertex within
         `margin` degrees. 110m polygons are coarse; small places (Gaza, Lebanon) need the margin."""
+        lat, lon = float(lat), float(lon)      # a dot may have been saved with its coordinates as text
         out = []
         for code, c in self.countries.items():
             hit = any(_inside(lon + k, lat, r) for r in c["rings"] for k in (0, 360, -360))

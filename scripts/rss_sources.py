@@ -24,6 +24,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote_plus
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import event_kind  # noqa: E402  (scripts/event_kind.py: fighting / military / politics / unrelated)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FEEDS_FILE = os.path.join(HERE, "..", "config", "rss_feeds.json")
 KEYWORDS_FILE = os.path.join(HERE, "..", "config", "rss_keywords.json")
@@ -175,6 +178,20 @@ def relevant(item, kw_re):
     return bool(kw_re and kw_re.search(text) and MILITARY_TERMS.search(text) and not off_topic(item))
 
 
+# German headlines (WELT): event_kind reads English only.
+DE_FIGHT = re.compile(r"\b(luftangriff\w*|raketenangriff\w*|drohnenangriff\w*|beschuss|gefechte\w*|getötet|bombardier\w*)\b", re.I)
+DE_MILITARY = re.compile(r"\b(truppen|manöver|militär\w*|waffenruhe|waffenstillstand|raketen|drohnen|rebellen|miliz\w*|putsch)\b", re.I)
+
+
+def report_kind(item):
+    """'fighting', 'military' or something else that the world scan ignores."""
+    k = event_kind.kind(item["title"], item["summary"])
+    if k in ("fighting", "military"):
+        return k
+    text = f"{item['title']} {item['summary']}"
+    return "fighting" if DE_FIGHT.search(text) else "military" if DE_MILITARY.search(text) else k
+
+
 class Feeds:
     """Reads each static feed once and remembers how it went."""
 
@@ -277,16 +294,22 @@ def items_for(conflict, feeds, keyword_table):
         pool = [it for it in pool if it["published"] and cutoff <= it["published"] <= feeds.now + timedelta(hours=2)]
         pool.sort(key=lambda it: it["published"], reverse=True)
         per, picked, seen_t = {}, [], set()
-        for it in pool:
-            o = it["outlet"]
-            tkey = re.sub(r"\W+", " ", it["title"].lower()).strip()
-            if per.get(o["domain"], 0) >= PER_OUTLET_CAP or tkey in seen_t:
-                continue
-            per[o["domain"]] = per.get(o["domain"], 0) + 1
-            seen_t.add(tkey)
-            picked.append(as_result(it))
-            if len(picked) >= s.get("max_items_per_conflict", 6):
-                break
+        top = s.get("max_items_per_conflict", 6)
+
+        def take(items, limit):
+            for it in items:
+                if len(picked) >= limit:
+                    return
+                o = it["outlet"]
+                tkey = re.sub(r"\W+", " ", it["title"].lower()).strip()
+                if per.get(o["domain"], 0) >= PER_OUTLET_CAP or tkey in seen_t:
+                    continue
+                per[o["domain"]] = per.get(o["domain"], 0) + 1
+                seen_t.add(tkey)
+                picked.append(as_result(it))
+
+        take([it for it in pool if it["outlet"].get("tier", 1) == 1], max(1, top - 2))     # leading outlets first,
+        take(pool, top)                                                                     # regional ones too
         return picked
     except Exception as e:
         print(f"  rss: {conflict.get('name')}: skipped ({e})")
@@ -337,8 +360,11 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
             seen_links.add(it["link"])
             if it.get("src_url") and it["outlet"]["domain"] not in it["src_url"]:
                 continue
-            if WAR_CORE.search(f"{it['title']} {it['summary']}") and not off_topic(it):
-                pool.append(it)
+            if not WAR_CORE.search(f"{it['title']} {it['summary']}") or off_topic(it):
+                continue
+            k = report_kind(it)
+            if k in ("fighting", "military"):            # statements, votes and accidents do not count
+                pool.append(dict(it, kind=k))
         by_place = {}
         for it in pool:
             title_text = it["title"]
@@ -359,16 +385,21 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
             if len(its) < need_items or (status == "new" and len(outlets) < s.get("radar_min_outlets_new", 2)):
                 continue
             its.sort(key=lambda i: i["published"], reverse=True)
+            its.sort(key=lambda i: i["kind"] != "fighting")          # fighting headlines first (newest first within)
             before = prev.get(n, 0)
             rows.append({"place": n, "status": status, "conflict": tracked or refd, "items": len(its), "outlets": len(outlets),
+                         "fighting": sum(1 for i in its if i["kind"] == "fighting"),
                          "rising": bool(before and len(its) >= 4 and len(its) >= before * 1.5),
-                         "newest": its[0]["published"].date().isoformat(),
+                         "newest": max(i["published"] for i in its).date().isoformat(),
                          "headlines": [{"title": as_result(i)["title"][:140], "outlet": i["outlet"]["name"], "url": i["link"],
                                         "date": i["published"].date().isoformat()} for i in its[:3]]})
         evidence = {r["place"]: [as_result(i) for i in by_place[r["place"]]] for r in rows if r["status"] == "new"}
         order = {"new": 0, "reference": 1, "tracked": 2}
-        rows.sort(key=lambda r: (order[r["status"]], -r["outlets"], -r["items"]))
+        rows.sort(key=lambda r: (order[r["status"]], -r["fighting"], -r["outlets"], -r["items"]))
+        failed = sorted(u for u, st in getattr(feeds, "status", {}).items() if st.startswith("ERROR"))
         return {"updated": today.isoformat(timespec="seconds"), "window_days": s.get("max_age_days", 7),
+                "feeds_ok": len(getattr(feeds, "status", {})) - len(failed), "feeds_failed": failed,
+                "reports_read": len(seen_links),
                 "note": "Headlines from news feeds only; unverified. A lead list, not part of the map.",
                 "places": rows[:s.get("radar_max_places", 25)],
                 "_evidence": evidence}      # in-memory only (the full feed items behind 'new' places); never saved

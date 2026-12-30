@@ -30,6 +30,11 @@ import re
 import sys
 from datetime import date, datetime, timezone
 
+try:
+    import event_kind
+except ImportError:                                     # imported as scripts.escalation
+    from scripts import event_kind
+
 METHOD = "evidence-v1"
 
 # ---------------------------------------------------------------- scale (same bands the prompt always used)
@@ -44,6 +49,7 @@ ACTIVITY_SCALE = 3.0          # decayed active days -> 0..1 (1 - exp(-x/3))
 DEATHS_FULL = 250             # reported deaths in 14 days that count as "full" severity
 W_ACTIVITY, W_DEATHS = 0.65, 0.35
 CORRIDOR_BELOW, CORRIDOR_ABOVE = 20, 15      # AI level may sit this far under / over E
+POLITICS_CEILING = 30        # no fighting and no military activity recorded: talk alone stays "simmering"
 TENSION_CEILING = 50          # without violence, a score may still reach "elevated" (standoffs, blockades, talks collapse)
 CEASEFIRE_CEILING = 40        # ceasefire in force, no violations, no violent day in 14 days
 TIER_CEILING = {"watch": 45, "flash": 75}
@@ -92,11 +98,23 @@ def _to_number(tok):
     return _WORDS.get(tok)
 
 
+# A running total ("1,783 killed since the ceasefire") is not the toll of the incident, and an age is not a toll.
+_TOTAL = re.compile(r"\b(?:since|so far|in total|total of|cumulative|to date|overall|this year|last year|in (?:19|20)\d\d|"
+                    r"(?:over|in) the past|bringing the|brings the)\b", re.I)
+_AGE = re.compile(r"\b(?:\d{1,3}|" + "|".join(sorted(_WORDS, key=len, reverse=True)) + r")-year-olds?\b|\baged? \d{1,3}\b", re.I)
+
+
+def incident_text(text):
+    """The text with ages and running-total clauses taken out."""
+    clauses = re.split(r"(?<=[.!?;])\s+|,\s+|\s+(?=bringing\b|raising\b|taking the\b)", _AGE.sub(" ", event_kind.clean(text)))
+    return ". ".join(c for c in clauses if not _TOTAL.search(c))
+
+
 def parse_deaths(text):
-    """Largest death toll the text states (a lower bound; 0 when no number is given)."""
+    """Largest death toll the text states for the incident (a lower bound; 0 when no number is given)."""
     best = 0
     for rx in (_DEATHS_A, _DEATHS_B):
-        for m in rx.finditer(text or ""):
+        for m in rx.finditer(incident_text(text)):
             v = _to_number(m.group(1))
             if v:
                 best = max(best, v)
@@ -111,7 +129,25 @@ def _age(d, today):
         return None
 
 
-def conflict_events(history, name, today):
+# Extra local names, on top of config/rss_keywords.json.
+_ALSO = {"kashmir": ["jammu", "j&k", "srinagar", "anantnag"], "horn": ["baidoa", "mogadishu", "gedaref", "gallabat"]}
+
+
+def place_words(c):
+    """For a flashpoint or watchlist dot: the names a fighting story must mention to count (stories from elsewhere are
+    sometimes filed under it). Wars are not filtered: their reports often name only a town."""
+    if c.get("tier") == "war":
+        return []
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "rss_keywords.json"),
+                  encoding="utf-8") as fh:
+            words = json.load(fh).get(c.get("id")) or []
+    except (OSError, ValueError, AttributeError):
+        return []
+    return [w.lower() for w in words + _ALSO.get(c.get("id"), [])] if words else []
+
+
+def conflict_events(history, name, today, places=()):
     out = []
     for e in history or []:
         if e.get("conflict") != name or e.get("source") == "warwatch":
@@ -120,24 +156,37 @@ def conflict_events(history, name, today):
         if age is None or age < 0:
             continue
         txt = f"{e.get('title') or ''}. {e.get('description') or ''}"
-        v = is_violent(txt)
-        out.append({"date": str(e["date"])[:10], "age": age, "title": str(e.get("title") or ""),
-                    "violent": v, "deaths": parse_deaths(txt) if v else 0})
+        v = event_kind.kind(e.get("title"), e.get("description")) == "fighting"
+        if v and places and not any(w in txt.lower() for w in places):
+            v = False
+        military = event_kind.kind(e.get("title"), e.get("description")) == "military"
+        out.append({"military": military, "date": str(e["date"])[:10], "age": age, "title": str(e.get("title") or ""),
+                    "description": str(e.get("description") or ""), "violent": v, "deaths": parse_deaths(txt) if v else 0})
     return out
 
 
-def features(history, name, today):
-    evs = conflict_events(history, name, today)
+def deaths_once(events):
+    """Deaths over a list of violent events, counting an incident that was logged several times only once."""
+    counted = []
+    for e in sorted(events, key=lambda e: e["date"]):
+        if e["deaths"] and not any(event_kind.same_incident(e, k) for k in counted):
+            counted.append(e)
+    return sum(e["deaths"] for e in counted)
+
+
+def features(history, name, today, places=()):
+    evs = conflict_events(history, name, today, places)
     viol = [e for e in evs if e["violent"]]
     days = lambda lo, hi: {e["date"] for e in viol if lo <= e["age"] <= hi}
     act = sum(0.5 ** (_age(d, today) / HALF_LIFE_DAYS) for d in days(0, 30))
     a7, a14, a30 = len(days(0, 6)), len(days(0, 13)), len(days(0, 29))
-    deaths14 = sum(e["deaths"] for e in viol if e["age"] <= 13)
+    deaths14 = deaths_once([e for e in viol if e["age"] <= 13])
     last = min(viol, key=lambda e: e["age"]) if viol else None
     base_events = [e for e in evs if 7 <= e["age"] <= 66]
     base_known = len(base_events) >= 8 and (max(e["age"] for e in base_events) - min(e["age"] for e in base_events)) >= 14
     base_days = len(days(7, 66))
-    return {"events": len(evs), "violent_30": sum(1 for e in viol if e["age"] <= 29), "active7": a7, "active14": a14,
+    return {"military_30": sum(1 for e in evs if e["military"] and e["age"] <= 29),
+            "events": len(evs), "violent_30": sum(1 for e in viol if e["age"] <= 29), "active7": a7, "active14": a14,
             "active30": a30, "act": act, "deaths14": deaths14, "last": last,
             "base_known": base_known, "rate_recent": a7 / 7.0, "rate_base": base_days / 60.0,
             "strength": "strong" if a30 >= 8 else "moderate" if a30 >= 3 else "thin"}
@@ -227,6 +276,47 @@ def auto_note(f):
     return "No violent events recorded in the last 30 days."
 
 
+_US = re.compile(r"\bU\.?S\.?(?![a-z])|\b(?:United States|American)\b")
+
+
+def _names(party, text):
+    name = re.sub(r"\s*\(.*?\)", "", party).strip()
+    if name.lower().startswith("united states"):
+        return bool(_US.search(text))
+    return name.lower() in text.lower()
+
+
+def renewed_between(c, history, today):
+    """For a red (war) dot whose war between states War WATCH lists as ended: fighting entries of the last 30 days that
+    name both sides (a drug-boat strike or a crime story in the same country is not that war). None otherwise."""
+    if c.get("tier") != "war":
+        return None
+    rows = [r for r in (c.get("reference") or {}).get("conflicts") or [] if isinstance(r, dict) and not r.get("separate")]
+    if not rows or any(r.get("status") != "ended" or len(r.get("state_parties") or []) < 2 for r in rows):
+        return None
+    out = 0
+    for e in conflict_events(history, c.get("name"), today):
+        text = f"{e['title']}. {e['description']}"
+        if e["violent"] and e["age"] <= 29 and any(all(_names(p, text) for p in r["state_parties"]) for r in rows):
+            out += 1
+    return out
+
+
+# ---------------------------------------------------------------- flashpoint <-> war, from the event log
+WAR_DAYS, WAR_DEATHS = 3, 25          # sustained and deadly: fighting on 3 days of the last 14, at least 25 reported dead
+
+
+def promote(c, f):
+    """A followed flashpoint with sustained, deadly fighting is an Active war; it steps back when the fighting stops.
+    One strike is not a war. Reference-only entries are judged by UCDP counts instead (scripts/activity.py)."""
+    if c.get("live", True) is False:
+        return
+    if c.get("tier") == "flash" and f["active14"] >= WAR_DAYS and f["deaths14"] >= WAR_DEATHS:
+        c["auto_tier"], c["tier"] = "flash", "war"
+    elif c.get("tier") == "war" and c.get("auto_tier") and f["violent_30"] < 2:
+        c["tier"] = c.pop("auto_tier")
+
+
 # ---------------------------------------------------------------- the settle step
 def _ceasefire(c):
     for i in c.get("indicators") or []:
@@ -238,7 +328,8 @@ def _ceasefire(c):
 def corridor(c, f, E):
     """-> (lo, hi, reasons). hi: the most the evidence and guard rails allow. lo: the least the evidence demands."""
     reasons = []
-    hi = max(TENSION_CEILING, min(100, E + CORRIDOR_ABOVE))
+    quiet = TENSION_CEILING if not f.get("events") or f.get("violent_30") or f.get("military_30", 0) else POLITICS_CEILING
+    hi = max(quiet, min(100, E + CORRIDOR_ABOVE))
     lo = max(0, E - CORRIDOR_BELOW)
     cf_state, cf_viol = _ceasefire(c)
     if cf_state == "yes" and not cf_viol and f["active14"] == 0 and hi > CEASEFIRE_CEILING:
@@ -293,8 +384,9 @@ def settle(c, history, today, fresh=None, smooth=True):
               if (not e.get("conflict_id") or e["conflict_id"] == c.get("id"))
               and not e.get("ownership_review")
               and (not e.get("owner") or e["owner"] in (c.get("reference") or {}).get("scope", []))]
-    f = features(scoped, c.get("name"), today)
+    f = features(scoped, c.get("name"), today, place_words(c))
     E = evidence_level(f)
+    promote(c, f)
     prev = old.get("score") if old.get("method") == METHOD and isinstance(old.get("score"), (int, float)) else None
 
     agree = old.get("agree")
@@ -328,9 +420,12 @@ def settle(c, history, today, fresh=None, smooth=True):
         "basis": basis_text(f, c, ai, int(score), lo, hi, reasons, agree),
         "evidence": {"level": E, "violent_days_14": f["active14"], "violent_events_30": f["violent_30"],
                      "deaths_14": f["deaths14"], "last_violent": f["last"]["date"] if f["last"] else None,
-                     "strength": f["strength"]},
+                     "strength": f["strength"], "once": True},
         "evaluated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+    renewed = renewed_between(c, scoped, today)
+    if renewed is not None:
+        rec["evidence"]["renewed_30"] = renewed
     if fresh:
         rec["updated"] = rec["evaluated"]
     elif old.get("evaluated") and {k: v for k, v in rec.items() if k != "evaluated"} == {k: v for k, v in old.items() if k != "evaluated"}:
