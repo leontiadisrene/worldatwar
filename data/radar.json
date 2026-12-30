@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-30T06:45:54+00:00",
+  "updated": "2026-12-30T14:10:09+00:00",
   "window_days": 7,
+  "feeds_ok": 21,
+  "feeds_failed": [
+    "https://sudantribune.com/feed/",
+    "https://www.theguardian.com/world/africa/rss",
+    "https://www.theguardian.com/world/americas/rss",
+    "https://www.theguardian.com/world/asia/rss",
+    "https://www.theguardian.com/world/middleeast/rss",
+    "https://www.theguardian.com/world/rss",
+    "https://www.theguardian.com/world/ukraine/rss",
+    "https://www.thestar.com/search/?f=rss&t=article&c=news/world&l=50&s=start_time&sd=desc"
+  ],
+  "reports_read": 1024,
   "note": "Headlines from news feeds only; unverified. A lead list, not part of the map.",
   "places": [
     {
@@ -8,56 +20,28 @@
       "status": "new",
       "conflict": null,
       "items": 7,
-      "outlets": 3,
+      "outlets": 6,
+      "fighting": 2,
       "rising": false,
       "newest": "2026-12-29",
       "headlines": [
+        {
+          "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+          "outlet": "BBC",
+          "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-29"
+        },
+        {
+          "title": "Nato to bolster defences after suspected Russian missile shot down over Finland",
+          "outlet": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNTUzRzNXYjJ3ajVRRkVwZ0o3SEo4Yi0xOWxKVEFUbUllUGt4dDY2VkV0c21RcFpZclAxOHFxNElKTGVsRUdGRlhDVDEyRmtOVl9adlFJRVZXa3R6QlNhcF9rZDBjLUpyTVlXTkNDd2M1MU1lR1F2ZVg5Si1GRF9DVkxveTNCZmZXUEJDWGNFT3FoUkxyaW5VTVRyU1RtWDBaV0I4d3RSZ01qdHpCMlpFeVZMTWFiY28?oc=5",
+          "date": "2026-12-25"
+        },
         {
           "title": "Putin Apologized For Missile Over Finland. Here’s What We Know",
           "outlet": "The New York Times",
           "url": "https://www.nytimes.com/2026/12/29/world/europe/finland-russia-missile-putin-apology.html",
           "date": "2026-12-29"
-        },
-        {
-          "title": "Ukraine war briefing: Putin admits Russian missile entered Finland in ‘unintentional incident’",
-          "outlet": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS1V6NnVQWVlUeWhDOFNDMlh0bFFmcHJObWVGU2dHVE81TUlwdVg0a2NTcWxTOU1zYmN0bThiZGRyc2VTTHZVQkplUUdvVjE0R1ZFbkdQLW5FWXloTnFpeC1PWnpwZXpjM1R3akpqWFg3Q3djd0Flc2tadEE1RlFBQm9zdHhsZVZtNjBRR0JYS29DM3RJdFlUcGttczdCbzNxek9WR2t3?oc=5",
-          "date": "2026-12-29"
-        },
-        {
-          "title": "Russia's Putin admits Finland missile incursion, blames technical fault",
-          "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc09QNjA0eG9LaGZTbVUyRkhtZ3NIMF9UZ090Ny1MS2xPTnY5ZUNJVFc1RGplM19DU0NQS2hRbjNZREZuWThxUmhBeWdxSU5IOE9JZGh1QnNyN0ZkeGhuVzRxQlpRdjhFRGM2MzViOFJ6Ny1UMzVEMnFDc01TbzBiR054UTZ1cy1xR2F0cElYY1RoYjVpRHVLMFpPWEFmWHlIVjFUVHdWelNqa3lXZFhMdkFjOEVBOXdoNlg5ZEN6LUU2MC0tS3Zfbw?oc=5",
-          "date": "2026-12-28"
-        }
-      ]
-    },
-    {
-      "place": "Syria",
-      "status": "reference",
-      "conflict": "Syria",
-      "items": 3,
-      "outlets": 2,
-      "rising": false,
-      "newest": "2026-12-29",
-      "headlines": [
-        {
-          "title": "Hezbollah Rebuilt With Aid of Ousted Assad’s Regime’s Arms in Syria",
-          "outlet": "The New York Times",
-          "url": "https://www.nytimes.com/2026/12/29/world/middleeast/hezbollah-rebuilding-syria.html",
-          "date": "2026-12-29"
-        },
-        {
-          "title": "Israeli shelling damages water pumping station in southern Syria",
-          "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYzFYVU8ydXNlbDFCb190YnVzaHFtcXJqMG90OEZFaXJ0RzNwRmhaNzNPWVRDRExUdFFnMUM5ZTlWcmJsaGlNZExQVlQ1QWtxR3JKYXFaeHp3VEdLdmxFWkZhVkcwdEVpUkc2bVBWWDVyVW5Tcjl5d2g3emRyTE5SWGF5MVZ3RjB2djY2c28xcmtsaFdQY0IyNXg3SjJBcGE1VFluMnFXRE9pQjdiRGxMVEdkTDZIdw?oc=5",
-          "date": "2026-12-27"
-        },
-        {
-          "title": "Syria’s Rich Diversity: A Source of Strength or Strife?",
-          "outlet": "The New York Times",
-          "url": "https://www.nytimes.com/2026/12/23/world/middleeast/syria-population-ethnic-religious-groups.html",
-          "date": "2026-12-23"
         }
       ]
     },
@@ -65,38 +49,52 @@
       "place": "Yemen",
       "status": "reference",
       "conflict": "Yemen",
-      "items": 2,
-      "outlets": 2,
-      "rising": false,
-      "newest": "2026-12-28",
+      "items": 6,
+      "outlets": 4,
+      "fighting": 6,
+      "rising": true,
+      "newest": "2026-12-30",
       "headlines": [
+        {
+          "title": "Saudi airstrike kills 12 people in Yemen, Houthi health ministry says",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbEJ5T2c5LVYzLTZQcFNBU09HNTQwQ1JuYUFybi1EdkZTWTlWMDRBd19abjhrbFRTejF2LXRGNTNqWHUyZnZRRWxEZWMxZ2Q4QlpsdjY0TmVFZHJQMlB2Qk8xaEx4WmEyMkRyb0dJWjJHdnVLTGkwcFdnV2ZxMTlFdlQ5MDR0YVd3ZnZjNFBZWjZya2xaX0hEaTMtNFYwNXhKOUZfRmZPVDJCRkMwdDdPTFdOY2gxNjhtZkQw?oc=5",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "An airstrike on a Yemeni market leaves 12 people dead, and other Mideast news",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdS1YRTE2MnpacjNFN3JGelpFcGJla29MNHdQeGxiT1BRYUwzcWJHcXY0U3pMR1g1TngyaTdsN01aRDJHUmRsbUdCdjBPSTRkYVhObVhMZS1zZENwZUExQVVydGszT05JQnNOaGkxQS1xQTQ1S3UtQ0FPUnlJOWZsbllyY25HT3ZNUk1senhQSGExME12YW9rXzlaemVzR2dWSEcxUQ?oc=5",
+          "date": "2026-12-29"
+        },
         {
           "title": "Yemen's Houthis say Saudi airstrike kills 37 in Mocha",
           "outlet": "Reuters",
           "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5",
           "date": "2026-12-28"
-        },
-        {
-          "title": "In Yemen, an Ancient Port City Girds for War",
-          "outlet": "The New York Times",
-          "url": "https://www.nytimes.com/2026/12/27/world/middleeast/yemen-aden-houthis.html",
-          "date": "2026-12-27"
         }
       ]
     },
     {
-      "place": "Chad",
+      "place": "Nigeria",
       "status": "reference",
-      "conflict": "Chad",
-      "items": 2,
+      "conflict": "Nigeria",
+      "items": 6,
       "outlets": 2,
+      "fighting": 3,
       "rising": false,
-      "newest": "2026-12-29",
+      "newest": "2026-12-30",
       "headlines": [
         {
-          "title": "Cameroon says 12 soldiers killed in ambush by Islamist militants in Lake Chad region",
-          "outlet": "Toronto Star",
-          "url": "https://www.thestar.com/news/world/africa/cameroon-says-12-soldiers-killed-in-ambush-by-islamist-militants-in-lake-chad-region/article_a8aa9fd8-faf2-54b5-a88b-844e272033bc.html",
+          "title": "Nigeria: Troops Arrest Two Suspects Over Killing of 17-Year-Old in Plateau",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612300137.html",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Nigeria: Troops Foil Attacks in Zamfara, Sokoto, Rescue Six Kidnapped Victims in Niger",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612290129.html",
           "date": "2026-12-29"
         },
         {
@@ -108,31 +106,128 @@
       ]
     },
     {
-      "place": "Cuba",
-      "status": "tracked",
-      "conflict": "Cuba",
-      "items": 21,
-      "outlets": 4,
+      "place": "Afghanistan",
+      "status": "reference",
+      "conflict": "Afghanistan",
+      "items": 3,
+      "outlets": 2,
+      "fighting": 3,
+      "rising": false,
+      "newest": "2026-12-23",
+      "headlines": [
+        {
+          "title": "Pakistani airstrike in Afghanistan kills at least a dozen, Taliban says",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9haHBVNUdBaFZKclJfRWxUc3V3ZkUteXBNZHA5S05jWjNtOWp5cUtaTThoUjhySmpCODVpSGxoSU5RVGJQNFdQazNPOWczc2JBTEtNWDYtNmJjVTllS2sxVzFTaWNZdk0?oc=5",
+          "date": "2026-12-23"
+        },
+        {
+          "title": "Pakistan carries out airstrikes in eastern Afghanistan, causing multiple casualties",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcXFXX3A4ZGtHMmxLc0hhTHU1VVdzY25fN3EtMDVfMGFUajlnZXEtVUE2MEQtblNVUnZ2anFfRnF4ZWVFaVBWMzNrT1ljQlhQU05mem05VEpGdlBlZ2g3SjR4LXF3aEh1VVR4WHJSb0wtenp5akFUWHBoZDV0VFRVRE1qeHhLYUtBRUVXSVh6R1d4c3E5R3d4U1NsdFJLdw?oc=5",
+          "date": "2026-12-23"
+        },
+        {
+          "title": "Pakistan carries out airstrikes in eastern Afghanistan, causing multiple casualties.",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNc1FlOG56OEtJV0RqMmxGSmg4WUtGSlUtZjhaTDhRQWV6T1VwdWlNTlMtcTZtNEdKUEcxR2swTENEUjdJR19XOXBEd2hQUzJwd19SNEx6NkxQdXdZVjFvSER6dnlMNHdvdWxtWnhIamUxdmIydUNDQlA1bDB5dG1kaXMzVkRmSU83N3Zid0pWS3U2N1NwQ2d5VkFlTDBPbGJTeHBvVDBNelRmZ2VnWS13SWVjTTNuWUVoZXdNck1LU0lFdlhsM3A0ZWw1QkhjY0MyeDBpYmV4MA?oc=5",
+          "date": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "place": "Lebanon",
+      "status": "reference",
+      "conflict": "Lebanon",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
+      "rising": false,
+      "newest": "2026-12-27",
+      "headlines": [
+        {
+          "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
+          "outlet": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSlRZd0cwTm9lRFNKVUI2cDY4ZnYtQ3EtLXFDR09YdnFYRy1kSjdHUHRYVG1kYW5qdWNmVXMwSUFMNnBsUC1BT2g0TF81RHBEdGVHa2dBYjNzaDljdXhiX19UYk0xS1NLUHNfSldwanM3ak9rTnp4M0lhMld1SjIwaGRoNVZCOVBkWFJ3YUxSUGtDaDdMR0FWd1RBd21BTVQyX3JrdWlaSXMtTEMzT29xQ2tDSGJUcnRsemllUThRY1AzUQ?oc=5",
+          "date": "2026-12-27"
+        },
+        {
+          "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
+          "outlet": "BBC",
+          "url": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "place": "Chad",
+      "status": "reference",
+      "conflict": "Chad",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
+      "rising": false,
+      "newest": "2026-12-29",
+      "headlines": [
+        {
+          "title": "Cameroon says 12 soldiers killed in ambush by Islamist militants in Lake Chad region",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQ0wwUXFEUmZsekFwNUtoUHFqbFpnLVRZemtIcDFYMmt5dmtZWWJOTFFkUnNfY0xfdURLTTJfaG1GcUYwM3BYWGZlelk1U3RGdlhUMENMNXZwekowTVF3SGFwTl82cmxrWkRzVzNFTVdSMUFLbjJ1TG1xQ1dmeDhBLUpYZzdtQWdoaGhicEhKVTNxY3I3QWJSd2trWnFGU29kR25tZw?oc=5",
+          "date": "2026-12-29"
+        },
+        {
+          "title": "Chad President Deby says Boko Haram militants who killed 56 fled to Niger",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPckxPTkJlUkJHSGwydXhWODJuSlI4ZmtZYVlPU0NEYml6RGgzcFpGWkNMRTdiTXh2dHNIaExLNUQtZGVNRzVWNDV1S1dQc2xnWDl0M1VkLXBicmdvOEdZaGVFVXVxSWJZTXl4cXlBQ2xMUHJ2THNIWXJNTGRxQjdPRFVDalVqNk5SNjNXVlhWUWVHT2pZRzVwTml6M2N3d3lrQlo0eG1ZYlRPdTBTMEJDUFJn?oc=5",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "place": "Cameroon",
+      "status": "reference",
+      "conflict": "Cameroon",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
       "rising": false,
       "newest": "2026-12-30",
       "headlines": [
         {
-          "title": "At Miami’s Our Lady of Charity shrine, cheers for US strikes mix with fears for relatives in Cuba",
-          "outlet": "Toronto Star",
-          "url": "https://www.thestar.com/news/world/united-states/at-miami-s-our-lady-of-charity-shrine-cheers-for-us-strikes-mix-with-fears-for-relatives-in-cuba/article_d6d0e24f-58bd-5633-ae7a-d0a16a5666f4.html",
+          "title": "Cameroon says militants kill 12 soldiers in border ambush",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZ3VtLTZKWHAwUUgybTBzMzVlYUt5ZWU5b1JjaDZpUmp2WHBxdEp2dWp1bWNNbDhxWnZzd0xhWDhycEVOR1FYWVdjRnNmSW9KYkh4Y0ZoMmhUcVAyR1k4VlExN2lTZnhYRmRXMjdSaFZUUGNTOE9Eb0lHalRzR3B3VU40N29sdUtWbFRGeXR1MWQwbHZmVmhOTU9Yc3ZwR0FhWlNfQ2hB?oc=5",
           "date": "2026-12-30"
         },
         {
-          "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
-          "outlet": "The New York Times",
-          "url": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
+          "title": "Cameroon says 12 soldiers killed in ambush by Islamist militants in Lake Chad region",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQ0wwUXFEUmZsekFwNUtoUHFqbFpnLVRZemtIcDFYMmt5dmtZWWJOTFFkUnNfY0xfdURLTTJfaG1GcUYwM3BYWGZlelk1U3RGdlhUMENMNXZwekowTVF3SGFwTl82cmxrWkRzVzNFTVdSMUFLbjJ1TG1xQ1dmeDhBLUpYZzdtQWdoaGhicEhKVTNxY3I3QWJSd2trWnFGU29kR25tZw?oc=5",
+          "date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "place": "Haiti",
+      "status": "reference",
+      "conflict": "Haiti",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 0,
+      "rising": false,
+      "newest": "2026-12-30",
+      "headlines": [
+        {
+          "title": "Ivory Coast sending hundreds of troops to join Haiti anti-gang force",
+          "outlet": "Africanews",
+          "url": "http://www.africanews.com/2026/12/30/ivory-coast-sending-hundreds-of-troops-to-join-haiti-anti-gang-force/",
           "date": "2026-12-30"
         },
         {
-          "title": "After U.S. Strike on Cuba, Kim Jong-un Vows North Korea Will Deploy More Long-Range Missiles",
-          "outlet": "The New York Times",
-          "url": "https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html",
-          "date": "2026-12-30"
+          "title": "Ivory Coast sends 750 troops to Haiti for anti-gang force",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVExLZzcwTklycFpMaTlqLWFQT21fZzdEb3gtUUwyMGJwTzdvblF5ejlyRkU5dC15WE40ZGd4UDE4V0tHZWxZa0FROG1lVUxOSFpmY3lISzlEaHkxc2FaVnhCOVU1VHFSQmw5YVAxSV9DbU1ZYjVGeS03VUpfclhBOUVuanJrMjU0djkzcEdtbmw0TlB6bHctTlVuOVF6dk95Ql9v?oc=5",
+          "date": "2026-12-29"
         }
       ]
     },
@@ -140,27 +235,118 @@
       "place": "Ukraine",
       "status": "tracked",
       "conflict": "Ukraine",
-      "items": 18,
-      "outlets": 4,
+      "items": 29,
+      "outlets": 8,
+      "fighting": 19,
+      "rising": true,
+      "newest": "2026-12-30",
+      "headlines": [
+        {
+          "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+          "outlet": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Ukraine hit by huge missile and drone attack on eve of new year ceasefire",
+          "outlet": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd3pBR2tGYmVvQURvMDlzak5qVTJjU3NRdmhUY2NYeFpHQUZxMGJIYlFhSE9KaGFXbmdjUGNnLTR4REJya3Z6UGcyQW5qR1ljUjlJalhoTzhwNWIyNDlQV0xPWEJpZHpOT3B1cTBES1BpbnAzNXVmUmVmbkwwY2ktZEZRTFd5Vm1naC1Nc05RZ0Ricml0Ul9ZVGZjN1JiUlg5aWJJdWd3am94SWdkYnliSXNRZzZHTnIyQ3Fv?oc=5",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Ukraine war briefing: Russian airstrikes hit Kyiv ahead of New Year ceasefire",
+          "outlet": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSW1aOGprV3JlVGlsdkpla0h5Y043SUFhTWt6Mk1jdzJBWEpTX2NMQnJHRnV1VWNjdjBDMmVSRXlNMlV2M1prN2h2ek5RQXRDRnZ2cE45dllFeURNQjhpcTlMVm1aVEc2RWEtOEFVMmljenFnc0l5UmNIRFRmbnFCTzVhdUM0aXJCVXBtMUhhMFNJdm0xRnVQWWE1dlFYczF5NG9IZjlOYk5WMHp3Q2NMa09UWGxNd0hDMUw0c01TUy0?oc=5",
+          "date": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "place": "Cuba",
+      "status": "tracked",
+      "conflict": "Cuba",
+      "items": 15,
+      "outlets": 7,
+      "fighting": 12,
       "rising": false,
       "newest": "2026-12-30",
       "headlines": [
         {
-          "title": "Ukraine war briefing: Russian air strikes hit Kyiv ahead of New Year ceasefire",
-          "outlet": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSW1aOGprV3JlVGlsdkpla0h5Y043SUFhTWt6Mk1jdzJBWEpTX2NMQnJHRnV1VWNjdjBDMmVSRXlNMlV2M1prN2h2ek5RQXRDRnZ2cE45dllFeURNQjhpcTlMVm1aVEc2RWEtOEFVMmljenFnc0l5UmNIRFRmbnFCTzVhdUM0aXJCVXBtMUhhMFNJdm0xRnVQWWE1dlFYczF5NG9IZjlOYk5WMHp3Q2NMa09UWGxNd0hDMUw0c01TUy0?oc=5",
+          "title": "Catch up on the AP’s coverage of the US airstrikes on Cuba",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbV9SdkxaZlBfeG5yZEdpRUgxVjNtMTBfa3BMZ0JsSDdLd2V3V2hYbzl3SkZpUUg4dkwtM1hYVmpmX0gwQUV4UFdkUkEwY2h4Y2hCSFNNRUV3V0tXOEIyd2lBSVVLZXRORC1BWGZsYkxOcXRSTmNKc2FfV0xUMVREVUlJRm1taE00RFBlNQ?oc=5",
           "date": "2026-12-30"
         },
         {
-          "title": "Strikes 'significantly reduced' Russian military use of Crimea, Ukraine's drone forces chief says",
+          "title": "US and Cuban diplomats spar at United Nations over airstrikes",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Trump and other officials give variety of reasons to justify Cuban airstrikes, from drones to Monroe Doctrine",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPNkdNYUV3SUViWEt2SjgzLTNfY29ScW00VGhlbUF5M2xKc1lCeUs5eDJJNDRKMHI2c091YU9LblpiQ1drZEh4UG1UUktUakI0V2dxcWxDa1NRbUxlRnZCT3ZTQm9ncFhCcEJXX055aTlWd0FwTkw5N2thMlFhOWxPVEFkM0hRODQxN0IyRWhFTjE1TFdPbEhZdlVEaw?oc=5",
+          "date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "place": "Pakistan",
+      "status": "tracked",
+      "conflict": "Kashmir",
+      "items": 4,
+      "outlets": 2,
+      "fighting": 4,
+      "rising": false,
+      "newest": "2026-12-24",
+      "headlines": [
+        {
+          "title": "Bombing at funeral in northwest Pakistan kills at least 19, police say",
           "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUVUzakRmSmtOY3I5T0lSU2NBd2VQMm5lY3FwSWJTQ09mdFdUX3hmSkpDZWk4QUtDMEZuMTFhUkktMGhkaS1ramxWdGIzT2VadjlSQTlGQzVHWlpSSUZTYnc5Wmt5ZV83TWN4Rm5wMFVUbG1yRWZ4RENLWHZiVDlMV2NwY2h4bEI4SGN0dWVId2trLTRrSXBkV2VicHF2LTg1cW4xejBPVmFSRHptb1U0ZWJjSF9BbTQ?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWU50YzRjQl9BcWFTMGhrMTRXXzl3WHVzNmxUZEVuVjQ1TVJaY2I5NFA0R1kwdmtXdDAyX1FUNEJGMjdJd2U2bnIxMTltOXBmUFJMNWREUEp1Ni11U3ZDQ2h1dVBqMFlDRS1UNFRiS1ZCSk90YnktdW55QTh3NFowemlURXBrZVJ3S0Y1UHFBV200aTdJOXR6TEhENTJoOGJoc2tmU2oyeHY2blRDWU0xWk1DODI?oc=5",
+          "date": "2026-12-24"
+        },
+        {
+          "title": "Pakistani airstrike in Afghanistan kills at least a dozen, Taliban says",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9haHBVNUdBaFZKclJfRWxUc3V3ZkUteXBNZHA5S05jWjNtOWp5cUtaTThoUjhySmpCODVpSGxoSU5RVGJQNFdQazNPOWczc2JBTEtNWDYtNmJjVTllS2sxVzFTaWNZdk0?oc=5",
+          "date": "2026-12-23"
+        },
+        {
+          "title": "Pakistan carries out airstrikes in eastern Afghanistan, causing multiple casualties",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcXFXX3A4ZGtHMmxLc0hhTHU1VVdzY25fN3EtMDVfMGFUajlnZXEtVUE2MEQtblNVUnZ2anFfRnF4ZWVFaVBWMzNrT1ljQlhQU05mem05VEpGdlBlZ2g3SjR4LXF3aEh1VVR4WHJSb0wtenp5akFUWHBoZDV0VFRVRE1qeHhLYUtBRUVXSVh6R1d4c3E5R3d4U1NsdFJLdw?oc=5",
+          "date": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "place": "Niger",
+      "status": "tracked",
+      "conflict": "Sahel (Mali)",
+      "items": 3,
+      "outlets": 2,
+      "fighting": 2,
+      "rising": false,
+      "newest": "2026-12-29",
+      "headlines": [
+        {
+          "title": "Nigeria: Troops Foil Attacks in Zamfara, Sokoto, Rescue Six Kidnapped Victims in Niger",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612290129.html",
           "date": "2026-12-29"
         },
         {
-          "title": "Russia, Ukraine to exchange 1,400 prisoners of war on December 30 to 31",
+          "title": "Chad President Deby says Boko Haram militants who killed 56 fled to Niger",
           "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdnUzYkRneHduRm40RmFmbUNFazBqSjJUUUI5LVVBLUxqbEZNU0E2eU1tZHNlSmNmR2VZY2J0TU1KWTZTYkpFeFAxSDF6bU1OSmdoUmxHU3RDM2lYSVdtQzNOWndEai1vWU5ySXZjVjBNU3hfVHZUV042RWR6SVBDWDhDa0RONDVZa0U2T0VxdkVyT1FjR01uY291WkhHT0pfcGtndnRCUFZvdw?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPckxPTkJlUkJHSGwydXhWODJuSlI4ZmtZYVlPU0NEYml6RGgzcFpGWkNMRTdiTXh2dHNIaExLNUQtZGVNRzVWNDV1S1dQc2xnWDl0M1VkLXBicmdvOEdZaGVFVXVxSWJZTXl4cXlBQ2xMUHJ2THNIWXJNTGRxQjdPRFVDalVqNk5SNjNXVlhWUWVHT2pZRzVwTml6M2N3d3lrQlo0eG1ZYlRPdTBTMEJDUFJn?oc=5",
+          "date": "2026-12-26"
+        },
+        {
+          "title": "Nigeria: Troops Rescue Six Abducted Travellers in Niger Community",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612290139.html",
           "date": "2026-12-29"
         }
       ]
@@ -169,17 +355,12 @@
       "place": "Israel",
       "status": "tracked",
       "conflict": "Gaza",
-      "items": 3,
+      "items": 2,
       "outlets": 2,
+      "fighting": 2,
       "rising": false,
-      "newest": "2026-12-28",
+      "newest": "2026-12-27",
       "headlines": [
-        {
-          "title": "Netanyahu-Led Unrest Poses Early Test for Israel’s New Government",
-          "outlet": "The New York Times",
-          "url": "https://www.nytimes.com/2026/12/27/world/middleeast/eisenkot-netanyahu-protests-israel.html",
-          "date": "2026-12-28"
-        },
         {
           "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
           "outlet": "The Guardian",
@@ -195,25 +376,50 @@
       ]
     },
     {
-      "place": "Iran",
+      "place": "Sudan",
       "status": "tracked",
-      "conflict": "Iran",
+      "conflict": "Sudan",
       "items": 2,
       "outlets": 2,
+      "fighting": 2,
       "rising": false,
-      "newest": "2026-12-27",
+      "newest": "2026-12-29",
       "headlines": [
         {
-          "title": "Iran prioritises military spending as war squeezes finances",
-          "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTkxWY0NoRERBWTNEMUtzVVRWZjZJTXVQMUJaZDdyR1psYWZLdGJobUV4T1o0NURUelk1Q3Q0dkYwTFo3SXZYMWU4UFV3NDE5SXptLVRrWFA2TkNWZHBXZnhyT2FIZVh3QXR1Rk1hWUtnU29DTFlKNjM4Vml4SUVGcVRIUGp5cGpBV3dydGdvWlpSdW9NM0pXUjdxWXZ1cGZjRHhtdTZRV19CQUtZWGQ4?oc=5",
-          "date": "2026-12-27"
+          "title": "Ethiopia: Thousands Flee As Fighting Rages Near Sudan-Ethiopia Border",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612290483.html",
+          "date": "2026-12-29"
         },
         {
-          "title": "Western oil firms’ profits likely to top $200bn this year amid Iran war",
-          "outlet": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZUs4S05YcHdOSUdNSzFLUVczN3VLOGIyWXpZcW9WRFB6aVVxOWV3Y0VydXBvZlQ1VzUxZ2hjcTBIeXdBbUdneHRoaUMtTXIxSGhfSTZKYVpIUmRRNFhadXV6N0ljTW9RWVNnbmFGT3hGaTVBX2RFeW9NdTNhRmk0SkFQRmhHNFV1azgyNjl0V1E5MF9iM2lTUzg3Nm5CVVE?oc=5",
-          "date": "2026-12-24"
+          "title": "Sudan declares Ethiopia an aggressor state as thousands flee border clashes",
+          "outlet": "Africanews",
+          "url": "http://www.africanews.com/2026/12/28/sudan-declares-ethiopia-an-aggressor-state-as-thousands-flee-border-clashes/",
+          "date": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "place": "Ethiopia",
+      "status": "tracked",
+      "conflict": "Horn of Africa",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
+      "rising": false,
+      "newest": "2026-12-29",
+      "headlines": [
+        {
+          "title": "Ethiopia: Thousands Flee As Fighting Rages Near Sudan-Ethiopia Border",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612290483.html",
+          "date": "2026-12-29"
+        },
+        {
+          "title": "Sudan declares Ethiopia an aggressor state as thousands flee border clashes",
+          "outlet": "Africanews",
+          "url": "http://www.africanews.com/2026/12/28/sudan-declares-ethiopia-an-aggressor-state-as-thousands-flee-border-clashes/",
+          "date": "2026-12-28"
         }
       ]
     }

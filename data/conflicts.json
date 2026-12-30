@@ -9,63 +9,104 @@
     "what": "Full-scale invasion, now a grinding war of attrition",
     "when": "Started Feb 24, 2022 — day 1,650+ and still going",
     "how": "Daily drone, missile and artillery strikes along a front over 1,100 km long",
-    "current": "Russian strikes on Ukraine have killed civilians and caused blackouts in Kyiv ahead of a planned ceasefire. Ukraine's President Volodymyr Zelenskyy has warned of potential massive Russian strikes before the New Year. The US is leading diplomatic efforts to secure a peace settlement.",
+    "current": "Russia launched extensive drone and missile strikes across Ukraine on December 30, 2026, targeting Kyiv and critical energy infrastructure hours before a US-brokered 48-hour New Year truce was scheduled to take effect. The strikes caused blackouts and disrupted heating systems in Kyiv amid freezing winter conditions. Meanwhile, Moscow and Kyiv proceeded with plans for a major exchange involving hundreds of prisoners of war.",
     "sources": [
       {
-        "label": "AP News: Russian strikes on Ukraine kill 4 and bring new blackouts ahead of planned ceasefire",
-        "url": "https://apnews.com/article/russia-ukraine-war-attacks-truce-3b830643ac825f3c5fafdb6bae79fd01"
+        "label": "BBC: Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+        "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss"
       },
       {
-        "label": "BBC: Russia resumes strikes across Ukraine after ceasefire ends",
-        "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo"
+        "label": "NYT: Russian Missiles Pound Kyiv and Ukrainian Cities Hours Before Truce",
+        "url": "https://www.nytimes.com/2026/12/30/world/europe/ukraine-russia-strikes-kyiv-cease-fire.html"
       },
       {
-        "label": "AFP: Ukraine truce starts after day of massive Russian attacks",
-        "url": "https://www.afp.com/en/ukraine-truce-starts-after-day-massive-russian-attacks"
+        "label": "AP News: Russia-Ukraine plan prisoner swap ahead of upcoming ceasefire",
+        "url": "https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173"
       },
       {
-        "label": "The Kyiv Independent: Ukraine war latest: For first time, Ukraine strikes Russian plant with exclusively Ukrainian missiles",
-        "url": "https://kyivindependent.com/ukraine-war-latest-for-first-time-ukraine-strikes-russian-plant-with-exclusively-ukrainian-missiles"
+        "label": "Kyiv Independent: 700 Ukrainian POWs to return home in Dec. 30 exchange",
+        "url": "https://kyivindependent.com/ukraine-war-latest-putin-confesses-to-missile-incursion-in-call-with-finnish-president"
       }
     ],
-    "confidence": "medium",
-    "verified_by": "cloudflare+groq",
-    "updated": "2026-12-30T06:46:37+00:00",
+    "confidence": "high",
+    "verified_by": "gemini+groq",
+    "updated": "2026-12-30T14:16:53+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is framed as an ongoing war between Russia and Ukraine, with the US leading diplomatic efforts to secure a peace settlement. Tier 1 sources, such as AP News and BBC, focus on the humanitarian impact of the conflict, while Tier 3 sources, such as The Kyiv Independent, provide more detailed analysis of the military situation.",
-      "divergence": "moderate"
+      "dominant_frame": "Major international outlets emphasize the destruction of energy infrastructure and civilian impacts resulting from Russian air assault right before the holiday truce. Regional sources highlight the humanitarian coordination behind the 700-POW swap while reporting on local air defense efforts.",
+      "divergence": null,
+      "unmeasured": "one_check",
+      "compared": [
+        {
+          "outlet": "bbc.co.uk",
+          "tier": 1,
+          "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo",
+          "title": "Russia resumes strikes across Ukraine after ceasefire ends"
+        },
+        {
+          "outlet": "apnews.com",
+          "tier": 1,
+          "url": "https://apnews.com/article/russia-ukraine-war-attacks-truce-3b830643ac825f3c5fafdb6bae79fd01",
+          "title": "Russian strikes on Ukraine kill 4 and bring new blackouts in Kyiv | AP News"
+        },
+        {
+          "outlet": "afp.com",
+          "tier": 1,
+          "url": "https://www.afp.com/en/russia-stages-deadly-onslaught-kyiv-ahead-christmas-truce",
+          "title": "Russia stages deadly onslaught on Kyiv ahead of Christmas truce | AFP.com"
+        },
+        {
+          "outlet": "nytimes.com",
+          "tier": 1,
+          "url": "https://www.nytimes.com/2026/12/30/world/europe/ukraine-russia-strikes-kyiv-cease-fire.html",
+          "title": "Russian Missiles Pound Kyiv and Ukrainian Cities Hours Before Truce"
+        },
+        {
+          "outlet": "kyivpost.com",
+          "tier": 3,
+          "url": "https://www.kyivpost.com/post/94048",
+          "title": "Ukraine War Latest Update: Russian Strikes Kill Civilians, Cut Power Across Ukraine"
+        },
+        {
+          "outlet": "kyivindependent.com",
+          "tier": 3,
+          "url": "https://kyivindependent.com/ukraine-war-latest-for-first-time-ukraine-strikes-russian-plant-with-exclusively-ukrainian-missiles?-v2=",
+          "title": "Ukraine war latest: For first time, Ukraine strikes Russian plant with exclusively Ukrainian missiles"
+        }
+      ],
+      "checked": "2026-12-30"
     },
     "escalation": {
-      "score": 66,
-      "note": "Russia strikes Zaporizhzhia",
-      "updated": "2026-12-30T07:08:02+00:00",
+      "score": 80,
+      "note": "Kyiv and multiple Ukrainian cities bombarded by Russian strikes on December 30.",
+      "updated": "2026-12-30T14:38:15+00:00",
       "method": "evidence-v1",
-      "ai": 63,
-      "state": "high",
+      "ai": 90,
+      "state": "critical",
       "position": "mid",
-      "ai_note": "Russia strikes Zaporizhzhia",
+      "ai_note": "Kyiv and multiple Ukrainian cities bombarded by Russian strikes on December 30.",
       "ai_evidence": {
-        "date": "2026-12-29",
-        "what": "Russian attacks killed three people in Ukraine's Zaporizhzhia region"
+        "date": "2026-12-30",
+        "what": "Russian drone and missile barrage strikes Kyiv and regional energy grids prior to truce."
       },
-      "agree": "agree",
+      "agree": "single",
       "trend": "steady",
-      "basis": "10 violent days in the last 14, at least 85 deaths reported; AI judged 63; the event log shows at least 66",
+      "basis": "10 violent days in the last 14, at least 77 deaths reported; AI judged 90; moving gradually from the last score",
       "evidence": {
-        "level": 86,
+        "level": 87,
         "violent_days_14": 10,
-        "violent_events_30": 49,
-        "deaths_14": 85,
-        "last_violent": "2026-12-29",
-        "strength": "strong"
+        "violent_events_30": 50,
+        "deaths_14": 77,
+        "last_violent": "2026-12-30",
+        "strength": "strong",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:02+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T06:46:37+00:00",
+        "checked_at": "2026-12-30T14:16:53+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -88,8 +129,8 @@
         "note": "Standing status, last verified 35 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-30T04:33:00+00:00",
-    "latest_source_domain": "news.google.com",
+    "latest_source_time": "2026-12-30T14:05:54+00:00",
+    "latest_source_domain": "nytimes.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-russian-federation-and-ukraine/",
@@ -688,59 +729,92 @@
     "what": "War technically under ceasefire, but violence continues",
     "when": "War since Oct 7, 2023; ceasefire since Oct 10, 2025",
     "how": "Over 1,300 people killed since the \"ceasefire\" began; disarmament and reconstruction stalled",
-    "current": "Israeli strikes continue to hit Gaza, killing civilians including children, while the Gaza Health Ministry says the overall death toll has risen above 75,000 Palestinians. Humanitarian conditions are worsening as fuel shortages have forced generators at two hospitals to shut down.",
+    "current": "The death toll in Gaza from the Israel-Hamas conflict has surpassed 75,000, according to Gaza's Health Ministry, as Israeli military operations continue under Prime Minister Gadi Eisenkot. Near-daily airstrikes, drone attacks, and shelling have persisted across the territory despite a fragile ceasefire agreement established in October 2025. Israel maintains that its operations target Hamas operatives and respond to ceasefire violations, while health officials report ongoing civilian casualties, severe medicine shortages, and hospital generator failures due to fuel cutoffs.",
     "sources": [
       {
-        "label": "AP News: Israeli fire kills at least 10 people in Gaza",
-        "url": "https://apnews.com/article/mideast-israel-gaza-yemen-saudi-iran-26-december-2026-d7a6af6987eec5bfa5d93818ef3c0b5a"
+        "label": "AP News: Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUnZoTmlIUEtDMkVkT3RsZ0sxMFJ3WDloRTV6cXl1Qlh2VEp1LWtSNWk3bkxBZkJqQ2JzdUtmWDZuQUdrSzY2YU95UU5CWlF3TXR2OUJzSDh5T3VvOWNyN1hnVFZHUG1idlBsTXk5ZVpuT3l0WXAzT0xQd3g3U3g2WU9ob1pXSXhhX0Rjb3NtX2VaZ1ZoT3N1cExlNmpZN2JMNGc?oc=5"
       },
       {
-        "label": "Al Jazeera: Israeli strike kills two in Gaza as children’s hospital generator fails",
-        "url": "https://www.aljazeera.com/amp/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails"
+        "label": "Al Jazeera: Death toll in Israel’s genocidal war on Gaza rises to 75,000",
+        "url": "https://www.aljazeera.com/amp/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail"
       },
       {
-        "label": "The Guardian: Number of Palestinians killed in Gaza passes 75,000 as girl, 10, is latest victim",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQanhub0dpRlprQzhFakU1ekVCRmZZMl82UU5OS0toMGp5TzJaOHNhamZGTFRXN3RNaGhkcnNUeFYzQ0N0NGNVb2lDcHBxUTN5cXdFMlNBZkduLUNvSWhzVDN4aWQzak90QVV0NHNpQkUyZE9uSDdNVDR0c1VyY1I1YjlmYjhkaUJsWE5vNGhYSFNBRmVFTWhTSEZuVWFBSU5PRjBVbVA4QWRqbjYxNnR1UQ"
+        "label": "South China Morning Post: Gaza war death toll hits 75,000, health ministry says",
+        "url": "https://www.scmp.com/news/world/middle-east/article/3379628/gaza-war-death-toll-hits-75000-health-ministry-says"
+      },
+      {
+        "label": "France 24: Israeli strikes on Gaza kill at least 11, including child",
+        "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
       }
     ],
     "confidence": "high",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-30T06:47:43+00:00",
+    "verified_by": "gemini+groq",
+    "updated": "2026-12-30T14:19:43+00:00",
     "perspective": {
-      "dominant_frame": "Tier‑1 outlets (AP, The Guardian) present the situation as a continuation of Israeli military strikes that are causing civilian casualties and driving the death toll past 75,000, despite a cease‑fire that was supposed to be in place. Tier‑3 outlet Al Jazeera adds a humanitarian angle, emphasizing hospital generator failures and describing the war in Gaza as \"genocidal,\" thereby highlighting the worsening civilian suffering.",
-      "divergence": "moderate"
+      "dominant_frame": "International and regional outlets agree that fighting and casualties persist despite the formal ceasefire established in October 2025. Regional sources like Al Jazeera focus heavily on civilian deaths, hospital power failures, and humanitarian hardship under Prime Minister Eisenkot's government, whereas Western reporting balances casualty updates with Israeli military statements regarding targeted attacks on Hamas operatives.",
+      "divergence": null,
+      "unmeasured": "one_check",
+      "compared": [
+        {
+          "outlet": "apnews.com",
+          "tier": 1,
+          "url": "https://apnews.com/article/mideast-israel-gaza-yemen-saudi-iran-26-december-2026-d7a6af6987eec5bfa5d93818ef3c0b5a?ref=fairwitness.news",
+          "title": "Israeli fire kills at least 10 people in Gaza, and other Mideast news | AP News"
+        },
+        {
+          "outlet": "news.google.com",
+          "tier": 1,
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdFdISjdMVXBLdUROLXctMW9XMHVPLXViWS1UZVpvV2tpcFBPT0RoRm5haUFFdnBNZ01xckd6U2t5TTV5ODczTmpBekU4VldsVVhreVJ6ZnF2cGJkWlZ4MXRrcC1JRUQ0QXFGX1l5V3M2bjVwWmM1ZDF2QVI4RUNHOWNXY0JrWTR3Sk9FV1dXaWtNa2NnM3pWVktjRjcxc1o2VXZaQw?oc=5",
+          "title": "Yemen strike kills 28 people, Palestinian 10-year-old killed in Gaza, and other Mideast news"
+        },
+        {
+          "outlet": "aljazeera.com",
+          "tier": 3,
+          "url": "https://www.aljazeera.com/amp/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails",
+          "title": "Israeli strikes kill three in Gaza as children’s hospital generator fails | Israel-Palestine conflict News | Al Jazeera"
+        },
+        {
+          "outlet": "arabnews.com",
+          "tier": 3,
+          "url": "https://www.arabnews.com/middle-east/israeli-strikes-in-gaza-kill-eight-people-palestinian-officials-say-3017848",
+          "title": "Arab News | Israeli strikes in Gaza kill eight people, Palestinian officials say"
+        }
+      ],
+      "checked": "2026-12-30"
     },
     "escalation": {
-      "score": 71,
-      "note": "Gaza: Israeli strikes",
-      "updated": "2026-12-30T07:08:02+00:00",
+      "score": 70,
+      "note": "Gaza: Daily Israeli strikes continue despite ceasefire, pushing overall death toll past 75,000.",
+      "updated": "2026-12-30T14:38:15+00:00",
       "method": "evidence-v1",
-      "ai": 56,
-      "state": "elevated",
-      "position": "high",
-      "ai_note": "Gaza: Israeli strikes",
+      "ai": 70,
+      "state": "high",
+      "position": "mid",
+      "ai_note": "Gaza: Daily Israeli strikes continue despite ceasefire, pushing overall death toll past 75,000.",
       "ai_evidence": {
-        "date": "2026-12-26",
-        "what": "Israeli strikes kill at least 11 Palestinians"
+        "date": "2026-12-28",
+        "what": "Gaza death toll reaches 75,000 amid daily Israeli strikes and hospital generator failures"
       },
       "agree": "single",
       "trend": "steady",
-      "basis": "12 violent days in the last 14, at least 79 deaths reported; ceasefire in force with violations; AI judged 56; moving gradually from the last score",
+      "basis": "12 violent days in the last 14, at least 72 deaths reported; ceasefire in force with violations",
       "evidence": {
-        "level": 88,
+        "level": 87,
         "violent_days_14": 12,
-        "violent_events_30": 45,
-        "deaths_14": 79,
+        "violent_events_30": 42,
+        "deaths_14": 72,
         "last_violent": "2026-12-28",
-        "strength": "strong"
+        "strength": "strong",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:02+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T06:47:43+00:00",
+        "checked_at": "2026-12-30T14:19:43+00:00",
         "state": "yes",
         "violations": true,
         "carried": true,
@@ -763,8 +837,8 @@
         "note": "Standing status, last verified 35 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-29T16:58:00+00:00",
-    "latest_source_domain": "news.google.com",
+    "latest_source_time": "2026-12-30T12:53:25+00:00",
+    "latest_source_domain": "middleeasteye.net",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/armed-conflicts-in-israel-and-palestine-2/",
@@ -1413,59 +1487,93 @@
     "what": "A leadership-shattering war, now in an uneasy pause",
     "when": "12-day war June 2025; \"Operation Epic Fury\" Feb 28, 2026",
     "how": "US-Israeli strikes killed Iran’s Supreme Leader; his son succeeded him; Hormuz still shut",
-    "current": "The US and Israel have continued their military action against Iran, with the US launching airstrikes on Iranian targets and Israel warning Iran over chemical weapons. Iran has dismissed a leaked US talks proposal and has vowed to retaliate against any further attacks. The conflict has resulted in the deaths of dozens of people and has raised tensions in the region.",
+    "current": "The armed conflict between Iran and the US-Israel coalition remains intense, defined by ongoing strikes against commercial shipping in the Strait of Hormuz and regional military infrastructure. US forces have carried out airstrikes against Iranian targets while Iranian forces and aligned militias continue targeting US assets and maritime traffic in the Gulf. Diplomatic progress remains stalled, with Tehran insisting on an end to sanctions and blockades prior to formal ceasefire talks.",
     "sources": [
       {
-        "label": "Al Jazeera: Iran war live: IRGC says 3 tankers hit in Hormuz, 2 US drones destroyed",
-        "url": "https://www.aljazeera.com/amp/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz"
-      },
-      {
-        "label": "The Jerusalem Post: Live Updates: Latest from Israel, Iran, and Middle East",
-        "url": "https://live.jpost.com/middle-east/iran-news/2026-07-15/live-updates-902540"
+        "label": "Al Jazeera: As Trump again threatens Iran, what are the war’s prospects in 2027?",
+        "url": "https://www.aljazeera.com/news/2026/12/26/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027"
       },
       {
         "label": "Gulf News: Middle East war live: Trump claims control of Hormuz as two tankers hit off Oman",
         "url": "http://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954"
+      },
+      {
+        "label": "The Jerusalem Post: Trump says Iran 'will be defeated soon,' as US begins new wave of airstrikes",
+        "url": "https://live.jpost.com/middle-east/iran-news/2026-07-15/live-updates-902540"
+      },
+      {
+        "label": "Arab News: War in Iran",
+        "url": "https://www.arabnews.com/tag/war-in-iran"
       }
     ],
     "confidence": "low",
-    "verified_by": "cloudflare+groq",
-    "updated": "2026-12-30T06:48:32+00:00",
+    "verified_by": "gemini+groq",
+    "updated": "2026-12-30T14:22:33+00:00",
     "perspective": {
-      "dominant_frame": "The conflict between the US, Israel, and Iran is escalating, with both sides exchanging blows and rhetoric. The US and Israel are framing the conflict as a necessary response to Iranian aggression, while Iran is framing it as a defensive measure against US and Israeli attacks.",
-      "divergence": "high"
+      "dominant_frame": "Western reporting emphasizes US operational maneuvers, air action, and maritime security measures aimed at preserving control of the Strait of Hormuz. Regional coverage highlights the persistent disruption to oil shipping, drone exchanges across neighboring countries, and Iranian demands for an end to Western blockades.",
+      "divergence": "moderate",
+      "unmeasured": null,
+      "compared": [
+        {
+          "outlet": "welt.de",
+          "tier": 1,
+          "url": "https://www.welt.de/wirtschaft/video6b34f193a11b8fcd3184efcc/berenberg-chefvolkswirt-holger-schmieding-erklaert-warum-er-trotz-iran-krieg-und-hoher-energiepreise-optimistisch-auf-das-boersenjahr-2027-blickt.html",
+          "title": "„Ich erwarte eine gewisse Entspannung an den Ölmärkten“"
+        },
+        {
+          "outlet": "news.google.com",
+          "tier": 1,
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTTRQMkQ5ZTlfLWNEbDctMENxRXNZbFlaR0tydFVOTE1qNVNiMUxqVmxJYzdsZGp3OWw4UzN5c3Fxd0djOUhKdzI0dmlhOGVhTDhuaFhzZHdlOEdKNEJnbDJnejIxV3N2QnVRbEZuYXFSRFZzcGM3Q21tVEtqVzhwNkxqTlhXbEZ5YS1rME90dWhkU25WWk9OUTlBQVlkbFdOaHBQckZFYWQxeDVwNEsteGg0VlFtb1B1ZU8wSzl3THRjeHZ3RHp1N0R6OA?oc=5",
+          "title": "Iraq says progress made at prime minister's crisis talks with Iran-backed militia"
+        },
+        {
+          "outlet": "nytimes.com",
+          "tier": 1,
+          "url": "https://www.nytimes.com/2026/12/29/world/americas/congress-military-action-cuba.html",
+          "title": "Congress Plans to Vote Next Week on Halting Military Action in Cuba"
+        },
+        {
+          "outlet": "live.jpost.com",
+          "tier": 3,
+          "url": "https://live.jpost.com/middle-east/iran-news/2026-07-15/live-updates-902540",
+          "title": "Live Updates: Latest from Israel, Iran, and Middle East | The Jerusalem Post"
+        }
+      ],
+      "checked": "2026-12-30"
     },
     "escalation": {
-      "score": 60,
-      "note": "Iran, US airstrikes",
-      "updated": "2026-12-30T07:08:03+00:00",
+      "score": 68,
+      "note": "Strait of Hormuz: Recurring projectile attacks strike commercial oil tankers amid ongoing military action.",
+      "updated": "2026-12-30T14:38:15+00:00",
       "method": "evidence-v1",
-      "ai": 56,
-      "state": "elevated",
-      "position": "high",
-      "ai_note": "Iran, US airstrikes",
+      "ai": 73,
+      "state": "high",
+      "position": "mid",
+      "ai_note": "Strait of Hormuz: Recurring projectile attacks strike commercial oil tankers amid ongoing military action.",
       "ai_evidence": {
         "date": "2026-12-29",
-        "what": "US airstrikes on Iranian targets"
+        "what": "Commercial oil tankers hit by projectiles near Oman and off Iraq"
       },
-      "agree": "single",
-      "trend": "steady",
-      "basis": "10 violent days in the last 14, at least 31 deaths reported; AI judged 56; the event log shows at least 60",
+      "agree": "agree",
+      "trend": "up",
+      "basis": "8 violent days in the last 14, at least 14 deaths reported; AI judged 73; moving gradually from the last score",
       "evidence": {
-        "level": 80,
-        "violent_days_14": 10,
+        "level": 73,
+        "violent_days_14": 8,
         "violent_events_30": 25,
-        "deaths_14": 31,
+        "deaths_14": 14,
         "last_violent": "2026-12-29",
-        "strength": "strong"
+        "strength": "strong",
+        "once": true,
+        "renewed_30": 12
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T06:48:32+00:00",
+        "checked_at": "2026-12-30T14:22:33+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -1475,8 +1583,8 @@
         "note": "Informal standoff with intermittent attacks; no formal ceasefire reported. Left unconfirmed on purpose."
       }
     ],
-    "latest_source_time": "2026-12-30T01:42:01+00:00",
-    "latest_source_domain": "nytimes.com",
+    "latest_source_time": "2026-12-30T13:40:39+00:00",
+    "latest_source_domain": "middleeasteye.net",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-israel/",
@@ -2079,59 +2187,92 @@
     "what": "Civil war hardening into a formal partition",
     "when": "Since April 15, 2023, now in its 4th year",
     "how": "RSF controls Darfur and the west; army holds the center, north and east",
-    "current": "The conflict between the Sudanese army and the Rapid Support Forces (RSF) has escalated, with clashes reported near the Ethiopian border. Thousands of civilians have fled the violence, and the Sudanese government has accused Ethiopia of allowing RSF fighters to launch cross-border attacks. The situation remains tense, with both sides exchanging blame and accusations.",
+    "current": "The war between the Sudanese Armed Forces (SAF) and the Rapid Support Forces (RSF) has expanded into eastern Gedaref state near the Ethiopian border, driving thousands of civilians to flee. Sudan's military-led government accused Ethiopia of permitting cross-border RSF attacks and declared it an aggressor state, while Addis Ababa denied involvement and called for a ceasefire. International bodies, including the UN and the Arab League, have raised alarms over the risk of the civil war escalating into a wider Horn of Africa regional conflict.",
     "sources": [
       {
-        "label": "The New York Times: Sudan Says Paramilitaries Launched Cross-Border Attack From Ethiopia",
-        "url": "https://www.nytimes.com/2026/12/27/world/africa/sudan-rsf-ethiopia.html"
+        "label": "AP News: Ethiopia accuses Sudan’s army of trying to drag it into civil war as thousands flee border fighting",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNT3lGTEhkZDgwdHZSNlp0LTNSUnpvblcwbkotcGFxNWVMQ2E0NUp4ZTFYZ01DdzBGRlk2UkM5eG4ybExDcnlxWDVBdXI3ZDlKcVdMTlhfZkVsWlhRRXhJYWl5UV9vN3NLc3d3MmhWaTZ4XzdMbnRPQW9URWM1bFJDNXd0MDNlLUpZWFBlMVNOVmp5emw2MGpWVllvYjBaS1NxVmZKR1pNdlFiQXRxQTNhcTNtbTJnNEJkRHM1OTdpT1VNOHlfeXJ4MENCcUNKc3M?oc=5"
+      },
+      {
+        "label": "BBC News: UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+        "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss"
+      },
+      {
+        "label": "Africanews: Arab League unanimously condemns Ethiopian 'aggression' in Sudan",
+        "url": "http://www.africanews.com/2026/12/30/arab-league-unanimously-condemns-ethiopian-aggression-in-sudan/"
       },
       {
         "label": "Al Jazeera: Thousands flee Sudan’s Gallabat as army, RSF battle near Ethiopia border",
         "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border"
-      },
-      {
-        "label": "Reuters: Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say",
-        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkIwWkZRUXBRN0VDdzB4TjBSMUs3NUQ4NEQ2M3dacmhDWV9iSDF3TGQyd0RQaXlZWUxZX01UbXd3OWNycXlqRmV0d1BlV1ZVRmc5NVNRU2dyNXFXSXo1ZDF5UFhLWVNuWkNhSXEyd2JIZzlLZ0NhZUd1RHhSTXNkWWluX2lVQkJjTUJhYU82VUlkeF8tdGpVdTlkdmtvbU5aRDdPUmpma1hsYXd4SzB2X2lDUHA5cURPcy1nUGQ2WHJhTEdB"
       }
     ],
-    "confidence": "medium",
-    "verified_by": "cloudflare+groq",
-    "updated": "2026-12-30T06:49:24+00:00",
+    "confidence": "high",
+    "verified_by": "gemini-only",
+    "updated": "2026-12-30T14:27:59+00:00",
     "perspective": {
-      "dominant_frame": "The conflict is being framed as a regional issue, with both Sudan and Ethiopia accusing each other of backing armed groups and cross-border attacks. Tier 1 sources such as The New York Times and Reuters are reporting on the clashes and accusations, while Tier 3 sources such as Al Jazeera are providing more in-depth analysis of the regional implications.",
-      "divergence": "moderate"
+      "dominant_frame": "International reporting focuses heavily on the potential regional spillover of the SAF-RSF conflict into Ethiopia and the severe humanitarian crisis in Gedaref state. Regional outlets highlight mutual diplomatic recriminations, with Sudan accusing Ethiopia of supporting the RSF while Ethiopia denies involvement and calls for negotiations.",
+      "divergence": null,
+      "unmeasured": "one_check",
+      "compared": [
+        {
+          "outlet": "news.google.com",
+          "tier": 1,
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkIwWkZRUXBRN0VDdzB4TjBSMUs3NUQ4NEQ2M3dacmhDWV9iSDF3TGQyd0RQaXlZWUxZX01UbXd3OWNycXlqRmV0d1BlV1ZVRmc5NVNRU2dyNXFXSXo1ZDF5UFhLWVNuWkNhSXEyd2JIZzlLZ0NhZUd1RHhSTXNkWWluX2lVQkJjTUJhYU82VUlkeF8tdGpVdTlkdmtvbU5aRDdPUmpma1hsYXd4SzB2X2lDUHA5cURPcy1nUGQ2WHJhTEdB?oc=5",
+          "title": "Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say"
+        },
+        {
+          "outlet": "bbc.co.uk",
+          "tier": 1,
+          "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+          "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict"
+        },
+        {
+          "outlet": "news.un.org",
+          "tier": 2,
+          "url": "https://news.un.org/en/story/2026/12/1169086",
+          "title": "Sudan: WFP reaches fewer people as funding falls short | UN News"
+        },
+        {
+          "outlet": "aljazeera.com",
+          "tier": 3,
+          "url": "https://www.aljazeera.com/where/sudan",
+          "title": "Sudan | Today's latest from Al Jazeera"
+        }
+      ],
+      "checked": "2026-12-30"
     },
     "escalation": {
-      "score": 95,
-      "note": "Sudan-Ethiopia border: Diplomatic rupture and active cross-border combat in Gedaref.",
-      "updated": "2026-12-30T07:08:03+00:00",
+      "score": 89,
+      "note": "Gallabat, Gedaref: Battles between SAF and RSF near the Ethiopian border force thousands of civilians to flee.",
+      "updated": "2026-12-30T14:38:15+00:00",
       "method": "evidence-v1",
       "ai": 96,
       "state": "critical",
       "position": "high",
-      "ai_note": "Sudan-Ethiopia border: Diplomatic rupture and active cross-border combat in Gedaref.",
+      "ai_note": "Gallabat, Gedaref: Battles between SAF and RSF near the Ethiopian border force thousands of civilians to flee.",
       "ai_evidence": {
-        "date": "2026-12-27",
-        "what": "Sudan declared Ethiopia an 'aggressor state' following cross-border RSF attacks"
+        "date": "2026-12-25",
+        "what": "Heavy fighting erupted between SAF and RSF near Gallabat in Gedaref state along the border with Ethiopia, driving thousands of civilians to flee."
       },
-      "agree": "split",
+      "agree": "single",
       "trend": "steady",
-      "basis": "7 violent days in the last 14, at least 66 deaths reported; AI judged 96; the event log supports at most 95; the two models disagreed by more than a band, evidence decided",
+      "basis": "5 violent days in the last 14, at least 40 deaths reported; AI judged 96; the event log supports at most 89",
       "evidence": {
-        "level": 80,
-        "violent_days_14": 7,
-        "violent_events_30": 29,
-        "deaths_14": 66,
+        "level": 74,
+        "violent_days_14": 5,
+        "violent_events_30": 25,
+        "deaths_14": 40,
         "last_violent": "2026-12-27",
-        "strength": "strong"
+        "strength": "strong",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T06:49:24+00:00",
+        "checked_at": "2026-12-30T14:27:59+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -2154,8 +2295,8 @@
         "note": "Standing status, last verified 35 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-29T15:34:41+00:00",
-    "latest_source_domain": "news.un.org",
+    "latest_source_time": "2026-12-30T12:51:00+00:00",
+    "latest_source_domain": "allafrica.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-sudan/",
@@ -2571,63 +2712,92 @@
     "what": "Jihadist fuel blockade and insurgency threatening the junta",
     "when": "Blockade of the capital began around September 2025",
     "how": "Fuel convoys attacked, schools and businesses paralyzed; blockade has since eased somewhat",
-    "current": "The military rulers of Mali, Burkina Faso and Niger met in Ouagadougou on 23 December for the third summit of the Alliance of Sahel States (AES), where they pledged to defend the alliance against external attempts to destabilise it and condemned recent EU diplomatic and security initiatives. Violence in the Sahel continues, with Africanews reporting that at least 30 civilians were killed by armed men in eastern Burkina Faso on 24 December.",
+    "current": "Security across the Sahel remains severely strained as armed groups linked to al-Qaeda and ISIL continue operations against state forces in Mali, Burkina Faso, and Niger. Recent reporting highlights expanding foreign involvement in the theater, including reports that Ukrainian forces have provided drones and training to anti-government rebels in northern Mali to counter Russian mercenaries. Meanwhile, military leaders of the Alliance of Sahel States (AES) have pledged to solidify their joint defense structure to combat worsening regional violence.",
     "sources": [
       {
-        "label": "AP News: Military rulers of Burkina Faso, Mali, and Niger unite against attempts to undermine alliance",
-        "url": "https://apnews.com/article/burkina-faso-mali-niger-security-france-russia-12ba5c6cd6826984cfb9655ebee75591"
-      },
-      {
-        "label": "Washington Post: Sahel junta leaders vow to fight attempts to destabilize their alliance",
+        "label": "The Washington Post: Sahel junta leaders vow to fight attempts to undermine their alliance as security worsens",
         "url": "https://washingtonpost.com/world/2026/12/23/burkina-faso-mali-niger-security-france-russia/0794269e-fef3-11f1-80de-af242cb53285_story.html"
       },
       {
-        "label": "Al Jazeera: Can Mali, Burkina Faso and Niger escape foreign influence?",
-        "url": "https://www.aljazeera.com/where/mali"
+        "label": "Al Jazeera: After France, who will shape the Sahel?",
+        "url": "https://www.aljazeera.com/news/2026/12/28/after-france-who-will-shape-the-sahel?traffic="
       },
       {
-        "label": "Africanews: At least 30 civilians killed by armed men in eastern Burkina Faso",
-        "url": "https://www.africanews.com/2026/12/24/at-least-30-civilians-killed-by-armed-men-in-eastern-burkina-faso-local-sources-say"
+        "label": "The Jerusalem Post: Ukraine supplies al-Qaeda-linked rebels in Mali with drones, training",
+        "url": "https://www.jpost.com/international/internationalrussia-ukraine-war/article-919548"
+      },
+      {
+        "label": "Africanews: Alliance of Sahel States condemn EU's diplomatic and security moves",
+        "url": "https://www.africanews.com/2026/12/24/alliance-of-sahel-states-condemn-eus-diplomatic-and-security-moves"
       }
     ],
-    "confidence": "high",
-    "verified_by": "cloudflare+groq+groq-review",
-    "updated": "2026-12-30T06:50:21+00:00",
+    "confidence": "medium",
+    "verified_by": "gemini+groq",
+    "updated": "2026-12-30T14:30:42+00:00",
     "perspective": {
-      "dominant_frame": "Tier 1 outlets (AP, Washington Post) frame the situation as a diplomatic consolidation of the AES, emphasizing the leaders’ pledge to resist external interference, especially from the EU and France. Tier 3 outlets (Al Jazeera, Africanews) add a regional perspective, highlighting the continued humanitarian toll, such as recent civilian deaths in Burkina Faso.",
-      "divergence": "low"
+      "dominant_frame": "International reporting emphasizes the growing geopolitical dynamics in Mali and the broader Sahel, focusing on external state actors such as Russia and Ukraine influencing local conflict lines. Regional coverage focuses on the AES military junta's efforts to project sovereignty, reject Western diplomatic maneuvers, and maintain security cooperation against jihadist insurgents.",
+      "divergence": null,
+      "unmeasured": "disagree",
+      "compared": [
+        {
+          "outlet": "apnews.com",
+          "tier": 1,
+          "url": "https://apnews.com/article/burkina-faso-mali-niger-security-france-russia-12ba5c6cd6826984cfb9655ebee75591",
+          "title": "Military rulers of Burkina Faso, Mali, and Niger unite against attempts to undermine alliance | AP News"
+        },
+        {
+          "outlet": "washingtonpost.com",
+          "tier": 1,
+          "url": "https://washingtonpost.com/world/2026/12/23/burkina-faso-mali-niger-security-france-russia/0794269e-fef3-11f1-80de-af242cb53285_story.html",
+          "title": "Sahel junta leaders vow to fight attempts to undermine their alliance as security worsens - The Washington Post"
+        },
+        {
+          "outlet": "aljazeera.com",
+          "tier": 3,
+          "url": "https://www.aljazeera.com/where/mali",
+          "title": "Mali | Today's latest from Al Jazeera"
+        },
+        {
+          "outlet": "rfi.fr",
+          "tier": 3,
+          "url": "https://www.rfi.fr/fr/tag/mali",
+          "title": "Mali : actualités, podcasts, vidéos et analyses - RFI"
+        }
+      ],
+      "checked": "2026-12-30"
     },
     "escalation": {
-      "score": 59,
-      "note": "Jihadist violence continues in eastern Burkina Faso with 30 civilian deaths reported.",
-      "updated": "2026-12-30T07:08:03+00:00",
+      "score": 61,
+      "note": "In Ouagadougou on Dec 23, AES leaders pledged joint defense against worsening Sahel security threats.",
+      "updated": "2026-12-30T14:38:15+00:00",
       "method": "evidence-v1",
-      "ai": 60,
-      "state": "elevated",
+      "ai": 70,
+      "state": "high",
       "position": "mid",
-      "ai_note": "Jihadist violence continues in eastern Burkina Faso with 30 civilian deaths reported.",
+      "ai_note": "In Ouagadougou on Dec 23, AES leaders pledged joint defense against worsening Sahel security threats.",
       "ai_evidence": {
-        "date": "2026-12-24",
-        "what": "At least 30 civilians killed by armed men in eastern Burkina Faso"
+        "date": "2026-12-23",
+        "what": "AES military rulers gathered in Ouagadougou to address worsening regional security and coordinate joint defense against jihadist forces"
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "2 violent days in the last 14, at least 40 deaths reported; AI judged 60; moving gradually from the last score",
+      "basis": "2 violent days in the last 14, at least 40 deaths reported; AI judged 70; moving gradually from the last score",
       "evidence": {
-        "level": 49,
+        "level": 47,
         "violent_days_14": 2,
-        "violent_events_30": 9,
+        "violent_events_30": 7,
         "deaths_14": 40,
         "last_violent": "2026-12-24",
-        "strength": "moderate"
+        "strength": "moderate",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T06:50:21+00:00",
+        "checked_at": "2026-12-30T14:30:42+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -2637,8 +2807,8 @@
         "note": "Not verified from recent sources; left unconfirmed."
       }
     ],
-    "latest_source_time": "2026-12-28T10:58:36+00:00",
-    "latest_source_domain": "jpost.com",
+    "latest_source_time": "2026-12-29T06:46:33+00:00",
+    "latest_source_domain": "allafrica.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-mali/",
@@ -3553,59 +3723,104 @@
     "what": "Civil war following the 2021 coup, now with a civilian facade",
     "when": "Coup Feb 1, 2021; Min Aung Hlaing elected president April 3, 2026",
     "how": "Junta-backed party swept a sham election; war with resistance forces continues in the borderlands",
-    "current": "Myanmar's military-backed leader announced a 36-hour unilateral ceasefire for Christmas, allowing Christian communities to celebrate. However, military offensives and deadly airstrikes continue on several fronts. The ceasefire was met with skepticism by opposition groups, who question its sincerity.",
+    "current": "Myanmar's military junta and ethnic armed resistance groups remain locked in widespread conflict despite a temporary 36-hour Christmas ceasefire declared by President Min Aung Hlaing from December 24 to 26, 2026. Opposition and ethnic armed groups expressed distrust over the unilateral move as military offensives and air strikes continued across key battlegrounds, including Rakhine, Shan, and Chin states, as well as the Sagaing and Magway regions. Meanwhile, the military regime is attempting to draft a new peace-negotiation framework ahead of a planned peace conference in February 2027.",
     "sources": [
       {
         "label": "AP News: Myanmar’s leader announces unilateral 36-hour ceasefire over Christmas",
         "url": "https://apnews.com/article/myanmar-ceasefire-civil-war-president-c5b60b7011517c03617dc274fab1e07c"
       },
       {
-        "label": "The Washington Post: Myanmar’s military-backed leader announces 36-hour unilateral ceasefire for Christmas",
-        "url": "https://www.washingtonpost.com/world/2026/12/23/myanmar-ceasefire-civil-war-president/4401a964-feec-11f1-80de-af242cb53285_story.html"
+        "label": "Al Jazeera: Myanmar to pause offensives over Christmas as air strikes continue",
+        "url": "https://www.aljazeera.com/news/2026/12/23/myanmar-to-pause-offensives-over-christmas-as-air-strikes-continue?ref=earthlog.news"
       },
       {
-        "label": "Al Jazeera: Myanmar to pause offensives over Christmas as air strikes continue",
-        "url": "https://www.aljazeera.com/news/2026/12/23/myanmar-to-pause-offensives-over-christmas-as-air-strikes-continue"
+        "label": "CNA: Myanmar military to stop offensive for two days for Christmas, army-backed leader says",
+        "url": "https://www.channelnewsasia.com/asia/myanmar-military-stop-offensive-christmas-6734166"
+      },
+      {
+        "label": "DW: Myanmar military announces Christmas ceasefire",
+        "url": "https://www.dw.com/en/myanmar-military-announces-christmas-ceasefire/a-80288164"
       }
     ],
-    "confidence": "medium",
-    "verified_by": "cloudflare+groq",
-    "updated": "2026-12-30T06:51:01+00:00",
+    "confidence": "high",
+    "verified_by": "gemini+gpt-oss",
+    "updated": "2026-12-30T14:38:15+00:00",
     "perspective": {
-      "dominant_frame": "The conflict in Myanmar is framed as a civil war with ongoing military offensives and airstrikes, despite a unilateral ceasefire announced by the military-backed leader for Christmas. Tier 1 sources like AP News and The Washington Post report on the ceasefire, while Tier 3 sources like Al Jazeera provide regional perspective and skepticism from opposition groups.",
-      "divergence": "moderate"
+      "dominant_frame": "International wires and regional outlets frame the military junta's 36-hour Christmas ceasefire as a performative gesture that stands in stark contrast to ongoing military offensives and air strikes across front-line regions. Reporting highlights widespread distrust from anti-junta resistance groups and ethnic armed organizations, who view the temporary pause as untrustworthy while state violence continues.",
+      "divergence": null,
+      "unmeasured": "disagree",
+      "compared": [
+        {
+          "outlet": "apnews.com",
+          "tier": 1,
+          "url": "https://apnews.com/article/myanmar-ceasefire-civil-war-president-c5b60b7011517c03617dc274fab1e07c",
+          "title": "Myanmar’s leader announces unilateral 36-hour ceasefire over Christmas | AP News"
+        },
+        {
+          "outlet": "washingtonpost.com",
+          "tier": 1,
+          "url": "https://www.washingtonpost.com/world/2026/12/23/myanmar-ceasefire-civil-war-president/4401a964-feec-11f1-80de-af242cb53285_story.html",
+          "title": "Myanmar’s military-backed leader announces 36-hour unilateral ceasefire for Christmas - The Washington Post"
+        },
+        {
+          "outlet": "news.google.com",
+          "tier": 1,
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcE9JM3RnRnFWN09CYmpfODBhUURMRXNHZTNyMEdKMlFXWlNpR2RNTnN6YnJiYXBwX1dBRTk5U2N4RjAzZWRNUkNhM0JEbnRRZ1A5ZHN5SHpQaE5BMjk0SG45LWlqelRRSlVpVEowSVJhdEU0SXlqYjc4cVBaV1gySmNFSlE1elRUSG5zQzAwVGYxMFU1a1lTWG01WTl0bVRTdjFuTnI1V2ZrWHcxWE9qLUVydXpTcTFf?oc=5",
+          "title": "Powerful rebel armies sit out Myanmar's preliminary peace talks"
+        },
+        {
+          "outlet": "news.un.org",
+          "tier": 2,
+          "url": "https://news.un.org/en/audio/2026/12/1169047",
+          "title": "UN News Year in Review 2026 - Episode 2 | | UN News"
+        },
+        {
+          "outlet": "aljazeera.com",
+          "tier": 3,
+          "url": "https://www.aljazeera.com/news/2026/12/23/myanmar-to-pause-offensives-over-christmas-as-air-strikes-continue?ref=earthlog.news",
+          "title": "Myanmar to pause offensives over Christmas as air strikes continue | Conflict News | Al Jazeera"
+        },
+        {
+          "outlet": "dw.com",
+          "tier": 3,
+          "url": "https://www.dw.com/en/myanmar-military-announces-christmas-ceasefire/a-80288164",
+          "title": "Myanmar military announces Christmas ceasefire"
+        }
+      ],
+      "checked": "2026-12-30"
     },
     "escalation": {
-      "score": 50,
-      "note": "Airstrikes in Rakhine and Karenni continued during the Christmas ceasefire announcement.",
-      "updated": "2026-12-30T07:08:03+00:00",
+      "score": 38,
+      "note": "Air strikes and ground offensives continue across Rakhine and Shan states despite short ceasefire.",
+      "updated": "2026-12-30T14:38:15+00:00",
       "method": "evidence-v1",
-      "ai": 60,
-      "state": "elevated",
+      "ai": 30,
+      "state": "simmering",
       "position": "mid",
-      "ai_note": "Airstrikes in Rakhine and Karenni continued during the Christmas ceasefire announcement.",
+      "ai_note": "Air strikes and ground offensives continue across Rakhine and Shan states despite short ceasefire.",
       "ai_evidence": {
-        "date": "2026-12-23",
-        "what": "Air strikes killed at least 18 people in Karenni and Rakhine states despite the ceasefire announcement."
+        "date": "2026-12-24",
+        "what": "Military offensives and air strikes continue across Rakhine, Shan, Chin, Sagaing, and Magway regions despite a declared temporary Christmas ceasefire"
       },
-      "agree": "agree",
-      "trend": "down",
-      "basis": "1 violent day in the last 14; AI judged 60; the event log supports at most 50",
+      "agree": "split",
+      "trend": "steady",
+      "basis": "1 violent day in the last 14; AI judged 30; moving gradually from the last score; the two models disagreed by more than a band, evidence decided",
       "evidence": {
-        "level": 18,
+        "level": 20,
         "violent_days_14": 1,
         "violent_events_30": 5,
         "deaths_14": 0,
-        "last_violent": "2026-12-23",
-        "strength": "moderate"
+        "last_violent": "2026-12-24",
+        "strength": "moderate",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T06:51:01+00:00",
+        "checked_at": "2026-12-30T14:38:15+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -3628,8 +3843,8 @@
         "note": "Standing status, last verified 35 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-29T10:05:08+00:00",
-    "latest_source_domain": "scmp.com",
+    "latest_source_time": "2026-12-30T10:48:00+00:00",
+    "latest_source_domain": "news.google.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-myanmar/",
@@ -4598,7 +4813,7 @@
       "divergence": "moderate"
     },
     "escalation": {
-      "score": 41,
+      "score": 46,
       "note": "US strikes on Cuba and Maduro's legal battle keep regional tensions high.",
       "updated": "2026-12-30T07:08:03+00:00",
       "method": "evidence-v1",
@@ -4614,14 +4829,16 @@
       "trend": "steady",
       "basis": "1 violent day in the last 14; AI judged 53; moving gradually from the last score",
       "evidence": {
-        "level": 15,
+        "level": 14,
         "violent_days_14": 1,
-        "violent_events_30": 5,
+        "violent_events_30": 4,
         "deaths_14": 0,
         "last_violent": "2026-12-19",
-        "strength": "moderate"
+        "strength": "moderate",
+        "once": true,
+        "renewed_30": 0
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [],
     "latest_source_time": "2026-12-30T06:13:17+00:00",
@@ -4956,7 +5173,7 @@
       "divergence": "low"
     },
     "escalation": {
-      "score": 52,
+      "score": 51,
       "note": "Violence in Beni disrupts Ebola response as cases soar to 14,000.",
       "updated": "2026-12-30T07:08:03+00:00",
       "method": "evidence-v1",
@@ -4969,17 +5186,18 @@
         "what": "Attempted arson at a clinic in Beni amid ongoing fighting and Ebola surge"
       },
       "agree": "split",
-      "trend": "down",
-      "basis": "4 violent days in the last 14, at least 12 deaths reported; AI judged 50; moving gradually from the last score; the two models disagreed by more than a band, evidence decided",
+      "trend": "steady",
+      "basis": "5 violent days in the last 14, at least 12 deaths reported; AI judged 50; moving gradually from the last score; the two models disagreed by more than a band, evidence decided",
       "evidence": {
-        "level": 60,
-        "violent_days_14": 4,
-        "violent_events_30": 23,
+        "level": 62,
+        "violent_days_14": 5,
+        "violent_events_30": 21,
         "deaths_14": 12,
         "last_violent": "2026-12-27",
-        "strength": "strong"
+        "strength": "strong",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
@@ -5418,16 +5636,17 @@
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "2 violent events in 30 days, none in the last 14; thin evidence",
+      "basis": "no violent events recorded in 30 days; thin evidence",
       "evidence": {
-        "level": 4,
+        "level": 0,
         "violent_days_14": 0,
-        "violent_events_30": 2,
+        "violent_events_30": 0,
         "deaths_14": 0,
-        "last_violent": "2026-12-08",
-        "strength": "thin"
+        "last_violent": null,
+        "strength": "thin",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "latest_source_time": "2026-12-29T23:20:38+00:00",
     "latest_source_domain": "thestar.com"
@@ -5479,16 +5698,17 @@
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "1 violent day in the last 14; thin evidence",
+      "basis": "no violent events recorded in 30 days; thin evidence",
       "evidence": {
-        "level": 11,
-        "violent_days_14": 1,
-        "violent_events_30": 1,
+        "level": 0,
+        "violent_days_14": 0,
+        "violent_events_30": 0,
         "deaths_14": 0,
-        "last_violent": "2026-12-24",
-        "strength": "thin"
+        "last_violent": null,
+        "strength": "thin",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "latest_source_time": "2026-12-30T05:25:21+00:00",
     "latest_source_domain": "news.google.com"
@@ -5540,16 +5760,17 @@
       },
       "agree": "single",
       "trend": "steady",
-      "basis": "2 violent days in the last 14",
+      "basis": "no violent events recorded in 30 days; thin evidence",
       "evidence": {
-        "level": 25,
-        "violent_days_14": 2,
-        "violent_events_30": 6,
+        "level": 0,
+        "violent_days_14": 0,
+        "violent_events_30": 0,
         "deaths_14": 0,
-        "last_violent": "2026-12-27",
-        "strength": "moderate"
+        "last_violent": null,
+        "strength": "thin",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "latest_source_time": "2026-12-30T04:00:00+00:00",
     "latest_source_domain": "news.google.com"
@@ -5591,7 +5812,7 @@
       "divergence": "low"
     },
     "escalation": {
-      "score": 46,
+      "score": 33,
       "note": "Kupwara: Avalanches killed four Indian Army soldiers during severe weather.",
       "updated": "2026-12-30T07:08:03+00:00",
       "method": "evidence-v1",
@@ -5604,17 +5825,18 @@
         "what": "Four Indian soldiers were killed by avalanches while on operational duty in Kupwara and Bandipora."
       },
       "agree": "agree",
-      "trend": "up",
-      "basis": "6 violent days in the last 14, at least 13 deaths reported; AI judged 24; a 'flash' dot cannot score like a war (max 75)",
+      "trend": "steady",
+      "basis": "1 violent day in the last 14, at least 4 deaths reported; AI judged 24; moving gradually from the last score",
       "evidence": {
-        "level": 66,
-        "violent_days_14": 6,
-        "violent_events_30": 12,
-        "deaths_14": 13,
+        "level": 31,
+        "violent_days_14": 1,
+        "violent_events_30": 4,
+        "deaths_14": 4,
         "last_violent": "2026-12-28",
-        "strength": "strong"
+        "strength": "moderate",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
@@ -5841,7 +6063,7 @@
       "divergence": "low"
     },
     "escalation": {
-      "score": 8,
+      "score": 6,
       "note": "Nagorno-Karabakh remains calm following full Azerbaijani control while trade corridor talks proceed.",
       "updated": "2026-12-30T07:08:03+00:00",
       "method": "evidence-v1",
@@ -5855,16 +6077,17 @@
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "2 violent events in 30 days, none in the last 14; AI judged 4; a 'watch' dot cannot score like a war (max 45); thin evidence",
+      "basis": "1 violent event in 30 days, none in the last 14; AI judged 4; a 'watch' dot cannot score like a war (max 45); thin evidence",
       "evidence": {
-        "level": 7,
+        "level": 4,
         "violent_days_14": 0,
-        "violent_events_30": 2,
+        "violent_events_30": 1,
         "deaths_14": 0,
         "last_violent": "2026-12-14",
-        "strength": "thin"
+        "strength": "thin",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "latest_source_time": "2026-12-29T18:21:34+00:00",
     "latest_source_domain": "scmp.com"
@@ -5920,16 +6143,17 @@
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "1 violent day in the last 14; ceasefire in force with violations; thin evidence",
+      "basis": "no violent events recorded in 30 days; ceasefire in force with violations; thin evidence",
       "evidence": {
-        "level": 10,
-        "violent_days_14": 1,
-        "violent_events_30": 1,
+        "level": 0,
+        "violent_days_14": 0,
+        "violent_events_30": 0,
         "deaths_14": 0,
-        "last_violent": "2026-12-23",
-        "strength": "thin"
+        "last_violent": "2025-12-14",
+        "strength": "thin",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
@@ -6612,14 +6836,15 @@
       "trend": "steady",
       "basis": "2 violent days in the last 14",
       "evidence": {
-        "level": 27,
+        "level": 26,
         "violent_days_14": 2,
-        "violent_events_30": 7,
+        "violent_events_30": 5,
         "deaths_14": 0,
         "last_violent": "2026-12-25",
-        "strength": "moderate"
+        "strength": "moderate",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     },
     "indicators": [
       {
@@ -17683,8 +17908,8 @@
   {
     "id": "cuba",
     "name": "Cuba",
-    "lat": "21.5",
-    "lon": "-77.8",
+    "lat": 21.5,
+    "lon": -77.8,
     "tier": "flash",
     "who": "United States vs Cuba",
     "what": "US threatens invasion citing alleged Cuban military buildup",
@@ -17750,39 +17975,59 @@
         "violent_events_30": 0,
         "deaths_14": 0,
         "last_violent": null,
-        "strength": "thin"
+        "strength": "thin",
+        "once": true
       },
-      "evaluated": "2026-12-30T07:08:03+00:00"
+      "evaluated": "2026-12-30T14:38:15+00:00"
     }
   },
   {
     "id": "iraq",
     "name": "Iraq",
-    "lat": "33",
-    "lon": "43.7",
+    "lat": 33.0,
+    "lon": 43.7,
     "tier": "flash",
     "who": "Iran and United States (involved in drone attacks in Iraq)",
     "what": "Drone strikes on a civilian vehicle and two oil tankers, raising tensions over sovereignty and energy infrastructure",
     "when": "Not yet established",
     "how": "Unmanned aerial vehicles were used to hit a civilian car and oil tankers at Basra ports, causing deaths and damaging maritime/energy assets",
-    "current": "Tensions in Iraq have escalated following a rare drone strike targeting a civilian vehicle that killed three Iranians and an Iraqi. Iraq's prime minister condemned the attack as a violation of national sovereignty without naming a culprit, while Iran blamed the United States for the strike. Additionally, two oil tankers were struck by drones at Iraq's Basra ports, threatening maritime and energy infrastructure.",
+    "current": "Tensions in Iraq have reached a fever pitch following a drone strike that killed four Iranian Revolutionary Guard Corps members, an incident Tehran blamed on the United States. In response, the Iran-backed militia Kataib Hezbollah ordered residents near the U.S. Embassy in Baghdad to evacuate and threatened further action, prompting the Iraqi government to deploy forces and launch arrest campaigns against militia leaders. Prime Minister Ali al-Zaidi has vowed an 'iron fist' response to disarm the group, while drone attacks on oil tankers near Basra have forced Iraq to halt oil exports.",
     "sources": [
       {
-        "label": "The Star: Iran blames US for a rare drone strike in Iraq that killed 3 Iranians and an Iraqi",
-        "url": "https://www.thestar.com/news/world/middle-east/iran-blames-us-for-a-rare-drone-strike-in-iraq-killing-3-iranians-and-an-iraqi/article_10b94665-beb4-5ca5-ad14-c5b99f9820b7.html"
+        "label": "AP News: Attacks hit Gaza and Saudi Arabia, Beirut’s Christmas tree is replaced, and other Mideast news",
+        "url": "https://apnews.com/article/attacks-hit-gaza-and-saudi-arabia-beiruts-christmas-tree-is-replaced-and-other-mideast-news-24-december-2026-780e3e25049a96d957d37eeb27333e64"
       },
       {
-        "label": "The New York Times: Drone Strike in Iraq Kills Several Iranians",
-        "url": "https://www.nytimes.com/2026/12/21/world/middleeast/iraq-drone-strike.html"
+        "label": "NYT: Iran-allied Militia Warns Residents Near U.S. Embassy in Iraq to Evacuate",
+        "url": "https://www.nytimes.com/2026/12/26/world/middleeast/iran-allied-militia-warns-residents-near-us-embassy-in-iraq-to-evacuate.html"
       },
       {
-        "label": "Reuters: Two oil tankers struck by drone at Iraq's Basra ports, say sources",
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVlhmNk1pa1ZxNzlUQXlJaXNCQTNJZmJFODlkZ2twVFhQYzdSWG0xX3c3UkJHOWZ3cHhSWEJNU0M4TjZ6dFlhM056dVhKNlRvelZBMC05WVhVYkNSOVZWVkp0TmVrWEtCRFF5VS1RZUpWdW1BUWE0RUc2ZmhRX3RCZG5td0diWXdoWnpyOEhvV24xUm1lVnVwTWdyckR4cXVib3lmQ1Z0OC1oYnhKTk5JenU0Q01WZw?oc=5"
+        "label": "Al Jazeera: Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
+        "url": "https://www.aljazeera.com/amp/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports"
+      },
+      {
+        "label": "DW: Iraq vows 'iron fist' response to militia threats",
+        "url": "https://www.dw.com/en/iraq-vows-iron-fist-response-as-militia-threatens-us-embassy/a-80298358"
       }
     ],
     "confidence": "medium",
-    "verified_by": "gemini+groq+candidate",
-    "updated": "2026-12-30T00:47:46+00:00",
-    "search": "free"
+    "verified_by": "groq-only",
+    "updated": "2026-12-30T14:13:55+00:00",
+    "search": "free",
+    "latest_source_time": "2026-12-30T11:28:25+00:00",
+    "latest_source_domain": "aljazeera.com",
+    "indicators": [
+      {
+        "id": "ceasefire",
+        "label": "Ceasefire in force",
+        "checked_at": "2026-12-30T14:13:55+00:00",
+        "state": "unknown",
+        "violations": false,
+        "carried": false,
+        "last_confirmed": null,
+        "evidence": [],
+        "note": "Not enough recent, independently confirmed reporting to say."
+      }
+    ]
   }
 ]
