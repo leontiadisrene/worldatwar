@@ -1,0 +1,2382 @@
+diff --git a/.github/workflows/add-candidate.yml b/.github/workflows/add-candidate.yml
+index 4e0be2c..0c7d388 100644
+--- a/.github/workflows/add-candidate.yml
++++ b/.github/workflows/add-candidate.yml
+@@ -1,7 +1,7 @@
+ name: Add candidate to map
+ # Puts a researched candidate (data/candidates.json, status "ready") on the map as a Flashpoint conflict. It is a human
+-# decision: nothing reaches the map without this step. The new conflict is marked "search": "free", so the daily run
+-# updates it from news feeds + free search and it costs no Tavily credit.
++# decision: nothing reaches the map without this step. Its news keywords and War WATCH rule are added with it, and it
++# shares the monthly Tavily credits with the other conflicts (the total spent does not grow).
+ on:
+   workflow_dispatch:
+     inputs:
+@@ -44,7 +44,7 @@ jobs:
+         run: |
+           git config user.name  "github-actions[bot]"
+           git config user.email "github-actions[bot]@users.noreply.github.com"
+-          git add data/conflicts.json
++          git add data/conflicts.json config/rss_keywords.json config/warwatch_map.json
+           git diff --staged --quiet || git commit -m "feat: add candidate to map: $PLACE"
+           git pull --rebase -X ours origin main
+           git push
+diff --git a/.github/workflows/ceasefire-tests.yml b/.github/workflows/ceasefire-tests.yml
+index 08dd092..c756a77 100644
+--- a/.github/workflows/ceasefire-tests.yml
++++ b/.github/workflows/ceasefire-tests.yml
+@@ -50,3 +50,8 @@ jobs:
+ 
+       - name: Check identity, lifecycle and browser state offline
+         run: python -m unittest tests.test_lifecycle -v
++
++      - name: Run accuracy gate tests (only fighting counts, status checks, headline reading)
++        run: |
++          pip install pytest
++          python -m pytest -q tests/test_accuracy_gate.py
+diff --git a/config/rss_feeds.json b/config/rss_feeds.json
+index 158a2eb..e9d7cb6 100644
+--- a/config/rss_feeds.json
++++ b/config/rss_feeds.json
+@@ -75,9 +75,107 @@
+       "official": false,
+       "note": "Reuters has no public feed. This asks Google News for Reuters articles, one search per conflict. Links go through Google News and open the Reuters article.",
+       "search_template": "https://news.google.com/rss/search?q=site:reuters.com+{query}+when:7d&hl=en-US&gl=US&ceid=US:en"
++    },
++    {
++      "name": "BBC",
++      "domain": "bbc.com",
++      "tier": 1,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://feeds.bbci.co.uk/news/world/rss.xml",
++        "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
++        "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
++        "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
++        "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml",
++        "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"
++      ]
++    },
++    {
++      "name": "Associated Press",
++      "domain": "apnews.com",
++      "tier": 1,
++      "enabled": true,
++      "official": false,
++      "note": "AP has no public feed; read through a Google News search, like Reuters.",
++      "search_template": "https://news.google.com/rss/search?q=site:apnews.com+{query}+when:7d&hl=en-US&gl=US&ceid=US:en"
++    },
++    {
++      "name": "Al Jazeera",
++      "domain": "aljazeera.com",
++      "tier": 3,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://www.aljazeera.com/xml/rss/all.xml"
++      ]
++    },
++    {
++      "name": "Africanews",
++      "domain": "africanews.com",
++      "tier": 3,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://www.africanews.com/feed/rss"
++      ]
++    },
++    {
++      "name": "AllAfrica (conflict)",
++      "domain": "allafrica.com",
++      "tier": 3,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://allafrica.com/tools/headlines/rdf/conflict/headlines.rdf"
++      ]
++    },
++    {
++      "name": "Sudan Tribune",
++      "domain": "sudantribune.com",
++      "tier": 3,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://sudantribune.com/feed/"
++      ]
++    },
++    {
++      "name": "Middle East Eye",
++      "domain": "middleeasteye.net",
++      "tier": 3,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://www.middleeasteye.net/rss"
++      ]
++    },
++    {
++      "name": "Dawn",
++      "domain": "dawn.com",
++      "tier": 3,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://www.dawn.com/feeds/world"
++      ]
++    },
++    {
++      "name": "Kyiv Independent",
++      "domain": "kyivindependent.com",
++      "tier": 3,
++      "enabled": true,
++      "official": true,
++      "feeds": [
++        "https://kyivindependent.com/news-archive/rss/"
++      ]
+     }
+   ],
+   "world_queries": [
+-    "(war OR airstrikes OR offensive OR ceasefire OR shelling OR militants OR rebels)"
++    "(war OR airstrikes OR offensive OR ceasefire OR shelling OR militants OR rebels)",
++    "(airstrike OR shelling OR \"drone attack\")",
++    "(rebels OR militants OR jihadists) killed",
++    "(clashes OR offensive) army",
++    "(\"military strike\" OR \"border clash\" OR \"gunmen kill\")"
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/config/rss_keywords.json b/config/rss_keywords.json
+index eb09897..3599d61 100644
+--- a/config/rss_keywords.json
++++ b/config/rss_keywords.json
+@@ -14,5 +14,8 @@
+   "kashmir": ["kashmir", "kaschmir", "line of control", "pahalgam", "operation sindoor", "india and pakistan", "indien und pakistan"],
+   "caucasus": ["armenia", "armenien", "azerbaijan", "aserbaidschan", "nagorno", "karabakh", "caucasus", "kaukasus", "abkhazia", "south ossetia"],
+   "thaicambodia": ["cambodia", "kambodscha", "cambodian", "thai-cambodian", "preah vihear"],
+-  "horn": ["ethiopia", "äthiopien", "eritrea", "somalia", "somaliland", "tigray", "djibouti", "al-shabaab", "horn of africa"]
++  "horn": ["ethiopia", "äthiopien", "eritrea", "somalia", "somaliland", "tigray", "djibouti", "al-shabaab", "horn of africa"],
++  "cuba": ["cuba", "cuban", "havana", "guantanamo", "kuba"],
++  "iraq": ["iraq", "iraqi", "baghdad", "basra", "erbil", "irak"],
++  "mozambique": ["mozambique"]
+ }
+diff --git a/config/rss_places.json b/config/rss_places.json
+index 4c1017a..90fb97a 100644
+--- a/config/rss_places.json
++++ b/config/rss_places.json
+@@ -10,7 +10,11 @@
+  ],
+  "places": {
+   "Ukraine": [
+-   "Ukrainian"
++   "Ukrainian",
++   "Kyiv",
++   "Kharkiv",
++   "Zaporizhzhia",
++   "Donetsk"
+   ],
+   "Russia": [
+    "Russland"
+@@ -36,10 +40,13 @@
+    "Bosnien"
+   ],
+   "Syria": [
+-   "Syrien"
++   "Syrien",
++   "Syrian"
+   ],
+   "Lebanon": [
+-   "Libanon"
++   "Libanon",
++   "Lebanese",
++   "Hezbollah"
+   ],
+   "Israel": [],
+   "Palestine": [
+@@ -50,11 +57,18 @@
+    "Westjordanland"
+   ],
+   "Iraq": [
+-   "Irak"
++   "Irak",
++   "Iraqi",
++   "Baghdad",
++   "Basra",
++   "Erbil"
+   ],
+   "Iran": [],
+   "Yemen": [
+-   "Jemen"
++   "Jemen",
++   "Yemeni",
++   "Houthi",
++   "Houthis"
+   ],
+   "Saudi Arabia": [
+    "Saudi-Arabien"
+@@ -65,7 +79,8 @@
+    "Ägypten"
+   ],
+   "Libya": [
+-   "Libyen"
++   "Libyen",
++   "Libyan"
+   ],
+   "Tunisia": [
+    "Tunesien"
+@@ -80,8 +95,13 @@
+    "Türkiye",
+    "Türkei"
+   ],
+-  "Afghanistan": [],
+-  "Pakistan": [],
++  "Afghanistan": [
++   "Afghan"
++  ],
++  "Pakistan": [
++   "Pakistani",
++   "Balochistan"
++  ],
+   "India": [
+    "Indien"
+   ],
+@@ -89,7 +109,11 @@
+    "Kaschmir"
+   ],
+   "Bangladesh": [],
+-  "Myanmar": [],
++  "Myanmar": [
++   "Burma",
++   "Rakhine",
++   "Arakan Army"
++  ],
+   "Nepal": [],
+   "Sri Lanka": [],
+   "Thailand": [],
+@@ -130,15 +154,28 @@
+   "Kyrgyzstan": [
+    "Kirgisistan"
+   ],
+-  "Sudan": [],
++  "Sudan": [
++   "Sudanese",
++   "Darfur",
++   "Khartoum"
++  ],
+   "South Sudan": [
+    "Südsudan"
+   ],
+   "Ethiopia": [
+-   "Äthiopien"
++   "Äthiopien",
++   "Ethiopian",
++   "Tigray",
++   "Amhara",
++   "Oromia"
+   ],
+   "Eritrea": [],
+-  "Somalia": [],
++  "Somalia": [
++   "Somali",
++   "al-Shabaab",
++   "al-Shabab",
++   "Mogadishu"
++  ],
+   "Somaliland": [],
+   "Djibouti": [
+    "Dschibuti"
+@@ -153,13 +190,18 @@
+   "Burundi": [],
+   "Congo": [
+    "Kongo",
+-   "DR Congo"
++   "DR Congo",
++   "Congolese",
++   "M23",
++   "Goma",
++   "Kivu"
+   ],
+   "Tanzania": [
+    "Tansania"
+   ],
+   "Mozambique": [
+-   "Mosambik"
++   "Mosambik",
++   "Cabo Delgado"
+   ],
+   "Zimbabwe": [
+    "Simbabwe"
+@@ -169,10 +211,19 @@
+    "Sambia"
+   ],
+   "Malawi": [],
+-  "Nigeria": [],
++  "Nigeria": [
++   "Nigerian",
++   "Boko Haram",
++   "ISWAP"
++  ],
+   "Niger": [],
+-  "Mali": [],
+-  "Burkina Faso": [],
++  "Mali": [
++   "Malian",
++   "Bamako"
++  ],
++  "Burkina Faso": [
++   "Burkinabe"
++  ],
+   "Chad": [
+    "Tschad"
+   ],
+@@ -196,9 +247,13 @@
+    "Mauretanien"
+   ],
+   "Sahel": [],
+-  "Venezuela": [],
++  "Venezuela": [
++   "Venezuelan",
++   "Caracas"
++  ],
+   "Colombia": [
+-   "Kolumbien"
++   "Kolumbien",
++   "Colombian"
+   ],
+   "Ecuador": [],
+   "Peru": [],
+@@ -208,9 +263,14 @@
+   "Mexico": [
+    "Mexiko"
+   ],
+-  "Haiti": [],
++  "Haiti": [
++   "Haitian",
++   "Port-au-Prince"
++  ],
+   "Cuba": [
+-   "Kuba"
++   "Kuba",
++   "Cuban",
++   "Havana"
+   ],
+   "Nicaragua": [],
+   "Honduras": [],
+@@ -266,7 +326,71 @@
+   "Australia": [
+    "Australien"
+   ],
+-  "Fiji": []
++  "Fiji": [],
++  "Canada": [],
++  "Chile": [],
++  "Norway": [],
++  "Dominican Republic": [],
++  "South Africa": [],
++  "Panama": [],
++  "Costa Rica": [],
++  "Guyana": [],
++  "Botswana": [],
++  "Namibia": [],
++  "Gabon": [],
++  "Equatorial Guinea": [],
++  "Guinea-Bissau": [],
++  "Madagascar": [],
++  "Gambia": [],
++  "United Arab Emirates": [
++   "UAE"
++  ],
++  "Qatar": [],
++  "Kuwait": [],
++  "Bhutan": [],
++  "Turkmenistan": [],
++  "Sweden": [],
++  "Austria": [],
++  "Hungary": [],
++  "Bulgaria": [],
++  "Albania": [],
++  "Croatia": [],
++  "Switzerland": [],
++  "Belgium": [],
++  "Netherlands": [],
++  "Portugal": [],
++  "Spain": [],
++  "Ireland": [],
++  "New Zealand": [],
++  "Italy": [],
++  "Denmark": [],
++  "Greenland": [
++   "Grönland"
++  ],
++  "Iceland": [],
++  "Georgia": [
++   "Georgien",
++   "Abkhazia",
++   "South Ossetia"
++  ],
++  "Slovenia": [],
++  "Slovakia": [],
++  "Czechia": [],
++  "Paraguay": [],
++  "Uruguay": [],
++  "North Macedonia": [],
++  "Montenegro": [],
++  "Trinidad": [],
++  "Suriname": [],
++  "Belize": [],
++  "Jamaica": [],
++  "Timor-Leste": [],
++  "Solomon Islands": [],
++  "Western Sahara": [
++   "Polisario"
++  ],
++  "Eswatini": [],
++  "Lesotho": []
+  },
+  "coords": {
+   "Ukraine": [
+@@ -732,6 +856,222 @@
+   "Fiji": [
+    -17.7,
+    178
++  ],
++  "Canada": [
++   57.7,
++   -101.6
++  ],
++  "Chile": [
++   -37.3,
++   -71.7
++  ],
++  "Norway": [
++   64.5,
++   14.2
++  ],
++  "Dominican Republic": [
++   18.9,
++   -70.5
++  ],
++  "South Africa": [
++   -29.0,
++   25.1
++  ],
++  "Panama": [
++   8.5,
++   -80.1
++  ],
++  "Costa Rica": [
++   10.0,
++   -84.2
++  ],
++  "Guyana": [
++   4.8,
++   -59.0
++  ],
++  "Botswana": [
++   -22.1,
++   23.8
++  ],
++  "Namibia": [
++   -22.1,
++   17.2
++  ],
++  "Gabon": [
++   -0.6,
++   11.7
++  ],
++  "Equatorial Guinea": [
++   1.6,
++   10.4
++  ],
++  "Guinea-Bissau": [
++   12.0,
++   -15.1
++  ],
++  "Madagascar": [
++   -19.4,
++   46.7
++  ],
++  "Gambia": [
++   13.5,
++   -15.4
++  ],
++  "United Arab Emirates": [
++   23.9,
++   54.2
++  ],
++  "Qatar": [
++   25.3,
++   51.2
++  ],
++  "Kuwait": [
++   29.3,
++   47.6
++  ],
++  "Bhutan": [
++   27.4,
++   90.5
++  ],
++  "Turkmenistan": [
++   39.1,
++   59.3
++  ],
++  "Sweden": [
++   62.8,
++   16.6
++  ],
++  "Austria": [
++   47.6,
++   14.1
++  ],
++  "Hungary": [
++   47.2,
++   19.4
++  ],
++  "Bulgaria": [
++   42.8,
++   25.2
++  ],
++  "Albania": [
++   41.1,
++   20.0
++  ],
++  "Croatia": [
++   45.0,
++   16.6
++  ],
++  "Switzerland": [
++   46.8,
++   8.1
++  ],
++  "Belgium": [
++   50.7,
++   4.6
++  ],
++  "Netherlands": [
++   52.3,
++   5.5
++  ],
++  "Portugal": [
++   39.6,
++   -8.1
++  ],
++  "Spain": [
++   40.3,
++   -3.6
++  ],
++  "Ireland": [
++   53.2,
++   -8.0
++  ],
++  "New Zealand": [
++   -44.0,
++   170.5
++  ],
++  "Italy": [
++   43.5,
++   12.2
++  ],
++  "Denmark": [
++   56.2,
++   9.3
++  ],
++  "Greenland": [
++   74.8,
++   -41.5
++  ],
++  "Iceland": [
++   65.1,
++   -18.8
++  ],
++  "Georgia": [
++   42.2,
++   43.5
++  ],
++  "Slovenia": [
++   46.1,
++   14.9
++  ],
++  "Slovakia": [
++   48.7,
++   19.5
++  ],
++  "Czechia": [
++   49.8,
++   15.3
++  ],
++  "Paraguay": [
++   -23.2,
++   -58.4
++  ],
++  "Uruguay": [
++   -32.8,
++   -56.0
++  ],
++  "North Macedonia": [
++   41.6,
++   21.7
++  ],
++  "Montenegro": [
++   42.8,
++   19.3
++  ],
++  "Trinidad": [
++   10.4,
++   -61.3
++  ],
++  "Suriname": [
++   4.1,
++   -55.9
++  ],
++  "Belize": [
++   17.2,
++   -88.7
++  ],
++  "Jamaica": [
++   18.1,
++   -77.3
++  ],
++  "Timor-Leste": [
++   -8.8,
++   126.0
++  ],
++  "Solomon Islands": [
++   -7.9,
++   159.1
++  ],
++  "Western Sahara": [
++   24.3,
++   -12.1
++  ],
++  "Eswatini": [
++   -26.5,
++   31.4
++  ],
++  "Lesotho": [
++   -29.6,
++   28.2
+   ]
+  }
+ }
+\ No newline at end of file
+diff --git a/config/warwatch_map.json b/config/warwatch_map.json
+index a00ebf5..4deb73c 100644
+--- a/config/warwatch_map.json
++++ b/config/warwatch_map.json
+@@ -408,6 +408,43 @@
+       ],
+       "refresh_days": 28,
+       "note": "added by the one-time War WATCH import (reference-only, no live news job)"
++    },
++    "cuba": {
++      "match": [
++        [
++          "armed conflicts in cuba"
++        ],
++        [
++          "armed conflict in cuba"
++        ],
++        [
++          "armed conflict between",
++          "cuba"
++        ]
++      ],
++      "note": "added with the map entry"
++    },
++    "iraq": {
++      "match": [
++        [
++          "armed conflicts in iraq"
++        ],
++        [
++          "armed conflict in iraq"
++        ]
++      ],
++      "note": "added with the map entry"
++    },
++    "mozambique": {
++      "match": [
++        [
++          "armed conflicts in mozambique"
++        ],
++        [
++          "armed conflict in mozambique"
++        ]
++      ],
++      "note": "added with the map entry"
+     }
+   }
+ }
+diff --git a/index.html b/index.html
+index 0150031..71e1f0b 100644
+--- a/index.html
++++ b/index.html
+@@ -235,7 +235,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+   .escalation-note{font-size:12.5px;color:var(--muted);margin:0 0 14px;font-style:italic;line-height:1.5;}
+   .escalation-trend{flex:none;min-width:14px;text-align:center;font-weight:700;color:var(--muted);cursor:help;}
+   .escalation-trend.up{color:var(--war);} .escalation-trend.down{color:var(--watch);}
+-  .escalation-basis{font-size:12.5px;color:var(--muted);margin:-10px 0 14px;line-height:1.5;}
++  .escalation-basis{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5;}
++  .esc-more{margin:-8px 0 14px;}
++  .esc-facts{margin:6px 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.6;}
++  .pol-toggle{margin:0 0 10px;}
+ 
+   .perspective-block{margin:0 0 16px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;}
+   .perspective-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:600;}
+@@ -266,6 +269,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+   .ww-meta{font-size:13px;color:var(--muted);margin:2px 0 0;line-height:1.5;}
+   .ww-diff{margin:8px 0 0;padding:7px 10px;border-left:3px solid var(--flash);background:var(--card);font-size:12px;line-height:1.5;color:var(--ink);}
+   .ww-more summary{cursor:pointer;font-size:13px;color:var(--muted);margin:8px 0 0;}
++  .world-scan{margin:10px 0 4px;}
++  .ws-row{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--ink);}
++  .ws-row span{color:var(--muted);}
++  .ws-row a{display:block;color:var(--ink);font-size:12.5px;margin:2px 0 0;overflow-wrap:anywhere;}
+   .ww-bg{font-size:12.5px;line-height:1.6;color:var(--ink);margin:6px 0 0;}
+   .ww-credit{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.5;}
+   .ww-credit a,.ww-tag a{color:var(--ink);}
+@@ -447,6 +454,11 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+       <span id="legend-ref" style="display:none"><span class="dot-key ref"></span>Dashed: War WATCH reference entry (no live news tracking)</span>
+       <span id="legend-dormant" style="display:none"><span class="dot-key" id="legend-dormant-key" style="width:38px;height:8px;border-radius:4px"></span>Blue: ended &mdash; azure under 12 months, blue 12+, dark blue 36+ (smaller with age)</span>
+     </div>
++    <details class="ww-more world-scan" id="world-scan" style="display:none;">
++      <summary>World scan: fighting reported anywhere</summary>
++      <p class="ww-meta" id="world-scan-note"></p>
++      <div id="world-scan-list"></div>
++    </details>
+     <div class="panel" id="panel">
+       <p class="placeholder" id="placeholder">Tap a marker on the map, or search above. Pinch, scroll or use the +/− buttons to zoom in.</p>
+       <div id="content" style="display:none;">
+@@ -471,7 +483,11 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+           <span class="escalation-trend" id="escalation-trend" style="display:none;"></span>
+         </div>
+         <p class="escalation-note" id="escalation-note" style="display:none;"></p>
+-        <p class="escalation-basis" id="escalation-basis" style="display:none;"></p>
++        <details class="ww-more esc-more" id="esc-more" style="display:none;">
++          <summary>Level and facts</summary>
++          <ul class="esc-facts" id="esc-facts"></ul>
++          <p class="escalation-basis" id="escalation-basis"></p>
++        </details>
+ 
+         <div class="facts">
+           <div class="row"><p class="label">Who</p><p class="value" id="who"></p></div>
+@@ -488,6 +504,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+           </div>
+           <p class="perspective-subtitle" id="perspective-subtitle"></p>
+           <p class="perspective-text" id="perspective-text"></p>
++          <details class="ww-more" id="perspective-sources" style="display:none;">
++            <summary>Sources read for this comparison</summary>
++            <ul class="esc-facts" id="perspective-source-list"></ul>
++          </details>
+         </div>
+ 
+         </div><div class="pcol">
+@@ -549,21 +569,23 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     <p class="lead">Everything here is collected and checked automatically. This page explains what the dots, colours and numbers mean and how they are produced.</p>
+ 
+     <h3>The three tiers</h3>
+-    <div class="tier-row"><span class="dot-key" style="background:var(--war)"></span><p><b>Active war</b> &mdash; armed conflict that is ongoing <em>and</em> in which fighting is going on now: an ongoing armed conflict between states or with armed groups, with deaths, strikes or shelling in the latest reports.</p></div>
++    <div class="tier-row"><span class="dot-key" style="background:var(--war)"></span><p><b>Active war</b> &mdash; armed conflict that is ongoing <em>and</em> in which fighting is going on now: an ongoing armed conflict between states or with armed groups, with deaths, strikes or shelling in the latest reports. A followed flashpoint turns into an active war by itself when fighting is logged on 3 of the last 14 days with at least 25 reported deaths, and turns back when it stops.</p></div>
+     <div class="tier-row"><span class="dot-key" style="background:var(--flash)"></span><p><b>Flashpoint</b> &mdash; a conflict that is not at full-scale fighting but could flare up: a frozen conflict, an occupation without active hostilities, a tense standoff, or a conflict that ended less than 12 months ago.</p></div>
+     <div class="tier-row"><span class="dot-key" style="background:var(--watch)"></span><p><b>Watchlist</b> &mdash; a conflict that ended longer ago or is currently quiet but kept in view because it could return.</p></div>
+     <p><b>Why these definitions:</b> the starting point is the legal classification by War WATCH (Geneva Academy), which says whether an armed conflict is ongoing and what kind it is. The newest news reports then decide the current state: a dot is lowered only when no recent violence is reported (two or more violent events in 30 days keep it where it is), and a dot becomes an Active war only when the reports describe actual fighting. A legal status alone never makes a war. The <span id="info-live-n">15</span> tracked conflicts were originally chosen from the CFR and ICG watch lists named at the bottom of the page.</p>
+ 
+     <h3>Sources searched every day</h3>
+-    <p>Twice a day (00:17 and 12:17 UTC) each of the <b><span id="info-live-n2">15</span> tracked conflicts</b> is searched once, which is <b><span id="info-searches">30</span> searches a day</b>. Each search returns up to 15 articles from the past week, so up to about <b><span id="info-articles">225</span> articles per run</b> (<span id="info-articles-day">450</span> a day) are read. The search is limited to a fixed list of about 50 outlets in three trust levels: <b>Tier 1</b> wire services and major newspapers (Reuters, AP, AFP, BBC and similar), <b>Tier 2</b> institutions and research bodies (UN, ICRC, Crisis Group, human-rights groups and similar), <b>Tier 3</b> regional and specialist outlets. Tier 1 weighs most when sources disagree. Some Tier 1 outlets (The Guardian, The New York Times, WELT, Toronto Star, and Reuters through a Google News search) cannot be reached by the search, so their public news feeds are read as well; from those only headlines and short summaries about the conflict and about fighting, strikes, ceasefires or talks are used. Every link shown has to answer when checked; a conflict with fewer than two working links keeps its previous text.</p>
++    <p>Twice a day (00:17 and 12:17 UTC) each of the <b><span id="info-live-n2">15</span> tracked conflicts</b> is updated. A paid web search with a fixed monthly allowance is shared evenly between them; when it is not a conflict&rsquo;s turn, a free search is used instead. The search is limited to a fixed list of about 50 outlets in three trust levels: <b>Tier 1</b> wire services and major newspapers (Reuters, AP, AFP, BBC and similar), <b>Tier 2</b> institutions and research bodies (UN, ICRC, Crisis Group, human-rights groups and similar), <b>Tier 3</b> regional and specialist outlets. Tier 1 weighs most when sources disagree. Public news feeds are read for every conflict as well, from leading outlets (such as BBC, AP, Reuters, The Guardian and The New York Times) and regional ones (such as Al Jazeera, Africanews, Sudan Tribune and Dawn); from those only headlines and short summaries are used. The same feeds feed the <b>World scan</b>, which lists places anywhere where fighting is being reported, on the map or not. Every link shown has to answer when checked; a conflict with fewer than two working links keeps its previous text.</p>
+     <p>The <span id="info-ref-n">30</span> reference-only entries are not searched; they come from War WATCH.</p>
+     <p><b>Confidence</b> (high / medium / low) reflects the sources found: high needs at least one Tier 1 source, and a conflict reported only by Tier 3 outlets can never be better than low.</p>
+ 
+     <h3>The escalation score (0&ndash;100)</h3>
+-    <p>The bar shows how violent a conflict is <b>right now</b> on one scale shared by all conflicts. It is not a prediction. The AI systems do not write a number. They pick a state: <b>frozen</b> (0&ndash;20), <b>simmering</b> (21&ndash;40), <b>elevated</b> (41&ndash;60), <b>high</b> (61&ndash;80) or <b>critical</b> (81&ndash;100), and must name the dated event behind it. The code then compares that with this site's own event log: how many days had violence, how many deaths were reported (counted only when a number is stated) and how recent they were. The score cannot be far above or below what the events support, and it moves gradually from run to run. The line under the bar says what the number rests on, and the arrow compares the last 7 days with that conflict's own earlier rhythm.</p>
++    <p>The bar shows how violent a conflict is <b>right now</b> on one scale shared by all conflicts. It is not a prediction. The AI systems do not write a number. They pick a state: <b>frozen</b> (0&ndash;20), <b>simmering</b> (21&ndash;40), <b>elevated</b> (41&ndash;60), <b>high</b> (61&ndash;80) or <b>critical</b> (81&ndash;100), and must name the dated event behind it. The code then compares that with this site's own event log: how many days had violence, how many deaths were reported (counted only when a number is stated) and how recent they were. The score cannot be far above or below what the events support, and it moves gradually from run to run. Open <b>Level and facts</b> under the bar to see what the number rests on; the arrow compares the last 7 days with that conflict's own earlier rhythm.</p>
++    <p><b>Only fighting is counted.</b> Each entry is sorted by plain rules: fighting, military news, politics, or unrelated. Diplomacy, statements, court cases, elections, sanctions and economy sit behind each conflict&rsquo;s <b>Politics</b> button and never count. Disasters, weather, disease and accidents are not shown. Running totals and ages are not read as death tolls, and one incident logged twice counts once. Rules can still misread a headline.</p>
+ 
+     <h3>Dashed and blue dots</h3>
+     <p><span class="dot-key ref" style="display:inline-block;vertical-align:middle"></span> <b>Dashed dots</b> are reference entries from War WATCH. They have a legal classification and background but no live news tracking, so they show no escalation score. They stay dashed when their fill turns blue.</p>
++    <p>For these entries the site also reads the free monthly counts of <a href="https://ucdp.uu.se/downloads/" target="_blank" rel="noopener noreferrer">UCDP</a> (Uppsala University, CC BY 4.0), which run about a month behind. An entry is shown as an Active war when UCDP records at least 25 deaths, in at least two of its newest three months.</p>
+     <p><span class="dot-key" style="display:inline-block;vertical-align:middle;width:38px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1E9BFF 0%,#8CCBFF 22%,#5B9BE6 33%,#14305C 100%)"></span> <b>Blue dots</b> are conflicts that have ended. Every part of the conflict has to be over. Ended less than 12 months ago is azure, 12 months or more is blue, and 36 months or more is dark blue, with the colour changing gradually in between. The dot also gets smaller with age. If new violence is recorded after the end date, the dot returns to its normal colour. A conflict whose end is unknown is never treated as ended.</p>
+ 
+     <h3>How the site decides what appears</h3>
+@@ -576,7 +598,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+       <li><span class="flow-n">4</span><span class="flow-t">Check with plain code</span>Ordinary code, not AI, checks every link, date, duplicate and confidence level against the evidence. The escalation score can only move a little per update, so no single answer can swing it.</li>
+       <li><span class="flow-n">5</span><span class="flow-t">Sort by evidence</span>
+         <div class="flow-split"><div class="ok"><b>Confirmed</b>Reported by several independent sources.</div><div class="maybe"><b>Unconfirmed</b>Thin or disputed coverage. Shown, and marked as unconfirmed.</div><div class="no"><b>Dropped</b>Fails a check, such as a broken link, a wrong date or a duplicate. Not shown.</div></div></li>
+-      <li><span class="flow-n">6</span><span class="flow-t">Published</span>The result appears on the map with its sources, the date of the newest report and a &ldquo;verified by&rdquo; line. Where outlets describe events differently, the Perspective box shows both views.</li>
++      <li><span class="flow-n">6</span><span class="flow-t">Published</span>The result appears on the map with its sources, the date of the newest report and a &ldquo;verified by&rdquo; line. The Perspective box shows how far outlets differ only when two checks agree on sources from at least two tiers.</li>
+     </ol>
+     <p class="note">A news report alone never turns a dot into an Active war. The legal status and reports of real fighting are both needed.</p>
+ 
+@@ -724,7 +746,9 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     var ev = c.escalation && c.escalation.evidence;
+     var last = ev && boundary(ev.last_violent, today);
+     // Entry-wide activity can block blue but cannot establish which party resumed fighting.
+-    if (last && last > endDate){
++    // The site's own rule: two or more fighting events in 30 days. Between states, both sides must be named.
++    var renewedCount = ev && (ev.renewed_30 !== undefined ? ev.renewed_30 : ev.violent_events_30);
++    if (last && last > endDate && !(renewedCount < 2)){
+       state.status = 'review';
+       return state;
+     }
+@@ -833,6 +857,35 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     if (stale) el.textContent += ' \u2014 older than expected; the next refresh may be delayed';
+   }
+ 
++  // headline leads from the news feeds (data/radar.json). Shown on request; counts in no dot and no score.
++  function renderWorldScan(scan){
++    var box = document.getElementById('world-scan'), list = document.getElementById('world-scan-list');
++    if (!box || !list || !scan || !Array.isArray(scan.places)) return;
++    var rows = scan.places.filter(function(p){ return p && p.fighting >= 2; });
++    if (!rows.length) return;
++    var label = { 'new': 'not on the map', reference: 'reference entry on the map', tracked: 'followed on the map' };
++    document.getElementById('world-scan-note').textContent = 'Unverified headlines from the last ' + (scan.window_days || 7) +
++      ' days, as of ' + String(scan.updated || '').slice(0, 10) + '. They change no dot and no score.';
++    list.textContent = '';
++    rows.forEach(function(p){
++      var row = document.createElement('div'); row.className = 'ws-row';
++      var name = document.createElement('b'); name.textContent = p.place;
++      var meta = document.createElement('span');
++      meta.textContent = ' \u00b7 ' + p.fighting + ' fighting reports, ' + p.outlets + ' outlet' + (p.outlets === 1 ? '' : 's') +
++        ' \u00b7 ' + (label[p.status] || p.status) + (p.rising ? ' \u00b7 rising' : '');
++      row.appendChild(name); row.appendChild(meta);
++      (p.headlines || []).slice(0, 2).forEach(function(h){
++        if (!/^https?:\/\//i.test(h.url || '')) return;
++        var a = document.createElement('a'); a.href = h.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
++        a.textContent = h.title + ' \u2014 ' + h.outlet;
++        row.appendChild(a);
++      });
++      list.appendChild(row);
++    });
++    box.style.display = '';
++  }
++  fetch('data/radar.json').then(function(r){ return r.json(); }).then(renderWorldScan).catch(function(){});
++
+   function fillInfo(){
+     var live = CONFLICTS.filter(function(c){ return c && c.live !== false; }).length;
+     var set = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
+@@ -1184,8 +1237,51 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     return (e.approx ? 'c. ' : '') + s;
+   }
+   function wwP(cls, text){ var p = document.createElement('p'); p.className = cls; p.textContent = text; return p; }
++  function renderScoreFacts(conflict, score){
++    var box = document.getElementById('esc-more'), list = document.getElementById('esc-facts');
++    var basis = document.getElementById('escalation-basis');
++    var esc = conflict.escalation, ev = esc.evidence || {};
++    var band = score <= 20 ? 'Frozen (0\u201320)' : score <= 40 ? 'Simmering (21\u201340)' : score <= 60 ? 'Elevated (41\u201360)'
++             : score <= 80 ? 'High (61\u201380)' : 'Critical (81\u2013100)';
++    var day = function(d){
++      var t = new Date(d);
++      return isNaN(t) ? d : t.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
++    };
++    var rows = ['Level: ' + band];
++    if (ev.violent_days_14 !== undefined) rows.push('Days with fighting: ' + ev.violent_days_14 + ' of the last 14');
++    if (ev.deaths_14) rows.push('Deaths reported in those days: at least ' + ev.deaths_14 + (ev.once ? ' (each incident counted once)' : ''));
++    rows.push('Last fighting recorded: ' + (ev.last_violent ? day(ev.last_violent) : 'none'));
++    (conflict.indicators || []).forEach(function(i){
++      if (i && i.id === 'ceasefire') rows.push('Ceasefire: ' + (i.state === 'yes' ? 'in force' + (i.violations ? ', violations reported' : '')
++        : i.state === 'no' ? 'not in force' : 'unconfirmed'));
++    });
++    if (esc.trend) rows.push('Against its own recent pattern: ' + (esc.trend === 'up' ? 'rising' : esc.trend === 'down' ? 'easing' : 'steady'));
++    if (esc.evaluated) rows.push('Worked out: ' + day(esc.evaluated));
++    list.innerHTML = '';
++    rows.forEach(function(text){ var li = document.createElement('li'); li.textContent = text; list.appendChild(li); });
++    basis.textContent = esc.basis ? 'Basis: ' + esc.basis + '.' : '';
++    box.open = false;
++    box.style.display = 'block';
++  }
++
++  // "day 1,650+" written once goes stale: count it from the start date named in the same line.
++  function countedDays(text){
++    var m = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}), (\d{4})/.exec(text || '');
++    if (!m) return text;
++    var month = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[1]);
++    var days = Math.floor((Date.now() - Date.UTC(+m[3], month, +m[2])) / 86400000) + 1;
++    return text.replace(/\bday [\d,]+\+?/i, 'day ' + days.toLocaleString('en-US'));
++  }
++
++  // A background line that speaks of calm while fighting is being reported says so.
++  function backgroundText(c){
++    var ev = c.escalation && c.escalation.evidence;
++    var stale = /\b(pause|calm|quiet|lull|on hold)\b/i.test(c.what || '') && ev && ev.violent_events_30 >= 5;
++    return c.what + (stale ? ' (Older background line: fighting has been reported since.)' : '');
++  }
++
+   function displayWhen(c){
+-    if (c.live !== false || !c.reference) return c.when;
++    if (c.live !== false || !c.reference) return countedDays(c.when);
+     return (c.reference.conflicts || []).filter(function(r){ return !r.separate; }).map(function(r){
+       return r.title + ' · ' + (legalState(r, new Date()) === 'ended' ? r.end : r.start || legalState(r, new Date()));
+     }).join(' / ') || 'Dates awaiting attribution';
+@@ -1277,7 +1373,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     }
+ 
+     (Array.isArray(ref.disagreements) ? ref.disagreements : []).forEach(function(d){
+-      if (!d || !d.text || (d.field === 'start' && !ref.scope)) return;
++      if (!d || !d.text || (d.field === 'start' && !ref.scope) || (d.field === 'status' && DORMANT[conflict.id])) return;
+       body.appendChild(wwP('ww-diff', 'Where this page and War WATCH differ: ' + d.text));
+     });
+ 
+@@ -1557,24 +1653,18 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+       } else {
+         escTrend.style.display = 'none';
+       }
+-      // How the number was reached, in plain words (from the site's own event log)
+-      var escBasis = document.getElementById('escalation-basis');
+-      if (conflict.escalation.basis){
+-        escBasis.style.display = 'block';
+-        escBasis.textContent = 'Basis: ' + conflict.escalation.basis + '.';
+-      } else {
+-        escBasis.style.display = 'none';
+-      }
++      // Level and facts behind the number (from the site's own event log), folded under an arrow
++      renderScoreFacts(conflict, s);
+     } else {
+       escRow.style.display = 'none';
+       escNote.style.display = 'none';
+-      document.getElementById('escalation-basis').style.display = 'none';
++      document.getElementById('esc-more').style.display = 'none';
+       document.getElementById('escalation-trend').style.display = 'none';
+     }
+ 
+     // --- Facts ---
+     document.getElementById('who').textContent = conflict.who;
+-    document.getElementById('what').textContent = conflict.what;
++    document.getElementById('what').textContent = backgroundText(conflict);
+     document.getElementById('when').textContent = displayWhen(conflict);
+     document.getElementById('how').textContent = conflict.how;
+ 
+@@ -1584,7 +1674,8 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+       pBlock.style.display = 'block';
+       document.getElementById('perspective-text').textContent = conflict.perspective.dominant_frame;
+ 
+-      var div = conflict.perspective.divergence || 'low';
++      var persp = conflict.perspective;
++      var div = Array.isArray(persp.compared) ? persp.divergence : null;      // older records were never measured
+       var divDot = document.getElementById('perspective-div');
+       var divLabel = document.getElementById('perspective-div-label');
+       var subtitle = document.getElementById('perspective-subtitle');
+@@ -1597,11 +1688,35 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+         divDot.style.background = 'var(--flash)';
+         divLabel.textContent = 'moderate divergence';
+         subtitle.textContent = 'Sources emphasise different facts from the same events.';
+-      } else {
++      } else if (div === 'low'){
+         divDot.style.background = 'var(--good)';
+         divLabel.textContent = 'low divergence';
+-        subtitle.textContent = 'All sources tell the same story.';
++        subtitle.textContent = 'The sources compared tell a similar story.';
++      } else {
++        divDot.style.background = 'var(--muted)';
++        divLabel.textContent = 'not measured';
++        subtitle.textContent = persp.unmeasured === 'sources' ? 'Only one kind of source was found, so no comparison is claimed.'
++          : persp.unmeasured === 'disagree' ? 'Two separate checks disagreed on how far the sources differ.'
++          : persp.unmeasured === 'one_check' ? 'Only one check answered, so no level is shown.'
++          : 'A measured comparison will appear after the next update.';
+       }
++
++      var more = document.getElementById('perspective-sources'), ul = document.getElementById('perspective-source-list');
++      var compared = Array.isArray(persp.compared) ? persp.compared : [];
++      ul.innerHTML = '';
++      compared.forEach(function(src){
++        var li = document.createElement('li');
++        li.appendChild(document.createTextNode(src.outlet + ' (Tier ' + src.tier + '): '));
++        if (/^https?:\/\//i.test(src.url || '')){
++          var link = document.createElement('a');
++          link.href = src.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
++          link.textContent = src.title || 'article';
++          li.appendChild(link);
++        }
++        ul.appendChild(li);
++      });
++      more.open = false;
++      more.style.display = compared.length ? 'block' : 'none';
+     } else {
+       pBlock.style.display = 'none';
+     }
+@@ -1629,6 +1744,16 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+         prov.textContent = 'Reference entry from War WATCH' + (og.added ? ', added ' + wwDate(og.added) : '')
+           + ' \u00b7 not refreshed by the daily news job'
+           + (og.location ? ' \u00b7 dot position ' + og.location : '');
++        var act = conflict.activity;
++        if (act && act.through){
++          var link = document.createElement('a');
++          link.href = 'https://ucdp.uu.se/downloads/'; link.target = '_blank'; link.rel = 'noopener noreferrer';
++          link.textContent = 'UCDP counts';
++          prov.appendChild(document.createTextNode(' \u00b7 '));
++          prov.appendChild(link);
++          prov.appendChild(document.createTextNode(', ' + act.months + ' months to ' + act.through + ': ' + act.deaths
++            + ' deaths in ' + act.events + ' recorded events'));
++        }
+       } else if (conflict.verified_by && conflict.updated){
+         prov.textContent = 'Verified ' + new Date(conflict.updated).toLocaleString()
+           + ' \u00b7 ' + conflict.verified_by
+@@ -1832,7 +1957,9 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+   }
+ 
+   // Long timelines show the newest events first and load more on request.
+-  var TL_FIRST = 10, TL_STEP = 10, tlShown = {};
++  var TL_FIRST = 10, TL_STEP = 10, tlShown = {}, tlPolitics = {};
++  // Each entry carries a kind (scripts/event_kind.py). Politics sits behind its own button; unrelated news is not shown.
++  function warEntry(e){ return !!e && e.kind !== 'politics' && e.kind !== 'unrelated'; }
+ 
+   function renderConflictTimeline(containerId, conflictName){
+     var container = document.getElementById(containerId);
+@@ -1853,11 +1980,30 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+     container.style.display = 'block';
+     container.innerHTML = '';
+ 
++    var baseKey = containerId + '|' + conflictName;
++    var politics = entries.filter(function(e){ return e.kind === 'politics'; });
++    var showPolitics = !!tlPolitics[baseKey] && politics.length > 0;
++    entries = showPolitics ? politics : entries.filter(warEntry);
++
+     var heading = document.createElement('div');
+     heading.className = 'conflict-history-heading';
+-    heading.textContent = conflictName + ' \u2014 ' + entries.length + ' recorded ' + (entries.length === 1 ? 'event' : 'events');
++    heading.textContent = conflictName + ' \u2014 ' + entries.length + (showPolitics ? ' political ' : ' recorded ')
++      + (entries.length === 1 ? 'event' : 'events');
+     container.appendChild(heading);
+ 
++    if (politics.length){
++      var toggle = document.createElement('button');
++      toggle.type = 'button';
++      toggle.className = 'tl-more pol-toggle';
++      toggle.setAttribute('aria-pressed', showPolitics ? 'true' : 'false');
++      toggle.textContent = showPolitics ? 'Back to war events' : 'Politics (' + politics.length + ')';
++      toggle.addEventListener('click', function(){
++        tlPolitics[baseKey] = !showPolitics;
++        renderConflictTimeline(containerId, conflictName);
++      });
++      container.appendChild(toggle);
++    }
++
+     if (entries.length === 0){
+       var empty = document.createElement('p');
+       empty.className = 'conflict-history-empty';
+@@ -1866,7 +2012,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+       return;
+     }
+ 
+-    var tlKey = containerId + '|' + conflictName;
++    var tlKey = baseKey + (showPolitics ? '|politics' : '');
+     var shown = Math.min(entries.length, tlShown[tlKey] || TL_FIRST);
+ 
+     entries.slice(0, shown).forEach(function(e){
+@@ -1978,7 +2124,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+   function entriesOnDay(dateStr){
+     var filterName = selectedFilterConflict ? getConflictNameById(selectedFilterConflict) : null;
+     return historyEntries.filter(function(e){
+-      if (!e || e.date !== dateStr) return false;
++      if (!warEntry(e) || e.date !== dateStr) return false;
+       return !filterName || (e.conflict_id ? e.conflict_id === selectedFilterConflict : e.conflict === filterName);
+     });
+   }
+@@ -2039,7 +2185,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+   function searchEntries(q){
+     var filterName = selectedFilterConflict ? getConflictNameById(selectedFilterConflict) : null;
+     var pool = historyEntries.filter(function(e){
+-      if (!e || !e.date) return false;
++      if (!warEntry(e) || !e.date) return false;
+       return !filterName || (e.conflict_id ? e.conflict_id === selectedFilterConflict : e.conflict === filterName);
+     });
+     var p = parseDateText(q), out;
+@@ -2166,7 +2312,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
+ 
+     var byDate = {};
+     historyEntries.forEach(function(e){
+-      if (!e || !e.date) return;
++      if (!warEntry(e) || !e.date) return;
+       if (!byDate[e.date]) byDate[e.date] = [];
+       byDate[e.date].push(e);
+     });
+diff --git a/scripts/activity.py b/scripts/activity.py
+new file mode 100644
+index 0000000..3a1592d
+--- /dev/null
++++ b/scripts/activity.py
+@@ -0,0 +1,116 @@
++"""Is there fighting now in a reference-only entry?  Checked against UCDP's monthly counts.
++
++UCDP Candidate Events (Uppsala University, CC BY 4.0): free CSV downloads, no key, no search credits, no AI.
++War WATCH says whether a conflict legally exists; a legal status alone never makes a war. A reference entry is shown
++as an Active war when UCDP records at least MIN_DEATHS battle-related and civilian deaths, in at least two of its
++newest three months. Anything wrong (site down, format changed) leaves every dot as it was.
++"""
++import csv
++import io
++import re
++import urllib.request
++from datetime import date, datetime, timedelta, timezone
++
++PAGE = "https://ucdp.uu.se/downloads/"
++BASE = "https://ucdp.uu.se/downloads/candidateged/"
++MIN_DEATHS = 25            # UCDP's own yearly threshold for an active conflict, here asked of three months
++MONTHS = 3
++REFRESH_DAYS = 7           # the files change monthly
++STALE_MONTHS = 5           # counts older than this say nothing about "now"
++NEEDED = ("id", "country", "side_a", "side_b", "date_start", "best")
++
++# Entry name -> UCDP country name(s). Anything not listed matches its own name.
++COUNTRY = {"Yemen": ("Yemen (North Yemen)", "Yemen"), "DR Congo": ("DR Congo (Zaire)",),
++           "Myanmar": ("Myanmar (Burma)",), "Morocco–Western Sahara": ()}
++# Entries that are a fight between two states: only fighting between those two governments counts.
++STATES = {"ww_georgia_russian_federati": ("Georgia", "Russia"), "ww_moldova_russian_federati": ("Moldova", "Russia"),
++          "ww_cyprus_turkiye": ("Cyprus", "Turkey"), "ww_ethiopia_sudan": ("Ethiopia", "Sudan")}
++SIDES = {"ww_morocco_western_sahara": "POLISARIO"}
++
++
++def _get(url):
++    req = urllib.request.Request(url, headers={"User-Agent": "worldatwar (public conflict map)"})
++    with urllib.request.urlopen(req, timeout=120) as r:
++        return r.read().decode("utf-8-sig", "replace")
++
++
++def file_links(page):
++    names = re.findall(r"GEDEvent_v\d+(?:_\d+)+\.csv", page or "")
++    return [BASE + n for n in dict.fromkeys(names)]
++
++
++def read_rows(text):
++    reader = csv.DictReader(io.StringIO(text))
++    missing = [c for c in NEEDED if c not in (reader.fieldnames or [])]
++    if missing:
++        raise ValueError(f"UCDP file is missing columns {missing}; got {reader.fieldnames}")
++    return list(reader)
++
++
++def recent(rows):
++    """-> (rows of the newest MONTHS months, 'YYYY-MM' of the newest), each event once."""
++    rows = list({r["id"]: r for r in rows if re.match(r"\d{4}-\d{2}", r.get("date_start") or "")}.values())
++    if not rows:
++        return [], None
++    months = sorted({r["date_start"][:7] for r in rows})[-MONTHS:]
++    return [r for r in rows if r["date_start"][:7] in months], months[-1]
++
++
++def _matches(c, row):
++    cid, sides = c.get("id"), f"{row.get('side_a')} | {row.get('side_b')}"
++    if cid in STATES:
++        return all(f"Government of {s}" in sides for s in STATES[cid])
++    if cid in SIDES:
++        return SIDES[cid] in sides.upper()
++    name = c.get("name") or ""
++    return row.get("country") in COUNTRY.get(name, (name,))
++
++
++def count(c, rows):
++    mine = [r for r in rows if _matches(c, r)]
++    deaths = sum(int(float(r.get("best") or 0)) for r in mine)
++    months = len({r["date_start"][:7] for r in mine if float(r.get("best") or 0) > 0})
++    return {"events": len(mine), "deaths": deaths, "active": deaths >= MIN_DEATHS and months >= 2}
++
++
++def _too_old(through, today):
++    y, m = int(through[:4]), int(through[5:7])
++    return (today.year - y) * 12 + today.month - m > STALE_MONTHS
++
++
++def _legally_ongoing(c):
++    rows = (c.get("reference") or {}).get("conflicts") or []
++    return any(isinstance(r, dict) and r.get("status") == "ongoing" and not r.get("separate") for r in rows)
++
++
++def apply(conflicts, today=None, fetch=_get, log=print):
++    """Set tier and c['activity'] on reference entries. -> number of dots that changed."""
++    today = today or datetime.now(timezone.utc).date()
++    refs = [c for c in conflicts if c.get("live") is False and _legally_ongoing(c)]
++    if not refs:
++        return 0
++    week_ago = (today - timedelta(days=REFRESH_DAYS)).isoformat()
++    if all((c.get("activity") or {}).get("checked", "") > week_ago for c in refs):
++        return 0
++    links = file_links(fetch(PAGE))
++    if not links:
++        raise ValueError("no UCDP candidate files found on the downloads page")
++    rows = []
++    for url in links:
++        rows += read_rows(fetch(url))
++    rows, through = recent(rows)
++    if not through or _too_old(through, today):
++        raise ValueError(f"newest UCDP data is from {through}; too old to describe the present")
++    if len(rows) < 500:                    # the world records thousands of events a quarter: this would be a broken file
++        raise ValueError(f"only {len(rows)} UCDP events in {MONTHS} months; not trusted")
++    changed = 0
++    for c in refs:
++        n = count(c, rows)
++        c["activity"] = {"source": "UCDP", "through": through, "months": MONTHS, "events": n["events"],
++                         "deaths": n["deaths"], "checked": today.isoformat()}
++        tier = "war" if n["active"] else "flash"
++        if c.get("tier") != tier:
++            changed += 1
++            c["tier"] = tier
++        log(f"  [ucdp] {c.get('name')}: {n['deaths']} deaths in {n['events']} events to {through} -> {tier}")
++    return changed
+diff --git a/scripts/candidates.py b/scripts/candidates.py
+index 6cd720a..856dda3 100644
+--- a/scripts/candidates.py
++++ b/scripts/candidates.py
+@@ -10,8 +10,8 @@ No Tavily credits are used anywhere in this file:
+   status 'weak'   anything less (kept, shown in the log, re-checked later)
+ 
+ Adding a candidate to the map is a human decision: the 'Add candidate to map' workflow calls `approve` below. It adds the
+-place as a normal conflict (tier Flashpoint, never Active war) marked "search": "free", so the daily run keeps updating it
+-from feeds + free search and it costs no Tavily credit either.
++place as a normal conflict (tier Flashpoint, never Active war), with its news keywords and War WATCH rule. It then shares
++the monthly Tavily credits evenly with the other conflicts (see tavily_share in update.py); the total spent does not grow.
+ 
+ CLI:  python scripts/candidates.py approve "Mozambique" """
+ import json
+@@ -26,6 +26,7 @@ sys.path.insert(0, HERE)
+ import rss_sources  # noqa: E402
+ 
+ CANDIDATES_FILE = "data/candidates.json"
++WARWATCH_MAP_FILE = os.path.join(HERE, "..", "config", "warwatch_map.json")
+ MAX_PER_RUN = 2             # free-tier model quotas are shared with the daily run
+ RESEARCH_EVERY_DAYS = 3     # a place is re-researched at most this often
+ KEEP_DAYS = 21              # a candidate that is no longer on the radar for this long is dropped
+@@ -171,7 +172,33 @@ Briefing: {current}
+ Sources: {sources}"""
+ 
+ 
+-def approve(place, u, conflicts_path="data/conflicts.json", path=CANDIDATES_FILE, places_path=None):
++def add_settings(slug, place, aliases=(), keywords_path=rss_sources.KEYWORDS_FILE, map_path=WARWATCH_MAP_FILE):
++    """Give a new conflict its news keywords and War WATCH matching rule. Existing entries are never touched.
++    The War WATCH rule matches only a situation named for this place: no box is better than a wrong one."""
++    words = list(dict.fromkeys(w.lower() for w in [place, *aliases] if w))
++    low = place.lower()
++    wanted = ((keywords_path, None, words),
++              (map_path, "conflicts", {"match": [[f"armed conflicts in {low}"], [f"armed conflict in {low}"]],
++                                       "note": "added with the map entry"}))
++    for file, section, value in wanted:
++        with open(file, encoding="utf-8") as f:
++            text = f.read()
++        data = json.loads(text)
++        table = data[section] if section else data
++        if slug in table:
++            continue
++        table[slug] = value
++        if section:
++            new = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
++        else:                                     # one line per conflict, like the rest of that file
++            new = text.rstrip().rstrip("}").rstrip() + f",\n  {json.dumps(slug)}: {json.dumps(value, ensure_ascii=False)}\n}}\n"
++        json.loads(new)
++        with open(file, "w", encoding="utf-8") as f:
++            f.write(new)
++
++
++def approve(place, u, conflicts_path="data/conflicts.json", path=CANDIDATES_FILE, places_path=None,
++            keywords_path=None, map_path=None):
+     """Put a 'ready' candidate on the map as a Flashpoint conflict. Returns the new entry. Raises with a clear message."""
+     cand = next((c for c in load(path)["candidates"] if c["place"].lower() == place.lower()), None)
+     if not cand:
+@@ -191,13 +218,14 @@ def approve(place, u, conflicts_path="data/conflicts.json", path=CANDIDATES_FILE
+         place=cand["place"], current=cand["current"], sources="; ".join(s.get("label", "") for s in cand["sources"])),
+         max_tokens=800, json_mode=False)
+     pick = lambda k, n: (str(prof.get(k) or "Not yet established")[:n]) if isinstance(prof, dict) else "Not yet established"
+-    entry = {"id": slug, "name": cand["place"], "lat": str(coords[0]), "lon": str(coords[1]), "tier": "flash",
++    entry = {"id": slug, "name": cand["place"], "lat": float(coords[0]), "lon": float(coords[1]), "tier": "flash",
+              "who": pick("who", 90), "what": pick("what", 140), "when": pick("when", 140), "how": pick("how", 180),
+              "current": cand["current"], "sources": cand["sources"], "confidence": cand["confidence"],
+-             "verified_by": cand["verified_by"] + "+candidate", "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+-             "search": "free"}
++             "verified_by": cand["verified_by"] + "+candidate", "updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+     conflicts.append(entry)
+     u.save_if_changed(conflicts_path, conflicts)
++    add_settings(slug, cand["place"], places.get("places", {}).get(cand["place"], []),
++                 keywords_path or rss_sources.KEYWORDS_FILE, map_path or WARWATCH_MAP_FILE)
+     return entry
+ 
+ 
+@@ -205,7 +233,7 @@ if __name__ == "__main__":
+     if len(sys.argv) == 3 and sys.argv[1] == "approve":
+         import update as _u
+         e = approve(sys.argv[2], _u)
+-        print(f"Added {e['name']} to the map as a Flashpoint ({e['lat']}, {e['lon']}); updated by feeds + free search only.")
++        print(f"Added {e['name']} to the map as a Flashpoint ({e['lat']}, {e['lon']}); news keywords and War WATCH rule added.")
+         print(json.dumps({k: e[k] for k in ('who', 'what', 'when', 'how')}, indent=1, ensure_ascii=False))
+     else:
+         print(__doc__)
+diff --git a/scripts/escalation.py b/scripts/escalation.py
+index 57c69de..9db0f08 100644
+--- a/scripts/escalation.py
++++ b/scripts/escalation.py
+@@ -30,6 +30,11 @@ import re
+ import sys
+ from datetime import date, datetime, timezone
+ 
++try:
++    import event_kind
++except ImportError:                                     # imported as scripts.escalation
++    from scripts import event_kind
++
+ METHOD = "evidence-v1"
+ 
+ # ---------------------------------------------------------------- scale (same bands the prompt always used)
+@@ -44,6 +49,7 @@ ACTIVITY_SCALE = 3.0          # decayed active days -> 0..1 (1 - exp(-x/3))
+ DEATHS_FULL = 250             # reported deaths in 14 days that count as "full" severity
+ W_ACTIVITY, W_DEATHS = 0.65, 0.35
+ CORRIDOR_BELOW, CORRIDOR_ABOVE = 20, 15      # AI level may sit this far under / over E
++POLITICS_CEILING = 30        # no fighting and no military activity recorded: talk alone stays "simmering"
+ TENSION_CEILING = 50          # without violence, a score may still reach "elevated" (standoffs, blockades, talks collapse)
+ CEASEFIRE_CEILING = 40        # ceasefire in force, no violations, no violent day in 14 days
+ TIER_CEILING = {"watch": 45, "flash": 75}
+@@ -92,11 +98,23 @@ def _to_number(tok):
+     return _WORDS.get(tok)
+ 
+ 
++# A running total ("1,783 killed since the ceasefire") is not the toll of the incident, and an age is not a toll.
++_TOTAL = re.compile(r"\b(?:since|so far|in total|total of|cumulative|to date|overall|this year|last year|in (?:19|20)\d\d|"
++                    r"(?:over|in) the past|bringing the|brings the)\b", re.I)
++_AGE = re.compile(r"\b(?:\d{1,3}|" + "|".join(sorted(_WORDS, key=len, reverse=True)) + r")-year-olds?\b|\baged? \d{1,3}\b", re.I)
++
++
++def incident_text(text):
++    """The text with ages and running-total clauses taken out."""
++    clauses = re.split(r"(?<=[.!?;])\s+|,\s+|\s+(?=bringing\b|raising\b|taking the\b)", _AGE.sub(" ", event_kind.clean(text)))
++    return ". ".join(c for c in clauses if not _TOTAL.search(c))
++
++
+ def parse_deaths(text):
+-    """Largest death toll the text states (a lower bound; 0 when no number is given)."""
++    """Largest death toll the text states for the incident (a lower bound; 0 when no number is given)."""
+     best = 0
+     for rx in (_DEATHS_A, _DEATHS_B):
+-        for m in rx.finditer(text or ""):
++        for m in rx.finditer(incident_text(text)):
+             v = _to_number(m.group(1))
+             if v:
+                 best = max(best, v)
+@@ -111,7 +129,25 @@ def _age(d, today):
+         return None
+ 
+ 
+-def conflict_events(history, name, today):
++# Extra local names, on top of config/rss_keywords.json.
++_ALSO = {"kashmir": ["jammu", "j&k", "srinagar", "anantnag"], "horn": ["baidoa", "mogadishu", "gedaref", "gallabat"]}
++
++
++def place_words(c):
++    """For a flashpoint or watchlist dot: the names a fighting story must mention to count (stories from elsewhere are
++    sometimes filed under it). Wars are not filtered: their reports often name only a town."""
++    if c.get("tier") == "war":
++        return []
++    try:
++        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "rss_keywords.json"),
++                  encoding="utf-8") as fh:
++            words = json.load(fh).get(c.get("id")) or []
++    except (OSError, ValueError, AttributeError):
++        return []
++    return [w.lower() for w in words + _ALSO.get(c.get("id"), [])] if words else []
++
++
++def conflict_events(history, name, today, places=()):
+     out = []
+     for e in history or []:
+         if e.get("conflict") != name or e.get("source") == "warwatch":
+@@ -120,24 +156,37 @@ def conflict_events(history, name, today):
+         if age is None or age < 0:
+             continue
+         txt = f"{e.get('title') or ''}. {e.get('description') or ''}"
+-        v = is_violent(txt)
+-        out.append({"date": str(e["date"])[:10], "age": age, "title": str(e.get("title") or ""),
+-                    "violent": v, "deaths": parse_deaths(txt) if v else 0})
++        v = event_kind.kind(e.get("title"), e.get("description")) == "fighting"
++        if v and places and not any(w in txt.lower() for w in places):
++            v = False
++        military = event_kind.kind(e.get("title"), e.get("description")) == "military"
++        out.append({"military": military, "date": str(e["date"])[:10], "age": age, "title": str(e.get("title") or ""),
++                    "description": str(e.get("description") or ""), "violent": v, "deaths": parse_deaths(txt) if v else 0})
+     return out
+ 
+ 
+-def features(history, name, today):
+-    evs = conflict_events(history, name, today)
++def deaths_once(events):
++    """Deaths over a list of violent events, counting an incident that was logged several times only once."""
++    counted = []
++    for e in sorted(events, key=lambda e: e["date"]):
++        if e["deaths"] and not any(event_kind.same_incident(e, k) for k in counted):
++            counted.append(e)
++    return sum(e["deaths"] for e in counted)
++
++
++def features(history, name, today, places=()):
++    evs = conflict_events(history, name, today, places)
+     viol = [e for e in evs if e["violent"]]
+     days = lambda lo, hi: {e["date"] for e in viol if lo <= e["age"] <= hi}
+     act = sum(0.5 ** (_age(d, today) / HALF_LIFE_DAYS) for d in days(0, 30))
+     a7, a14, a30 = len(days(0, 6)), len(days(0, 13)), len(days(0, 29))
+-    deaths14 = sum(e["deaths"] for e in viol if e["age"] <= 13)
++    deaths14 = deaths_once([e for e in viol if e["age"] <= 13])
+     last = min(viol, key=lambda e: e["age"]) if viol else None
+     base_events = [e for e in evs if 7 <= e["age"] <= 66]
+     base_known = len(base_events) >= 8 and (max(e["age"] for e in base_events) - min(e["age"] for e in base_events)) >= 14
+     base_days = len(days(7, 66))
+-    return {"events": len(evs), "violent_30": sum(1 for e in viol if e["age"] <= 29), "active7": a7, "active14": a14,
++    return {"military_30": sum(1 for e in evs if e["military"] and e["age"] <= 29),
++            "events": len(evs), "violent_30": sum(1 for e in viol if e["age"] <= 29), "active7": a7, "active14": a14,
+             "active30": a30, "act": act, "deaths14": deaths14, "last": last,
+             "base_known": base_known, "rate_recent": a7 / 7.0, "rate_base": base_days / 60.0,
+             "strength": "strong" if a30 >= 8 else "moderate" if a30 >= 3 else "thin"}
+@@ -227,6 +276,47 @@ def auto_note(f):
+     return "No violent events recorded in the last 30 days."
+ 
+ 
++_US = re.compile(r"\bU\.?S\.?(?![a-z])|\b(?:United States|American)\b")
++
++
++def _names(party, text):
++    name = re.sub(r"\s*\(.*?\)", "", party).strip()
++    if name.lower().startswith("united states"):
++        return bool(_US.search(text))
++    return name.lower() in text.lower()
++
++
++def renewed_between(c, history, today):
++    """For a red (war) dot whose war between states War WATCH lists as ended: fighting entries of the last 30 days that
++    name both sides (a drug-boat strike or a crime story in the same country is not that war). None otherwise."""
++    if c.get("tier") != "war":
++        return None
++    rows = [r for r in (c.get("reference") or {}).get("conflicts") or [] if isinstance(r, dict) and not r.get("separate")]
++    if not rows or any(r.get("status") != "ended" or len(r.get("state_parties") or []) < 2 for r in rows):
++        return None
++    out = 0
++    for e in conflict_events(history, c.get("name"), today):
++        text = f"{e['title']}. {e['description']}"
++        if e["violent"] and e["age"] <= 29 and any(all(_names(p, text) for p in r["state_parties"]) for r in rows):
++            out += 1
++    return out
++
++
++# ---------------------------------------------------------------- flashpoint <-> war, from the event log
++WAR_DAYS, WAR_DEATHS = 3, 25          # sustained and deadly: fighting on 3 days of the last 14, at least 25 reported dead
++
++
++def promote(c, f):
++    """A followed flashpoint with sustained, deadly fighting is an Active war; it steps back when the fighting stops.
++    One strike is not a war. Reference-only entries are judged by UCDP counts instead (scripts/activity.py)."""
++    if c.get("live", True) is False:
++        return
++    if c.get("tier") == "flash" and f["active14"] >= WAR_DAYS and f["deaths14"] >= WAR_DEATHS:
++        c["auto_tier"], c["tier"] = "flash", "war"
++    elif c.get("tier") == "war" and c.get("auto_tier") and f["violent_30"] < 2:
++        c["tier"] = c.pop("auto_tier")
++
++
+ # ---------------------------------------------------------------- the settle step
+ def _ceasefire(c):
+     for i in c.get("indicators") or []:
+@@ -238,7 +328,8 @@ def _ceasefire(c):
+ def corridor(c, f, E):
+     """-> (lo, hi, reasons). hi: the most the evidence and guard rails allow. lo: the least the evidence demands."""
+     reasons = []
+-    hi = max(TENSION_CEILING, min(100, E + CORRIDOR_ABOVE))
++    quiet = TENSION_CEILING if not f.get("events") or f.get("violent_30") or f.get("military_30", 0) else POLITICS_CEILING
++    hi = max(quiet, min(100, E + CORRIDOR_ABOVE))
+     lo = max(0, E - CORRIDOR_BELOW)
+     cf_state, cf_viol = _ceasefire(c)
+     if cf_state == "yes" and not cf_viol and f["active14"] == 0 and hi > CEASEFIRE_CEILING:
+@@ -293,8 +384,9 @@ def settle(c, history, today, fresh=None, smooth=True):
+               if (not e.get("conflict_id") or e["conflict_id"] == c.get("id"))
+               and not e.get("ownership_review")
+               and (not e.get("owner") or e["owner"] in (c.get("reference") or {}).get("scope", []))]
+-    f = features(scoped, c.get("name"), today)
++    f = features(scoped, c.get("name"), today, place_words(c))
+     E = evidence_level(f)
++    promote(c, f)
+     prev = old.get("score") if old.get("method") == METHOD and isinstance(old.get("score"), (int, float)) else None
+ 
+     agree = old.get("agree")
+@@ -328,9 +420,12 @@ def settle(c, history, today, fresh=None, smooth=True):
+         "basis": basis_text(f, c, ai, int(score), lo, hi, reasons, agree),
+         "evidence": {"level": E, "violent_days_14": f["active14"], "violent_events_30": f["violent_30"],
+                      "deaths_14": f["deaths14"], "last_violent": f["last"]["date"] if f["last"] else None,
+-                     "strength": f["strength"]},
++                     "strength": f["strength"], "once": True},
+         "evaluated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+     }
++    renewed = renewed_between(c, scoped, today)
++    if renewed is not None:
++        rec["evidence"]["renewed_30"] = renewed
+     if fresh:
+         rec["updated"] = rec["evaluated"]
+     elif old.get("evaluated") and {k: v for k, v in rec.items() if k != "evaluated"} == {k: v for k, v in old.items() if k != "evaluated"}:
+diff --git a/scripts/event_kind.py b/scripts/event_kind.py
+new file mode 100644
+index 0000000..9bb8358
+--- /dev/null
++++ b/scripts/event_kind.py
+@@ -0,0 +1,148 @@
++"""What kind of event is this?  Free, rule-based: no search credits and no AI calls.
++
++  fighting  - armed violence. The ONLY kind that counts toward scores and death figures.
++  military  - ceasefires, drills, deployments, standoffs, displacement. Shown, never counted.
++  politics  - diplomacy, statements, courts, elections, sanctions, economy. Shown behind the "Politics" button.
++  unrelated - weather, natural disasters, disease, traffic accidents, sport. Not shown.
++
++When a rule is unsure it chooses 'politics' (still visible, never counted), never 'unrelated'.
++"""
++import re
++from datetime import date
++
++_DASH = re.compile("[\u2010-\u2015]")
++_NUMW = r"(?:\d[\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozens|scores|hundreds)"
++
++
++def _r(p):
++    return re.compile(p, re.I)
++
++
++UNRELATED = _r(r"\b(?:avalanches?|snow(?:fall|storm)?|flood(?:s|ed|ing)?|earthquakes?|landslides?|cyclone|hurricane|typhoon|"
++               r"(?:tropical |snow|sand|rain|winter )storms?|storm (?:kills?|hits?|batters?|in|damages?)|wildfires?|heatwave|ebola|cholera|measles|mpox|epidemic|outbreak of (?:disease|fever)|"
++               r"(?:road|traffic|bus|train) (?:accident|crash)|flights? cancel\w*|ski resort|tourism|"
++               r"gather(?:s|ed)? for christmas|film festival|football|cricket|olympics?)\b")
++WEAPON = _r(r"\b(?:air ?strikes?|drones?|missiles?|rockets?|shell(?:s|ed|ing)|bomb\w*|gunfire|gunmen|militants?|rebels?|"
++            r"ambush\w*|clash\w*|attack\w*|fighting|offensive|troops|soldiers?|military strike)\b")
++STRONG = _r(r"(?:\b(?:strikes?|attacks?|shelling|gunfire|raids?|fire|bombings?|blasts?)\b.{0,30}?\bkill(?:s|ed)?\b)|"
++            r"(?:\bkill(?:s|ed)? (?:at least |up to |over |more than )?" + _NUMW + r"\b)|"
++            r"(?:\b(?:air ?strikes?|drone strikes?|missile strikes?|missile attacks?|drone attacks?)\b)|"
++            r"(?:\b(?:says?|said) (?:it|they) (?:hit|struck|shot|attacked|killed)\b)|"
++            r"(?:\b" + _NUMW + r" (?:[\w'-]+ ){0,2}?(?:were |was )?killed\b)|"
++            r"(?:\b(?:missiles?|drones?|rockets?) hits?\b)|"
++            r"(?:\bdeath toll\b.{0,40}\b(?:strikes?|attacks?|raids?|bombings?|shelling)\b)|"
++            r"(?:\b(?:strikes?|attacks?|raids?|bombings?|shelling)\b.{0,60}\bdeath toll\b)|"
++            r"(?:\b(?:gangs?|gunmen|militants|rebels|jihadists|insurgents)\b.{0,80}?\b(?:dead|killed|kills?)\b)")
++# A title led by one of these is about words, courts or diplomacy, even when it mentions violence.
++TALK = _r(r"\b(?:says?|said|warns?|warned|warning|vows?|urges?|calls? (?:for|on)|accus\w+|condemn\w*|complain\w*|threaten\w*|"
++          r"den(?:y|ies|ied)|talks?|summit|meets?|meeting|visit\w*|statement|remarks|comment\w*|election\w*|vote[sd]?|"
++          r"veto\w*|parliament|sanction\w*|court|warrants?|convict\w*|trial|charges|sentenc\w*|pardon\w*|amnesty|"
++          r"mandate|resolution|protests?|concern|rift|diplomat\w*|summon\w*|investigat\w*|probe|survey|poll|endors\w*|"
++          r"tariff\w*|oil|gas|coal|gold|econom\w*|markets?|investors?|strategy|budget|spending|plans?|diplomacy|interview|"
++          r"address\w*|briefing|council|arrives?|inspects?|extends?|adopts?|approves?|traffick\w*|migrants?)\b")
++FIGHT = _r(r"\b(?:strikes?|struck|attack\w*|shell(?:s|ed|ing)|bombard\w*|bomb(?:s|ed|ing|ings)?|gunfire|shoot(?:ing|s)|"
++           r"kill(?:s|ed|ing|ings)?|clash\w*|skirmish\w*|fighting|offensive|counter-?attack\w*|ambush\w*|raids?|"
++           r"massacre\w*|barrage|assault\w*|repel\w*|shot down|explosion|assassinat\w*|seizes?|seized|captur\w*|"
++           r"advances?|hit by mines|tankers? hit|downed|downs (?:\w+ ){0,2}(?:drones?|jets?|missiles?|aircraft)|"
++           r"erupts?|hostilities|exchanges? of fire|overr[au]n\w*|gunned down|"
++           r"(?:militants|rebels|jihadists|gangs|gunmen|troops|soldiers|forces) (?:[\w-]+ )?storm\w*)\b")
++CEASE = _r(r"\b(?:cease-?fire|truce|peace (?:deal|agreement|accord))\b")
++MILITARY = _r(r"\b(?:cease-?fire|truce|peace (?:deal|agreement|accord)|drills?|exercises?|manoeuvres|maneuvers|patrols?|"
++              r"deploy\w*|reinforce\w*|troops?|warships?|carrier|navy|naval|military|army|fighter jets?|missiles?|nuclear|"
++              r"water[- ]cannon|coast ?guard|maritime|border|blockade|build-?up|displac\w*|refugees?|flee\w*|fled|"
++              r"prisoners?|hostages?|kidnap\w*|abduct\w*|rescu\w*|peacekeep\w*|defen[cs]e|withdraw\w*|drives? away|"
++              r"expels?|intercepts?|vessels?|airspace|jets|icbm|ballistic)\b")
++# Narrower list for a title that says nothing by itself: "Mali's military government" must not make a story military.
++MILITARY_BODY = _r(r"\b(?:cease-?fire|truce|drills?|exercises?|deploy\w*|reinforce\w*|troops|warships?|patrols?|displac\w*|"
++                   r"refugees?|prisoner (?:swap|exchange)|kidnap\w*|abduct\w*|blockade|missile (?:test|launch))\b")
++# Things a military visibly does; these stay military even when the title also reports a warning.
++ACTION = _r(r"water[- ]cannon|\b(?:launch\w*|conducts?)\b.{0,40}?\b(?:operation|drills?|exercises?|missiles?|patrols?|icbm)\b")
++
++
++# Violence that is only feared, planned or talked about: it has not happened.
++SPECULATIVE = _r(r"\b(?:fears? of|threat of|possible|potential|weigh\w*|consider\w*|planning|prepar\w+ for|braces? for|could|might)\b"
++                 r".{0,30}\b(?:strikes?|attacks?|offensive|invasion|war|military action)\b")
++OPINION = _r(r"^(?:why|how|what|what's|opinion|analysis|explainer)\b|\bshould\b|\?\s*$")
++# A strike by workers, or a shooting that is a crime: not the war.
++CIVIL = _r(r"\b(?:teachers?|workers?|doctors?|nurses?|unions?|pilots?|hunger|public sector)\b.{0,20}\bstrikes?\b|\bon strike\b|"
++           r"\bstrikes? (?:over pay|action|ballot)\b|\bmass shooting\b|"
++           r"\bshooting (?:at|in) (?:a |an |the )?(?:[\w-]+ ){0,3}?(?:school|temple|church|mall|nightclub|university|campus|store|supermarket|gurdwara)\b")
++
++
++def clean(text):
++    return _DASH.sub("-", str(text or ""))
++
++
++def kind(title, description=""):
++    t, d = clean(title), clean(description)
++    if UNRELATED.search(t) and not WEAPON.search(t + " " + d):
++        return "politics" if TALK.search(t) else "unrelated"
++    if UNRELATED.search(t) and re.search(r"\b(?:avalanche|snow\w*|flood\w*|earthquake|landslide|storm)\b", t, re.I) \
++            and not FIGHT.search(t.replace("hits", "").replace("hit", "")):
++        return "unrelated"          # e.g. "Avalanche hits Army post": the army is there, but nobody attacked it
++    if CIVIL.search(t) and not WEAPON.search(t):
++        return "unrelated"
++    if STRONG.search(t):
++        return "fighting"
++    if OPINION.search(t):
++        return "politics"
++    if SPECULATIVE.search(t):
++        return "military" if MILITARY.search(t) else "politics"
++    if ACTION.search(t):
++        return "military"
++    if TALK.search(t):
++        return "politics"
++    if FIGHT.search(t):
++        return "fighting"
++    if MILITARY.search(t):
++        return "military"
++    first = re.split(r"(?<=[.!?])\s+", d)[0]
++    if STRONG.search(first) and not CEASE.search(first) and not TALK.search(first):
++        return "fighting"
++    return "military" if MILITARY_BODY.search(first) and not TALK.search(first) else "politics"
++
++
++# ---------------------------------------------------------------- the same incident, reported more than once
++_COMMON = {"israeli", "israel", "russian", "russia", "ukrainian", "ukraine", "sudanese", "sudan", "palestinian",
++           "palestinians", "gaza", "iran", "iranian", "army", "forces", "government", "health", "ministry", "the", "rights",
++           "group", "emergency", "lawyers", "south", "north", "east", "west", "central", "military", "drone", "drones",
++           "strike", "strikes", "missile", "attack", "attacks", "at", "least", "according", "saturday", "sunday",
++           "monday", "tuesday", "wednesday", "thursday", "friday", "december", "january", "civilians", "people"}
++
++
++def _places(text):
++    return {w.lower() for w in re.findall(r"\b[A-Z][a-z'\u2019]{3,}\b", clean(text))} - _COMMON
++
++
++def _words(text):
++    return set(re.findall(r"[a-z0-9]+", clean(text).lower()))
++
++
++def same_incident(a, b):
++    """Two entries of one conflict, at most a day apart, that are very likely the same incident.
++    a and b: dicts with 'date', 'title', 'description' and 'deaths' (the number each one states)."""
++    if not a.get("deaths") or a.get("deaths") != b.get("deaths"):
++        return False
++    try:
++        if abs((date.fromisoformat(a["date"][:10]) - date.fromisoformat(b["date"][:10])).days) > 1:
++            return False
++    except (KeyError, ValueError, TypeError):
++        return False
++    ta, tb = _words(a.get("title")), _words(b.get("title"))
++    if ta and tb and len(ta & tb) / len(ta | tb) >= 0.5:
++        return True
++    return bool(_places(f"{a.get('title')}. {a.get('description')}") & _places(f"{b.get('title')}. {b.get('description')}"))
++
++
++def tag(history):
++    """Store 'kind' on every news event (re-worked each run, so a better rule also fixes old entries).
++    War WATCH milestones are legal reference entries and are left alone. -> number of entries changed."""
++    changed = 0
++    for e in history or []:
++        if e.get("source") == "warwatch":
++            continue
++        k = kind(e.get("title"), e.get("description"))
++        if e.get("kind") != k:
++            e["kind"] = k
++            changed += 1
++    return changed
+diff --git a/scripts/rss_sources.py b/scripts/rss_sources.py
+index d4f6ab8..07e35f2 100644
+--- a/scripts/rss_sources.py
++++ b/scripts/rss_sources.py
+@@ -24,6 +24,9 @@ import xml.etree.ElementTree as ET
+ from datetime import datetime, timedelta, timezone
+ from urllib.parse import quote_plus
+ 
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import event_kind  # noqa: E402  (scripts/event_kind.py: fighting / military / politics / unrelated)
++
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ FEEDS_FILE = os.path.join(HERE, "..", "config", "rss_feeds.json")
+ KEYWORDS_FILE = os.path.join(HERE, "..", "config", "rss_keywords.json")
+@@ -175,6 +178,20 @@ def relevant(item, kw_re):
+     return bool(kw_re and kw_re.search(text) and MILITARY_TERMS.search(text) and not off_topic(item))
+ 
+ 
++# German headlines (WELT): event_kind reads English only.
++DE_FIGHT = re.compile(r"\b(luftangriff\w*|raketenangriff\w*|drohnenangriff\w*|beschuss|gefechte\w*|getötet|bombardier\w*)\b", re.I)
++DE_MILITARY = re.compile(r"\b(truppen|manöver|militär\w*|waffenruhe|waffenstillstand|raketen|drohnen|rebellen|miliz\w*|putsch)\b", re.I)
++
++
++def report_kind(item):
++    """'fighting', 'military' or something else that the world scan ignores."""
++    k = event_kind.kind(item["title"], item["summary"])
++    if k in ("fighting", "military"):
++        return k
++    text = f"{item['title']} {item['summary']}"
++    return "fighting" if DE_FIGHT.search(text) else "military" if DE_MILITARY.search(text) else k
++
++
+ class Feeds:
+     """Reads each static feed once and remembers how it went."""
+ 
+@@ -277,16 +294,22 @@ def items_for(conflict, feeds, keyword_table):
+         pool = [it for it in pool if it["published"] and cutoff <= it["published"] <= feeds.now + timedelta(hours=2)]
+         pool.sort(key=lambda it: it["published"], reverse=True)
+         per, picked, seen_t = {}, [], set()
+-        for it in pool:
+-            o = it["outlet"]
+-            tkey = re.sub(r"\W+", " ", it["title"].lower()).strip()
+-            if per.get(o["domain"], 0) >= PER_OUTLET_CAP or tkey in seen_t:
+-                continue
+-            per[o["domain"]] = per.get(o["domain"], 0) + 1
+-            seen_t.add(tkey)
+-            picked.append(as_result(it))
+-            if len(picked) >= s.get("max_items_per_conflict", 6):
+-                break
++        top = s.get("max_items_per_conflict", 6)
++
++        def take(items, limit):
++            for it in items:
++                if len(picked) >= limit:
++                    return
++                o = it["outlet"]
++                tkey = re.sub(r"\W+", " ", it["title"].lower()).strip()
++                if per.get(o["domain"], 0) >= PER_OUTLET_CAP or tkey in seen_t:
++                    continue
++                per[o["domain"]] = per.get(o["domain"], 0) + 1
++                seen_t.add(tkey)
++                picked.append(as_result(it))
++
++        take([it for it in pool if it["outlet"].get("tier", 1) == 1], max(1, top - 2))     # leading outlets first,
++        take(pool, top)                                                                     # regional ones too
+         return picked
+     except Exception as e:
+         print(f"  rss: {conflict.get('name')}: skipped ({e})")
+@@ -337,8 +360,11 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
+             seen_links.add(it["link"])
+             if it.get("src_url") and it["outlet"]["domain"] not in it["src_url"]:
+                 continue
+-            if WAR_CORE.search(f"{it['title']} {it['summary']}") and not off_topic(it):
+-                pool.append(it)
++            if not WAR_CORE.search(f"{it['title']} {it['summary']}") or off_topic(it):
++                continue
++            k = report_kind(it)
++            if k in ("fighting", "military"):            # statements, votes and accidents do not count
++                pool.append(dict(it, kind=k))
+         by_place = {}
+         for it in pool:
+             title_text = it["title"]
+@@ -359,16 +385,21 @@ def world_scan(feeds, conflicts, keyword_table, places_cfg, previous=None, today
+             if len(its) < need_items or (status == "new" and len(outlets) < s.get("radar_min_outlets_new", 2)):
+                 continue
+             its.sort(key=lambda i: i["published"], reverse=True)
++            its.sort(key=lambda i: i["kind"] != "fighting")          # fighting headlines first (newest first within)
+             before = prev.get(n, 0)
+             rows.append({"place": n, "status": status, "conflict": tracked or refd, "items": len(its), "outlets": len(outlets),
++                         "fighting": sum(1 for i in its if i["kind"] == "fighting"),
+                          "rising": bool(before and len(its) >= 4 and len(its) >= before * 1.5),
+-                         "newest": its[0]["published"].date().isoformat(),
++                         "newest": max(i["published"] for i in its).date().isoformat(),
+                          "headlines": [{"title": as_result(i)["title"][:140], "outlet": i["outlet"]["name"], "url": i["link"],
+                                         "date": i["published"].date().isoformat()} for i in its[:3]]})
+         evidence = {r["place"]: [as_result(i) for i in by_place[r["place"]]] for r in rows if r["status"] == "new"}
+         order = {"new": 0, "reference": 1, "tracked": 2}
+-        rows.sort(key=lambda r: (order[r["status"]], -r["outlets"], -r["items"]))
++        rows.sort(key=lambda r: (order[r["status"]], -r["fighting"], -r["outlets"], -r["items"]))
++        failed = sorted(u for u, st in getattr(feeds, "status", {}).items() if st.startswith("ERROR"))
+         return {"updated": today.isoformat(timespec="seconds"), "window_days": s.get("max_age_days", 7),
++                "feeds_ok": len(getattr(feeds, "status", {})) - len(failed), "feeds_failed": failed,
++                "reports_read": len(seen_links),
+                 "note": "Headlines from news feeds only; unverified. A lead list, not part of the map.",
+                 "places": rows[:s.get("radar_max_places", 25)],
+                 "_evidence": evidence}      # in-memory only (the full feed items behind 'new' places); never saved
+diff --git a/scripts/update.py b/scripts/update.py
+index b542a27..239c4b8 100644
+--- a/scripts/update.py
++++ b/scripts/update.py
+@@ -41,8 +41,11 @@ from urllib.parse import urlparse
+ import ceasefire_indicator as cfi  # scripts/ceasefire_indicator.py (same folder)
+ import warwatch                    # scripts/warwatch.py: War WATCH reference layer (same folder)
+ import escalation                  # scripts/escalation.py: evidence-anchored escalation score (same folder)
++import calendar
+ import rss_sources                 # scripts/rss_sources.py: news feeds for Tier 1 outlets Tavily cannot return
+ import candidates                  # scripts/candidates.py: free research of possible new wars; free-search conflicts
++import event_kind                  # scripts/event_kind.py: fighting / military / politics / unrelated (rules, free)
++import activity                    # scripts/activity.py: UCDP monthly counts for reference-only entries (free)
+ 
+ TAVILY    = os.environ["TAVILY_API_KEY"]
+ GROQ      = os.environ["GROQ_API_KEY"]
+@@ -229,6 +232,29 @@ def find_same_day_groups(history, days_back=21):
+         by_key[key].append(idx)
+     return [indices for indices in by_key.values() if len(indices) >= 2]
+ 
++def find_incident_groups(history, days_back=21):
++    """The same incident logged on neighbouring days (same conflict, same death figure, same place): reviewed by the
++    same merge step as same-day groups. -> list of index lists."""
++    cutoff = datetime.now(timezone.utc).date() - timedelta(days=days_back)
++    rows = []
++    for idx, e in enumerate(history):
++        if e.get('source') in ('gemini', 'warwatch') or str(e.get('date', '')) < cutoff.isoformat():
++            continue
++        deaths = escalation.parse_deaths(f"{e.get('title') or ''}. {e.get('description') or ''}")
++        if deaths:
++            rows.append(dict(idx=idx, key=(e.get('conflict_id') or e.get('conflict', ''), e.get('owner')),
++                             date=e.get('date', ''), title=e.get('title', ''),
++                             description=e.get('description', ''), deaths=deaths))
++    groups = []
++    for row in sorted(rows, key=lambda r: r['date']):
++        for g in groups:
++            if g[0]['key'] == row['key'] and event_kind.same_incident(g[0], row):
++                g.append(row)
++                break
++        else:
++            groups.append([row])
++    return [[r['idx'] for r in g] for g in groups if len({r['date'] for r in g}) >= 2]
++
+ # The merge prompt used to carry EVERY same-day group in a single call. With
+ # dozens of groups the reply came back cut off / malformed, the whole merge
+ # failed, and the groups piled up run after run. They are now reviewed in
+@@ -282,7 +308,7 @@ def _merge_batch(groups, history, label=""):
+         })
+ 
+     prompt = f"""You are consolidating a conflict-tracker's event log.
+-Below are groups of events recorded on the SAME day for the SAME conflict.
++Below are groups of events recorded on the same or neighbouring days for the SAME conflict.
+ Some groups contain duplicates or opposing/different-side accounts of the SAME
+ incident; others contain genuinely distinct events that happened on the same day.
+ 
+@@ -512,6 +538,7 @@ def load_usage():
+             "advanced_days_done": 0,
+             "last_advanced_date": None,
+             "last_updated": now.isoformat(),
++            "paid": {},
+         }
+     data.setdefault("advanced_days_done", 0)
+     data.setdefault("last_advanced_date", None)
+@@ -565,6 +592,55 @@ def compute_advanced_this_run(usage, now, is_second_run, searches_per_run):
+         "advanced_days_total": advanced_days_total,
+     }
+ 
++def runs_remaining(now):
++    """Scheduled runs left this month, this one included (two a day, before and after 12:00 UTC)."""
++    days_after = calendar.monthrange(now.year, now.month)[1] - now.day
++    return days_after * 2 + (1 if now.hour >= 12 else 2)
++
++def tavily_share(usage, now, ids):
++    """The conflicts that get a Tavily search this run. What is left of the month is split evenly over the runs
++    that remain; when that is fewer searches than there are conflicts, they take turns (longest without one first).
++    The others are still updated, from free search and the news feeds."""
++    left = max(0, usage["cycle_budget"] - SAFETY_BUFFER - usage["credits_used"])
++    n = min(len(ids), left // runs_remaining(now))
++    done = usage.setdefault("paid", {})          # conflict id -> paid searches this month
++    floor = min(done.values(), default=0)
++    for i in ids:
++        done.setdefault(i, floor)                # a conflict added mid-month starts level with the rest
++    return sorted(ids, key=lambda i: done[i])[:n]
++
++def backstop_event(c, checklists, live, url_to_pub_date, history, today):
++    """The models saw fighting but listed no event for it: log the incident they cite, but only when the sources back
++    it (two working links, one Tier 1 or 2, one of them dated within a day of the incident). -> event or None."""
++    if len(live) < 2 or not any((tier_of(s.get("url")) or 9) <= 2 for s in live):
++        return None
++    dated = []
++    for s in live:
++        u = str(s.get("url") or "")
++        d = extract_date_from_url(re.sub(r"/(20\d\d)/(\d\d)/(\d\d)/", r"/\1-\2-\3/", u)) or url_to_pub_date.get(u.split("?")[0].rstrip("/"))
++        if d:
++            dated.append(d)
++    for x in checklists:
++        ev = x.get("evidence") or {}
++        what = str(ev.get("what") or "").strip()
++        try:
++            d = date.fromisoformat(str(ev.get("date")))
++        except ValueError:
++            continue
++        if x.get("state") not in ("elevated", "high", "critical") or not 0 <= (today - d).days <= 14:
++            continue
++        if event_kind.kind(what) != "fighting" or not any(abs((p - d).days) <= 1 for p in dated):
++            continue
++        near = [h for h in history if h.get("conflict") == c["name"] and h.get("source") != "warwatch"
++                and abs((date.fromisoformat(str(h["date"])[:10]) - d).days) <= 2
++                and event_kind.kind(h.get("title"), h.get("description")) == "fighting"]
++        if near:
++            return None
++        return {"id": hashlib.sha1(f"{c['id']}|{d}|{what[:140]}".encode()).hexdigest()[:12], "date": d.isoformat(),
++                "conflict": c["name"], "conflict_id": c["id"], "tier": c["tier"], "title": what[:140],
++                "description": what, "source": "auto"}
++    return None
++
+ # ---------- tolerant JSON parse ----------
+ def parse_json(text):
+     if isinstance(text, dict):
+@@ -1211,6 +1287,9 @@ EVENT NEUTRALITY & SAME-INCIDENT RULES:
+   explicitly attribute claims ("X claimed", "Y reported", "according to Z")
+   and include available counter-claims or denials from the search results
+   rather than presenting contested assertions as unattributed fact.
++- CONFLICT ONLY: "current" and "events" are about the armed conflict itself.
++  Leave out disasters, weather, disease, accidents, sport and market news.
++  Judge "escalation" only on fighting and military action: statements, votes, vetoes, sanctions or talks do not count.
+ """
+ 
+ def research_prompt(conflict, results, recent_events, previous_escalation, cf_block="", snippet=350):
+@@ -1292,6 +1371,42 @@ Output ONLY JSON in this shape:
+ 
+ If results don't resolve the dispute, confidence = "low"."""
+ 
++# ---------- perspective: how far sources differ, shown only when it can be backed ----------
++def build_perspective(final, a, b, results, today):
++    """The models describe the framing; code decides whether a difference level may be shown: the sources must come
++    from at least two tiers AND both model answers must give the same level. Nothing is assumed when it is missing."""
++    p = final.get("perspective") if isinstance(final, dict) else None
++    if not (isinstance(p, dict) and p.get("dominant_frame")):
++        return None
++    compared, seen = [], set()
++    for r in results or []:
++        url, title = str(r.get("url") or ""), str(r.get("title") or "")
++        tier = tier_of(url)
++        outlet = (urlparse(url).hostname or "").lower().replace("www.", "", 1)
++        if outlet == "news.google.com" and " - " in title:
++            outlet = title.rsplit(" - ", 1)[-1]
++        if tier and outlet and outlet not in seen:
++            seen.add(outlet)
++            compared.append({"outlet": outlet, "tier": tier, "url": url, "title": title[:120]})
++    votes = []
++    for m in (a, b):
++        q = m.get("perspective") if isinstance(m, dict) else None
++        v = str(q.get("divergence") or "").strip().lower() if isinstance(q, dict) else ""
++        if v in ("low", "moderate", "high"):
++            votes.append(v)
++    level, why = None, None
++    if len(compared) < 2 or len({s["tier"] for s in compared}) < 2:
++        why = "sources"
++    elif len(votes) < 2:
++        why = "one_check"
++    elif votes[0] != votes[1]:
++        why = "disagree"
++    else:
++        level = votes[0]
++    shown = compared[:4] + [s for s in compared[4:] if s["tier"] not in {x["tier"] for x in compared[:4]}]
++    return {"dominant_frame": str(p["dominant_frame"])[:600], "divergence": level, "unmeasured": why,
++            "compared": shown[:6], "checked": today.isoformat()}
++
+ # ---------- structural comparison ----------
+ def compare(a, b):
+     flags = []
+@@ -1344,10 +1459,20 @@ def save_if_changed(path, data):
+ def main():
+     with open("data/conflicts.json") as f:
+         conflicts = json.load(f)
++    for c in conflicts:                         # an older add-candidate step saved coordinates as text
++        for k in ("lat", "lon"):
++            if isinstance(c.get(k), str):
++                try:
++                    c[k] = float(c[k])
++                except ValueError:
++                    pass
+     with open("data/history.json") as f:
+         history = json.load(f)
+ 
+-    merge_groups = find_same_day_groups(history)
++    incidents = find_incident_groups(history)
++    taken_ids = {i for g in incidents for i in g}          # an entry is only ever in one group
++    merge_groups = incidents + [rest for g in find_same_day_groups(history)
++                                if len(rest := [i for i in g if i not in taken_ids]) >= 2]
+     if merge_groups:
+         print(f"Found {len(merge_groups)} same-day group(s) to review for merging")
+         reviewed = load_reviewed()
+@@ -1376,18 +1501,23 @@ def main():
+     work = [c for c in conflicts if c.get("live", True) is not False]
+     if len(work) != len(conflicts):
+         print(f"{len(conflicts) - len(work)} reference-only conflict(s) (live:false) are not researched")
+-    searches_per_run = len([c for c in work if c.get("search") != "free"])   # "search": "free" conflicts use no Tavily credit
++    work.sort(key=lambda c: str(c.get("updated") or ""))   # longest-waiting first: a cut-short run never starves the same ones
++    searches_per_run = len(work)          # every conflict on the map shares the same monthly credits
+ 
+     usage = load_usage()
+     now = datetime.now(timezone.utc)
+     is_second_run = (now.hour >= 12)
+     advanced_count, info = compute_advanced_this_run(usage, now, is_second_run, searches_per_run)
++    paid = tavily_share(usage, now, [c["id"] for c in work])
++    paid_in_order = [c["id"] for c in work if c["id"] in paid]
++    advanced_ids = set(paid_in_order[:advanced_count])
++    advanced_count = len(advanced_ids)
+ 
+     print(f"Tavily cycle {usage['cycle']}: {usage['credits_used']}/{usage['cycle_budget']} used")
+     print(f"Run type: {'SECOND' if is_second_run else 'FIRST'}")
+     print(f"Source tiers: {len(TIER_1_DOMAINS)} Tier 1 / {len(TIER_2_DOMAINS)} Tier 2 / {len(TIER_3_DOMAINS)} Tier 3")
+-    print(f"Plan: {advanced_count} advanced + {searches_per_run - advanced_count} basic "
+-          f"= {advanced_count*2 + (searches_per_run - advanced_count)} credits")
++    print(f"Plan: {advanced_count} advanced + {len(paid) - advanced_count} basic "
++          f"= {advanced_count + len(paid)} credits; {searches_per_run - len(paid)} conflict(s) use free search this run")
+     print(f"Reason: {info['reason']}")
+     print("")
+ 
+@@ -1421,7 +1551,7 @@ def main():
+             print(f"STOP: time budget of {RUN_SOFT_DEADLINE_S // 60} min reached; the remaining "
+                   f"{len(work) - i} conflict(s) keep their previous data (the job timeout is 30 min)")
+             break
+-        use_adv = (i < advanced_count)
++        use_adv = c["id"] in advanced_ids
+         depth = "advanced" if use_adv else "basic"
+         try:
+             # Load previous escalation score (for stability anchoring)
+@@ -1432,12 +1562,17 @@ def main():
+                 except (ValueError, TypeError):
+                     prev_escalation = None
+ 
+-            if c.get("search") == "free":      # added from the radar: news feeds + free search only, no Tavily credit
++            results = None
++            if c["id"] in paid:
++                try:
++                    results = tavily(f"{c['name']} conflict latest news", depth=depth)
++                    usage["credits_used"] += (2 if use_adv else 1)
++                    usage["paid"][c["id"]] += 1
++                    save_usage(usage)
++                except Exception as e:                 # e.g. credits used up elsewhere: the conflict is still updated
++                    print(f"  Tavily failed for {c['name']} ({str(e)[:100]}); using free search")
++            if results is None:                        # not this conflict's turn: free search + news feeds
+                 results = candidates.ddg_results(f"{c['name']} war fighting attack", tier_of)
+-            else:
+-                results = tavily(f"{c['name']} conflict latest news", depth=depth)
+-                usage["credits_used"] += (2 if use_adv else 1)
+-                save_usage(usage)
+ 
+             rss_added = 0
+             if rss_feeds is not None:
+@@ -1606,13 +1741,10 @@ def main():
+                       f"{len(cf_evid)} candidate sentences); shown={shown.get('state', 'hidden')}"
+                       f"{' (' + str(shown.get('basis')) + ')' if shown.get('basis') else ''}")
+ 
+-            # --- Perspective (no smoothing, save as-is if model returned it) ---
+-            persp = final.get("perspective")
+-            if isinstance(persp, dict) and persp.get("dominant_frame"):
+-                c["perspective"] = {
+-                    "dominant_frame": str(persp["dominant_frame"])[:600],
+-                    "divergence": persp.get("divergence") or "low",
+-                }
++            # --- Perspective: the level is shown only when two checks agree on sources from two tiers ---
++            persp = build_perspective(final, a, b, results, datetime.now(timezone.utc).date())
++            if persp:
++                c["perspective"] = persp
+ 
+             # --- Escalation: keep the models' CHECKLIST answers (state + position + the event behind it).
+             #     The published score is settled after the run, once this run's events are in the log
+@@ -1764,6 +1896,12 @@ def main():
+                 seen.add(eid)
+                 history.append(candidate)
+ 
++            extra = backstop_event(c, fresh, live, url_to_pub_date, history, datetime.now(timezone.utc).date())
++            if extra and extra["id"] not in seen and not is_duplicate_event(extra, history):
++                seen.add(extra["id"])
++                history.append(extra)
++                print(f"  logged the incident the models cited for {c['name']}: {extra['title'][:60]} ({extra['date']})")
++
+             print(f"OK {c['name']} ({depth}, {len(live)} src, {c['confidence']})")
+ 
+         except Exception as e:
+@@ -1792,8 +1930,14 @@ def main():
+             prev_radar = rss_sources.load_json("data/radar.json") if os.path.exists("data/radar.json") else None
+             radar = rss_sources.world_scan(rss_feeds, conflicts, rss_keywords, rss_sources.load_json(rss_sources.PLACES_FILE), prev_radar)
+             evidence = radar.pop("_evidence", {})
+-            if radar.get("updated"):
++            if radar.get("updated") and radar.get("feeds_ok") == 0:
++                print("WARN World scan: no news feed answered; the previous list is kept")
++            elif radar.get("updated"):
+                 save_if_changed("data/radar.json", radar)
++                print(f"World scan ran: {radar.get('reports_read')} recent reports read, {len(radar['places'])} place(s) listed; "
++                      f"{radar.get('feeds_ok')} feed(s) answered, {len(radar.get('feeds_failed') or [])} failed")
++                for u in radar.get("feeds_failed") or []:
++                    print(f"  [radar] feed failed: {u[:100]}")
+                 for r in radar["places"][:8]:
+                     print(f"  [radar] {r['place']}: {r['status']}, {r['items']} reports from {r['outlets']} outlet(s)"
+                           f"{', RISING' if r['rising'] else ''}")
+@@ -1802,6 +1946,14 @@ def main():
+         except Exception as e:
+             print(f"WARN radar skipped: {e}")
+ 
++    # What each entry is (the page shows politics separately and hides unrelated news). Rules only: costs nothing.
++    print(f"Event kinds updated on {event_kind.tag(history)} entr(ies)")
++    # Reference-only dots: is there fighting now? UCDP monthly counts, free. Never blocks the run.
++    try:
++        print(f"UCDP status check: {activity.apply(conflicts)} dot(s) changed")
++    except Exception as e:
++        print(f"WARN UCDP status check skipped (dots left as they were): {e}")
++
+     history.sort(key=lambda h: h["date"], reverse=True)
+     c_changed = save_if_changed("data/conflicts.json", conflicts)
+     h_changed = save_if_changed("data/history.json",   history)
+diff --git a/scripts/verify_dates_free.py b/scripts/verify_dates_free.py
+index 57c0201..26ce80d 100644
+--- a/scripts/verify_dates_free.py
++++ b/scripts/verify_dates_free.py
+@@ -40,6 +40,8 @@ from datetime import date, datetime, timezone, timedelta
+ from html.parser import HTMLParser
+ from urllib.parse import urlparse
+ 
++import event_kind                                           # noqa: E402  (same folder)
++
+ GNEWS_KEY = os.environ.get("GNEWS_API_KEY", "")   # optional
+ GROQ_KEY  = os.environ.get("GROQ_API_KEY", "")    # enables article reading
+ GROQ_MODEL = "openai/gpt-oss-120b"
+@@ -678,6 +680,7 @@ def main():
+         remaining.append(item)
+         time.sleep(1.5)
+ 
++    event_kind.tag(history)
+     history.sort(key=lambda h: h.get("date", ""), reverse=True)
+     h_changed = save_if_changed(HISTORY_FILE, history)
+     p_changed = save_if_changed(PENDING_FILE, remaining)
+diff --git a/scripts/warwatch_geo.py b/scripts/warwatch_geo.py
+index a77ebf0..798cb54 100644
+--- a/scripts/warwatch_geo.py
++++ b/scripts/warwatch_geo.py
+@@ -141,6 +141,7 @@ class Geo:
+     def countries_at(self, lat, lon, margin=0.0):
+         """Codes of the countries containing the point, plus (if margin > 0) those with a border vertex within
+         `margin` degrees. 110m polygons are coarse; small places (Gaza, Lebanon) need the margin."""
++        lat, lon = float(lat), float(lon)      # a dot may have been saved with its coordinates as text
+         out = []
+         for code, c in self.countries.items():
+             hit = any(_inside(lon + k, lat, r) for r in c["rings"] for k in (0, 360, -360))
+diff --git a/scripts/warwatch_import.py b/scripts/warwatch_import.py
+index 84e0bf9..a14df54 100644
+--- a/scripts/warwatch_import.py
++++ b/scripts/warwatch_import.py
+@@ -385,7 +385,7 @@ def make_plan(ww, conflicts, cfg, overrides, geo, same_judge, today, opts, log=p
+             _commit(d, act, tgt, why, method, lin, entries, new_items, geo)
+ 
+     # tiers, targets and drafts
+-    targets, taken_pos = [], [(c["lat"], c["lon"]) for c in conflicts if c.get("lat") is not None]
++    targets, taken_pos = [], [(float(c["lat"]), float(c["lon"])) for c in conflicts if c.get("lat") is not None]
+     linked = {}
+     for k, d in decisions.items():
+         if d["action"] == "link":
+diff --git a/tests/test_accuracy_gate.py b/tests/test_accuracy_gate.py
+new file mode 100644
+index 0000000..7709284
+--- /dev/null
++++ b/tests/test_accuracy_gate.py
+@@ -0,0 +1,150 @@
++"""Event kinds, death counting and the UCDP status check."""
++import json
++import os
++import sys
++from datetime import date
++
++sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
++import activity          # noqa: E402
++import escalation        # noqa: E402
++import event_kind        # noqa: E402
++
++TODAY = date(2026, 12, 29)
++
++
++def test_only_armed_violence_is_fighting():
++    fighting = ["Israeli strikes kill seven", "Rebels seize Sange town", "Iran says it hit eight oil tankers",
++                "US F-16 downed near Hormuz", "Pakistan military says 10 civilians killed in militant attack"]
++    for t in fighting:
++        assert event_kind.kind(t) == "fighting", t
++    for t in ["Ukraine Truce Starts", "China Coast Guard vessel fires water cannon", "North Korea launches ballistic missile"]:
++        assert event_kind.kind(t) == "military", t
++    for t in ["ICC Unseals Arrest Warrants", "UN Security Council meeting on Sudan", "Oil price drop after Trump comment",
++              "Diplomatic summons over border killing", "WHO chief calls for truce"]:
++        assert event_kind.kind(t) == "politics", t
++    for t in ["Avalanche hits Army post in Kashmir", "Heavy rains flood Gaza tents", "Kim Jong Un opens ski resort"]:
++        assert event_kind.kind(t) == "unrelated", t
++    assert event_kind.kind("Refugees storm UN offices in northern Kenya") != "unrelated"
++
++
++def test_totals_and_ages_are_not_an_incident_toll():
++    assert escalation.parse_deaths("with the death toll since the cease-fire at 1,783 killed and 6,432 injured.") == 0
++    assert escalation.parse_deaths("At least 7 killed, bringing the total since October to 1,800 killed.") == 7
++    assert escalation.parse_deaths("Israeli gunfire kills 7\u2011year\u2011old girl") == 0
++    assert escalation.parse_deaths("Drone strike kills 13 civilians in Nyala") == 13
++
++
++def _ev(d, title, description="", conflict="Sudan"):
++    return {"date": d, "conflict": conflict, "title": title, "description": description}
++
++
++def test_one_incident_logged_three_times_counts_once():
++    h = [_ev("2026-12-19", "Drone strike on Nyala displacement camp", "A drone struck in Nyala, killing 13 civilians."),
++         _ev("2026-12-20", "Drone strike kills 13 civilians in Nyala"),
++         _ev("2026-12-20", "Drone strike in Nyala", "At least 13 killed in Nyala."),
++         _ev("2026-12-20", "Shelling kills 13 in El Fasher")]
++    assert escalation.features(h, "Sudan", TODAY)["deaths14"] == 26
++
++
++def test_flashpoint_ignores_fighting_elsewhere():
++    places = escalation.place_words({"id": "kashmir", "tier": "flash"})
++    h = [_ev("2026-12-20", "Separatist attack in Balochistan", "Gunmen killed 10.", "Kashmir"),
++         _ev("2026-12-21", "Clash in Kashmir", "Two militants killed.", "Kashmir")]
++    assert escalation.features(h, "Kashmir", TODAY, places)["deaths14"] == 2
++    assert escalation.place_words({"id": "gaza", "tier": "war"}) == []
++
++
++def test_tag_stores_kind_and_leaves_war_watch_alone():
++    h = [_ev("2026-12-20", "Court ruling"), dict(_ev("2026-12-20", "First hostilities"), source="warwatch")]
++    assert event_kind.tag(h) == 1 and h[0]["kind"] == "politics" and "kind" not in h[1]
++
++
++HEAD = "id,country,side_a,side_b,date_start,best\n"
++
++
++def _fake(extra):
++    filler = "".join(f"f{i},Elsewhere,A,B,2026-{9 + i % 3:02d}-05,1\n" for i in range(600))
++    csv_text = HEAD + filler + extra
++    return lambda url: "GEDEvent_v26_0_11.csv" if url == activity.PAGE else csv_text
++
++
++def _ref(cid, name):
++    return {"id": cid, "name": name, "live": False, "tier": "flash", "reference": {"conflicts": [{"status": "ongoing"}]}}
++
++
++def test_ucdp_status():
++    cs = [_ref("ww_ethiopia", "Ethiopia"), _ref("ww_ethiopia_sudan", "Ethiopia–Sudan"),
++          _ref("ww_cyprus_turkiye", "Cyprus–Türkiye")]
++    rows = ("a,Ethiopia,Government of Ethiopia,Fano,2026-10-01,30\nb,Ethiopia,Government of Ethiopia,OLA,2026-11-01,5\n")
++    assert activity.apply(cs, TODAY, _fake(rows), log=lambda *a: None) == 1
++    assert [c["tier"] for c in cs] == ["war", "flash", "flash"]
++    assert cs[0]["activity"]["through"] == "2026-11" and cs[0]["activity"]["deaths"] == 35
++
++
++def test_ucdp_changed_format_changes_nothing():
++    cs = [_ref("ww_ethiopia", "Ethiopia")]
++    before = json.dumps(cs)
++    for bad in (lambda url: "GEDEvent_v26_0_11.csv" if url == activity.PAGE else "x,y\n1,2\n", lambda url: "<html></html>"):
++        try:
++            activity.apply(cs, TODAY, bad, log=lambda *a: None)
++        except ValueError:
++            pass
++        else:
++            raise AssertionError("should refuse")
++    assert json.dumps(cs) == before
++
++
++def test_ended_war_is_not_reopened_by_unrelated_violence():
++    c = {"name": "Venezuela", "tier": "war", "reference": {"conflicts": [
++        {"status": "ended", "state_parties": ["United States of America (US)", "Venezuela"]}]}}
++    stray = _ev("2026-12-19", "US boat strike in Pacific", "Three survivors.", "Venezuela")
++    real = _ev("2026-12-20", "US air strikes on Venezuela", "", "Venezuela")
++    assert escalation.renewed_between(c, [stray], TODAY) == 0
++    assert escalation.renewed_between(c, [stray, real], TODAY) == 1
++    assert escalation.renewed_between(dict(c, tier="flash"), [real], TODAY) is None
++
++
++def test_real_headlines_are_read_correctly():
++    want = {
++        "fighting": ["Death toll from Saudi strike on Yemen's port city rises to 37, says health ministry",
++                     "Jihadists overrun army base in Mali", "Haiti gangs storm neighbourhood, dozens dead",
++                     "US strikes drone storage facility in Cuba"],
++        "military": ["US warship spotted off Cuban coast as fears of a strike grow", "China sends warships and jets near Taiwan"],
++        "politics": ["Russia and China block UN statement naming Ethiopia in RSF attacks",
++                     "Sudan's army should choose dialogue over confrontation with Ethiopia"],
++        "unrelated": ["Teachers strike in Finland enters second week", "Six wounded in shooting at Sikh temple in California"],
++    }
++    for expected, titles in want.items():
++        for title in titles:
++            assert event_kind.kind(title) == expected, title
++
++
++def _strikes(days, deaths):
++    return [{"date": date(2027, 1, d).isoformat(), "conflict": "Cuba", "title": f"Air strikes kill {deaths} in Havana district {d}",
++             "description": ""} for d in days]
++
++
++def test_a_flashpoint_becomes_a_war_only_with_sustained_deadly_fighting_and_steps_back():
++    today = date(2027, 1, 10)
++    c = {"id": "x", "name": "Cuba", "tier": "flash"}
++    escalation.promote(c, escalation.features(_strikes([9], 40), "Cuba", today))
++    assert c["tier"] == "flash"                                  # one strike is not a war
++    escalation.promote(c, escalation.features(_strikes([5, 7, 9], 12), "Cuba", today))
++    assert c["tier"] == "war"
++    escalation.promote(c, escalation.features(_strikes([5, 7, 9], 12), "Cuba", date(2027, 3, 1)))
++    assert c["tier"] == "flash" and "auto_tier" not in c
++
++
++def test_the_cited_incident_is_logged_only_with_dated_sources():
++    import os
++    for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
++        os.environ.setdefault(k, "test")
++    import update
++    c = {"id": "cuba", "name": "Cuba", "tier": "flash"}
++    said = [{"state": "high", "evidence": {"date": "2026-12-29", "what": "U.S. airstrikes targeted a naval shipyard in Havana"}}]
++    links = [{"url": "https://www.nytimes.com/2026/12/29/world/a.html"}, {"url": "https://www.thestar.com/news/b"}]
++    today = date(2026, 12, 30)
++    ev = update.backstop_event(c, said, links, {}, [], today)
++    assert ev["date"] == "2026-12-29" and ev["conflict"] == "Cuba"
++    assert update.backstop_event(c, said, links, {}, [ev], today) is None          # already logged
++    assert update.backstop_event(c, said, links[1:] * 2, {}, [], today) is None    # no dated source
+diff --git a/tests/test_candidates.py b/tests/test_candidates.py
+index 6616fab..eb46dd6 100644
+--- a/tests/test_candidates.py
++++ b/tests/test_candidates.py
+@@ -117,7 +117,7 @@ class Approve(Stubs):
+ 
+     def test_ready_candidate_is_added_as_free_flashpoint(self):
+         e = C.approve("mozambique", update, self.pp, self.cp, self.fp)
+-        self.assertEqual((e["tier"], e["search"], e["lat"], e["lon"]), ("flash", "free", "-18.7", "35.5"))
++        self.assertEqual((e["tier"], e.get("search"), e["lat"], e["lon"]), ("flash", None, -18.7, 35.5))
+         saved = json.load(open(self.pp))
+         self.assertEqual([c["id"] for c in saved], ["ukraine", "mozambique"])
+         self.assertEqual(saved[1]["who"], "Insurgents vs Mozambique army")
+@@ -150,26 +150,42 @@ class FreeSearchConflictInTheDailyRun(unittest.TestCase):
+             setattr(update, n, v)
+         update.time.sleep = self.sleep
+ 
+-    def test_search_free_conflict_uses_no_tavily_credit(self):
++    def test_tavily_failure_falls_back_to_free_search(self):
+         ddg = C.ddg_results
+         asked = []
+         orig_tavily = update.tavily
+-        update.tavily = lambda q, depth="basic": (asked.append(q), orig_tavily(q, depth))[1]
+-        with open("data/conflicts.json") as f:
+-            conflicts = json.load(f)
+-        for c in conflicts:
+-            if c["id"] == "gaza":
+-                c["search"] = "free"
+-        json.dump(conflicts, open("data/conflicts.json", "w"))
++
++        def flaky(q, depth="basic"):
++            asked.append(q)
++            if "gaza" in q.lower():
++                raise RuntimeError("432 plan limit")
++            return orig_tavily(q, depth)
++        update.tavily = flaky
+         C.ddg_results = lambda q, tier_of, limit=15: TI.fake_results("gaza")
+         try:
+             update.main()
+         finally:
+             C.ddg_results = ddg
+-        self.assertFalse(any("gaza" in q.lower() for q in asked))
+-        self.assertEqual(len(asked), 2)
++        self.assertEqual(len(asked), 3)
+         self.assertIn("Test paragraph.", self.load()["gaza"]["current"])
+ 
+ 
++class TavilyShare(unittest.TestCase):
++    def test_conflicts_take_turns_and_the_month_is_never_overspent(self):
++        ids = [f"c{i}" for i in range(17)]
++        usage = {"cycle_budget": 1000, "credits_used": 0, "paid": {}}
++        counts = dict.fromkeys(ids, 0)
++        for day in range(1, 32):
++            for hour in (1, 13):
++                now = datetime(2027, 1, day, hour, tzinfo=timezone.utc)
++                for i in update.tavily_share(usage, now, ids):
++                    usage["credits_used"] += 1
++                    usage["paid"][i] += 1
++                    counts[i] += 1
++        self.assertLessEqual(usage["credits_used"], 950)
++        self.assertLessEqual(max(counts.values()) - min(counts.values()), 1)
++        self.assertGreaterEqual(min(counts.values()), 55)
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/tests/test_escalation.py b/tests/test_escalation.py
+index 2d8c641..a3762fa 100644
+--- a/tests/test_escalation.py
++++ b/tests/test_escalation.py
+@@ -168,6 +168,13 @@ class Settle(unittest.TestCase):
+         rec, *_ = es.settle(c, [ev(1, "China conducts coastal drills")], TODAY)
+         self.assertEqual(rec["score"], 48)
+ 
++    def test_political_news_alone_cannot_make_a_dot_elevated(self):
++        c = conflict(tier="flash", score=48)
++        log = [ev(1, "Leaders condemn each other at the United Nations"), ev(2, "Parliament votes on new sanctions")]
++        for _ in range(4):
++            rec, *_ = es.settle(c, log, TODAY)
++        self.assertEqual(rec["score"], es.POLITICS_CEILING)
++
+     def test_a_watch_dot_with_heavy_violence_is_flagged_not_hidden(self):
+         c = conflict(tier="watch", score=70)
+         rec, *_ = es.settle(c, war_log(), TODAY)
+diff --git a/tests/test_rss_sources.py b/tests/test_rss_sources.py
+index 3f90121..17d0fb6 100644
+--- a/tests/test_rss_sources.py
++++ b/tests/test_rss_sources.py
+@@ -185,8 +185,9 @@ class Config(unittest.TestCase):
+         self.assertTrue(all(o.get("feeds") or o.get("search_template") for o in cfg["outlets"]))
+         live = [c["id"] for c in R.load_json(os.path.join(HERE, "..", "data", "conflicts.json")) if c.get("live", True) is not False]
+         self.assertEqual([i for i in live if i not in kw], [], "every live conflict needs keywords")
+-        for o in cfg["outlets"]:
+-            self.assertIn(o["domain"], update.TIER_1_DOMAINS)
++        allowed = {1: update.TIER_1_DOMAINS, 2: update.TIER_2_DOMAINS, 3: update.TIER_3_DOMAINS}
++        for o in cfg["outlets"]:                      # every feed is from the allow-list, at its own tier
++            self.assertIn(o["domain"], allowed[o.get("tier", 1)])
+ 
+ 
+ class WorldScan(unittest.TestCase):
