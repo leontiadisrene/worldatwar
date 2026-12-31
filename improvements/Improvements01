@@ -39,3 +39,7 @@ The model judge was not available. The log says "no model judge available ('TAVI
 The weekly War WATCH workflow doesn't pass that key, so timeline labels only use keyword rules. It was already like this before the patch. 
 After the patch it matters less, because text-based labels can't end a conflict. Turning the judge on would use free Groq and Gemini quota but no Tavily credits. 
 I'd leave it off for now and decide after seeing tonight's results.
+
+A way to sort conflicts by filter in a list with the highest
+escalation score or the lowest escalation score 
+while showing the bars and the parties only.
