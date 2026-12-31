@@ -35,7 +35,8 @@ def _get(url):
 
 
 def file_links(page):
-    names = re.findall(r"GEDEvent_v\d+(?:_\d+)+\.csv", page or "")
+    # the same page also lists protest files (vpp/GEDEvent_...), which are not in the candidate folder
+    names = re.findall(r"(?<!vpp/)GEDEvent_v\d+(?:_\d+)+\.csv", page or "")
     return [BASE + n for n in dict.fromkeys(names)]
 
 

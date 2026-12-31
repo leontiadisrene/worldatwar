@@ -549,6 +549,23 @@ def save_usage(usage):
     with open(USAGE_FILE, "w") as f:
         json.dump(usage, f, indent=2)
 
+def sync_usage(usage):
+    """Tavily's own meter (asking it is not a search) also sees what the counter cannot: a cancelled run, a manual
+    check. The higher number wins, so the monthly limit holds. An implausible answer is ignored."""
+    try:
+        r = requests.get("https://api.tavily.com/usage", headers={"Authorization": f"Bearer {TAVILY}"}, timeout=15)
+        r.raise_for_status()
+        real = r.json()["key"]["usage"]
+    except Exception as e:
+        print(f"Tavily meter not read ({str(e)[:80]}); using the run counter")
+        return usage
+    if isinstance(real, int) and usage["credits_used"] < real <= usage["cycle_budget"]:
+        print(f"Tavily meter says {real} used (counter had {usage['credits_used']}); using {real}")
+        usage["credits_used"] = real
+    else:
+        print(f"Tavily meter: {real}; counter: {usage['credits_used']}")
+    return usage
+
 def compute_advanced_this_run(usage, now, is_second_run, searches_per_run):
     if not is_second_run:
         return 0, {"reason": "first run of day → mandatory all-basic"}
@@ -609,6 +626,9 @@ def tavily_share(usage, now, ids):
         done.setdefault(i, floor)                # a conflict added mid-month starts level with the rest
     return sorted(ids, key=lambda i: done[i])[:n]
 
+ONGOING = re.compile(r"\b(continu\w+|ongoing|remains?|persist\w*)\b", re.I)
+
+
 def backstop_event(c, checklists, live, url_to_pub_date, history, today):
     """The models saw fighting but listed no event for it: log the incident they cite, but only when the sources back
     it (two working links, one Tier 1 or 2, one of them dated within a day of the incident). -> event or None."""
@@ -628,6 +648,8 @@ def backstop_event(c, checklists, live, url_to_pub_date, history, today):
         except ValueError:
             continue
         if x.get("state") not in ("elevated", "high", "critical") or not 0 <= (today - d).days <= 14:
+            continue
+        if ONGOING.search(what):          # "airstrikes continue" describes a situation, not an incident on a day
             continue
         if event_kind.kind(what) != "fighting" or not any(abs((p - d).days) <= 1 for p in dated):
             continue
@@ -744,6 +766,8 @@ GEMINI_MIN_OUTPUT_TOKENS = 4096   # Gemini counts hidden "thinking" tokens insid
 GROQ_MAX_ATTEMPTS = 5          # 1 initial request + 4 retries
 GROQ_INITIAL_BACKOFF = 2.0     # seconds
 GROQ_MAX_BACKOFF = 60.0        # seconds
+GROQ_GIVE_UP_AFTER = 120.0     # Retry-After beyond this means the free daily quota is spent: waiting cannot help
+_GROQ_DEAD = {}                # model -> reason; skipped for the rest of the run
 GROQ_CALL_TIMEOUT = 120        # seconds
 GROQ_TOTAL_DEADLINE = 420      # seconds across all attempts
 
@@ -788,6 +812,8 @@ def groq(model, prompt, max_tokens=900, json_mode=True,
     retried. Rate-limit responses honour the API's Retry-After header when
     present; otherwise they use exponential backoff with jitter.
     """
+    if model in _GROQ_DEAD:
+        raise RuntimeError(f"Groq {model} skipped: {_GROQ_DEAD[model]}")
     payload = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
@@ -829,6 +855,13 @@ def groq(model, prompt, max_tokens=900, json_mode=True,
 
         if r.status_code == 429:
             retry_after = r.headers.get("retry-after") or r.headers.get("Retry-After")
+            try:
+                long_wait = float(retry_after) > GROQ_GIVE_UP_AFTER
+            except (TypeError, ValueError):
+                long_wait = False
+            if long_wait:
+                _GROQ_DEAD[model] = f"quota spent (asks to wait {retry_after}s)"
+                raise RuntimeError(f"Groq {model} rate-limited: {_GROQ_DEAD[model]}")
             if attempt < retries:
                 wait = _backoff_seconds(attempt, retry_after)
                 print(f"  {model} 429, waiting {wait:.1f}s "
@@ -1504,7 +1537,7 @@ def main():
     work.sort(key=lambda c: str(c.get("updated") or ""))   # longest-waiting first: a cut-short run never starves the same ones
     searches_per_run = len(work)          # every conflict on the map shares the same monthly credits
 
-    usage = load_usage()
+    usage = sync_usage(load_usage())
     now = datetime.now(timezone.utc)
     is_second_run = (now.hour >= 12)
     advanced_count, info = compute_advanced_this_run(usage, now, is_second_run, searches_per_run)

@@ -148,3 +148,59 @@ def test_the_cited_incident_is_logged_only_with_dated_sources():
     assert ev["date"] == "2026-12-29" and ev["conflict"] == "Cuba"
     assert update.backstop_event(c, said, links, {}, [ev], today) is None          # already logged
     assert update.backstop_event(c, said, links[1:] * 2, {}, [], today) is None    # no dated source
+
+
+def test_a_spent_groq_quota_is_not_waited_for(monkeypatch):
+    import os
+    for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
+        os.environ.setdefault(k, "test")
+    import pytest, update
+    calls = []
+
+    class Spent:
+        status_code, headers = 429, {"retry-after": "1236"}
+    monkeypatch.setattr(update.requests, "post", lambda *a, **k: calls.append(1) or Spent())
+    monkeypatch.setattr(update.time, "sleep", lambda s: pytest.fail("waited"))
+    update._GROQ_DEAD.clear()
+    for _ in range(2):
+        with pytest.raises(RuntimeError):
+            update.groq("m", "p")
+    assert len(calls) == 1
+    update._GROQ_DEAD.clear()
+
+
+def test_protest_files_on_the_ucdp_page_are_left_out():
+    import activity
+    page = ('<a href="candidateged/GEDEvent_v26_0_11.csv">a</a>'
+            '<a href="/downloads/vpp/GEDEvent_v26_1_4_1101_2512.csv">b</a>')
+    assert activity.file_links(page) == [activity.BASE + "GEDEvent_v26_0_11.csv"]
+
+
+def test_tavily_own_meter_is_respected_and_a_month_never_passes_the_limit(monkeypatch):
+    import os
+    from datetime import datetime, timezone
+    for k in ("TAVILY_API_KEY", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"):
+        os.environ.setdefault(k, "test")
+    import update
+
+    class Meter:
+        def __init__(self, n): self.n = n
+        def raise_for_status(self): pass
+        def json(self): return {"key": {"usage": self.n}}
+    for real, expected in ((120, 120), (40, 100), (5000, 100)):     # higher, lower (lag), implausible
+        monkeypatch.setattr(update.requests, "get", lambda *a, _n=real, **k: Meter(_n))
+        assert update.sync_usage({"credits_used": 100, "cycle_budget": 1000})["credits_used"] == expected
+
+    # a whole month with the real planning code: basic + advanced never pass 950
+    usage = {"cycle_budget": 1000, "credits_used": 0, "advanced_days_done": 0, "last_advanced_date": None, "paid": {}}
+    ids = [f"c{i}" for i in range(17)]
+    for day in range(1, 32):
+        for hour in (7, 20):
+            now = datetime(2027, 1, day, hour, tzinfo=timezone.utc)
+            advanced, _ = update.compute_advanced_this_run(usage, now, hour >= 12, len(ids))
+            got = update.tavily_share(usage, now, ids)
+            usage["credits_used"] += len(got) + min(advanced, len(got))
+            for i in got:
+                usage["paid"][i] += 1
+    assert 930 <= usage["credits_used"] <= 950, usage["credits_used"]
+    assert max(usage["paid"].values()) - min(usage["paid"].values()) <= 1
