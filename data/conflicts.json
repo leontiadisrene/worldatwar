@@ -9,32 +9,28 @@
     "what": "Full-scale invasion, now a grinding war of attrition",
     "when": "Started Feb 24, 2022 — day 1,650+ and still going",
     "how": "Daily drone, missile and artillery strikes along a front over 1,100 km long",
-    "current": "Russia launched extensive drone and missile strikes across Ukraine on December 30, 2026, targeting Kyiv and critical energy infrastructure hours before a US-brokered 48-hour New Year truce was scheduled to take effect. The strikes caused blackouts and disrupted heating systems in Kyiv amid freezing winter conditions. Meanwhile, Moscow and Kyiv proceeded with plans for a major exchange involving hundreds of prisoners of war.",
+    "current": "Russia has resumed strikes across Ukraine after a two-day Christmas truce expired, with ballistic missiles hitting the capital Kyiv and knocking out water supply to a large swathe of the city. A New Year ceasefire has begun, with the US monitoring the situation. Ukrainian officials have warned of possible massive Russian strikes before the New Year, and Russia has launched a wave of attacks across Ukraine hours before the ceasefire, causing power outages and killing at least one person.",
     "sources": [
       {
-        "label": "BBC: Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-        "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss"
+        "label": "BBC: Russia resumes strikes across Ukraine after ceasefire ends",
+        "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo"
       },
       {
-        "label": "NYT: Russian Missiles Pound Kyiv and Ukrainian Cities Hours Before Truce",
-        "url": "https://www.nytimes.com/2026/12/30/world/europe/ukraine-russia-strikes-kyiv-cease-fire.html"
+        "label": "AP News: Russia launches major attack on Ukraine ahead of POW swap and truce",
+        "url": "https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116"
       },
       {
-        "label": "AP News: Russia-Ukraine plan prisoner swap ahead of upcoming ceasefire",
-        "url": "https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173"
-      },
-      {
-        "label": "Kyiv Independent: 700 Ukrainian POWs to return home in Dec. 30 exchange",
-        "url": "https://kyivindependent.com/ukraine-war-latest-putin-confesses-to-missile-incursion-in-call-with-finnish-president"
+        "label": "The Guardian: Ukraine war briefing: New Year truce begins after prisoner exchange and deadly strikes",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxON2xUeVZQYU5IRXBBUHNFR1FZTm8xM0dHOTVUWWRfZ1RYalpfOVJVeVVYZnBoeG5VMGtIMHVLTC1Qcm1qVzJieVZpQ21ZLWRTWl9Kd1pqMGlrcjF2dW9fOVV1eS1henEzRmFzNlVyTFdSX2dnMFB3bHNUMjR4bHRJVFFoZ2lWWElBeFlnUWVzdER6enVvcTYtLTZUWQ?oc=5"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T14:16:53+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:45:28+00:00",
     "perspective": {
-      "dominant_frame": "Major international outlets emphasize the destruction of energy infrastructure and civilian impacts resulting from Russian air assault right before the holiday truce. Regional sources highlight the humanitarian coordination behind the 700-POW swap while reporting on local air defense efforts.",
-      "divergence": null,
-      "unmeasured": "one_check",
+      "dominant_frame": "The conflict is being framed as a violent and ongoing struggle between Russia and Ukraine, with a focus on the recent ceasefire and the resumption of Russian strikes. Tier 1 sources such as BBC and AP News are reporting on the situation, while Tier 3 sources such as The Guardian are providing additional context and analysis.",
+      "divergence": "low",
+      "unmeasured": null,
       "compared": [
         {
           "outlet": "bbc.co.uk",
@@ -45,20 +41,20 @@
         {
           "outlet": "apnews.com",
           "tier": 1,
-          "url": "https://apnews.com/article/russia-ukraine-war-attacks-truce-3b830643ac825f3c5fafdb6bae79fd01",
-          "title": "Russian strikes on Ukraine kill 4 and bring new blackouts in Kyiv | AP News"
+          "url": "https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116",
+          "title": "Russia launches major attack on Ukraine ahead of POW swap and truce | AP News"
         },
         {
-          "outlet": "afp.com",
+          "outlet": "news.google.com",
           "tier": 1,
-          "url": "https://www.afp.com/en/russia-stages-deadly-onslaught-kyiv-ahead-christmas-truce",
-          "title": "Russia stages deadly onslaught on Kyiv ahead of Christmas truce | AFP.com"
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxON2xUeVZQYU5IRXBBUHNFR1FZTm8xM0dHOTVUWWRfZ1RYalpfOVJVeVVYZnBoeG5VMGtIMHVLTC1Qcm1qVzJieVZpQ21ZLWRTWl9Kd1pqMGlrcjF2dW9fOVV1eS1henEzRmFzNlVyTFdSX2dnMFB3bHNUMjR4bHRJVFFoZ2lWWElBeFlnUWVzdER6enVvcTYtLTZUWQ?oc=5",
+          "title": "Ukraine war briefing: New Year truce begins after prisoner exchange and deadly strikes"
         },
         {
-          "outlet": "nytimes.com",
+          "outlet": "welt.de",
           "tier": 1,
-          "url": "https://www.nytimes.com/2026/12/30/world/europe/ukraine-russia-strikes-kyiv-cease-fire.html",
-          "title": "Russian Missiles Pound Kyiv and Ukrainian Cities Hours Before Truce"
+          "url": "https://www.welt.de/politik/ausland/article6b35922ea11b8fcd3184fbf7/silvester-waffenruhe-zweite-von-drei-feuerpausen-im-ukraine-krieg-laeuft-nach-heftigen-gegenseitigen-angriffen.html",
+          "title": "Zweite von drei Feuerpausen im Ukraine-Krieg läuft – nach heftigen gegenseitigen Angriffen"
         },
         {
           "outlet": "kyivpost.com",
@@ -67,46 +63,46 @@
           "title": "Ukraine War Latest Update: Russian Strikes Kill Civilians, Cut Power Across Ukraine"
         },
         {
-          "outlet": "kyivindependent.com",
+          "outlet": "dw.com",
           "tier": 3,
-          "url": "https://kyivindependent.com/ukraine-war-latest-for-first-time-ukraine-strikes-russian-plant-with-exclusively-ukrainian-missiles?-v2=",
-          "title": "Ukraine war latest: For first time, Ukraine strikes Russian plant with exclusively Ukrainian missiles"
+          "url": "https://www.dw.com/en/ukraine-zelenskyy-warns-of-large-russian-strikes-before-new-year/live-80297150",
+          "title": "Zelenskyy warns of large Russian strikes before New Year"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 86,
-      "note": "Kyiv and multiple Ukrainian cities bombarded by Russian strikes on December 30.",
-      "updated": "2026-12-30T14:38:15+00:00",
+      "score": 74,
+      "note": "Kyiv, Russian attacks",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 90,
-      "state": "critical",
-      "position": "mid",
-      "ai_note": "Kyiv and multiple Ukrainian cities bombarded by Russian strikes on December 30.",
+      "ai": 56,
+      "state": "elevated",
+      "position": "high",
+      "ai_note": "Kyiv, Russian attacks",
       "ai_evidence": {
         "date": "2026-12-30",
-        "what": "Russian drone and missile barrage strikes Kyiv and regional energy grids prior to truce."
+        "what": "Russia launched a wave of attacks across Ukraine hours before the New Year ceasefire"
       },
-      "agree": "single",
+      "agree": "split",
       "trend": "steady",
-      "basis": "10 violent days in the last 14, at least 77 deaths reported; AI judged 90; moving gradually from the last score",
+      "basis": "10 violent days in the last 14, at least 78 deaths reported; AI judged 56; moving gradually from the last score; the two models disagreed by more than a band, evidence decided",
       "evidence": {
-        "level": 87,
+        "level": 86,
         "violent_days_14": 10,
         "violent_events_30": 50,
-        "deaths_14": 77,
+        "deaths_14": 78,
         "last_violent": "2026-12-30",
         "strength": "strong",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T14:16:53+00:00",
+        "checked_at": "2026-12-31T06:45:28+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -126,11 +122,11 @@
             "quote": "Amid the negotiations, fighting continues along the 1,200-kilometre (about 750-mile) front line."
           }
         ],
-        "note": "Standing status, last verified 35 days ago; no contradicting reports."
+        "note": "Standing status, last verified 36 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-30T14:05:54+00:00",
-    "latest_source_domain": "nytimes.com",
+    "latest_source_time": "2026-12-31T05:46:13+00:00",
+    "latest_source_domain": "kyivindependent.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-russian-federation-and-ukraine/",
@@ -729,38 +725,44 @@
     "what": "War technically under ceasefire, but violence continues",
     "when": "War since Oct 7, 2023; ceasefire since Oct 10, 2025",
     "how": "Over 1,300 people killed since the \"ceasefire\" began; disarmament and reconstruction stalled",
-    "current": "The death toll in Gaza from the Israel-Hamas conflict has surpassed 75,000, according to Gaza's Health Ministry, as Israeli military operations continue under Prime Minister Gadi Eisenkot. Near-daily airstrikes, drone attacks, and shelling have persisted across the territory despite a fragile ceasefire agreement established in October 2025. Israel maintains that its operations target Hamas operatives and respond to ceasefire violations, while health officials report ongoing civilian casualties, severe medicine shortages, and hospital generator failures due to fuel cutoffs.",
+    "current": "The Gaza Health Ministry says the war death toll has risen past 75,000 Palestinians, with nearly 180,000 injured, as Israeli strikes continue to kill civilians. Recent attacks on Dec 26 and Dec 28 killed at least 11 and one Palestinian respectively, and humanitarian conditions are worsening with power failures and flooding in displacement camps.",
     "sources": [
       {
-        "label": "AP News: Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says",
-        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUnZoTmlIUEtDMkVkT3RsZ0sxMFJ3WDloRTV6cXl1Qlh2VEp1LWtSNWk3bkxBZkJqQ2JzdUtmWDZuQUdrSzY2YU95UU5CWlF3TXR2OUJzSDh5T3VvOWNyN1hnVFZHUG1idlBsTXk5ZVpuT3l0WXAzT0xQd3g3U3g2WU9ob1pXSXhhX0Rjb3NtX2VaZ1ZoT3N1cExlNmpZN2JMNGc?oc=5"
+        "label": "Washington Post: Gaza death toll passes 75,000, Health Ministry says",
+        "url": "https://www.washingtonpost.com/world/2026/12/29/gaza-death-toll-passes-75000-health-ministry-says"
       },
       {
-        "label": "Al Jazeera: Death toll in Israel’s genocidal war on Gaza rises to 75,000",
-        "url": "https://www.aljazeera.com/amp/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail"
+        "label": "AP News: Israeli fire kills at least 10 people in Gaza",
+        "url": "https://apnews.com/article/mideast-israel-gaza-yemen-saudi-iran-26-december-2026-d7a6af6987eec5bfa5d93818ef3c0b5a"
       },
       {
-        "label": "South China Morning Post: Gaza war death toll hits 75,000, health ministry says",
-        "url": "https://www.scmp.com/news/world/middle-east/article/3379628/gaza-war-death-toll-hits-75000-health-ministry-says"
+        "label": "The Guardian: Number of Palestinians killed in Gaza passes 75,000 as girl, 10, is latest victim",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQanhub0dpRlprQzhFakU1ekVCRmZZMl82UU5OS0toMGp5TzJaOHNhamZGTFRXN3RNaGhkcnNUeFYzQ0N0NGNVb2lDcHBxUTN5cXdFMlNBZkduLUNvSWhzVDN4aWQzak90QVV0NHNpQkUyZE9uSDdNVDR0c1VyY1I1YjlmYjhkaUJsWE5vNGhYSFNBRmVFTWhTSEZuVWFBSU5PRjBVbVA4QWRqbjYxNnR1UQ?oc=5"
       },
       {
-        "label": "France 24: Israeli strikes on Gaza kill at least 11, including child",
-        "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
+        "label": "Al Jazeera: Israeli attacks on Gaza kill one person as hospital generators fail",
+        "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T14:19:43+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq+groq-review",
+    "updated": "2026-12-31T06:46:35+00:00",
     "perspective": {
-      "dominant_frame": "International and regional outlets agree that fighting and casualties persist despite the formal ceasefire established in October 2025. Regional sources like Al Jazeera focus heavily on civilian deaths, hospital power failures, and humanitarian hardship under Prime Minister Eisenkot's government, whereas Western reporting balances casualty updates with Israeli military statements regarding targeted attacks on Hamas operatives.",
+      "dominant_frame": "Tier 1 outlets (AP, Washington Post, Guardian) focus on the rising death toll and the continuation of Israeli strikes despite a cease‑fire, presenting the conflict as an ongoing humanitarian catastrophe. Tier 3 outlet Al Jazeera adds on‑the‑ground detail about power failures, flooding of tents and the daily hardship faced by displaced Palestinians, emphasizing the worsening living conditions.",
       "divergence": null,
-      "unmeasured": "one_check",
+      "unmeasured": "disagree",
       "compared": [
         {
           "outlet": "apnews.com",
           "tier": 1,
           "url": "https://apnews.com/article/mideast-israel-gaza-yemen-saudi-iran-26-december-2026-d7a6af6987eec5bfa5d93818ef3c0b5a?ref=fairwitness.news",
           "title": "Israeli fire kills at least 10 people in Gaza, and other Mideast news | AP News"
+        },
+        {
+          "outlet": "washingtonpost.com",
+          "tier": 1,
+          "url": "https://www.washingtonpost.com/world/2026/12/29/gaza-death-toll-passes-75000-health-ministry-says",
+          "title": "Gaza death toll passes 75,000, Health Ministry says - The Washington Post"
         },
         {
           "outlet": "news.google.com",
@@ -771,50 +773,44 @@
         {
           "outlet": "aljazeera.com",
           "tier": 3,
-          "url": "https://www.aljazeera.com/amp/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails",
-          "title": "Israeli strikes kill three in Gaza as children’s hospital generator fails | Israel-Palestine conflict News | Al Jazeera"
-        },
-        {
-          "outlet": "arabnews.com",
-          "tier": 3,
-          "url": "https://www.arabnews.com/middle-east/israeli-strikes-in-gaza-kill-eight-people-palestinian-officials-say-3017848",
-          "title": "Arab News | Israeli strikes in Gaza kill eight people, Palestinian officials say"
+          "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl",
+          "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl | Israel-Palestine conflict News | Al Jazeera"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 70,
-      "note": "Gaza: Daily Israeli strikes continue despite ceasefire, pushing overall death toll past 75,000.",
-      "updated": "2026-12-30T14:38:15+00:00",
+      "score": 67,
+      "note": "Gaza, Israeli strikes",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 70,
-      "state": "high",
-      "position": "mid",
-      "ai_note": "Gaza: Daily Israeli strikes continue despite ceasefire, pushing overall death toll past 75,000.",
+      "ai": 56,
+      "state": "elevated",
+      "position": "high",
+      "ai_note": "Gaza, Israeli strikes",
       "ai_evidence": {
-        "date": "2026-12-28",
-        "what": "Gaza death toll reaches 75,000 amid daily Israeli strikes and hospital generator failures"
+        "date": "2026-12-26",
+        "what": "Israeli strikes kill 11 people, including a child"
       },
       "agree": "single",
       "trend": "steady",
-      "basis": "12 violent days in the last 14, at least 72 deaths reported; ceasefire in force with violations",
+      "basis": "11 violent days in the last 14, at least 73 deaths reported; ceasefire in force with violations; AI judged 56; moving gradually from the last score",
       "evidence": {
-        "level": 87,
-        "violent_days_14": 12,
+        "level": 85,
+        "violent_days_14": 11,
         "violent_events_30": 42,
-        "deaths_14": 72,
+        "deaths_14": 73,
         "last_violent": "2026-12-28",
         "strength": "strong",
         "once": true
       },
-      "evaluated": "2026-12-30T14:38:15+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T14:19:43+00:00",
+        "checked_at": "2026-12-31T06:46:35+00:00",
         "state": "yes",
         "violations": true,
         "carried": true,
@@ -834,11 +830,11 @@
             "quote": "It’s been a year since a ceasefire deal brokered by U.S. President Donald Trump"
           }
         ],
-        "note": "Standing status, last verified 35 days ago; no contradicting reports."
+        "note": "Standing status, last verified 36 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-30T12:53:25+00:00",
-    "latest_source_domain": "middleeasteye.net",
+    "latest_source_time": "2026-12-31T04:44:54+00:00",
+    "latest_source_domain": "dawn.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/armed-conflicts-in-israel-and-palestine-2/",
@@ -1487,78 +1483,90 @@
     "what": "A leadership-shattering war, now in an uneasy pause",
     "when": "12-day war June 2025; \"Operation Epic Fury\" Feb 28, 2026",
     "how": "US-Israeli strikes killed Iran’s Supreme Leader; his son succeeded him; Hormuz still shut",
-    "current": "The armed conflict between Iran and the US-Israel coalition remains intense, defined by ongoing strikes against commercial shipping in the Strait of Hormuz and regional military infrastructure. US forces have carried out airstrikes against Iranian targets while Iranian forces and aligned militias continue targeting US assets and maritime traffic in the Gulf. Diplomatic progress remains stalled, with Tehran insisting on an end to sanctions and blockades prior to formal ceasefire talks.",
+    "current": "The US and Israel are considering new strikes on Iran, with oil prices rising nearly 4% following reports of potential new attacks. Iran's Foreign Minister Abbas Araghchi has called the US a 'significant and urgent threat' to global peace. The conflict between the US, Israel, and Iran continues to escalate, with recent attacks on tankers and strikes on Iranian targets.",
     "sources": [
       {
-        "label": "Al Jazeera: As Trump again threatens Iran, what are the war’s prospects in 2027?",
-        "url": "https://www.aljazeera.com/news/2026/12/26/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027"
+        "label": "AP News: Iran’s supreme leader killed in major attack by US and Israel",
+        "url": "https://apnews.com/article/iran-2026-elections-olympics-top-25-lindsay-graham-000001a2c6cad580a9fae6cb9d160000"
       },
       {
-        "label": "Gulf News: Middle East war live: Trump claims control of Hormuz as two tankers hit off Oman",
-        "url": "http://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954"
+        "label": "The New York Times: How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
+        "url": "https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html"
       },
       {
-        "label": "The Jerusalem Post: Trump says Iran 'will be defeated soon,' as US begins new wave of airstrikes",
-        "url": "https://live.jpost.com/middle-east/iran-news/2026-07-15/live-updates-902540"
+        "label": "Reuters: Oil prices up nearly 4% following report that US is weighing new Iran strikes",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
       },
       {
-        "label": "Arab News: War in Iran",
-        "url": "https://www.arabnews.com/tag/war-in-iran"
+        "label": "The Guardian: Trump reportedly mulling new attacks on Iran",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbXJSVkxQQmp0dHc2dEFETTFzZ3J0QlJLTVR3RjNpSnk2YUxfbkIyRi0zZFc1ZE5ZWXFYWmNtR1pzNVRoQllXZ3RjUC1fWnprVTVweTNXU2l5bS14MnBkU0JManlkR1FNbzlvNmQwaFlWbTZnSGxzYnR4ZVdMb1BUNGxIVWZWd2V6bG1IR0NnbEQ?oc=5"
       }
     ],
-    "confidence": "low",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T14:22:33+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:47:25+00:00",
     "perspective": {
-      "dominant_frame": "Western reporting emphasizes US operational maneuvers, air action, and maritime security measures aimed at preserving control of the Strait of Hormuz. Regional coverage highlights the persistent disruption to oil shipping, drone exchanges across neighboring countries, and Iranian demands for an end to Western blockades.",
-      "divergence": "moderate",
-      "unmeasured": null,
+      "dominant_frame": "The conflict between the US, Israel, and Iran is escalating, with both sides exchanging threats and engaging in military action. Tier 1 sources such as AP News and The New York Times frame the conflict as a major threat to global peace, while Tier 3 sources such as Al Jazeera provide more regional context and perspective.",
+      "divergence": null,
+      "unmeasured": "disagree",
       "compared": [
         {
-          "outlet": "welt.de",
+          "outlet": "apnews.com",
           "tier": 1,
-          "url": "https://www.welt.de/wirtschaft/video6b34f193a11b8fcd3184efcc/berenberg-chefvolkswirt-holger-schmieding-erklaert-warum-er-trotz-iran-krieg-und-hoher-energiepreise-optimistisch-auf-das-boersenjahr-2027-blickt.html",
-          "title": "„Ich erwarte eine gewisse Entspannung an den Ölmärkten“"
-        },
-        {
-          "outlet": "news.google.com",
-          "tier": 1,
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTTRQMkQ5ZTlfLWNEbDctMENxRXNZbFlaR0tydFVOTE1qNVNiMUxqVmxJYzdsZGp3OWw4UzN5c3Fxd0djOUhKdzI0dmlhOGVhTDhuaFhzZHdlOEdKNEJnbDJnejIxV3N2QnVRbEZuYXFSRFZzcGM3Q21tVEtqVzhwNkxqTlhXbEZ5YS1rME90dWhkU25WWk9OUTlBQVlkbFdOaHBQckZFYWQxeDVwNEsteGg0VlFtb1B1ZU8wSzl3THRjeHZ3RHp1N0R6OA?oc=5",
-          "title": "Iraq says progress made at prime minister's crisis talks with Iran-backed militia"
+          "url": "https://apnews.com/article/iran-2026-elections-olympics-top-25-lindsay-graham-000001a2c6cad580a9fae6cb9d160000",
+          "title": "AP's 100 most-read stories of 2026 | AP News"
         },
         {
           "outlet": "nytimes.com",
           "tier": 1,
-          "url": "https://www.nytimes.com/2026/12/29/world/americas/congress-military-action-cuba.html",
-          "title": "Congress Plans to Vote Next Week on Halting Military Action in Cuba"
+          "url": "https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html",
+          "title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War"
+        },
+        {
+          "outlet": "news.google.com",
+          "tier": 1,
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+          "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes"
+        },
+        {
+          "outlet": "welt.de",
+          "tier": 1,
+          "url": "https://www.welt.de/politik/ausland/article6b35af06a11b8fcd3184fc47/medienberichte-trump-regierung-erwaegt-offenbar-neue-angriffe-gegen-den-iran.html",
+          "title": "Trump-Regierung erwägt offenbar neue Angriffe gegen den Iran"
         },
         {
           "outlet": "live.jpost.com",
           "tier": 3,
           "url": "https://live.jpost.com/middle-east/iran-news/2026-07-15/live-updates-902540",
           "title": "Live Updates: Latest from Israel, Iran, and Middle East | The Jerusalem Post"
+        },
+        {
+          "outlet": "aljazeera.com",
+          "tier": 3,
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/29/iran-war-live-araghchi-calls-us-a-threat-to-peace-ships-hit-in-hormuz",
+          "title": "Iran war live: Araghchi calls US a threat to global peace; Hormuz ships hit | US-Israel war on Iran News | Al Jazeera"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 71,
-      "note": "Strait of Hormuz: Recurring projectile attacks strike commercial oil tankers amid ongoing military action.",
-      "updated": "2026-12-30T14:38:15+00:00",
+      "score": 62,
+      "note": "US weighs new strikes as Iran condemns US threats in Strait of Hormuz",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 73,
-      "state": "high",
-      "position": "mid",
-      "ai_note": "Strait of Hormuz: Recurring projectile attacks strike commercial oil tankers amid ongoing military action.",
+      "ai": 56,
+      "state": "elevated",
+      "position": "high",
+      "ai_note": "US weighs new strikes as Iran condemns US threats in Strait of Hormuz",
       "ai_evidence": {
         "date": "2026-12-29",
-        "what": "Commercial oil tankers hit by projectiles near Oman and off Iraq"
+        "what": "US weighing new strikes and Iran condemning US as a threat amid ongoing Hormuz tensions"
       },
       "agree": "agree",
-      "trend": "up",
-      "basis": "8 violent days in the last 14, at least 14 deaths reported; AI judged 73; moving gradually from the last score",
+      "trend": "steady",
+      "basis": "8 violent days in the last 14, at least 14 deaths reported; AI judged 56; moving gradually from the last score",
       "evidence": {
-        "level": 73,
+        "level": 71,
         "violent_days_14": 8,
         "violent_events_30": 25,
         "deaths_14": 14,
@@ -1567,13 +1575,13 @@
         "once": true,
         "renewed_30": 12
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T14:22:33+00:00",
+        "checked_at": "2026-12-31T06:47:25+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -1583,8 +1591,8 @@
         "note": "Informal standoff with intermittent attacks; no formal ceasefire reported. Left unconfirmed on purpose."
       }
     ],
-    "latest_source_time": "2026-12-30T13:40:39+00:00",
-    "latest_source_domain": "middleeasteye.net",
+    "latest_source_time": "2026-12-31T06:15:14+00:00",
+    "latest_source_domain": "nytimes.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-israel/",
@@ -2187,44 +2195,44 @@
     "what": "Civil war hardening into a formal partition",
     "when": "Since April 15, 2023, now in its 4th year",
     "how": "RSF controls Darfur and the west; army holds the center, north and east",
-    "current": "The war between the Sudanese Armed Forces (SAF) and the Rapid Support Forces (RSF) has expanded into eastern Gedaref state near the Ethiopian border, driving thousands of civilians to flee. Sudan's military-led government accused Ethiopia of permitting cross-border RSF attacks and declared it an aggressor state, while Addis Ababa denied involvement and called for a ceasefire. International bodies, including the UN and the Arab League, have raised alarms over the risk of the civil war escalating into a wider Horn of Africa regional conflict.",
+    "current": "Fighting between the Sudanese army and the Rapid Support Forces (RSF) has escalated along the Sudan-Ethiopia border, with thousands of civilians fleeing the violence. The Sudanese government has accused Ethiopia of allowing cross-border attacks, while Ethiopia has warned the RSF to stay away from its borders. The conflict has resulted in civilian casualties and mass displacement, with the UN reporting that over 55,000 refugees and 150,000 displaced people are living in the affected areas.",
     "sources": [
       {
-        "label": "AP News: Ethiopia accuses Sudan’s army of trying to drag it into civil war as thousands flee border fighting",
-        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNT3lGTEhkZDgwdHZSNlp0LTNSUnpvblcwbkotcGFxNWVMQ2E0NUp4ZTFYZ01DdzBGRlk2UkM5eG4ybExDcnlxWDVBdXI3ZDlKcVdMTlhfZkVsWlhRRXhJYWl5UV9vN3NLc3d3MmhWaTZ4XzdMbnRPQW9URWM1bFJDNXd0MDNlLUpZWFBlMVNOVmp5emw2MGpWVllvYjBaS1NxVmZKR1pNdlFiQXRxQTNhcTNtbTJnNEJkRHM1OTdpT1VNOHlfeXJ4MENCcUNKc3M?oc=5"
+        "label": "BBC: Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+        "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o"
       },
       {
-        "label": "BBC News: UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
-        "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss"
+        "label": "Al Jazeera: Sudan says Ethiopian ‘aggression’ through RSF is a ‘declaration of war’",
+        "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of"
       },
       {
-        "label": "Africanews: Arab League unanimously condemns Ethiopian 'aggression' in Sudan",
-        "url": "http://www.africanews.com/2026/12/30/arab-league-unanimously-condemns-ethiopian-aggression-in-sudan/"
+        "label": "Arab News: Sudan calls Ethiopia 'aggressor state' as thousands flee border fighting",
+        "url": "https://www.arabnews.com/middle-east/sudan-calls-ethiopia-aggressor-state-as-thousands-flee-border-fighting-3017946"
       },
       {
-        "label": "Al Jazeera: Thousands flee Sudan’s Gallabat as army, RSF battle near Ethiopia border",
-        "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border"
+        "label": "AllAfrica: Sudan: WFP Reaches Fewer People As Funding Falls Short",
+        "url": "https://allafrica.com/stories/202612300001.html"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini-only",
-    "updated": "2026-12-30T14:27:59+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:48:19+00:00",
     "perspective": {
-      "dominant_frame": "International reporting focuses heavily on the potential regional spillover of the SAF-RSF conflict into Ethiopia and the severe humanitarian crisis in Gedaref state. Regional outlets highlight mutual diplomatic recriminations, with Sudan accusing Ethiopia of supporting the RSF while Ethiopia denies involvement and calls for negotiations.",
+      "dominant_frame": "The conflict between the Sudanese army and the Rapid Support Forces (RSF) is escalating, with thousands of civilians fleeing the violence. The Sudanese government has accused Ethiopia of allowing cross-border attacks, while Ethiopia has warned the RSF to stay away from its borders. Tier 1 sources, such as Al Jazeera and BBC, are framing the conflict as a serious escalation of violence, while Tier 3 sources, such as Arab News and AllAfrica, are emphasizing the humanitarian crisis and the need for a ceasefire.",
       "divergence": null,
-      "unmeasured": "one_check",
+      "unmeasured": "disagree",
       "compared": [
-        {
-          "outlet": "news.google.com",
-          "tier": 1,
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkIwWkZRUXBRN0VDdzB4TjBSMUs3NUQ4NEQ2M3dacmhDWV9iSDF3TGQyd0RQaXlZWUxZX01UbXd3OWNycXlqRmV0d1BlV1ZVRmc5NVNRU2dyNXFXSXo1ZDF5UFhLWVNuWkNhSXEyd2JIZzlLZ0NhZUd1RHhSTXNkWWluX2lVQkJjTUJhYU82VUlkeF8tdGpVdTlkdmtvbU5aRDdPUmpma1hsYXd4SzB2X2lDUHA5cURPcy1nUGQ2WHJhTEdB?oc=5",
-          "title": "Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say"
-        },
         {
           "outlet": "bbc.co.uk",
           "tier": 1,
-          "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
-          "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict"
+          "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+          "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan"
+        },
+        {
+          "outlet": "news.google.com",
+          "tier": 1,
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbzVuc1JieGJKbnh1bDRyU0M4blUtSG1GcFNuN0JXak1fRDZUTTJLUjhqUHJ4bGZmTVB6NGVDbUdIOFlfLTZuSTRUakIyYU9zNEthWTRKTUs4THlkcmlmTk9BT1N2OEt3WnA3VVRITFpHTklqVThISTdPRmtBZ1d2N0NIRENKMUNuVTBLU09wTHpSMFNIb0lPYWZBQ3F4THVWZUZTM0ZESnFoUEl0Z1pCU0lrdU9ORTEweGF0RnpjRTc?oc=5",
+          "title": "Al Jazeera says cameraman killed in drone attack on hotel in eastern Sudan"
         },
         {
           "outlet": "news.un.org",
@@ -2235,44 +2243,44 @@
         {
           "outlet": "aljazeera.com",
           "tier": 3,
-          "url": "https://www.aljazeera.com/where/sudan",
-          "title": "Sudan | Today's latest from Al Jazeera"
+          "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says",
+          "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says | Sudan war News | Al Jazeera"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 89,
-      "note": "Gallabat, Gedaref: Battles between SAF and RSF near the Ethiopian border force thousands of civilians to flee.",
-      "updated": "2026-12-30T14:38:15+00:00",
+      "score": 74,
+      "note": "Latest recorded violence 2026-12-27: Sudan declares Ethiopia an aggressor after cross‑border RSF attack on Gallabat",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 96,
-      "state": "critical",
+      "ai": 56,
+      "state": "elevated",
       "position": "high",
-      "ai_note": "Gallabat, Gedaref: Battles between SAF and RSF near the Ethiopian border force thousands of civilians to flee.",
+      "ai_note": "Gallabat battle",
       "ai_evidence": {
-        "date": "2026-12-25",
-        "what": "Heavy fighting erupted between SAF and RSF near Gallabat in Gedaref state along the border with Ethiopia, driving thousands of civilians to flee."
+        "date": "2026-12-27",
+        "what": "The Sudanese army said it had repelled an RSF attack on Gallabat"
       },
       "agree": "single",
       "trend": "steady",
-      "basis": "5 violent days in the last 14, at least 40 deaths reported; AI judged 96; the event log supports at most 89",
+      "basis": "5 violent days in the last 14, at least 40 deaths reported; AI judged 56; moving gradually from the last score",
       "evidence": {
-        "level": 74,
+        "level": 71,
         "violent_days_14": 5,
-        "violent_events_30": 25,
+        "violent_events_30": 22,
         "deaths_14": 40,
         "last_violent": "2026-12-27",
         "strength": "strong",
         "once": true
       },
-      "evaluated": "2026-12-30T14:38:15+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T14:27:59+00:00",
+        "checked_at": "2026-12-31T06:48:19+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -2292,11 +2300,11 @@
             "quote": "army chief Gen. Abdel Fattah al-Burhan has vowed to keep fighting until the RSF is defeated"
           }
         ],
-        "note": "Standing status, last verified 35 days ago; no contradicting reports."
+        "note": "Standing status, last verified 36 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-30T12:51:00+00:00",
-    "latest_source_domain": "allafrica.com",
+    "latest_source_time": "2026-12-31T06:32:41+00:00",
+    "latest_source_domain": "bbc.co.uk",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-sudan/",
@@ -2767,7 +2775,7 @@
       "checked": "2026-12-30"
     },
     "escalation": {
-      "score": 62,
+      "score": 60,
       "note": "In Ouagadougou on Dec 23, AES leaders pledged joint defense against worsening Sahel security threats.",
       "updated": "2026-12-30T14:38:15+00:00",
       "method": "evidence-v1",
@@ -2780,18 +2788,18 @@
         "what": "AES military rulers gathered in Ouagadougou to address worsening regional security and coordinate joint defense against jihadist forces"
       },
       "agree": "agree",
-      "trend": "steady",
-      "basis": "2 violent days in the last 14, at least 40 deaths reported; AI judged 70; the event log supports at most 62",
+      "trend": "down",
+      "basis": "2 violent days in the last 14, at least 40 deaths reported; AI judged 70; the event log supports at most 60",
       "evidence": {
-        "level": 47,
+        "level": 45,
         "violent_days_14": 2,
-        "violent_events_30": 7,
+        "violent_events_30": 6,
         "deaths_14": 40,
         "last_violent": "2026-12-24",
         "strength": "moderate",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
@@ -2807,7 +2815,7 @@
         "note": "Not verified from recent sources; left unconfirmed."
       }
     ],
-    "latest_source_time": "2026-12-29T06:46:33+00:00",
+    "latest_source_time": "2026-12-31T04:36:33+00:00",
     "latest_source_domain": "allafrica.com",
     "reference": {
       "source": "War WATCH",
@@ -3723,45 +3731,29 @@
     "what": "Civil war following the 2021 coup, now with a civilian facade",
     "when": "Coup Feb 1, 2021; Min Aung Hlaing elected president April 3, 2026",
     "how": "Junta-backed party swept a sham election; war with resistance forces continues in the borderlands",
-    "current": "Myanmar's military junta and ethnic armed resistance groups remain locked in widespread conflict despite a temporary 36-hour Christmas ceasefire declared by President Min Aung Hlaing from December 24 to 26, 2026. Opposition and ethnic armed groups expressed distrust over the unilateral move as military offensives and air strikes continued across key battlegrounds, including Rakhine, Shan, and Chin states, as well as the Sagaing and Magway regions. Meanwhile, the military regime is attempting to draft a new peace-negotiation framework ahead of a planned peace conference in February 2027.",
+    "current": "Myanmar's military-backed leader is set to visit China ahead of a peace conference, while powerful rebel armies are sitting out preliminary peace talks. The national peace conference is planned for February, with a minister suggesting that the peace offer should be judged by what changes on the ground. The conflict in Myanmar continues, with various parties involved in the fighting.",
     "sources": [
       {
-        "label": "AP News: Myanmar’s leader announces unilateral 36-hour ceasefire over Christmas",
-        "url": "https://apnews.com/article/myanmar-ceasefire-civil-war-president-c5b60b7011517c03617dc274fab1e07c"
+        "label": "Reuters: Powerful rebel armies sit out Myanmar's preliminary peace talks",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcE9JM3RnRnFWN09CYmpfODBhUURMRXNHZTNyMEdKMlFXWlNpR2RNTnN6YnJiYXBwX1dBRTk5U2N4RjAzZWRNUkNhM0JEbnRRZ1A5ZHN5SHpQaE5BMjk0SG45LWlqelRRSlVpVEowSVJhdEU0SXlqYjc4cVBaV1gySmNFSlE1elRUSG5zQzAwVGYxMFU1a1lTWG01WTl0bVRTdjFuTnI1V2ZrWHcxWE9qLUVydXpTcTFf?oc=5"
       },
       {
-        "label": "Al Jazeera: Myanmar to pause offensives over Christmas as air strikes continue",
-        "url": "https://www.aljazeera.com/news/2026/12/23/myanmar-to-pause-offensives-over-christmas-as-air-strikes-continue?ref=earthlog.news"
+        "label": "Reuters: Myanmar's military-backed leader to visit China ahead of peace conference",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNEI0VHI1VEJ1YzBoRXJYdDVyUTQ3MXh5NTVyQ2tTM1FjdmtXdHFUSU94V2N5bkdGeUhxX082VEh3NFp0YzdjUEl0WGRsMVdIMkkyN3d5bkF1WTFUcWJkQXJRSVc0RnFtaEpaY0RaVTVKV0xHcmI5c0RuY3FnOGktX193S0Vad044Y2tiem9MSV9Oc3A5WU9RbnNfZ1hjanhmOG1BTU45bFdtRXd0MXZrSTFHakg?oc=5"
       },
       {
-        "label": "CNA: Myanmar military to stop offensive for two days for Christmas, army-backed leader says",
-        "url": "https://www.channelnewsasia.com/asia/myanmar-military-stop-offensive-christmas-6734166"
-      },
-      {
-        "label": "DW: Myanmar military announces Christmas ceasefire",
-        "url": "https://www.dw.com/en/myanmar-military-announces-christmas-ceasefire/a-80288164"
+        "label": "Asia Times: Judge Myanmar's peace offer by what changes on the ground",
+        "url": "https://asiatimes.com/2026/12/judge-myanmars-peace-offer-by-what-changes-on-the-ground/"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini+gpt-oss",
-    "updated": "2026-12-30T14:38:15+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:49:35+00:00",
     "perspective": {
-      "dominant_frame": "International wires and regional outlets frame the military junta's 36-hour Christmas ceasefire as a performative gesture that stands in stark contrast to ongoing military offensives and air strikes across front-line regions. Reporting highlights widespread distrust from anti-junta resistance groups and ethnic armed organizations, who view the temporary pause as untrustworthy while state violence continues.",
-      "divergence": null,
-      "unmeasured": "disagree",
+      "dominant_frame": "The conflict in Myanmar is being framed as an ongoing issue, with various parties involved in the fighting. Tier 1 sources, such as Reuters, are reporting on the preliminary peace talks and the upcoming national peace conference, while Tier 3 sources, such as Asia Times, are providing analysis on the peace offer and its potential impact.",
+      "divergence": "low",
+      "unmeasured": null,
       "compared": [
-        {
-          "outlet": "apnews.com",
-          "tier": 1,
-          "url": "https://apnews.com/article/myanmar-ceasefire-civil-war-president-c5b60b7011517c03617dc274fab1e07c",
-          "title": "Myanmar’s leader announces unilateral 36-hour ceasefire over Christmas | AP News"
-        },
-        {
-          "outlet": "washingtonpost.com",
-          "tier": 1,
-          "url": "https://www.washingtonpost.com/world/2026/12/23/myanmar-ceasefire-civil-war-president/4401a964-feec-11f1-80de-af242cb53285_story.html",
-          "title": "Myanmar’s military-backed leader announces 36-hour unilateral ceasefire for Christmas - The Washington Post"
-        },
         {
           "outlet": "news.google.com",
           "tier": 1,
@@ -3769,44 +3761,38 @@
           "title": "Powerful rebel armies sit out Myanmar's preliminary peace talks"
         },
         {
-          "outlet": "news.un.org",
-          "tier": 2,
-          "url": "https://news.un.org/en/audio/2026/12/1169047",
-          "title": "UN News Year in Review 2026 - Episode 2 | | UN News"
+          "outlet": "asiatimes.com",
+          "tier": 3,
+          "url": "https://asiatimes.com/2026/12/judge-myanmars-peace-offer-by-what-changes-on-the-ground/",
+          "title": "Judge Myanmar's peace offer by what changes on the ground"
         },
         {
-          "outlet": "aljazeera.com",
+          "outlet": "dawn.com",
           "tier": 3,
-          "url": "https://www.aljazeera.com/news/2026/12/23/myanmar-to-pause-offensives-over-christmas-as-air-strikes-continue?ref=earthlog.news",
-          "title": "Myanmar to pause offensives over Christmas as air strikes continue | Conflict News | Al Jazeera"
-        },
-        {
-          "outlet": "dw.com",
-          "tier": 3,
-          "url": "https://www.dw.com/en/myanmar-military-announces-christmas-ceasefire/a-80288164",
-          "title": "Myanmar military announces Christmas ceasefire"
+          "url": "https://www.dawn.com/news/2054695/seven-killed-as-ethnic-violence-flares-in-manipur",
+          "title": "Seven killed as ethnic violence flares in Manipur"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 33,
-      "note": "Air strikes and ground offensives continue across Rakhine and Shan states despite short ceasefire.",
-      "updated": "2026-12-30T14:38:15+00:00",
+      "score": 43,
+      "note": "Myanmar: Major rebel groups boycott preliminary peace talks, stalling diplomatic resolution.",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 30,
-      "state": "simmering",
+      "ai": 50,
+      "state": "elevated",
       "position": "mid",
-      "ai_note": "Air strikes and ground offensives continue across Rakhine and Shan states despite short ceasefire.",
+      "ai_note": "Myanmar: Major rebel groups boycott preliminary peace talks, stalling diplomatic resolution.",
       "ai_evidence": {
-        "date": "2026-12-24",
-        "what": "Military offensives and air strikes continue across Rakhine, Shan, Chin, Sagaing, and Magway regions despite a declared temporary Christmas ceasefire"
+        "date": "2026-12-31",
+        "what": "Powerful rebel armies sit out Myanmar's preliminary peace talks"
       },
-      "agree": "split",
+      "agree": "agree",
       "trend": "down",
-      "basis": "4 violent events in 30 days, none in the last 14; AI judged 30; moving gradually from the last score; the two models disagreed by more than a band, evidence decided",
+      "basis": "4 violent events in 30 days, none in the last 14; AI judged 50; moving gradually from the last score",
       "evidence": {
-        "level": 11,
+        "level": 10,
         "violent_days_14": 0,
         "violent_events_30": 4,
         "deaths_14": 0,
@@ -3814,13 +3800,13 @@
         "strength": "moderate",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T14:38:15+00:00",
+        "checked_at": "2026-12-31T06:49:35+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -3840,11 +3826,11 @@
             "quote": "The offer was extended only to ethnic armed organizations and excluded the National Unity Government (NUG)."
           }
         ],
-        "note": "Standing status, last verified 35 days ago; no contradicting reports."
+        "note": "Standing status, last verified 36 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-30T10:48:00+00:00",
-    "latest_source_domain": "news.google.com",
+    "latest_source_time": "2026-12-31T00:00:00+00:00",
+    "latest_source_domain": "asiatimes.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-myanmar/",
@@ -4790,39 +4776,29 @@
     "what": "Maduro captured in a US raid, transition still in limbo",
     "when": "Raid on Jan 3, 2026; still no election date set",
     "how": "Acting president installed with US backing; opposition leader repeatedly blocked from returning",
-    "current": "Following the U.S. military operation that captured former Venezuelan President Nicolás Maduro, Maduro remains in U.S. custody in New York facing federal drug trafficking and torture charges. U.S. District Judge Analisa Torres is currently weighing Maduro's legal claims of head-of-state immunity, which could determine whether the federal prosecution moves forward. Meanwhile, the military action in Venezuela has served as a benchmark for expanded U.S. military deployments and pressure tactics throughout the Caribbean region.",
+    "current": "The US military action in Venezuela has led to a change in the country's leadership, with a US-backed government now in place. The opposition is still active, and the situation remains tense. The US strike on Cuba has also raised concerns about the region's stability.",
     "sources": [
       {
-        "label": "AP News: Venezuela",
-        "url": "https://apnews.com/hub/venezuela"
-      },
-      {
         "label": "BBC: Why US strike on Cuba won't play out like its attack on Venezuela",
-        "url": "https://www.bbc.co.uk/news/articles/c6p99y8k31xgo?at_medium=RSS&at_campaign=rss"
+        "url": "https://www.bbc.co.uk/news/articles/c6p99y8k31xgo"
       },
       {
-        "label": "CFR: U.S. Confrontation With Cuba",
-        "url": "https://www.cfr.org/global-conflict-tracker/conflict/u-s-confrontation-with-cuba"
+        "label": "Middle East Eye: Democrats won Congress in 2026, but do not count on them to end Trump's wars in 2027",
+        "url": "https://www.middleeasteye.net/opinion/democratic-congress-trump-china-russia-iran-israel-foreign-policy"
       },
       {
-        "label": "SCMP: US-Venezuela conflict",
-        "url": "https://www.scmp.com/topics/us-venezuela-conflict"
+        "label": "Dawn: Pakistan calls for 'utmost restraint' as UNSC meets on US strikes on Cuba",
+        "url": "https://www.dawn.com/news/2054537/pakistan-calls-for-utmost-restraint-as-unsc-meets-on-us-strikes-on-cuba"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T19:44:56+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:50:21+00:00",
     "perspective": {
-      "dominant_frame": "Reporting focuses on the legal proceedings against deposed Venezuelan President Nicolás Maduro in U.S. federal court following his capture by U.S. forces. Media outlets across regions consistently frame the Venezuela operation as the cornerstone of a revived U.S. Monroe Doctrine strategy in Latin America.",
+      "dominant_frame": "The US military action in Venezuela and the strike on Cuba are being framed as separate events, with the former being seen as a successful operation and the latter as a concerning development. Tier 1 sources like the BBC are focusing on the implications of the US actions, while Tier 3 sources like Middle East Eye are analyzing the broader geopolitical context.",
       "divergence": "low",
       "unmeasured": null,
       "compared": [
-        {
-          "outlet": "apnews.com",
-          "tier": 1,
-          "url": "https://apnews.com/hub/venezuela",
-          "title": "Venezuela | AP News"
-        },
         {
           "outlet": "bbc.co.uk",
           "tier": 1,
@@ -4830,38 +4806,38 @@
           "title": "Why US strike on Cuba won't play out like its attack on Venezuela"
         },
         {
-          "outlet": "cfr.org",
-          "tier": 2,
-          "url": "https://www.cfr.org/global-conflict-tracker/conflict/u-s-confrontation-with-cuba",
-          "title": "U.S. Confrontation With Cuba | Global Conflict Tracker"
+          "outlet": "middleeasteye.net",
+          "tier": 3,
+          "url": "https://www.middleeasteye.net/opinion/democratic-congress-trump-china-russia-iran-israel-foreign-policy",
+          "title": "Democrats won Congress in 2026, but do not count on them to end Trump's wars in 2027"
         },
         {
           "outlet": "dawn.com",
           "tier": 3,
-          "url": "https://www.dawn.com/news/2054356",
-          "title": "The United States’ history of military interventions in Latin America - World - DAWN.COM"
+          "url": "https://www.dawn.com/news/2054537/pakistan-calls-for-utmost-restraint-as-unsc-meets-on-us-strikes-on-cuba",
+          "title": "Pakistan calls for 'utmost restraint' as UNSC meets on US strikes on Cuba"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 33,
-      "note": "Venezuela experiences ongoing tension following US military action and the detention of Nicolas Maduro.",
-      "updated": "2026-12-30T20:15:51+00:00",
+      "score": 43,
+      "note": "UNSC meets on US strikes on Cuba as US aircraft remain deployed nearby.",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 24,
-      "state": "simmering",
-      "position": "low",
-      "ai_note": "Venezuela experiences ongoing tension following US military action and the detention of Nicolas Maduro.",
+      "ai": 53,
+      "state": "elevated",
+      "position": "mid",
+      "ai_note": "UNSC meets on US strikes on Cuba as US aircraft remain deployed nearby.",
       "ai_evidence": {
-        "date": "2026-12-28",
-        "what": "US military action in Venezuela"
+        "date": "2026-12-30",
+        "what": "UNSC emergency meeting on US strikes on Cuba and continued US aircraft deployment"
       },
-      "agree": "split",
+      "agree": "agree",
       "trend": "steady",
-      "basis": "1 violent day in the last 14; AI judged 24; moving gradually from the last score; the two models disagreed by more than a band, evidence decided",
+      "basis": "1 violent day in the last 14; AI judged 53; moving gradually from the last score",
       "evidence": {
-        "level": 14,
+        "level": 13,
         "violent_days_14": 1,
         "violent_events_30": 4,
         "deaths_14": 0,
@@ -4870,7 +4846,7 @@
         "once": true,
         "renewed_30": 0
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [],
     "latest_source_time": "2026-12-30T15:35:01+00:00",
@@ -5182,35 +5158,29 @@
     "what": "Peace deals signed, but M23 still controls the ground",
     "when": "Washington and Doha deals signed mid-2025; conflict decades old",
     "how": "M23 still controls Goma and Bukavu despite the agreements",
-    "current": "Armed conflict between government forces and rebel groups continues across eastern DR Congo, severely hampering humanitarian access and response operations. Clashes and armed presence in rebel-held areas in Ituri and North Kivu complicate aid delivery, with health facilities coming under threat. Meanwhile, diplomatic appeals for humanitarian pauses have seen international health officials urging ceasefires that have not taken hold.",
+    "current": "The conflict between Rwanda-backed M23 and the Congolese government continues, with no recent reports of a ceasefire. The region is also experiencing an Ebola outbreak, which has topped 7,000 deaths, according to AP News and Reuters. Floods in Kinshasa have killed at least 115 people, as reported by The Guardian and Reuters.",
     "sources": [
       {
-        "label": "Al Jazeera: Ebola cases soar to 14,000 in DR Congo",
-        "url": "https://www.aljazeera.com/news/2026/12/27/ebola-cases-soar-to-14000-in-dr-congo"
+        "label": "Reuters: Families grieve five children killed in Kinshasa's floods",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA4c3VLTnBNOWtnNmNqVFdDV3NucGNKNDJZYXpCS2d5cXd0MXZOdW9zNFRvRWJJa0Y0bEFyM0NWbERURGZEVnlHQVhHcjlycVl3dGhpYzQ5SnlBamtRRDVLRk1LZHljUFE?oc=5"
       },
       {
-        "label": "The Hindu: Ebola cases in rebel-held Congo exceed official figures, documents show",
-        "url": "https://www.thehindu.com/news/international/ebola-cases-in-rebel-held-congo-exceed-official-figures-documents-show/article71857270.ece"
+        "label": "The Guardian: Kinshasa floods kill at least 115 as clogged rivers in DR Congo burst their banks",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPS0R3NjYySXZDdWdKbEFGYUJGSDBkWHpDcFplbDlkUV9aN2ZQbVl3dDVxRDk0RkNRUHRSckFnMWVFU0VTSDBXaWU0ejdLZWo0Q3ZyVUpNMG9XU1Fwa3lmU0s3NDIycWM3VmppakMwQzRiRkpLODVQazRPRGpqTTdTQzdkU0ppeFZBMks0UzhUS3pBcnE2cDk2SzNoNWdZSWFac2ZUTDdnVGZhTzQ?oc=5"
       },
       {
-        "label": "AllAfrica: Afrique: Ebola - Le Kenya tourne la page du virus Bundibugyo, la guerre dans l'Est de la RDC complique la riposte",
-        "url": "https://fr.allafrica.com/stories/202612240184.html"
+        "label": "AP News: Congo’s fastest-growing Ebola outbreak tops 7,000 deaths as violence hinders response",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNN29wWm4wN3dkb0pIb3EzdzRXNHlJX2NvVEdKOTV2QkRGRFRUbTVacGlTNXVWUS05bmZZQ2MxYTU3ajhFemRQN2RvOVB5eDgwdjRoVEs3WlFJdkM4YS16dUp0dGU4X0hjbGlJSURRaXJZZk5vREYxQ0dSbzdlbXBiTVUyV1pXZ2M?oc=5"
       }
     ],
-    "confidence": "low",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T19:47:21+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:50:55+00:00",
     "perspective": {
-      "dominant_frame": "Reporting across both international and regional outlets consistently frames the ongoing armed conflict in eastern DR Congo as a crippling obstacle to vital humanitarian and health operations. Coverage focuses on how instability, rebel territorial control, and attacks disrupt aid efforts, with little divergence among sources.",
+      "dominant_frame": "The conflict is framed as an ongoing struggle between the Rwanda-backed M23 and the Congolese government, with the Ebola outbreak and floods in Kinshasa adding to the humanitarian crisis. Tier 1 sources such as Reuters and AP News focus on the factual reporting of the conflict and the outbreak, while Tier 3 sources like Africanews provide regional perspective and on-the-ground detail.",
       "divergence": "low",
       "unmeasured": null,
       "compared": [
-        {
-          "outlet": "apnews.com",
-          "tier": 1,
-          "url": "https://apnews.com/article/congo-ebola-outbreak-340a0d0c71874f7caeff21def06ea418",
-          "title": "Congo Ebola outbreak tops 14,000 cases | AP News"
-        },
         {
           "outlet": "news.google.com",
           "tier": 1,
@@ -5218,52 +5188,46 @@
           "title": "Families grieve five children killed in Kinshasa's floods"
         },
         {
-          "outlet": "aljazeera.com",
+          "outlet": "africanews.com",
           "tier": 3,
-          "url": "https://www.aljazeera.com/news/2026/12/25/floods-kill-at-least-115-in-dr-congos-capital-affecting-5600-households",
-          "title": "Floods kill at least 115 in DR Congo’s capital, affecting 5,600 households | Weather News | Al Jazeera"
-        },
-        {
-          "outlet": "rfi.fr",
-          "tier": 3,
-          "url": "https://www.rfi.fr/fr/afrique/20261226-rdc-l-%C3%A9pid%C3%A9mie-d-ebola-fait-plus-de-7000-morts-la-plus-meutri%C3%A8re-du-pays",
-          "title": "RDC: l'épidémie d'Ebola fait plus de 7000 morts, la plus meurtrière du pays - RFI"
+          "url": "http://www.africanews.com/2026/12/28/ebola-detected-on-dr-congo-island-after-30-deaths-reported/",
+          "title": "Ebola detected on DR Congo island after 30 deaths reported"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 56,
-      "note": "Suspected drone attacks and armed clashes in eastern DR Congo disrupt humanitarian operations.",
-      "updated": "2026-12-30T20:15:51+00:00",
+      "score": 52,
+      "note": "Latest recorded violence 2026-12-27: Fighting resumes in Ituri province",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 60,
+      "ai": 50,
       "state": "elevated",
       "position": "mid",
-      "ai_note": "Suspected drone attacks and armed clashes in eastern DR Congo disrupt humanitarian operations.",
+      "ai_note": "Ituri province fighting",
       "ai_evidence": {
-        "date": "2026-12-24",
-        "what": "OCHA reported that escalating violence, including suspected drone attacks in eastern provinces, continues to disrupt humanitarian operations"
+        "date": "2026-12-27",
+        "what": "Fighting resumes in Ituri province"
       },
-      "agree": "agree",
+      "agree": "single",
       "trend": "steady",
-      "basis": "5 violent days in the last 14, at least 12 deaths reported; AI judged 60; moving gradually from the last score",
+      "basis": "5 violent days in the last 14, at least 12 deaths reported; AI judged 50; moving gradually from the last score",
       "evidence": {
-        "level": 62,
+        "level": 60,
         "violent_days_14": 5,
-        "violent_events_30": 21,
+        "violent_events_30": 19,
         "deaths_14": 12,
         "last_violent": "2026-12-27",
         "strength": "strong",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T19:47:21+00:00",
+        "checked_at": "2026-12-31T06:50:55+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -5659,38 +5623,40 @@
     "what": "Escalating military pressure just short of open conflict",
     "when": "Ongoing, intensified through 2026",
     "how": "Record Chinese aircraft and ship incursions into Taiwan’s air defense zone",
-    "current": "Tensions in the Taiwan Strait remain elevated following Chinese maritime operations and political disputes. After US President Donald Trump reportedly described Taiwan as part of China and linked chip controls to invasion risks, Taipei issued strong rebukes. Meanwhile, Beijing's maritime enforcement drills east of Taiwan led Taipei to advise ships against obeying Chinese traffic orders.",
+    "current": "China has advanced its military capabilities around Taiwan, increasing concerns over a potential invasion. The US and Japan are backing Taiwan, while the Pentagon has reported an increase in China's military operations. Taiwan has condemned China's maritime drills and urged ships to disregard orders. The situation remains tense, with the US and China having differing views on the region.",
     "sources": [
       {
-        "label": "AFP: Taiwan rejects reported Trump remarks on 'inevitable' Chinese invasion",
-        "url": "https://www.afp.com/en/taiwan-rejects-reported-trump-remarks-inevitable-chinese-invasion-0"
+        "label": "AP News: Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
+        "url": "https://apnews.com/article/china-us-military-report-taiwan-pentagon-report-28b02624fff6da232ee2d16468519cfe"
       },
       {
-        "label": "The New York Times: Trump’s Strike on Cuba Could Embolden China on Taiwan",
-        "url": "https://www.nytimes.com/2026/12/29/world/asia/trump-cuba-taiwan-china.html"
+        "label": "The Star: Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
+        "url": "https://www.thestar.com/news/world/asia/pentagon-says-china-has-advanced-its-military-capabilities-as-concerns-grow-over-taiwan/article_54f637c4-53ea-53c3-82dd-87229fa0bb94.html"
       },
       {
-        "label": "The Hindu: Taiwan condemns China maritime drills, urges ships to disregard orders",
-        "url": "https://www.thehindu.com/news/international/taiwan-condemns-china-maritime-drills-urges-ships-to-disregard-orders/article71857149.ece"
-      },
-      {
-        "label": "Al Jazeera: Taiwan rejects 'erroneous remarks' after Trump post calls it part of China",
-        "url": "https://www.aljazeera.com/news/2026/12/28/taiwan-rejects-erroneous-remarks-after-trump-post-calls-it-part-of-china"
+        "label": "Reuters: Taiwan condemns China maritime drills, urges ships to disregard orders",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUF93cjFqNkFXN1JKODRTYkg2QUgyWkNqR0dFMFY4NjYtNGp1S212SkVHYVBsSFlOS0tsLWxsazYzbzVnazF1VVdoWFV0WE5iSkdPeFRBTlZianYtdk51UHZWUkZxdkZzR0puQ29RSWVmYnQtTHV4SEEzSHZfSWtVblhhcGpXRVlDVjdHZ1o5Mlk5SkwxUWEycFJFbw?oc=5"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T19:50:47+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:51:23+00:00",
     "perspective": {
-      "dominant_frame": "Western reporting highlights political friction surrounding US export controls and President Trump's statements on Taiwan's status. Regional outlets focus on Beijing's grey-zone law enforcement operations east of Taiwan and Taipei's instructions for ships to defy Chinese traffic control.",
-      "divergence": null,
-      "unmeasured": "disagree",
+      "dominant_frame": "The conflict is being framed as a tense standoff between China and Taiwan, with the US and Japan backing Taiwan. Tier 1 sources such as AP News and The Star are reporting on China's increased military capabilities, while Tier 3 sources such as Reuters are focusing on Taiwan's response to China's maritime drills.",
+      "divergence": "low",
+      "unmeasured": null,
       "compared": [
         {
-          "outlet": "afp.com",
+          "outlet": "apnews.com",
           "tier": 1,
-          "url": "https://www.afp.com/en/taiwan-rejects-reported-trump-remarks-inevitable-chinese-invasion-0",
-          "title": "Taiwan rejects reported Trump remarks on 'inevitable' Chinese invasion | AFP.com"
+          "url": "https://apnews.com/article/china-us-military-report-taiwan-pentagon-report-28b02624fff6da232ee2d16468519cfe",
+          "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan"
+        },
+        {
+          "outlet": "thestar.com",
+          "tier": 1,
+          "url": "https://www.thestar.com/news/world/asia/pentagon-says-china-has-advanced-its-military-capabilities-as-concerns-grow-over-taiwan/article_54f637c4-53ea-53c3-82dd-87229fa0bb94.html",
+          "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan"
         },
         {
           "outlet": "news.google.com",
@@ -5705,38 +5671,32 @@
           "title": "Trump’s Strike on Cuba Could Embolden China on Taiwan"
         },
         {
-          "outlet": "nationalinterest.org",
-          "tier": 2,
-          "url": "https://nationalinterest.org/feature/chinas-efforts-diplomatically-isolate-taiwan-could-backfire-92886",
-          "title": "China's Efforts to Diplomatically Isolate Taiwan Could Backfire - The National Interest"
+          "outlet": "middleeasteye.net",
+          "tier": 3,
+          "url": "https://www.middleeasteye.net/opinion/democratic-congress-trump-china-russia-iran-israel-foreign-policy",
+          "title": "Democrats won Congress in 2026, but do not count on them to end Trump's wars in 2027"
         },
         {
-          "outlet": "arabnews.com",
+          "outlet": "dawn.com",
           "tier": 3,
-          "url": "https://www.arabnews.com/world/taiwan-condemns-china-maritime-drills-urges-ships-to-disregard-orders-3017778",
-          "title": "Arab News | Taiwan condemns China maritime drills, urges ships to disregard orders"
-        },
-        {
-          "outlet": "thehindu.com",
-          "tier": 3,
-          "url": "https://www.thehindu.com/news/international/taiwan-condemns-china-maritime-drills-urges-ships-to-disregard-orders/article71857149.ece",
-          "title": "Taiwan condemns China maritime drills, urges ships to disregard orders - The Hindu"
+          "url": "https://www.dawn.com/news/2054546/trumps-remarks-raise-concerns-in-taiwan-over-us-policy-shift",
+          "title": "Trump's remarks raise concerns in Taiwan over US policy shift"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
       "score": 50,
-      "note": "China launched maritime enforcement operations east of Taiwan, prompting Taipei to urge ships to defy Beijing.",
-      "updated": "2026-12-30T20:15:51+00:00",
+      "note": "Taiwan Strait: Tensions remain high due to Chinese maritime drills and US policy ambiguity.",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
       "ai": 50,
       "state": "elevated",
       "position": "mid",
-      "ai_note": "China launched maritime enforcement operations east of Taiwan, prompting Taipei to urge ships to defy Beijing.",
+      "ai_note": "Taiwan Strait: Tensions remain high due to Chinese maritime drills and US policy ambiguity.",
       "ai_evidence": {
-        "date": "2026-12-23",
-        "what": "China launched a special law enforcement operation and rescue drills east of Taiwan"
+        "date": "2026-12-24",
+        "what": "Taiwan urges ships to disregard Chinese orders during maritime drills"
       },
       "agree": "agree",
       "trend": "steady",
@@ -5750,7 +5710,7 @@
         "strength": "thin",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "latest_source_time": "2026-12-30T15:35:01+00:00",
     "latest_source_domain": "middleeasteye.net"
@@ -5765,47 +5725,29 @@
     "what": "Nuclear and missile buildup, with no active dialogue",
     "when": "Continuous missile testing through 2026",
     "how": "Repeated launches; Pyongyang calls Seoul a \"hostile enemy state\"",
-    "current": "South Korea has advanced its nuclear-powered submarine program while negotiating for fuel supplies from the United States, aiming to strengthen defense capabilities against North Korea. Meanwhile, North Korean leader Kim Jong Un condemned a recent U.S. strike on Cuba and vowed to deploy more long-range missiles, following ongoing ballistic missile tests and heightened regional tensions.",
+    "current": "North Korea's Kim Jong-un has vowed to deploy more long-range missiles in response to the US strike on Cuba, calling it a 'tyrannical and outrageous' use of force. This move is seen as an escalation of tensions between North Korea and the US, with Kim Jong-un seeking to strengthen his country's nuclear arsenal. The US strike on Cuba has been widely condemned by North Korea, with Kim Jong-un expressing 'good feelings' for Trump despite the 'barbaric' attack.",
     "sources": [
       {
-        "label": "AP News: South Korean president says nuclear submarine plan is advancing",
-        "url": "https://apnews.com/article/south-korea-us-nuclear-submarine-fuel-8c655e7685e10b8299443a1d6c42287e?ref=fairwitness.news"
-      },
-      {
-        "label": "The Washington Post: The North Koreans risking all on the perilous journey to reach South Korea",
-        "url": "https://www.washingtonpost.com/lifestyle/2026/12/24/korea-north-south-defectors-dmz-border/a1a01ebc-fffe-11f1-80de-af242cb53285_story.html"
-      },
-      {
-        "label": "The New York Times: After U.S. Strike on Cuba, Kim Jong-un Vows North Korea Will Deploy More Long-Range Missiles",
+        "label": "NY Times: North Korea to Deploy More Long-Range Missiles",
         "url": "https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html"
+      },
+      {
+        "label": "AP News: Kim Jong Un calls US attack on Cuba 'tyrannical and outrageous'",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWFlHNGQzM0txV1Y5UHdya1NpY1FxVUNnR1pWYVM3RS15dUFUOEVLVjZPVEFWTTJZSTNNRlN5QXdGbkpVSzBpQUxOb0V6M3A4aEhSSlFidEpuNW54M2w0YnpZUUZudVFRT3R4VGRUV0RvWHF1Vy0xVER0dHFBTDhpQUgteEZaVEJsei1vd1FfU3VjV0pWc3hzdTZkcW10TjhwdGprUFQ3cEdfWWdkNzlDbHRrTlFtZDJJVWpEejJuY1h2ajdFRFJfSnMxRWw0UVZSVGw3V2ZGWmFFOXNlLWFxbHI5V1U?oc=5"
+      },
+      {
+        "label": "Reuters: North Korea's Kim calls US Cuba strike 'barbaric'",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWnptMDFja1FrNzBCRVdka2RWMi1MdV9udU03bUctcWw5amFSTEE3NXp1SUJ4RG9yXzRPRXhmSE1iWGF0REN1Nl9XQ2l5TEJPZEpwV2hfOThRdnI2bnNTWElNTmxidW5ZWWVTNTNGRkVHTE1aX3JlS0I5eWdlVEZXTm9FaUp0ODZrTGhWVTEzZGVvT3RfekljMVNibER5dzVWalppSkdYN3MxdkdyeEpJQ2N3eTRBX1VaS1dwa2NjenZDQmlMXzBFdnVLMA?oc=5"
       }
     ],
     "confidence": "high",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T19:53:11+00:00",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:52:22+00:00",
     "perspective": {
-      "dominant_frame": "Western wire services and regional media focus heavily on South Korea's pursuit of nuclear submarines, U.S.-South Korean alliance dynamics, and North Korea's condemnation of U.S. military actions abroad alongside its ongoing missile posture enhancements.",
-      "divergence": "low",
-      "unmeasured": null,
+      "dominant_frame": "The conflict is being framed as an escalation of tensions between North Korea and the US, with North Korea seeking to strengthen its nuclear arsenal in response to the US strike on Cuba. Tier 1 sources such as the NY Times and AP News are reporting on Kim Jong-un's vows to deploy more long-range missiles, while Tier 3 sources such as Reuters are highlighting the 'barbaric' nature of the US attack.",
+      "divergence": null,
+      "unmeasured": "sources",
       "compared": [
-        {
-          "outlet": "apnews.com",
-          "tier": 1,
-          "url": "https://apnews.com/article/south-korea-us-nuclear-submarine-fuel-8c655e7685e10b8299443a1d6c42287e?ref=fairwitness.news",
-          "title": "South Korean president says nuclear submarine plan is advancing, but US fuel deal unresolved | AP News"
-        },
-        {
-          "outlet": "washingtonpost.com",
-          "tier": 1,
-          "url": "https://www.washingtonpost.com/lifestyle/2026/12/24/korea-north-south-defectors-dmz-border/a1a01ebc-fffe-11f1-80de-af242cb53285_story.html",
-          "title": "The North Koreans risking all on the perilous journey to reach South Korea - The Washington Post"
-        },
-        {
-          "outlet": "news.google.com",
-          "tier": 1,
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWnptMDFja1FrNzBCRVdka2RWMi1MdV9udU03bUctcWw5amFSTEE3NXp1SUJ4RG9yXzRPRXhmSE1iWGF0REN1Nl9XQ2l5TEJPZEpwV2hfOThRdnI2bnNTWElNTmxidW5ZWWVTNTNGRkVHTE1aX3JlS0I5eWdlVEZXTm9FaUp0ODZrTGhWVTEzZGVvT3RfekljMVNibER5dzVWalppSkdYN3MxdkdyeEpJQ2N3eTRBX1VaS1dwa2NjenZDQmlMXzBFdnVLMA?oc=5",
-          "title": "North Korea's Kim calls US Cuba strike 'barbaric' despite 'good feelings' for Trump"
-        },
         {
           "outlet": "nytimes.com",
           "tier": 1,
@@ -5813,32 +5755,26 @@
           "title": "After U.S. Strike on Cuba, Kim Jong-un Vows North Korea Will Deploy More Long-Range Missiles"
         },
         {
-          "outlet": "nationalinterest.org",
-          "tier": 2,
-          "url": "https://nationalinterest.org/feature/the-ultimate-missile-shield-the-us-south-korea-alliance-19723",
-          "title": "The Ultimate Missile Shield: The U.S.-South Korea Alliance? - The National Interest"
-        },
-        {
-          "outlet": "arabnews.com",
-          "tier": 3,
-          "url": "https://www.arabnews.com/world/the-north-koreans-risking-all-on-the-perilous-journey-to-reach-south-korea-3017779",
-          "title": "Arab News | The North Koreans risking all on the perilous journey to reach South Korea"
+          "outlet": "news.google.com",
+          "tier": 1,
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWFlHNGQzM0txV1Y5UHdya1NpY1FxVUNnR1pWYVM3RS15dUFUOEVLVjZPVEFWTTJZSTNNRlN5QXdGbkpVSzBpQUxOb0V6M3A4aEhSSlFidEpuNW54M2w0YnpZUUZudVFRT3R4VGRUV0RvWHF1Vy0xVER0dHFBTDhpQUgteEZaVEJsei1vd1FfU3VjV0pWc3hzdTZkcW10TjhwdGprUFQ3cEdfWWdkNzlDbHRrTlFtZDJJVWpEejJuY1h2ajdFRFJfSnMxRWw0UVZSVGw3V2ZGWmFFOXNlLWFxbHI5V1U?oc=5",
+          "title": "Kim Jong Un calls the US attack on Cuba a ‘tyrannical and outrageous’ use of force"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
       "score": 50,
-      "note": "Korean peninsula sees rising threats and advanced submarine and missile plans.",
-      "updated": "2026-12-30T20:15:51+00:00",
+      "note": "North Korea escalates tensions",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
       "ai": 50,
       "state": "elevated",
       "position": "mid",
-      "ai_note": "Korean peninsula sees rising threats and advanced submarine and missile plans.",
+      "ai_note": "North Korea escalates tensions",
       "ai_evidence": {
         "date": "2026-12-29",
-        "what": "North Korea vows to deploy more long-range missiles following U.S. strikes on Cuba"
+        "what": "Kim Jong-un vows to deploy more long-range missiles in response to the US strike on Cuba"
       },
       "agree": "single",
       "trend": "steady",
@@ -5852,10 +5788,10 @@
         "strength": "thin",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
-    "latest_source_time": "2026-12-30T05:25:21+00:00",
-    "latest_source_domain": "news.google.com"
+    "latest_source_time": "2026-12-30T21:25:28+00:00",
+    "latest_source_domain": "nytimes.com"
   },
   {
     "id": "scs",
@@ -5867,70 +5803,48 @@
     "what": "Maritime and territorial dispute over reefs and shoals",
     "when": "Ongoing, flaring repeatedly through 2026",
     "how": "Water-cannon incidents and blocked resupply runs near Scarborough Shoal",
-    "current": "Tensions in the South China Sea remain elevated as China continues naval and air patrols around disputed features such as Scarborough Shoal and Sabina Shoal. Regional reporting highlights ongoing maritime operations, drills, and pushbacks involving Chinese coast guard vessels and regional claimants, while major powers maintain strategic deployments and diplomatic friction.",
+    "current": "China is nearing completion of a new military runway in the disputed South China Sea, according to The Guardian. China is also holding naval and air patrols around the disputed Scarborough Shoal, as reported by Reuters. The Philippines is backed by the US, Japan, and Australia in the conflict.",
     "sources": [
-      {
-        "label": "Reuters: China holds naval, air patrols around disputed Scarborough Shoal",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHVULXVob2RxczYwV25XLXJfQVFOek1QLWU1b3YxenJ0MENJbV9IeDRlVnMxQmx6MWNMNFNiSlVVQU5UY2Q0RXdqZmR0LXJXYjd2SW5zNmgwenRyd0NUVnB1SmFxajBpWXpkSTBYN1BuY00wVWlQSlFJWExPYmlXZ2FnaTFKdDdIUTJYMXFvZkRCcWwxbG9lcTRaRmthTVhHRXVnUThEdDVITjR1SUFTUg?oc=5"
-      },
       {
         "label": "The Guardian: China nearing completion of new military runway in disputed South China Sea",
         "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNmlic2JBZDA5SzV5cGtGeUVrZUlxYUJDSGQwRVpxZnZXQmxRSl9XTjVia2dCLW45ZEJXRWdRRnk5Z2p1di04aXgwMzFNOW9pMUtHZGUyZXRwVGh4cmJIU2NGVWVjUHJSb000YlJWdFlWXzRIbE5Wd1hHMDZuUVMxT0FBM2hOZGFjTUNnd0pWZW1SV2NwQjRkWTNZV0Qya05XYzlYSGRsU19ULXM5Q1BCTA?oc=5"
       },
       {
-        "label": "South China Morning Post: China patrols near Sabina Shoal in push for routine presence in contested waters",
-        "url": "https://www.scmp.com/news/china/diplomacy/article/3379263/china-patrols-near-sabina-shoal-push-routine-presence-contested-waters"
+        "label": "Reuters: China holds naval, air patrols around disputed Scarborough Shoal",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHVULXVob2RxczYwV25XLXJfQVFOek1QLWU1b3YxenJ0MENJbV9IeDRlVnMxQmx6MWNMNFNiSlVVQU5UY2Q0RXdqZmR0LXJXYjd2SW5zNmgwenRyd0NUVnB1SmFxajBpWXpkSTBYN1BuY00wVWlQSlFJWExPYmlXZ2FnaTFKdDdIUTJYMXFvZkRCcWwxbG9lcTRaRmthTVhHRXVnUThEdDVITjR1SUFTUg?oc=5"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T19:55:30+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:52:51+00:00",
     "perspective": {
-      "dominant_frame": "Western wire reports and regional specialist analyses emphasize China's ongoing maritime assertiveness and infrastructure expansion in contested waters, while regional coverage focuses on coast guard activities and boundary developments.",
+      "dominant_frame": "The conflict in the South China Sea is framed as a territorial dispute between China and the Philippines, with China's military buildup and patrols in the area being seen as a threat to regional stability. Western sources such as The Guardian and Reuters emphasize China's aggressive actions, while regional specialists may provide more nuanced views on the conflict.",
       "divergence": null,
-      "unmeasured": "one_check",
+      "unmeasured": "sources",
       "compared": [
         {
           "outlet": "news.google.com",
           "tier": 1,
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHVULXVob2RxczYwV25XLXJfQVFOek1QLWU1b3YxenJ0MENJbV9IeDRlVnMxQmx6MWNMNFNiSlVVQU5UY2Q0RXdqZmR0LXJXYjd2SW5zNmgwenRyd0NUVnB1SmFxajBpWXpkSTBYN1BuY00wVWlQSlFJWExPYmlXZ2FnaTFKdDdIUTJYMXFvZkRCcWwxbG9lcTRaRmthTVhHRXVnUThEdDVITjR1SUFTUg?oc=5",
-          "title": "China holds naval, air patrols around disputed Scarborough Shoal"
-        },
-        {
-          "outlet": "nationalinterest.org",
-          "tier": 2,
-          "url": "https://nationalinterest.org/feature/chinas-art-strategic-incrementalism-south-china-sea-166445",
-          "title": "China’s Art of Strategic Incrementalism in the South China Sea - The National Interest"
-        },
-        {
-          "outlet": "scmp.com",
-          "tier": 3,
-          "url": "https://www.scmp.com/topics/philippine-coast-guard?amp%3Bpgtype=article",
-          "title": "Philippine Coast Guard: Latest News and Updates | South China Morning Post"
-        },
-        {
-          "outlet": "amp.scmp.com",
-          "tier": 3,
-          "url": "https://amp.scmp.com/topics/china-philippines-relations?pgtype=article",
-          "title": "China-Philippines relations: Latest News and Updates | South China Morning Post"
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNmlic2JBZDA5SzV5cGtGeUVrZUlxYUJDSGQwRVpxZnZXQmxRSl9XTjVia2dCLW45ZEJXRWdRRnk5Z2p1di04aXgwMzFNOW9pMUtHZGUyZXRwVGh4cmJIU2NGVWVjUHJSb000YlJWdFlWXzRIbE5Wd1hHMDZuUVMxT0FBM2hOZGFjTUNnd0pWZW1SV2NwQjRkWTNZV0Qya05XYzlYSGRsU19ULXM5Q1BCTA?oc=5",
+          "title": "China nearing completion of new military runway in disputed South China Sea"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
       "score": 50,
-      "note": "South China Sea standoff involving ongoing coast guard patrols and military construction.",
-      "updated": "2026-12-30T20:15:51+00:00",
+      "note": "China completes runway and patrols Scarborough Shoal",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
       "ai": 50,
       "state": "elevated",
       "position": "mid",
-      "ai_note": "South China Sea standoff involving ongoing coast guard patrols and military construction.",
+      "ai_note": "China completes runway and patrols Scarborough Shoal",
       "ai_evidence": {
-        "date": "2026-12-26",
-        "what": "China Coast Guard patrols near Sabina Shoal"
+        "date": "2026-12-31",
+        "what": "China nearing completion of new military runway and holding naval/air patrols"
       },
-      "agree": "single",
+      "agree": "agree",
       "trend": "steady",
       "basis": "no violent events recorded in 30 days; thin evidence",
       "evidence": {
@@ -5942,9 +5856,9 @@
         "strength": "thin",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
-    "latest_source_time": "2026-12-30T08:47:56+00:00",
+    "latest_source_time": "2026-12-30T04:00:00+00:00",
     "latest_source_domain": "news.google.com"
   },
   {
@@ -5957,47 +5871,33 @@
     "what": "Their worst clash in decades, now a fragile truce",
     "when": "Crisis April–May 2025; ceasefire since May 10, 2025",
     "how": "Missile, drone and artillery exchange; US-mediated ceasefire holds, dispute unresolved",
-    "current": "India and Pakistan are ending 2026 with ongoing diplomatic disputes and mutual accusations following military clashes earlier in May 2025. Despite persistent political friction, public support for maintaining the bilateral ceasefire remains high, with survey data indicating widespread endorsement of peaceful relations and trade cooperation. No new cross-border military engagements or armed clashes were reported between the two nuclear-armed rivals in late December.",
+    "current": "Heavy snowfall in Kashmir has caused multiple avalanches and disruptions, resulting in casualties. The region has seen extreme weather conditions, with authorities reporting at least 25 deaths in Indian Kashmir. Services chiefs in Pakistan have stressed the need to modernize defense forces and institutionalize lessons from past experiences.",
     "sources": [
       {
-        "label": "AP News: Snowfall brings life to a halt in Indian-controlled Kashmir",
-        "url": "https://apnews.com/article/kashmir-india-snowfall-665b5a3b9b8c999fbb7c8959f043aba4"
+        "label": "Reuters: Heaviest snowfall in decades kills 25 in Indian Kashmir, authorities say",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNb1QwSHVEbHhWN0g3TnE3RWpOaEthM0ViYmpYNkxxOGJ6dFZ4RVFqQk91ek10UUx0bjNOZ2RaVDY4U3JQbVdLeWF0Ry1zY01mbWRlN1RtWmNqNWRYWkFDaFZBUjEyNENEZTNHVDFRLTVYb0xDRWJKUmR2aWxaOWVtaWtnYy15dGdFTThRNkFnU2U0amlLd09qclZ3NmJwdXJJQ3RBeEhRY0pSWUZ2WTJSRUJXZmpVZUY2V2lMNjRNZw?oc=5"
       },
       {
-        "label": "DW: India and Pakistan close 2026 with old rows, new accusations",
-        "url": "https://www.dw.com/en/india-and-pakistan-close-2026-with-old-rows-new-accusations/a-80292177"
+        "label": "The Guardian: Extreme snowfall kills at least nine in Kashmir region",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdGRGdzliTkd6REpoUi1aekFIVHlpZTJwdERrVXo0emxMT3RQV0xDcVA5VVpiU3dXNlRaUnMtTXRKUHV2WDF3b0c3NkZzcWd0NmJhcHdEUWpOMU0tYmFncjhKQU1MaThWQ3lQTVluaWVlejI5dVJwM014QVJ6WFNjM2s0WnIxRWIycXlGZW5Za2tGR0k?oc=5"
       },
       {
-        "label": "DAWN: Broken record: The first India-Pakistan war, Gilgit wins freedom, and forced conversions",
-        "url": "https://www.dawn.com/news/2053902"
+        "label": "Reuters: Avalanche, falling boulder kill seven in Indian Kashmir after heavy snowfall",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPN29BQnV5WWZ5UWEtNk1HaWtWZ1d4d2c5Q2ZXcF8xbDlaMDRveDFZcnItYkZVUTVnZVMyaUx0UjVhX2FWX3hfS0dGSXZlUjFTczRZTVJBMG5GbWdIR2gtV3NvUE1mNjlFNFJYRVBsYXpjWEIxV3ZLTnBmQkh6ZjQxVlprdjhpY0J4bWRNdExBQ0dIX1lkUm12QWstTnhxa2hUUjkzV3Vra2tYMEpHamIyYW5SMm43Qm1uQThVaA?oc=5"
+      },
+      {
+        "label": "Dawn: Services chiefs stress modernising defence forces, 'institutionalising' lessons from Marka-i-Haq: ISPR",
+        "url": "https://www.dawn.com/news/2054794/services-chiefs-stress-modernising-defence-forces-institutionalising-lessons-from-marka-i-haq-ispr"
       }
     ],
     "confidence": "medium",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T19:58:06+00:00",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:53:47+00:00",
     "perspective": {
-      "dominant_frame": "Media coverage highlights lingering political friction and rhetorical accusations between India and Pakistan as 2026 concludes, while contextualizing the relationship through both historical 1947 conflict roots and recent public support for the active ceasefire.",
-      "divergence": "low",
-      "unmeasured": null,
+      "dominant_frame": "The current situation in Kashmir is being framed as a humanitarian crisis due to the heavy snowfall and avalanches, with authorities reporting casualties and disruptions. Tier 1 sources such as Reuters and The Guardian are emphasizing the severity of the weather conditions, while Tier 3 sources like Dawn are highlighting the need for modernizing defense forces and institutionalizing lessons from past experiences.",
+      "divergence": null,
+      "unmeasured": "disagree",
       "compared": [
-        {
-          "outlet": "apnews.com",
-          "tier": 1,
-          "url": "https://apnews.com/video/snowfall-brings-life-to-a-halt-in-indian-controlled-kashmir-000001a2bb67dff8a9fffb6fdf5f0000",
-          "title": "Snowfall brings life to a halt in Indian-controlled Kashmir | AP News"
-        },
-        {
-          "outlet": "washingtonpost.com",
-          "tier": 1,
-          "url": "https://www.washingtonpost.com/world/2026/12/27/kashmir-india-snowfall/3153d86c-01f0-11f2-8f0a-79edf4db0f21_story.html",
-          "title": "Snowfall brings life to a halt in Indian-controlled Kashmir - The Washington Post"
-        },
-        {
-          "outlet": "afp.com",
-          "tier": 1,
-          "url": "https://www.afp.com/de/node/3859762",
-          "title": "Death toll rises to 9 after heavy rain, snow in Indian Kashmir | AFP.com"
-        },
         {
           "outlet": "news.google.com",
           "tier": 1,
@@ -6007,50 +5907,44 @@
         {
           "outlet": "dawn.com",
           "tier": 3,
-          "url": "https://www.dawn.com/news/2053902",
-          "title": "Broken record: The first India-Pakistan war, Gilgit wins freedom, and forced conversions - DAWN.COM"
-        },
-        {
-          "outlet": "aljazeera.com",
-          "tier": 3,
-          "url": "https://www.aljazeera.com/news/2026/12/29/avalanche-kills-four-soldiers-in-indian-administered-kashmir",
-          "title": "Avalanche kills four soldiers in Indian-administered Kashmir | Weather News | Al Jazeera"
+          "url": "https://www.dawn.com/news/2054794/services-chiefs-stress-modernising-defence-forces-institutionalising-lessons-from-marka-i-haq-ispr",
+          "title": "Services chiefs stress modernising defence forces, 'institutionalising' lessons from Marka-i-Haq: ISPR"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 22,
-      "note": "Kashmir: Diplomatic tensions persist with no new cross-border military strikes reported in the last 10 days.",
-      "updated": "2026-12-30T20:15:51+00:00",
+      "score": 23,
+      "note": "Diplomatic friction persists in Kashmir following a border killing incident.",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 14,
-      "state": "frozen",
-      "position": "mid",
-      "ai_note": "Kashmir: Diplomatic tensions persist with no new cross-border military strikes reported in the last 10 days.",
+      "ai": 24,
+      "state": "simmering",
+      "position": "low",
+      "ai_note": "Diplomatic friction persists in Kashmir following a border killing incident.",
       "ai_evidence": {
-        "date": "2026-12-24",
-        "what": "DW reports that 91% of Pakistani respondents endorsed the ceasefire, indicating a stable but tense diplomatic status quo without new armed violence."
+        "date": "2026-12-21",
+        "what": "Diplomatic summons over border killing"
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "1 violent day in the last 14, at least 4 deaths reported; AI judged 14; moving gradually from the last score",
+      "basis": "1 violent day in the last 14, at least 4 deaths reported; AI judged 24; moving gradually from the last score",
       "evidence": {
-        "level": 31,
+        "level": 29,
         "violent_days_14": 1,
-        "violent_events_30": 4,
+        "violent_events_30": 3,
         "deaths_14": 4,
         "last_violent": "2026-12-28",
         "strength": "moderate",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T19:58:06+00:00",
+        "checked_at": "2026-12-31T06:53:47+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -6275,7 +6169,7 @@
       "divergence": "low"
     },
     "escalation": {
-      "score": 5,
+      "score": 4,
       "note": "Nagorno-Karabakh remains quiet with no military hostilities reported between Armenia and Azerbaijan.",
       "updated": "2026-12-30T20:15:51+00:00",
       "method": "evidence-v1",
@@ -6289,7 +6183,7 @@
       },
       "agree": "agree",
       "trend": "steady",
-      "basis": "1 violent event in 30 days, none in the last 14; AI judged 4; a 'watch' dot cannot score like a war (max 45); thin evidence",
+      "basis": "1 violent event in 30 days, none in the last 14; thin evidence",
       "evidence": {
         "level": 4,
         "violent_days_14": 0,
@@ -6299,7 +6193,7 @@
         "strength": "thin",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "latest_source_time": "2026-12-30T15:00:00+00:00",
     "latest_source_domain": "aljazeera.com"
@@ -6314,7 +6208,7 @@
     "what": "Long-running border dispute that turned into open war twice in 2025",
     "when": "5-day clash July 2025; worse fighting Dec 7–27, 2025",
     "how": "Artillery, tanks, drones and jets; 100+ killed before the latest ceasefire",
-    "current": "Following recent border clashes, Thailand and Cambodia maintain a fragile ceasefire, though diplomatic negotiations through the Joint Boundary Commission (JBC) remain stalled. Border closures and economic retaliations continue, including Cambodian calls to boycott Thai goods, impacting cross-border trade and local businesses. Meanwhile, discussions regarding potential offshore oil and gas developments in the Gulf of Thailand are viewed as a potential avenue to mend diplomatic ties.",
+    "current": "A ceasefire between Thailand and Cambodia has been in place since December 23, but the situation remains tense. Despite the ceasefire, Thailand's military continues to occupy Cambodian sovereign territory, keeping families from their homes and farmland. Cambodia has taken action, building nearly 5,000 temporary homes for affected families.",
     "sources": [
       {
         "label": "Asia Times: Translating the Cambodia-Thailand ceasefire into lasting peace",
@@ -6322,11 +6216,7 @@
       },
       {
         "label": "South China Morning Post: Can US$300 billion in Gulf oil and gas help mend Thai-Cambodia ties?",
-        "url": "https://amp.scmp.com/week-asia/politics/article/3379546/can-us300-billion-gulf-oil-and-gas-help-mend-thai-cambodia-ties"
-      },
-      {
-        "label": "France 24: Time's up for 7-Eleven in Cambodia",
-        "url": "https://www.france24.com/en/live-news/20261224-time-s-up-for-7-eleven-in-cambodia"
+        "url": "https://scmp.com/week-asia/politics/article/3379546/can-us300-billion-gulf-oil-and-gas-help-mend-thai-cambodia-ties"
       },
       {
         "label": "The Diplomat: What Did Thailand’s War on Cambodian Scams Achieve?",
@@ -6334,24 +6224,52 @@
       }
     ],
     "confidence": "low",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T07:04:53+00:00",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:44:48+00:00",
     "perspective": {
-      "dominant_frame": "Reporting focuses on the political and economic aftermath of the border conflict, highlighting the stalled demarcation talks, economic boycotts, and border closures. Sources also emphasize long-term economic incentives, such as joint offshore energy exploration, as a potential path toward diplomatic reconciliation.",
-      "divergence": "low"
+      "dominant_frame": "The conflict between Thailand and Cambodia is framed as a tense border dispute, with both sides having different perspectives on the situation. Tier 1 sources are not prominent in the search results, while Tier 3 sources provide more detailed information on the conflict.",
+      "divergence": null,
+      "unmeasured": "disagree",
+      "compared": [
+        {
+          "outlet": "bbc.co.uk",
+          "tier": 1,
+          "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro",
+          "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict"
+        },
+        {
+          "outlet": "apnews.com",
+          "tier": 1,
+          "url": "https://apnews.com/hub/africa",
+          "title": "Africa News Reports | Latest News in Africa | AP News"
+        },
+        {
+          "outlet": "news.un.org",
+          "tier": 2,
+          "url": "https://news.un.org/en/story/2026/12/1169089",
+          "title": "UN agencies assist 240 people rescued off southern Thailand amid trafficking concerns | UN News"
+        },
+        {
+          "outlet": "asiatimes.com",
+          "tier": 3,
+          "url": "https://asiatimes.com/2026/12/translating-the-cambodia-thailand-ceasefire-into-lasting-peace",
+          "title": "Translating the Cambodia-Thailand ceasefire into lasting peace - Asia Times"
+        }
+      ],
+      "checked": "2026-12-31"
     },
     "escalation": {
       "score": 27,
-      "note": "Thai and Cambodian forces maintain positions along the contested border amidst stalled diplomatic talks.",
-      "updated": "2026-12-30T07:08:03+00:00",
+      "note": "Thai-Cambodia border: JBC stalled and Thai troops occupy disputed land despite ceasefire.",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
       "ai": 27,
       "state": "simmering",
       "position": "mid",
-      "ai_note": "Thai and Cambodian forces maintain positions along the contested border amidst stalled diplomatic talks.",
+      "ai_note": "Thai-Cambodia border: JBC stalled and Thai troops occupy disputed land despite ceasefire.",
       "ai_evidence": {
         "date": "2026-12-25",
-        "what": "Stalled Joint Boundary Commission talks and ongoing troop standoff along ceasefire positions"
+        "what": "Joint Boundary Commission has not resumed work and Thai military continues occupation of Cambodian territory"
       },
       "agree": "agree",
       "trend": "steady",
@@ -6365,13 +6283,13 @@
         "strength": "thin",
         "once": true
       },
-      "evaluated": "2026-12-30T14:38:15+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T07:04:53+00:00",
+        "checked_at": "2026-12-31T06:44:48+00:00",
         "state": "yes",
         "violations": true,
         "carried": true,
@@ -6391,11 +6309,11 @@
             "quote": "a second ceasefire was reached after three weeks of fighting and remains in place."
           }
         ],
-        "note": "Standing status, last verified 35 days ago; no contradicting reports."
+        "note": "Standing status, last verified 36 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-26T00:01:00+00:00",
-    "latest_source_domain": "thediplomat.com",
+    "latest_source_time": "2026-12-30T17:00:00+00:00",
+    "latest_source_domain": "apnews.com",
     "reference": {
       "source": "War WATCH",
       "url": "https://warwatch.ch/situations/armed-conflicts-in-cambodia-and-thailand/",
@@ -7009,60 +6927,104 @@
     "what": "Troop buildups and real border clashes amid fears of wider war",
     "when": "Tensions escalated sharply from early 2026; clashes in August",
     "how": "Ethiopian troops clashed with Tigrayan forces near the Eritrea-Sudan border triangle",
-    "current": "Recent reporting from the Horn of Africa focuses on broader regional tensions and cross-border security concerns along Ethiopia's frontiers. Diplomatic statements warn that ongoing regional confrontations threaten wider peace and stability across the Horn of Africa. Following reported military standoffs and border skirmishes in mid-December, tensions between Ethiopia and Eritrea remain simmering without new reported combat incidents in the last ten days.",
+    "current": "Cross‑border attacks by Sudan’s Rapid Support Forces (RSF) from Ethiopian territory have intensified, prompting Sudan to recall its ambassador and the UN to demand an immediate cessation of hostilities. The UN and African Union warn that the fighting could spill over across the Horn of Africa, while Ethiopia denies allowing attacks and stresses its neutrality.",
     "sources": [
       {
-        "label": "BBC: UN warns of alarming reports from Sudan as fears rise over cross-border conflict",
-        "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss"
+        "label": "BBC: UN warns of 'alarming' reports from Sudan as fears rise over cross‑border conflict",
+        "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro"
       },
       {
-        "label": "Al Jazeera: Sudan's FM: Ethiopia has allowed its territory to be used by rebel groups",
-        "url": "https://www.aljazeera.com/news/2026/12/30/sudans-fm-ethiopia-has-allowed-its-territory-to-be-used-by-rebel-groups?traffic_source=rss"
+        "label": "Al Jazeera: Thousands flee Sudan border fighting as Ethiopia tensions rise",
+        "url": "https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise"
       },
       {
-        "label": "AllAfrica: Ethiopia's FM Says Sudan's Army Should Choose Dialogue Over Confrontation",
-        "url": "https://allafrica.com/stories/202612300039.html"
+        "label": "Africanews: African Union calls for end to hostilities between Sudan and Ethiopia",
+        "url": "https://www.africanews.com/2026/12/28/african-union-calls-for-end-to-hostilities-between-sudan-and-ethiopia"
+      },
+      {
+        "label": "Arab News: Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say",
+        "url": "https://www.arabnews.com/world/explosions-heard-near-ethiopian-military-camp-close-to-sudanese-border-witnesses-say-3018164"
       }
     ],
-    "confidence": "low",
-    "verified_by": "gemini+gpt-oss",
-    "updated": "2026-12-30T20:09:20+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq+groq-review",
+    "updated": "2026-12-31T06:54:44+00:00",
     "perspective": {
-      "dominant_frame": "International wire services and regional outlets focus heavily on the risk of the Sudanese conflict spilling over into Ethiopia and the broader Horn of Africa. Reports highlight cross-border clashes, military buildups, and warnings from international officials regarding regional stability.",
-      "divergence": "low"
+      "dominant_frame": "Tier‑1 coverage (BBC) frames the situation as an escalating cross‑border security threat that could spread across the Horn of Africa, emphasizing UN warnings and the need for an immediate cease‑fire. Tier‑3 outlets (Al Jazeera, Africanews, Arab News) add regional detail, highlighting Sudan’s diplomatic retaliation, Ethiopia’s denial, and on‑the‑ground reports of explosions and civilian displacement. The overall framing is consistent across tiers, with low divergence.",
+      "divergence": "low",
+      "unmeasured": null,
+      "compared": [
+        {
+          "outlet": "bbc.co.uk",
+          "tier": 1,
+          "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro",
+          "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict"
+        },
+        {
+          "outlet": "thestar.com",
+          "tier": 1,
+          "url": "https://www.thestar.com/news/world/africa/ethiopia-accuses-sudan-s-army-of-trying-to-drag-it-into-civil-war-as-thousands-flee-border-fighting/article_baa45d92-6b38-5237-9476-eb999af17d1a.html",
+          "title": "Fears of a wider war grow as fighting escalates along the Sudan-Ethiopia border"
+        },
+        {
+          "outlet": "nytimes.com",
+          "tier": 1,
+          "url": "https://www.nytimes.com/2026/12/27/world/africa/sudan-rsf-ethiopia.html",
+          "title": "Sudan Says Paramilitaries Launched Cross-Border Attack From Ethiopia"
+        },
+        {
+          "outlet": "news.un.org",
+          "tier": 2,
+          "url": "https://news.un.org/es/story/2026/12/1542339",
+          "title": "Sudán: Los combates en la frontera con Etiopía amenazan con extender la guerra al Cuerno de África | Noticias ONU"
+        },
+        {
+          "outlet": "aljazeera.com",
+          "tier": 3,
+          "url": "https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise",
+          "title": "Thousands flee Sudan border fighting as Ethiopia tensions rise | Sudan war News | Al Jazeera"
+        },
+        {
+          "outlet": "arabnews.com",
+          "tier": 3,
+          "url": "https://www.arabnews.com/world/explosions-heard-near-ethiopian-military-camp-close-to-sudanese-border-witnesses-say-3018164",
+          "title": "Arab News | Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say"
+        }
+      ],
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 38,
-      "note": "Horn of Africa: Border standoff persists following earlier border skirmishes.",
-      "updated": "2026-12-30T20:15:51+00:00",
+      "score": 45,
+      "note": "Sudan-Ethiopia border: Diplomatic rupture via ambassador recall amid cross-border RSF attacks.",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 30,
-      "state": "simmering",
-      "position": "mid",
-      "ai_note": "Horn of Africa: Border standoff persists following earlier border skirmishes.",
+      "ai": 56,
+      "state": "elevated",
+      "position": "high",
+      "ai_note": "Sudan-Ethiopia border: Diplomatic rupture via ambassador recall amid cross-border RSF attacks.",
       "ai_evidence": {
-        "date": "2026-12-30",
-        "what": "Ethiopia warned that regional confrontation threatens peace and stability across the Horn of Africa"
+        "date": "2026-12-28",
+        "what": "Sudan recalled its ambassador to Ethiopia for consultations amid reports of RSF attacks from Ethiopian territory."
       },
-      "agree": "split",
+      "agree": "agree",
       "trend": "steady",
-      "basis": "2 violent days in the last 14; AI judged 30; moving gradually from the last score; the two models disagreed by more than a band, evidence decided",
+      "basis": "3 violent days in the last 14; AI judged 56; moving gradually from the last score",
       "evidence": {
-        "level": 26,
-        "violent_days_14": 2,
-        "violent_events_30": 5,
+        "level": 35,
+        "violent_days_14": 3,
+        "violent_events_30": 6,
         "deaths_14": 0,
-        "last_violent": "2026-12-25",
+        "last_violent": "2026-12-30",
         "strength": "moderate",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     },
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T20:09:20+00:00",
+        "checked_at": "2026-12-31T06:54:44+00:00",
         "state": "no",
         "violations": false,
         "carried": true,
@@ -7082,11 +7044,11 @@
             "quote": "Ethiopian federal and Tigray People's Liberation Front (TPLF) forces reportedly clashed in multiple locations"
           }
         ],
-        "note": "Standing status, last verified 35 days ago; no contradicting reports."
+        "note": "Standing status, last verified 36 days ago; no contradicting reports."
       }
     ],
-    "latest_source_time": "2026-12-30T15:25:56+00:00",
-    "latest_source_domain": "aljazeera.com"
+    "latest_source_time": "2026-12-31T05:28:21+00:00",
+    "latest_source_domain": "allafrica.com"
   },
   {
     "id": "ww_colombia",
@@ -18127,36 +18089,32 @@
     "what": "US threatens invasion citing alleged Cuban military buildup",
     "when": "2024 (threats announced); no combat yet",
     "how": "Threats of invasion; US warship positioned near Cuba; diplomatic statements",
-    "current": "Following recent US military airstrikes on targets in Cuba, Cuban President Miguel Díaz-Canel vowed that the country would never surrender, amid widespread international condemnation of the strikes. While US President Donald Trump claimed that 'extremely good talks' were taking place between Secretary of State Marco Rubio and unnamed Cuban officials, air traffic is slowly recovering with charter and cargo flights returning to Havana.",
+    "current": "The US launched a military strike against Cuba, targeting a military facility and naval shipyard in Havana. Cuba has severed its remaining diplomatic ties with the US and vowed to respond forcefully. The international community, including China, has condemned the US attack. The US has announced exercises near its naval base at Guantanamo Bay, heightening tensions.",
     "sources": [
       {
-        "label": "The Guardian: Cuban president vows never to surrender as world leaders condemn Trump’s airstrikes",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWUh6TnFsTEFwUmxBcFpLSnhxTXFvUXI1a2g1cUx1cGIwRngxbEVsUXptYldpU1B2WWJ2X3ZpcTFOUk9uSTNXd1VWQkRoTHlrSDVEZ0phdDVYYmYxNk85T09xQWQ5MDNOV2lweHQ3MVpsMlBCYV8yTGJ2S05iZGlYS1NxQ01acEdZdTVEY3lxSGpXdmsydWpvbGk4VmNBOW5OazZRR2ViQjFtT2k4cDFGd0FVbVJlR0FBNWZzODJZeXR5TnRMRXc?oc=5"
+        "label": "The Washington Post: The Latest: UN holds emergency meeting over US attack on Cuba",
+        "url": "https://www.washingtonpost.com/national/2026/12/29/cuba-us-attack-united-nations/d55f26f0-0394-11f2-8f0a-79edf4db0f21_story.html"
       },
       {
-        "label": "Reuters: Cargo, charter flights return to Havana after US military strikes",
-        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQV3RLNGd2cmJVYjVVSTVqemxDWjVNSV94Y1lLY296Q1E0OGxWelZVTFdWN3JFdkwwTkhCb3owOFFVR3Q3UkFFTG9pSU1EZlNNWUdHRHVJbjBYajNfTFJjcnc4RFdHUW02SkdUeUVSRVZPbVhIR1d3VlFHNHBiQlJwVTRYU0pKZHVvUEVCUWU1MmoxcFpKcjdkdHV1T1djNTg5UURMMm5LQURNMzZoVUZ5dTRTaXk0N0ZubnJQVkFNazlKRnAxT3ExeU0xWmlSUmtLZEswTURR?oc=5"
+        "label": "AFP: Cuban president says will not surrender in face of US aggression",
+        "url": "https://www.afp.com/es/node/3859650"
       },
       {
-        "label": "The Guardian: Trump signals ‘extremely good talks’ between Rubio and unnamed Cuban officials",
-        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5oVWZTOHFUQVVjNlc5aXFkam5DSWlwSms5eGduMDQydG5Eem15VXpsLU8yUk1SUFgza0xUOXRBejlPVTVhazFYclJOcmtVcHY3akZfMnliaEdBVm0zSzg1LU5GdHItSGhfZkxBVFBxdmNxMmtsSEdSclF3?oc=5"
-      },
-      {
-        "label": "AP News: Suspicious Polymarket bets hit big just before the US strike on Cuba",
-        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNLXFNR1BrOUVSV0tYWTBWRW5rSW8tbEw2enhHem9OcFhpSlk3eEFYLTJKeXBoUEN5YmhDNnhNM3ZpYkRqWUp0VzhFSFA4RDNINmVOalJ3a1RyYUxNWlY3aDc5UElpYWpid2xFOWctaVczYUFfOWE1TVdtQUVPZWhRWHlOdmxwbFI3MUhpQmRXckZLSGtVMmlyY2dHZklFMWN3UlE?oc=5"
+        "label": "Al Jazeera: US launches military strike against Cuba",
+        "url": "https://www.aljazeera.com/amp/news/2026/12/28/trump-says-us-launched-strike-against-cuba"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini+groq",
-    "updated": "2026-12-30T20:11:04+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:55:32+00:00",
     "search": "free",
-    "latest_source_time": "2026-12-30T19:41:00+00:00",
+    "latest_source_time": "2026-12-31T05:49:37+00:00",
     "latest_source_domain": "news.google.com",
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T20:11:04+00:00",
+        "checked_at": "2026-12-31T06:55:32+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -18166,57 +18124,75 @@
       }
     ],
     "perspective": {
-      "dominant_frame": "Tier 1 Western media outlets focus primarily on the fallout of US military strikes against Cuba, emphasizing global diplomatic condemnation, Cuban political resistance, and initial diplomatic feelers reported by Washington. Tier 3 reporting highlights related regional intelligence dimensions, such as claims regarding Iranian drone supplies.",
+      "dominant_frame": "The conflict is being framed as a US aggression against Cuba, with the US targeting Cuba's military facilities and Cuba responding by severing diplomatic ties and vowing to respond forcefully. Tier 1 sources, such as The Washington Post and AFP, are reporting on the US attack and Cuba's response, while Tier 3 sources, such as Al Jazeera, are providing regional perspective and on-the-ground detail.",
       "divergence": null,
       "unmeasured": "one_check",
       "compared": [
         {
-          "outlet": "news.google.com",
+          "outlet": "washingtonpost.com",
           "tier": 1,
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWUh6TnFsTEFwUmxBcFpLSnhxTXFvUXI1a2g1cUx1cGIwRngxbEVsUXptYldpU1B2WWJ2X3ZpcTFOUk9uSTNXd1VWQkRoTHlrSDVEZ0phdDVYYmYxNk85T09xQWQ5MDNOV2lweHQ3MVpsMlBCYV8yTGJ2S05iZGlYS1NxQ01acEdZdTVEY3lxSGpXdmsydWpvbGk4VmNBOW5OazZRR2ViQjFtT2k4cDFGd0FVbVJlR0FBNWZzODJZeXR5TnRMRXc?oc=5",
-          "title": "Cuban president vows never to surrender as world leaders condemn Trump’s airstrikes"
+          "url": "https://www.washingtonpost.com/national/2026/12/29/cuba-us-attack-united-nations/d55f26f0-0394-11f2-8f0a-79edf4db0f21_story.html",
+          "title": "The Latest: UN holds emergency meeting over US attack on Cuba - The Washington Post"
         },
         {
-          "outlet": "welt.de",
+          "outlet": "afp.com",
           "tier": 1,
-          "url": "https://www.welt.de/politik/ausland/video6b352f125a25007e0a371c03/cdu-aussenpolitiker-roderich-kiesewetter-kritisiert-donald-trump-nach-us-angriff-auf-kuba-und-warnt-vor-folgen-fuer-europa-und-die-nato.html",
-          "title": "„Auf dieses Amerika ist längst kein Verlass mehr“"
+          "url": "https://www.afp.com/es/node/3859650",
+          "title": "Cuban president says will not surrender in face of US aggression | AFP.com"
+        },
+        {
+          "outlet": "bbc.co.uk",
+          "tier": 1,
+          "url": "https://www.bbc.co.uk/news/articles/c6vggm2gk4edo",
+          "title": "Cuba hopes international pressure will prevent further US attacks"
+        },
+        {
+          "outlet": "news.google.com",
+          "tier": 1,
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOUktZmdQSmhkaWVwa2NCY3hCYzFGaGhlNnYwSW1TN0hISGduRjBIRzNkLTVyNGU0NWNkWlAydGRsVEFYTG9SbjdoMjJsOUg5QTRqdHVZS0lRYXFjUnl5VG1PYWJ3WW5Ga0dMaFlLanFPdXRzOUduWXl6cjhIS0JIck8wOWVSdEpRZEhvcUdadEFVdHVXOGt6Zms0c2VGcWtQS3dEWXdJY3FMTzRRR29GNTk1T0RGQVkybWtaRERFcmtnR1RiVDdkNUlFajh5RU82eEtxWXJzTQ?oc=5",
+          "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say"
+        },
+        {
+          "outlet": "news.un.org",
+          "tier": 2,
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1169085",
+          "title": "Security Council LIVE: US attack on Cuba | UN News"
         },
         {
           "outlet": "aljazeera.com",
           "tier": 3,
-          "url": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba?traffic_source=rss",
-          "title": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba"
+          "url": "https://www.aljazeera.com/amp/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks",
+          "title": "Cuba cuts diplomatic ties with US after attack, vows to respond forcefully | Conflict News | Al Jazeera"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
       "score": 50,
-      "note": "Cuba targeted by US military strikes, triggering widespread condemnation and military tension.",
-      "updated": "2026-12-30T20:15:51+00:00",
+      "note": "Cuba, US strike",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 70,
-      "state": "high",
-      "position": "mid",
-      "ai_note": "Cuba targeted by US military strikes, triggering widespread condemnation and military tension.",
+      "ai": 56,
+      "state": "elevated",
+      "position": "high",
+      "ai_note": "Cuba, US strike",
       "ai_evidence": {
-        "date": "2026-12-30",
-        "what": "US military strikes against targets in Cuba and subsequent responses"
+        "date": "2026-12-28",
+        "what": "US launches military strike against Cuba"
       },
       "agree": "single",
       "trend": null,
-      "basis": "1 violent day in the last 14; AI judged 70; the event log supports at most 50; thin evidence",
+      "basis": "2 violent days in the last 14; AI judged 56; the event log supports at most 50; thin evidence",
       "evidence": {
-        "level": 18,
-        "violent_days_14": 1,
-        "violent_events_30": 1,
+        "level": 27,
+        "violent_days_14": 2,
+        "violent_events_30": 2,
         "deaths_14": 0,
         "last_violent": "2026-12-30",
         "strength": "thin",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     }
   },
   {
@@ -18229,36 +18205,32 @@
     "what": "Drone strikes on a civilian vehicle and two oil tankers, raising tensions over sovereignty and energy infrastructure",
     "when": "Not yet established",
     "how": "Unmanned aerial vehicles were used to hit a civilian car and oil tankers at Basra ports, causing deaths and damaging maritime/energy assets",
-    "current": "The Iraqi government is conducting crisis negotiations to disarm and integrate Iran-aligned militias, including Kataib Hezbollah and Harakat Hezbollah al-Nujaba, into state-sanctioned armed forces. The political push follows acute tensions with the United States, including threats from Kataib Hezbollah directing residents near the U.S. Embassy in Baghdad to evacuate. While al-Nujaba accepted the directive to dismantle its standalone brigade, the movement affirmed it would remain aligned with the regional 'axis of resistance'.",
+    "current": "Iran and the United States are involved in a conflict in Iraq, with Iran-allied militias warning residents near the US Embassy in Iraq to evacuate. Iraq's al-Nujaba movement has accepted an order to dismantle its brigade. Tankers have been attacked off Iraq and in the Hormuz area.",
     "sources": [
       {
-        "label": "Reuters: Iraq says progress made at prime minister's crisis talks with Iran-backed militia",
-        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTTRQMkQ5ZTlfLWNEbDctMENxRXNZbFlaR0tydFVOTE1qNVNiMUxqVmxJYzdsZGp3OWw4UzN5c3Fxd0djOUhKdzI0dmlhOGVhTDhuaFhzZHdlOEdKNEJnbDJnejIxV3N2QnVRbEZuYXFSRFZzcGM3Q21tVEtqVzhwNkxqTlhXbEZ5YS1rME90dWhkU25WWk9OUTlBQVlkbFdOaHBQckZFYWQxeDVwNEsteGg0VlFtb1B1ZU8wSzl3THRjeHZ3RHp1N0R6OA?oc=5"
+        "label": "NYTimes: How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
+        "url": "https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html"
       },
       {
-        "label": "The New York Times: Iran-allied Militia Warns Residents Near U.S. Embassy in Iraq to Evacuate",
+        "label": "Reuters: Tanker attacked off Iraq, another in Hormuz, UKMTO says",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOElRUjVVUnhMYUE4MG43dXpBRnNsYkwxelJ2dkVlZXlnM1B6Rk9zOG5SWUhRaG1QVUhsd2hnOEZJYjlxNEEtWXNpWktKRmtZVEc4eXJtSmhoX3V5Y2x6cXA0LXlPU3RQQko3Y05YV2NyNnk1M1ExSUp6NGU0RXZIOHdhTV9VM25ELS05TUc3TTBrV2xiQkhFYzVGUEV4elJlTVN2ZzVuRQ?oc=5"
+      },
+      {
+        "label": "NYTimes: Iran-allied Militia Warns Residents Near U.S. Embassy in Iraq to Evacuate",
         "url": "https://www.nytimes.com/2026/12/26/world/middleeast/iran-allied-militia-warns-residents-near-us-embassy-in-iraq-to-evacuate.html"
-      },
-      {
-        "label": "Middle East Eye: Iraq's al-Nujaba movement accepts order to dismantle brigade",
-        "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iraqs-al-nujaba-movement-accepts-order-dismantle-brigade"
-      },
-      {
-        "label": "Al Jazeera: How close is Iraq to gaining control over Iran-aligned Kataib Hezbollah?",
-        "url": "https://www.aljazeera.com/news/2026/12/30/how-close-iraq-getting-control-over-iran-aligned-kataib-hezbollah?traffic_source=rss"
       }
     ],
-    "confidence": "high",
-    "verified_by": "gemini+gpt-oss",
-    "updated": "2026-12-30T20:15:50+00:00",
+    "confidence": "medium",
+    "verified_by": "cloudflare+groq",
+    "updated": "2026-12-31T06:56:24+00:00",
     "search": "free",
-    "latest_source_time": "2026-12-30T18:11:05+00:00",
-    "latest_source_domain": "apnews.com",
+    "latest_source_time": "2026-12-31T04:55:33+00:00",
+    "latest_source_domain": "nytimes.com",
     "indicators": [
       {
         "id": "ceasefire",
         "label": "Ceasefire in force",
-        "checked_at": "2026-12-30T20:15:50+00:00",
+        "checked_at": "2026-12-31T06:56:24+00:00",
         "state": "unknown",
         "violations": false,
         "carried": false,
@@ -18268,15 +18240,15 @@
       }
     ],
     "perspective": {
-      "dominant_frame": "International and regional coverage focuses on Baghdad's high-stakes effort to disarm Iran-backed militias and integrate them into official security structures following escalating threats against U.S. targets. Both Western and Middle Eastern outlets emphasize the delicate balance the Iraqi prime minister faces between mitigating U.S.-Iran friction and managing domestic political backlash.",
+      "dominant_frame": "The conflict in Iraq is framed as a dispute between Iran and the United States, with Iran-allied militias involved. Western sources like NYTimes and Reuters report on the attacks and warnings, while regional specialists like Middle East Eye provide context on the militias.",
       "divergence": null,
-      "unmeasured": "disagree",
+      "unmeasured": "one_check",
       "compared": [
         {
-          "outlet": "apnews.com",
+          "outlet": "nytimes.com",
           "tier": 1,
-          "url": "https://apnews.com/article/sudan-ethiopia-border-fighting-rsf-civil-war-refugees-un-regional-conflict-ab66da704291e699f00a6cb680a9f368",
-          "title": "Fears of a wider war grow as fighting escalates along the Sudan-Ethiopia border"
+          "url": "https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html",
+          "title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War"
         },
         {
           "outlet": "news.google.com",
@@ -18285,38 +18257,32 @@
           "title": "Iraq says progress made at prime minister's crisis talks with Iran-backed militia"
         },
         {
-          "outlet": "nytimes.com",
-          "tier": 1,
-          "url": "https://www.nytimes.com/2026/12/26/world/middleeast/iran-allied-militia-warns-residents-near-us-embassy-in-iraq-to-evacuate.html",
-          "title": "Iran-allied Militia Warns Residents Near U.S. Embassy in Iraq to Evacuate"
-        },
-        {
           "outlet": "middleeasteye.net",
           "tier": 3,
           "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iraqs-al-nujaba-movement-accepts-order-dismantle-brigade",
           "title": "Iraq's al-Nujaba movement accepts order to dismantle brigade"
         }
       ],
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     },
     "escalation": {
-      "score": 40,
-      "note": "Tense standoff in Iraq following recent drone attacks on maritime tankers off Basra.",
-      "updated": "2026-12-30T20:15:51+00:00",
+      "score": 46,
+      "note": "Latest recorded violence 2026-12-23: Drone attacks on Basra tankers",
+      "updated": "2026-12-31T06:56:25+00:00",
       "method": "evidence-v1",
-      "ai": 40,
-      "state": "simmering",
+      "ai": 50,
+      "state": "elevated",
       "position": "mid",
-      "ai_note": "Tense standoff in Iraq following recent drone attacks on maritime tankers off Basra.",
+      "ai_note": "Iraq: militia warning",
       "ai_evidence": {
-        "date": "2026-12-23",
-        "what": "Drone attacks targeted tankers off Basra, Iraq."
+        "date": "2026-12-26",
+        "what": "Iran-allied militia warned residents near the US Embassy in Iraq to evacuate"
       },
-      "agree": "agree",
+      "agree": "single",
       "trend": null,
-      "basis": "2 violent days in the last 14, at least 4 deaths reported; thin evidence",
+      "basis": "2 violent days in the last 14, at least 4 deaths reported; AI judged 50; moving gradually from the last score; thin evidence",
       "evidence": {
-        "level": 27,
+        "level": 26,
         "violent_days_14": 2,
         "violent_events_30": 2,
         "deaths_14": 4,
@@ -18324,7 +18290,7 @@
         "strength": "thin",
         "once": true
       },
-      "evaluated": "2026-12-30T20:15:51+00:00"
+      "evaluated": "2026-12-31T06:56:25+00:00"
     }
   }
 ]

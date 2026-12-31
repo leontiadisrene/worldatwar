@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-30T19:41:58+00:00",
+  "updated": "2026-12-31T06:44:08+00:00",
   "window_days": 7,
-  "feeds_ok": 21,
+  "feeds_ok": 22,
   "feeds_failed": [
     "https://sudantribune.com/feed/",
     "https://www.theguardian.com/world/africa/rss",
@@ -9,10 +9,9 @@
     "https://www.theguardian.com/world/asia/rss",
     "https://www.theguardian.com/world/middleeast/rss",
     "https://www.theguardian.com/world/rss",
-    "https://www.theguardian.com/world/ukraine/rss",
-    "https://www.thestar.com/search/?f=rss&t=article&c=news/world&l=50&s=start_time&sd=desc"
+    "https://www.theguardian.com/world/ukraine/rss"
   ],
-  "reports_read": 959,
+  "reports_read": 1052,
   "note": "Headlines from news feeds only; unverified. A lead list, not part of the map.",
   "places": [
     {
@@ -20,7 +19,7 @@
       "status": "new",
       "conflict": null,
       "items": 5,
-      "outlets": 5,
+      "outlets": 4,
       "fighting": 2,
       "rising": false,
       "newest": "2026-12-29",
@@ -46,12 +45,42 @@
       ]
     },
     {
+      "place": "Ivory Coast",
+      "status": "new",
+      "conflict": null,
+      "items": 3,
+      "outlets": 3,
+      "fighting": 0,
+      "rising": false,
+      "newest": "2026-12-31",
+      "headlines": [
+        {
+          "title": "West Africa: Ivory Coast - Troops Deployed to Tackle Gang Violence in Haiti",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612310021.html",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "Ivory Coast sending hundreds of troops to join Haiti anti-gang force",
+          "outlet": "Africanews",
+          "url": "http://www.africanews.com/2026/12/30/ivory-coast-sending-hundreds-of-troops-to-join-haiti-anti-gang-force/",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Ivory Coast sends 750 troops to Haiti for anti-gang force",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVExLZzcwTklycFpMaTlqLWFQT21fZzdEb3gtUUwyMGJwTzdvblF5ejlyRkU5dC15WE40ZGd4UDE4V0tHZWxZa0FROG1lVUxOSFpmY3lISzlEaHkxc2FaVnhCOVU1VHFSQmw5YVAxSV9DbU1ZYjVGeS03VUpfclhBOUVuanJrMjU0djkzcEdtbmw0TlB6bHctTlVuOVF6dk95Ql9v?oc=5",
+          "date": "2026-12-29"
+        }
+      ]
+    },
+    {
       "place": "Yemen",
       "status": "reference",
       "conflict": "Yemen",
-      "items": 8,
-      "outlets": 5,
-      "fighting": 8,
+      "items": 11,
+      "outlets": 6,
+      "fighting": 11,
       "rising": false,
       "newest": "2026-12-30",
       "headlines": [
@@ -62,15 +91,15 @@
           "date": "2026-12-30"
         },
         {
-          "title": "Yemen's Houthis say they struck tanker at Saudi port",
+          "title": "One killed and dozens wounded in Houthi missile attack on Taiz, local authorities say",
           "outlet": "Middle East Eye",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-struck-tanker-saudi-port",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/one-killed-and-dozens-wounded-houthi-missile-attack-taiz-local",
           "date": "2026-12-30"
         },
         {
-          "title": "Saudi airstrike kills 12 people in Yemen, Houthi health ministry says",
-          "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbEJ5T2c5LVYzLTZQcFNBU09HNTQwQ1JuYUFybi1EdkZTWTlWMDRBd19abjhrbFRTejF2LXRGNTNqWHUyZnZRRWxEZWMxZ2Q4QlpsdjY0TmVFZHJQMlB2Qk8xaEx4WmEyMkRyb0dJWjJHdnVLTGkwcFdnV2ZxMTlFdlQ5MDR0YVd3ZnZjNFBZWjZya2xaX0hEaTMtNFYwNXhKOUZfRmZPVDJCRkMwdDdPTFdOY2gxNjhtZkQw?oc=5",
+          "title": "Yemen's Houthis say they struck tanker at Saudi port",
+          "outlet": "Middle East Eye",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-struck-tanker-saudi-port",
           "date": "2026-12-30"
         }
       ]
@@ -79,12 +108,18 @@
       "place": "Lebanon",
       "status": "reference",
       "conflict": "Lebanon",
-      "items": 3,
-      "outlets": 3,
-      "fighting": 3,
+      "items": 4,
+      "outlets": 4,
+      "fighting": 4,
       "rising": false,
-      "newest": "2026-12-30",
+      "newest": "2026-12-31",
       "headlines": [
+        {
+          "title": "Israeli drone strikes Syrian passenger bus in north Lebanon",
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss",
+          "date": "2026-12-31"
+        },
         {
           "title": "Israeli military says it struck weapons shipment in Lebanon intended for Hezbollah",
           "outlet": "Middle East Eye",
@@ -96,12 +131,6 @@
           "outlet": "The Guardian",
           "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSlRZd0cwTm9lRFNKVUI2cDY4ZnYtQ3EtLXFDR09YdnFYRy1kSjdHUHRYVG1kYW5qdWNmVXMwSUFMNnBsUC1BT2g0TF81RHBEdGVHa2dBYjNzaDljdXhiX19UYk0xS1NLUHNfSldwanM3ak9rTnp4M0lhMld1SjIwaGRoNVZCOVBkWFJ3YUxSUGtDaDdMR0FWd1RBd21BTVQyX3JrdWlaSXMtTEMzT29xQ2tDSGJUcnRsemllUThRY1AzUQ?oc=5",
           "date": "2026-12-27"
-        },
-        {
-          "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
-          "outlet": "BBC",
-          "url": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-27"
         }
       ]
     },
@@ -109,29 +138,101 @@
       "place": "Nigeria",
       "status": "reference",
       "conflict": "Nigeria",
-      "items": 5,
-      "outlets": 1,
-      "fighting": 2,
+      "items": 4,
+      "outlets": 2,
+      "fighting": 4,
       "rising": false,
-      "newest": "2026-12-30",
+      "newest": "2026-12-31",
       "headlines": [
+        {
+          "title": "Nigeria: How Military Rescued Many Abductees Before Christmas, Kill Scores of Terrorists",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612310072.html",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "West Africa: Nigeria Urges Restraint Over US Airstrikes On Cuba",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612310018.html",
+          "date": "2026-12-31"
+        },
         {
           "title": "Nigeria: Troops Arrest Two Suspects Over Killing of 17-Year-Old in Plateau",
           "outlet": "AllAfrica (conflict)",
           "url": "https://allafrica.com/stories/202612300137.html",
           "date": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "place": "Syria",
+      "status": "reference",
+      "conflict": "Syria",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
+      "rising": false,
+      "newest": "2026-12-31",
+      "headlines": [
+        {
+          "title": "Israeli drone strikes Syrian passenger bus in north Lebanon",
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss",
+          "date": "2026-12-31"
         },
         {
-          "title": "Nigeria: Troops Foil Attacks in Zamfara, Sokoto, Rescue Six Kidnapped Victims in Niger",
-          "outlet": "AllAfrica (conflict)",
-          "url": "https://allafrica.com/stories/202612290129.html",
+          "title": "Israeli shelling damages water pumping station in southern Syria",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYzFYVU8ydXNlbDFCb190YnVzaHFtcXJqMG90OEZFaXJ0RzNwRmhaNzNPWVRDRExUdFFnMUM5ZTlWcmJsaGlNZExQVlQ1QWtxR3JKYXFaeHp3VEdLdmxFWkZhVkcwdEVpUkc2bVBWWDVyVW5Tcjl5d2g3emRyTE5SWGF5MVZ3RjB2djY2c28xcmtsaFdQY0IyNXg3SjJBcGE1VFluMnFXRE9pQjdiRGxMVEdkTDZIdw?oc=5",
+          "date": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "place": "Cameroon",
+      "status": "reference",
+      "conflict": "Cameroon",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
+      "rising": false,
+      "newest": "2026-12-30",
+      "headlines": [
+        {
+          "title": "Cameroon says militants kill 12 soldiers in border ambush",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZ3VtLTZKWHAwUUgybTBzMzVlYUt5ZWU5b1JjaDZpUmp2WHBxdEp2dWp1bWNNbDhxWnZzd0xhWDhycEVOR1FYWVdjRnNmSW9KYkh4Y0ZoMmhUcVAyR1k4VlExN2lTZnhYRmRXMjdSaFZUUGNTOE9Eb0lHalRzR3B3VU40N29sdUtWbFRGeXR1MWQwbHZmVmhOTU9Yc3ZwR0FhWlNfQ2hB?oc=5",
+          "date": "2026-12-30"
+        },
+        {
+          "title": "Cameroon says 12 soldiers killed in ambush by Islamist militants in Lake Chad region",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQ0wwUXFEUmZsekFwNUtoUHFqbFpnLVRZemtIcDFYMmt5dmtZWWJOTFFkUnNfY0xfdURLTTJfaG1GcUYwM3BYWGZlelk1U3RGdlhUMENMNXZwekowTVF3SGFwTl82cmxrWkRzVzNFTVdSMUFLbjJ1TG1xQ1dmeDhBLUpYZzdtQWdoaGhicEhKVTNxY3I3QWJSd2trWnFGU29kR25tZw?oc=5",
+          "date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "place": "Chad",
+      "status": "reference",
+      "conflict": "Chad",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
+      "rising": false,
+      "newest": "2026-12-29",
+      "headlines": [
+        {
+          "title": "Cameroon says 12 soldiers killed in ambush by Islamist militants in Lake Chad region",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQ0wwUXFEUmZsekFwNUtoUHFqbFpnLVRZemtIcDFYMmt5dmtZWWJOTFFkUnNfY0xfdURLTTJfaG1GcUYwM3BYWGZlelk1U3RGdlhUMENMNXZwekowTVF3SGFwTl82cmxrWkRzVzNFTVdSMUFLbjJ1TG1xQ1dmeDhBLUpYZzdtQWdoaGhicEhKVTNxY3I3QWJSd2trWnFGU29kR25tZw?oc=5",
           "date": "2026-12-29"
         },
         {
-          "title": "Nigeria: Troops Rescue Six Abducted Travellers in Niger Community",
-          "outlet": "AllAfrica (conflict)",
-          "url": "https://allafrica.com/stories/202612290139.html",
-          "date": "2026-12-29"
+          "title": "Chad President Deby says Boko Haram militants who killed 56 fled to Niger",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPckxPTkJlUkJHSGwydXhWODJuSlI4ZmtZYVlPU0NEYml6RGgzcFpGWkNMRTdiTXh2dHNIaExLNUQtZGVNRzVWNDV1S1dQc2xnWDl0M1VkLXBicmdvOEdZaGVFVXVxSWJZTXl4cXlBQ2xMUHJ2THNIWXJNTGRxQjdPRFVDalVqNk5SNjNXVlhWUWVHT2pZRzVwTml6M2N3d3lrQlo0eG1ZYlRPdTBTMEJDUFJn?oc=5",
+          "date": "2026-12-26"
         }
       ]
     },
@@ -139,12 +240,18 @@
       "place": "Haiti",
       "status": "reference",
       "conflict": "Haiti",
-      "items": 2,
-      "outlets": 2,
+      "items": 3,
+      "outlets": 3,
       "fighting": 0,
       "rising": false,
-      "newest": "2026-12-30",
+      "newest": "2026-12-31",
       "headlines": [
+        {
+          "title": "West Africa: Ivory Coast - Troops Deployed to Tackle Gang Violence in Haiti",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612310021.html",
+          "date": "2026-12-31"
+        },
         {
           "title": "Ivory Coast sending hundreds of troops to join Haiti anti-gang force",
           "outlet": "Africanews",
@@ -163,28 +270,28 @@
       "place": "Ukraine",
       "status": "tracked",
       "conflict": "Ukraine",
-      "items": 26,
-      "outlets": 8,
-      "fighting": 16,
+      "items": 30,
+      "outlets": 10,
+      "fighting": 18,
       "rising": false,
-      "newest": "2026-12-30",
+      "newest": "2026-12-31",
       "headlines": [
         {
-          "title": "Russia and Ukraine swap more prisoners despite mutual attacks and before brief ceasefire begins",
-          "outlet": "Associated Press",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX0NJaGNYblVVR1RYZ21GVFQyemd6ZlVWYUtDcDlJNmoxUmtyVHJEZ09DMzI1amNmQVJORHZNQW9ySERtX28waUE3VERqeVVTZkloaGhjYWhyQlA5X2VBbFZtVG14a3lfTFJ2eW1BRVFpU05McnhLNDRISDV0aFBZSkdtM1VtdlZ1MmhfMG9VVmdvN185Y2NOem1uYk1vMWltQkNrVzNqdEVPNGVsS0E?oc=5",
+          "title": "Russia, Ukraine exchange deadly strikes hours before truce",
+          "outlet": "Dawn",
+          "url": "https://www.dawn.com/news/2054918/russia-ukraine-exchange-deadly-strikes-hours-before-truce",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "Zweite von drei Feuerpausen im Ukraine-Krieg läuft – nach heftigen gegenseitigen Angriffen",
+          "outlet": "WELT",
+          "url": "https://www.welt.de/politik/ausland/article6b35922ea11b8fcd3184fbf7/silvester-waffenruhe-zweite-von-drei-feuerpausen-im-ukraine-krieg-laeuft-nach-heftigen-gegenseitigen-angriffen.html",
           "date": "2026-12-30"
         },
         {
-          "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-          "outlet": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-30"
-        },
-        {
-          "title": "Ukrainian drone attack kills 15 in Russia's border Kursk region, governor says",
-          "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNalJaRGM2bTVBSTJDdTZxYWd6TTVBMWkwaDJnVkp3RXhZQ3dZR1FGbU5BRmw1Y19IdGM3c0NKOXhjZFFVNS0wV1JDX1I0NEhqaXVER29CR0JheWt3UVVWUm1KUUduZ1ZZZzRiTElMNEhpZE9Xeld1RDNlNXdxOE94WENpaXk1akhHRjhRX1d0ZUlieThSaThYV09LcF9IRXFRcXcyaGVhUzAwWjNsVkVBXw?oc=5",
+          "title": "Ukraine hit by huge missile and drone attack shortly before start of ceasefire",
+          "outlet": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd3pBR2tGYmVvQURvMDlzak5qVTJjU3NRdmhUY2NYeFpHQUZxMGJIYlFhSE9KaGFXbmdjUGNnLTR4REJya3Z6UGcyQW5qR1ljUjlJalhoTzhwNWIyNDlQV0xPWEJpZHpOT3B1cTBES1BpbnAzNXVmUmVmbkwwY2ktZEZRTFd5Vm1naC1Nc05RZ0Ricml0Ul9ZVGZjN1JiUlg5aWJJdWd3am94SWdkYnliSXNRZzZHTnIyQ3Fv?oc=5",
           "date": "2026-12-30"
         }
       ]
@@ -193,29 +300,59 @@
       "place": "Cuba",
       "status": "tracked",
       "conflict": "Cuba",
-      "items": 15,
-      "outlets": 6,
-      "fighting": 12,
+      "items": 18,
+      "outlets": 9,
+      "fighting": 15,
       "rising": false,
-      "newest": "2026-12-30",
+      "newest": "2026-12-31",
       "headlines": [
         {
-          "title": "Cuban president vows never to surrender as world leaders condemn Trump’s airstrikes",
-          "outlet": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWUh6TnFsTEFwUmxBcFpLSnhxTXFvUXI1a2g1cUx1cGIwRngxbEVsUXptYldpU1B2WWJ2X3ZpcTFOUk9uSTNXd1VWQkRoTHlrSDVEZ0phdDVYYmYxNk85T09xQWQ5MDNOV2lweHQ3MVpsMlBCYV8yTGJ2S05iZGlYS1NxQ01acEdZdTVEY3lxSGpXdmsydWpvbGk4VmNBOW5OazZRR2ViQjFtT2k4cDFGd0FVbVJlR0FBNWZzODJZeXR5TnRMRXc?oc=5",
-          "date": "2026-12-30"
+          "title": "International law experts call Cuba attack unlawful",
+          "outlet": "Dawn",
+          "url": "https://www.dawn.com/news/2054910/international-law-experts-call-cuba-attack-unlawful",
+          "date": "2026-12-31"
         },
         {
-          "title": "Catch up on the AP’s coverage of the US airstrikes on Cuba",
-          "outlet": "Associated Press",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbV9SdkxaZlBfeG5yZEdpRUgxVjNtMTBfa3BMZ0JsSDdLd2V3V2hYbzl3SkZpUUg4dkwtM1hYVmpmX0gwQUV4UFdkUkEwY2h4Y2hCSFNNRUV3V0tXOEIyd2lBSVVLZXRORC1BWGZsYkxOcXRSTmNKc2FfV0xUMVREVUlJRm1taE00RFBlNQ?oc=5",
-          "date": "2026-12-30"
+          "title": "West Africa: Nigeria Urges Restraint Over US Airstrikes On Cuba",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612310018.html",
+          "date": "2026-12-31"
         },
         {
-          "title": "US and Cuban diplomats spar at United Nations over airstrikes",
-          "outlet": "Associated Press",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5",
+          "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
+          "outlet": "Toronto Star",
+          "url": "https://www.thestar.com/news/world/united-states/trump-has-formally-notified-congress-of-cuba-strikes-calls-attack-limited-measured-planned/article_041f228a-40ce-5565-b8e5-852b25624061.html",
           "date": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "place": "Sudan",
+      "status": "tracked",
+      "conflict": "Sudan",
+      "items": 7,
+      "outlets": 6,
+      "fighting": 5,
+      "rising": true,
+      "newest": "2026-12-31",
+      "headlines": [
+        {
+          "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+          "outlet": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "Sudan: One Killed, Seven Injured in Artillery Shelling in Sudan's Blue Nile State",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202612310037.html",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "Al Jazeera says cameraman killed in drone attack on hotel in eastern Sudan",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbzVuc1JieGJKbnh1bDRyU0M4blUtSG1GcFNuN0JXak1fRDZUTTJLUjhqUHJ4bGZmTVB6NGVDbUdIOFlfLTZuSTRUakIyYU9zNEthWTRKTUs4THlkcmlmTk9BT1N2OEt3WnA3VVRITFpHTklqVThISTdPRmtBZ1d2N0NIRENKMUNuVTBLU09wTHpSMFNIb0lPYWZBQ3F4THVWZUZTM0ZESnFoUEl0Z1pCU0lrdU9ORTEweGF0RnpjRTc?oc=5",
+          "date": "2026-12-31"
         }
       ]
     },
@@ -244,97 +381,25 @@
       ]
     },
     {
-      "place": "Pakistan",
-      "status": "tracked",
-      "conflict": "Kashmir",
-      "items": 2,
-      "outlets": 1,
-      "fighting": 2,
-      "rising": false,
-      "newest": "2026-12-24",
-      "headlines": [
-        {
-          "title": "Bodies everywhere: Witness describes deadly bombing at Pakistan funeral",
-          "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5WdWl0U3lkbGZqS3h0aU1UMVhtS1lvM1JRLTFhYThZbkExLUtObkFYZFpBZ0E3bWxqTGdOQ25Lam9yQlFvenVVTnJOUnN6WXpBTEdCR01OcmRRaDlpQXJkNEhxbjlqWjA?oc=5",
-          "date": "2026-12-24"
-        },
-        {
-          "title": "Bombing at funeral in northwest Pakistan kills at least 19, police say",
-          "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWU50YzRjQl9BcWFTMGhrMTRXXzl3WHVzNmxUZEVuVjQ1TVJaY2I5NFA0R1kwdmtXdDAyX1FUNEJGMjdJd2U2bnIxMTltOXBmUFJMNWREUEp1Ni11U3ZDQ2h1dVBqMFlDRS1UNFRiS1ZCSk90YnktdW55QTh3NFowemlURXBrZVJ3S0Y1UHFBV200aTdJOXR6TEhENTJoOGJoc2tmU2oyeHY2blRDWU0xWk1DODI?oc=5",
-          "date": "2026-12-24"
-        }
-      ]
-    },
-    {
-      "place": "Sudan",
-      "status": "tracked",
-      "conflict": "Sudan",
-      "items": 2,
-      "outlets": 2,
-      "fighting": 1,
-      "rising": false,
-      "newest": "2026-12-30",
-      "headlines": [
-        {
-          "title": "Ethiopia: Thousands Flee As Fighting Rages Near Sudan-Ethiopia Border",
-          "outlet": "AllAfrica (conflict)",
-          "url": "https://allafrica.com/stories/202612290483.html",
-          "date": "2026-12-29"
-        },
-        {
-          "title": "Fears of a wider war grow as fighting escalates along the Sudan-Ethiopia border",
-          "outlet": "Associated Press",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNT3lGTEhkZDgwdHZSNlp0LTNSUnpvblcwbkotcGFxNWVMQ2E0NUp4ZTFYZ01DdzBGRlk2UkM5eG4ybExDcnlxWDVBdXI3ZDlKcVdMTlhfZkVsWlhRRXhJYWl5UV9vN3NLc3d3MmhWaTZ4XzdMbnRPQW9URWM1bFJDNXd0MDNlLUpZWFBlMVNOVmp5emw2MGpWVllvYjBaS1NxVmZKR1pNdlFiQXRxQTNhcTNtbTJnNEJkRHM1OTdpT1VNOHlfeXJ4MENCcUNKc3M?oc=5",
-          "date": "2026-12-30"
-        }
-      ]
-    },
-    {
-      "place": "Niger",
-      "status": "tracked",
-      "conflict": "Sahel (Mali)",
-      "items": 2,
-      "outlets": 1,
-      "fighting": 1,
-      "rising": false,
-      "newest": "2026-12-29",
-      "headlines": [
-        {
-          "title": "Nigeria: Troops Foil Attacks in Zamfara, Sokoto, Rescue Six Kidnapped Victims in Niger",
-          "outlet": "AllAfrica (conflict)",
-          "url": "https://allafrica.com/stories/202612290129.html",
-          "date": "2026-12-29"
-        },
-        {
-          "title": "Nigeria: Troops Rescue Six Abducted Travellers in Niger Community",
-          "outlet": "AllAfrica (conflict)",
-          "url": "https://allafrica.com/stories/202612290139.html",
-          "date": "2026-12-29"
-        }
-      ]
-    },
-    {
       "place": "Gaza",
       "status": "tracked",
       "conflict": "Gaza",
       "items": 2,
       "outlets": 1,
-      "fighting": 0,
+      "fighting": 1,
       "rising": false,
       "newest": "2026-12-30",
       "headlines": [
         {
-          "title": "Gaza's 2026: A year of death, displacement and deepening despair",
+          "title": "Two Palestinians killed, nine wounded in Israeli helicopter strike on central Gaza house",
           "outlet": "Middle East Eye",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/gazas-2026-year-death-displacement-and-deepening-despair",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-palestinians-killed-nine-wounded-israeli-helicopter-strike-central",
           "date": "2026-12-30"
         },
         {
           "title": "Gaza's 2026: A year of death, displacement and deepening despair",
           "outlet": "Middle East Eye",
-          "url": "https://www.middleeasteye.net/news/gazas-2026-year-death-displacement-and-deepening-despair",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/gazas-2026-year-death-displacement-and-deepening-despair",
           "date": "2026-12-30"
         }
       ]
