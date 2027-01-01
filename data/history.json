@@ -44,14 +44,14 @@
     "kind": "politics"
   },
   {
-    "id": "b1658116dae2",
+    "id": "129212546574",
     "date": "2026-12-31",
     "conflict": "Horn of Africa",
-    "conflict_id": "horn",
     "tier": "flash",
-    "title": "Eltayib Hassan Killed",
-    "description": "Al Jazeera journalist Eltayib Hassan was killed in drone strikes on a hotel in Sudan, as clashes between Sudan and Ethiopia risk a wider conflict.",
-    "source": "auto",
+    "title": "Drone strike on Sudan hotel kills Al Jazeera staff",
+    "description": "Al Jazeera reported that a drone strike on a hotel in Gedaref, eastern Sudan, killed journalist Eltayib Hassan and three other people, including a cameraman, according to local authorities.",
+    "source": "merged",
+    "conflict_id": "horn",
     "kind": "fighting"
   },
   {
@@ -110,14 +110,25 @@
     "kind": "unrelated"
   },
   {
-    "id": "a8e43d12519a",
+    "id": "e5192e8a3ea3",
     "date": "2026-12-31",
-    "conflict": "Horn of Africa",
-    "conflict_id": "horn",
-    "tier": "flash",
-    "title": "Drone attack kills Al Jazeera staffer",
-    "description": "A drone attack on a hotel in Sudan's eastern city of Gedaref killed three people, including an Al Jazeera cameraman.",
+    "conflict": "Sudan",
+    "conflict_id": "sudan",
+    "tier": "war",
+    "title": "Drone strike on hotel in Gedaref kills journalist and civilians",
+    "description": "A drone strike hit a hotel in Gedaref, killing Al Jazeera cameraman Eltayib Hassan and several other civilians. The UN rights chief called for an investigation.",
     "source": "auto",
+    "support": [
+      {
+        "url": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
+        "outlet": "nytimes"
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+        "outlet": "bbc"
+      }
+    ],
+    "outlets": 2,
     "kind": "fighting"
   },
   {
@@ -286,6 +297,32 @@
     "kind": "politics"
   },
   {
+    "id": "a8a06b84c747",
+    "date": "2026-12-30",
+    "conflict": "Iran",
+    "conflict_id": "iran",
+    "tier": "war",
+    "title": "Iran announces regional talks",
+    "description": "The Iranian Foreign Ministry announced it would meet with officials from Egypt, Pakistan, Qatar, Saudi Arabia, and Turkey in Tehran to address the conflict, as Trump considered renewing attacks.",
+    "source": "auto",
+    "support": [
+      {
+        "url": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html",
+        "outlet": "nytimes"
+      },
+      {
+        "url": "https://www.aljazeera.com/where/iran",
+        "outlet": "aljazeera"
+      },
+      {
+        "url": "https://www.gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954",
+        "outlet": "gulfnews"
+      }
+    ],
+    "outlets": 3,
+    "kind": "politics"
+  },
+  {
     "id": "5362afeb62ba",
     "date": "2026-12-29",
     "conflict": "Iran",
@@ -429,15 +466,78 @@
     "kind": "politics"
   },
   {
-    "id": "323ddd9f7507",
+    "id": "085aad460863",
     "date": "2026-12-29",
-    "conflict": "Kashmir",
-    "conflict_id": "kashmir",
-    "tier": "flash",
-    "title": "Avalanche Kills Four Soldiers",
-    "description": "An avalanche has killed four soldiers in Indian-administered Kashmir, as the Himalayan region faces its fiercest snowfall in a decade.",
+    "conflict": "Iran",
+    "conflict_id": "iran",
+    "tier": "war",
+    "title": "Tankers struck near Oman",
+    "description": "Two tankers were struck by projectiles near Oman, resulting in sailors being killed and oil spills mounting.",
     "source": "auto",
+    "support": [
+      {
+        "url": "https://www.gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954",
+        "outlet": "gulfnews"
+      },
+      {
+        "url": "https://www.aljazeera.com/tag/israel-iran-conflict",
+        "outlet": "aljazeera"
+      },
+      {
+        "url": "https://www.timesofisrael.com/liveblog-december-29-2026",
+        "outlet": "timesofisrael"
+      }
+    ],
+    "outlets": 3,
     "kind": "fighting"
+  },
+  {
+    "id": "d3d9d74ee998",
+    "date": "2026-12-29",
+    "conflict": "Cuba",
+    "conflict_id": "cuba",
+    "tier": "flash",
+    "title": "Trump hints at possible ground troops",
+    "description": "President Donald Trump said on Sunday that the United States does not rule out deploying ground forces to Cuba following recent air strikes, according to statements reported by the German outlet Welt.",
+    "source": "auto",
+    "support": [
+      {
+        "url": "https://www.afp.com/en/trump-hails-extremely-good-cuba-talks-world-warns-against-more-strikes",
+        "outlet": "afp"
+      },
+      {
+        "url": "https://www.aljazeera.com/amp/news/2026/12/28/trump-says-us-launched-strike-against-cuba",
+        "outlet": "aljazeera"
+      }
+    ],
+    "outlets": 2,
+    "kind": "military"
+  },
+  {
+    "id": "baaf2c43c773",
+    "date": "2026-12-29",
+    "conflict": "Cuba",
+    "conflict_id": "cuba",
+    "tier": "flash",
+    "title": "Cuba signals willingness for dialogue",
+    "description": "Cuban officials indicated on Sunday that they are ready for serious talks with the United States after the recent strikes, while noting an increased U.S. military presence in Havana, as reported by AP and Al Jazeera.",
+    "source": "auto",
+    "support": [
+      {
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPY084bEZ4R3hsTnpLOHVBZ0RKVV91WHZkYXdkQnVTMjRVZ0lmajFESVJGVlo4SS1ZWTQySmU1LUlxYzdCZ19YMGhJalpEU1d2ZEMyME1XRlNWMFRnRF9lc0xoTWNjQlliYjhQYmxCUEFjRWFlMVdqVUIyR29hUFlEaThBOXNIQ08wNHllbDZ0ZmhpTHhONVE?oc=5",
+        "outlet": "apnews"
+      },
+      {
+        "url": "https://www.afp.com/en/trump-hails-extremely-good-cuba-talks-world-warns-against-more-strikes",
+        "outlet": "afp"
+      },
+      {
+        "url": "https://www.aljazeera.com/amp/news/2026/12/28/trump-says-us-launched-strike-against-cuba",
+        "outlet": "aljazeera"
+      }
+    ],
+    "outlets": 3,
+    "kind": "politics"
   },
   {
     "id": "ab46c4f03481",
@@ -517,14 +617,14 @@
     "kind": "politics"
   },
   {
-    "id": "bc04d72702c1",
+    "id": "379d61682b54",
     "date": "2026-12-28",
     "conflict": "Kashmir",
-    "conflict_id": "kashmir",
     "tier": "flash",
-    "title": "Avalanches Kill Four Indian Soldiers in Kashmir",
-    "description": "At least four Indian Army soldiers were killed in avalanches while on operational duty in north Kashmir's Kupwara and Bandipora districts during severe winter storms.",
-    "source": "auto",
+    "title": "Avalanche kills four Indian soldiers in Kashmir",
+    "description": "An avalanche during severe winter storms in north Kashmir’s Kupwara and Bandipora districts killed four Indian Army soldiers on duty, as reported by the Indian military and local media.",
+    "source": "merged",
+    "conflict_id": "kashmir",
     "kind": "fighting"
   },
   {
@@ -550,14 +650,14 @@
     "kind": "politics"
   },
   {
-    "id": "2ef886cf5720",
+    "id": "276a832865e5",
     "date": "2026-12-28",
     "conflict": "Cuba",
-    "conflict_id": "cuba",
     "tier": "flash",
-    "title": "US launches military strike against Cuba",
-    "description": "The US launched a military strike against Cuba, targeting a military facility and naval shipyard in Havana.",
-    "source": "auto",
+    "title": "US military strikes on Havana, Cuba",
+    "description": "The United States carried out air strikes on a military facility and naval shipyard in Havana, Cuba. In response, North Korean leader Kim Jong Un urged Cuba to safeguard its sovereignty.",
+    "source": "merged",
+    "conflict_id": "cuba",
     "kind": "fighting"
   },
   {
@@ -583,28 +683,6 @@
     "kind": "fighting"
   },
   {
-    "id": "b5ab49728ce9",
-    "date": "2026-12-28",
-    "conflict": "Cuba",
-    "conflict_id": "cuba",
-    "tier": "flash",
-    "title": "US Strikes on Havana",
-    "description": "The US launched military strikes on Havana, prompting a response from Cuba.",
-    "source": "auto",
-    "kind": "fighting"
-  },
-  {
-    "id": "112a3421ea92",
-    "date": "2026-12-28",
-    "conflict": "Cuba",
-    "conflict_id": "cuba",
-    "tier": "flash",
-    "title": "Kim Jong Un's Statement",
-    "description": "North Korean leader Kim Jong Un urged Cuba to 'safeguard its sovereignty' following the US strikes.",
-    "source": "auto",
-    "kind": "politics"
-  },
-  {
     "id": "503d99fdacc6",
     "date": "2026-12-27",
     "conflict": "Gaza",
@@ -627,15 +705,15 @@
     "kind": "politics"
   },
   {
-    "id": "1674b06922a9",
+    "id": "78424303669f",
     "date": "2026-12-27",
     "conflict": "Sudan",
     "tier": "war",
-    "title": "Gallabat clash sparks Sudan‑Ethiopia diplomatic row",
-    "description": "Sudan’s army said RSF fighters crossed from Ethiopia and attacked Gallabat but were repelled; the RSF claimed it seized the town. Khartoum then declared Ethiopia an aggressor state for allowing the incursion.",
+    "title": "Gallabat clash leads Sudan to label Ethiopia aggressor",
+    "description": "Sudan’s army said RSF fighters crossed from Ethiopia and attacked Gallabat, prompting Khartoum to declare Ethiopia an aggressor state for allowing the incursion.",
     "source": "merged",
     "conflict_id": "sudan",
-    "kind": "politics"
+    "kind": "fighting"
   },
   {
     "id": "df61edb7a8a0",
@@ -754,8 +832,23 @@
     "conflict_id": "sudan",
     "tier": "war",
     "title": "Sudan declares Ethiopia an aggressor state",
-    "description": "Sudan's foreign ministry announced that Ethiopia was an \"aggressor state\" after accusing it of allowing RSF forces to launch cross‑border attacks, a diplomatic escalation that followed the fighting that began on 25 December.",
+    "description": "Sudan’s foreign minister announced that Ethiopia was an aggressor after accusing it of allowing RSF fighters to launch cross‑border attacks.",
     "source": "auto",
+    "support": [
+      {
+        "url": "https://www.aljazeera.com/where/sudan",
+        "outlet": "aljazeera"
+      },
+      {
+        "url": "https://www.africanews.com/2026/12/28/sudan-declares-ethiopia-an-aggressor-state-as-thousands-flee-border-clashes",
+        "outlet": "africanews"
+      },
+      {
+        "url": "https://allafrica.com/stories/202612280219.html",
+        "outlet": "allafrica"
+      }
+    ],
+    "outlets": 5,
     "kind": "politics"
   },
   {
@@ -913,6 +1006,32 @@
     "kind": "politics"
   },
   {
+    "id": "a19f5d7ea58f",
+    "date": "2026-12-26",
+    "conflict": "Gaza",
+    "conflict_id": "gaza",
+    "tier": "war",
+    "title": "Israeli strikes kill 14-18 in Gaza",
+    "description": "Israeli strikes killed between 14 and 18 people in Gaza on January 1, 2027. The Israeli military claimed the attacks targeted militants, while Hamas accused Israel of using the ceasefire as cover for attacks on civilians. This was the highest daily toll under Prime Minister Eisenkot.",
+    "source": "auto",
+    "support": [
+      {
+        "url": "https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html",
+        "outlet": "nytimes"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQNUg5LWRvZk1tajhWN3FOblNoTExhVkRkUmwzZE5BeWtoajRMSExUTmlFd01uSy1ZX3hHQl9pQXZBQTdVbnlzaWVWRjBjMEQtbnhMMzFTR1JpbmlEOTRNR2tvUjhPR1F6b1lSemhTU2Z6cG5DcTgxZ0pJaUVHTFh6UTBMWW5Ib2tKTXZoaGdqRVNPbXJmU2tzNF9sTUk4a0dqcUhsNkxEcm9wMDBUTWJJV0xrQmdDcUdK?oc=5",
+        "outlet": "reuters"
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+        "outlet": "bbc"
+      }
+    ],
+    "outlets": 13,
+    "kind": "fighting"
+  },
+  {
     "id": "00b0b1773be9",
     "date": "2026-12-25",
     "conflict": "Iran",
@@ -924,12 +1043,12 @@
     "kind": "politics"
   },
   {
-    "id": "a16fc7fa9ee8",
+    "id": "6deaa1380e1f",
     "date": "2026-12-25",
     "conflict": "Sudan",
     "tier": "war",
-    "title": "Border clashes near Gallabat on Sudan‑Ethiopia frontier",
-    "description": "The Sudanese army said RSF fighters crossed from Ethiopia and were repelled with drone strikes that killed three attackers near Gallabat, while other reports simply note fighting between the forces along the Sudan‑Ethiopia border.",
+    "title": "RSF incursions from Ethiopia spark border clashes near Gallabat",
+    "description": "Sudanese forces reported RSF fighters entering from Ethiopia and engaging in clashes near the border towns of Gallabat and Gedaref, resulting in drone strikes that killed three attackers and displaced civilians.",
     "source": "merged",
     "conflict_id": "sudan",
     "kind": "fighting"
@@ -1067,14 +1186,55 @@
     "kind": "politics"
   },
   {
-    "id": "73db5237e8ec",
+    "id": "cdc7e68b938f",
     "date": "2026-12-25",
     "conflict": "Sudan",
     "conflict_id": "sudan",
     "tier": "war",
-    "title": "Border clashes in Gedaref",
-    "description": "The Sudanese army reported that RSF fighters crossed from Ethiopia and attacked SAF positions near the border town of Gallabat, triggering armed clashes and civilian displacement.",
+    "title": "Drone strikes in Gedaref kill three civilians",
+    "description": "Drone strikes in the eastern city of Gedaref killed three people, according to a hospital source, as the Sudanese army said RSF fighters had crossed from Ethiopia.",
     "source": "auto",
+    "support": [
+      {
+        "url": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
+        "outlet": "nytimes"
+      },
+      {
+        "url": "https://allafrica.com/stories/202612280219.html",
+        "outlet": "allafrica"
+      },
+      {
+        "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of",
+        "outlet": "aljazeera"
+      }
+    ],
+    "outlets": 7,
+    "kind": "fighting"
+  },
+  {
+    "id": "454ba418fd9c",
+    "date": "2026-12-25",
+    "conflict": "Sudan",
+    "conflict_id": "sudan",
+    "tier": "war",
+    "title": "Drone strikes in Gedaref",
+    "description": "Drone strikes killed three people in Sudan's eastern city of Gedaref, as the army said paramilitary Rapid Support Forces fighters had crossed from neighbouring Ethiopia to attack its positions.",
+    "source": "auto",
+    "support": [
+      {
+        "url": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
+        "outlet": "nytimes"
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+        "outlet": "bbc"
+      },
+      {
+        "url": "https://www.france24.com/en/live-news/20261225-three-dead-as-sudan-army-says-rsf-attacked-from-ethiopia",
+        "outlet": "france24"
+      }
+    ],
+    "outlets": 8,
     "kind": "fighting"
   },
   {
@@ -5463,7 +5623,7 @@
     "title": "Machado convoy attacked",
     "description": "Pro‑Maduro (Chavista) supporters attacked Machado’s convoy as it traveled in western Venezuela; no injuries were reported.",
     "source": "auto",
-    "kind": "fighting"
+    "kind": "politics"
   },
   {
     "id": "71b11b19e97d",
@@ -7226,7 +7386,7 @@
     "title": "Protesters clash with police over minimum wage",
     "description": "Protesters in Venezuela clashed with police over the country's poor minimum wage",
     "source": "auto",
-    "kind": "fighting"
+    "kind": "politics"
   },
   {
     "id": "7a5a1a4ac487",
@@ -9417,7 +9577,7 @@
     "date": "2026-04-08",
     "conflict": "Iran",
     "tier": "war",
-    "title": "Ceasefire or end: By the time the ceasefire entered into force on 8 April 2026, Iranian…",
+    "title": "Ceasefire reference: By the time the ceasefire entered into force on 8 April 2026…",
     "description": "By the time the ceasefire entered into force on 8 April 2026, Iranian authorities reported more than 2,000 deaths and 26,500 injured from US and Israeli attacks.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/armed-conflicts-in-iran/",
@@ -9589,7 +9749,7 @@
     "date": "2026-02-28",
     "conflict": "Iran",
     "tier": "war",
-    "title": "Hostilities begin: Following joint US-Israeli strikes on 28 February 2026, which killed…",
+    "title": "Following joint US-Israeli strikes on 28 February 2026, which killed Iran’s Supreme…",
     "description": "Following joint US-Israeli strikes on 28 February 2026, which killed Iran’s Supreme Leader and other senior Iranian officials, a series of international armed conflicts broke out involving Iran and multiple States across the region.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/armed-conflicts-in-iran/",
@@ -9662,7 +9822,7 @@
     "date": "2025-12-27",
     "conflict": "Thai–Cambodia border",
     "tier": "flash",
-    "title": "Ceasefire or end: Through autumn 2025, renewed skirmishes and border incidents led to…",
+    "title": "Ceasefire reference: Through autumn 2025, renewed skirmishes and border incidents led to…",
     "description": "Through autumn 2025, renewed skirmishes and border incidents led to further escalation in early December, until a new ceasefire on 27 December 2025 and the eventual release of Cambodian prisoners of war.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/armed-conflicts-in-cambodia-and-thailand/",
@@ -9695,7 +9855,7 @@
     "date": "2025-12-20",
     "conflict": "E. DR Congo",
     "tier": "war",
-    "title": "Ceasefire or end: MONUSCO (Bangladesh, Guatemala, India, Indonesia, Jordan, Kenya…",
+    "title": "MONUSCO (Bangladesh, Guatemala, India, Indonesia, Jordan, Kenya, Malawi, Morocco, Nepal…",
     "description": "MONUSCO (Bangladesh, Guatemala, India, Indonesia, Jordan, Kenya, Malawi, Morocco, Nepal, Pakistan, South Africa, Tanzania, Uruguay) [mandate extended until 20 December 2025]",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-democratic-republic-of-the-congo/",
@@ -9786,7 +9946,7 @@
     "date": "2025-10-02",
     "conflict": "Haiti",
     "tier": "flash",
-    "title": "Ceasefire or end: Multinational Security Support (MSS) mission to Haiti (until 2 October…",
+    "title": "Multinational Security Support (MSS) mission to Haiti (until 2 October 2025)",
     "description": "Multinational Security Support (MSS) mission to Haiti (until 2 October 2025)",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/non-international-armed-conflict-in-haiti/",
@@ -9902,7 +10062,7 @@
     "date": "2025-06-30",
     "conflict": "Ukraine",
     "tier": "war",
-    "title": "Ceasefire or end: From 1 July 2024 to 30 June 2025, at least 2,245 civilians were killed…",
+    "title": "From 1 July 2024 to 30 June 2025, at least 2,245 civilians were killed and 11,353 injured…",
     "description": "From 1 July 2024 to 30 June 2025, at least 2,245 civilians were killed and 11,353 injured in Ukraine, mostly as a result of Russian aerial attacks.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/international-armed-conflict-between-the-russian-federation-and-ukraine/",
@@ -9913,7 +10073,7 @@
     "date": "2025-06-24",
     "conflict": "Iran",
     "tier": "war",
-    "title": "Ceasefire or end: Ceasefire and related conflicts : A ceasefire took effect on 24 June…",
+    "title": "Ceasefire reference: Ceasefire and related conflicts : A ceasefire took effect on 24 June…",
     "description": "Ceasefire and related conflicts : A ceasefire took effect on 24 June 2025, reportedly with United States (US) support, amid competing claims about post-ceasefire strikes and limited retaliation.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-israel/",
@@ -9946,7 +10106,7 @@
     "date": "2025-06-22",
     "conflict": "Iran",
     "tier": "war",
-    "title": "Ceasefire or end: On the night of 21 to 22 June 2025, the United States launched…",
+    "title": "On the night of 21 to 22 June 2025, the United States launched Operation Midnight Hammer…",
     "description": "On the night of 21 to 22 June 2025, the United States launched Operation Midnight Hammer, using B2 stealth bombers and submarines to strike Iranian nuclear installations at Esfahan, Fordo and Natanz, thereby triggering an IAC.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/international-armed-conflict-between-iran-and-the-united-states/",
@@ -9957,7 +10117,7 @@
     "date": "2025-06-18",
     "conflict": "Thai–Cambodia border",
     "tier": "flash",
-    "title": "Escalation (not a new conflict): Political crisis in Thailand over handling of conflict…",
+    "title": "Political crisis in Thailand over handling of conflict with Cambodia : The subsequent…",
     "description": "Political crisis in Thailand over handling of conflict with Cambodia : The subsequent leak by Cambodian high official Hun Sen of his call with Thailand’s Prime Minister, Paetongtarn Shinawatra, on 18 June 2025 intensified political unrest, raised concerns…",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/armed-conflicts-in-cambodia-and-thailand/",
@@ -10065,7 +10225,7 @@
     "date": "2025-05-10",
     "conflict": "Kashmir",
     "tier": "flash",
-    "title": "Ceasefire or end: Hostilities persisted until 10 May 2025, when a ceasefire was agreed.",
+    "title": "Conflict ends: Hostilities persisted until 10 May 2025, when a ceasefire was agreed.",
     "description": "Hostilities persisted until 10 May 2025, when a ceasefire was agreed.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/armed-conflicts-in-india-and-pakistan/",
@@ -10153,7 +10313,7 @@
     "date": "2025-04-01",
     "conflict": "Sahel (Mali)",
     "tier": "war",
-    "title": "Ceasefire or end: Algeria (up until 1 April 2025; now declassified)",
+    "title": "Algeria (up until 1 April 2025; now declassified)",
     "description": "Algeria (up until 1 April 2025; now declassified)",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-mali/",
@@ -10196,7 +10356,7 @@
     "date": "2024-11-26",
     "conflict": "Lebanon",
     "tier": "flash",
-    "title": "Ceasefire or end: Starting from 8 October 2023, following the Israeli military…",
+    "title": "Ceasefire reference: Starting from 8 October 2023, following the Israeli military…",
     "description": "Starting from 8 October 2023, following the Israeli military intervention in Gaza, cross border hostilities between Israel and Hezbollah escalated, culminating in an Israeli ground operation in October 2024 and a ceasefire on 26 November 2024.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/armed-conflicts-in-lebanon/",
@@ -10251,7 +10411,7 @@
     "date": "2024-07-31",
     "conflict": "Mozambique",
     "tier": "flash",
-    "title": "Ceasefire or end: SAMIM (Angola, Botswana, Democratic Republic of Congo, Lesotho, Malawi…",
+    "title": "SAMIM (Angola, Botswana, Democratic Republic of Congo, Lesotho, Malawi, Namibia, Zambia…",
     "description": "SAMIM (Angola, Botswana, Democratic Republic of Congo, Lesotho, Malawi, Namibia, Zambia and Zimbabwe) (until 31 July 2024)",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/non-international-armed-conflict-in-mozambique/",
@@ -10273,7 +10433,7 @@
     "date": "2024-07-01",
     "conflict": "Sahel (Mali)",
     "tier": "war",
-    "title": "Hostilities begin: Since 1 July 2024, over 15,000 incidents of gender-based violence were…",
+    "title": "Since 1 July 2024, over 15,000 incidents of gender-based violence were registered, with…",
     "description": "Since 1 July 2024, over 15,000 incidents of gender-based violence were registered, with children increasingly reported as the victims of rape, sexual assault and forced marriage.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-mali/",
@@ -10306,7 +10466,7 @@
     "date": "2023-12-31",
     "conflict": "Sahel (Mali)",
     "tier": "war",
-    "title": "Ceasefire or end: France ended its mission on 9 November 2022, and MINUSMA completed its…",
+    "title": "France ended its mission on 9 November 2022, and MINUSMA completed its withdrawal on 31…",
     "description": "France ended its mission on 9 November 2022, and MINUSMA completed its withdrawal on 31 December 2023.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/non-international-armed-conflicts-in-mali/",
@@ -10478,7 +10638,7 @@
     "date": "1990-09-02",
     "conflict": "Moldova–Russian Federation",
     "tier": "flash",
-    "title": "Hostilities begin: Transdniestria declared its breakaway on 2 September 1990 and formed…",
+    "title": "Transdniestria declared its breakaway on 2 September 1990 and formed the ‘Moldavian…",
     "description": "Transdniestria declared its breakaway on 2 September 1990 and formed the ‘Moldavian Republic of Transdniestra’ (MRT) without international recognition, amid clashes that had already begun in late 1990 between Moldovan forces and separatists.",
     "source": "warwatch",
     "url": "https://warwatch.ch/situations/international-armed-conflict-between-moldova-and-russian-federation/",

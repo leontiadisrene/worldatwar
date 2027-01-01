@@ -1,7 +1,7 @@
 {
-  "updated": "2027-01-01T07:10:45+00:00",
+  "updated": "2027-01-01T14:14:17+00:00",
   "window_days": 7,
-  "feeds_ok": 22,
+  "feeds_ok": 21,
   "feeds_failed": [
     "https://sudantribune.com/feed/",
     "https://www.theguardian.com/world/africa/rss",
@@ -9,9 +9,10 @@
     "https://www.theguardian.com/world/asia/rss",
     "https://www.theguardian.com/world/middleeast/rss",
     "https://www.theguardian.com/world/rss",
-    "https://www.theguardian.com/world/ukraine/rss"
+    "https://www.theguardian.com/world/ukraine/rss",
+    "https://www.thestar.com/search/?f=rss&t=article&c=news/world&l=50&s=start_time&sd=desc"
   ],
-  "reports_read": 1136,
+  "reports_read": 1059,
   "note": "Headlines from news feeds only; unverified. A lead list, not part of the map.",
   "places": [
     {
@@ -67,9 +68,9 @@
           "date": "2026-12-30"
         },
         {
-          "title": "An airstrike on a Yemeni market leaves 12 people dead, and other Mideast news",
-          "outlet": "Associated Press",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdS1YRTE2MnpacjNFN3JGelpFcGJla29MNHdQeGxiT1BRYUwzcWJHcXY0U3pMR1g1TngyaTdsN01aRDJHUmRsbUdCdjBPSTRkYVhObVhMZS1zZENwZUExQVVydGszT05JQnNOaGkxQS1xQTQ1S3UtQ0FPUnlJOWZsbllyY25HT3ZNUk1senhQSGExME12YW9rXzlaemVzR2dWSEcxUQ?oc=5",
+          "title": "Yemen's Houthis say Saudi airstrike kills 37 in Mocha",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5",
           "date": "2026-12-29"
         }
       ]
@@ -78,12 +79,18 @@
       "place": "Nigeria",
       "status": "reference",
       "conflict": "Nigeria",
-      "items": 4,
+      "items": 5,
       "outlets": 2,
-      "fighting": 4,
+      "fighting": 5,
       "rising": false,
-      "newest": "2026-12-31",
+      "newest": "2027-01-01",
       "headlines": [
+        {
+          "title": "Nigeria: Troops Killed 2,357 Terrorists, Rescued 4,486 Kidnap Victims in 2026 - DHQ",
+          "outlet": "AllAfrica (conflict)",
+          "url": "https://allafrica.com/stories/202701010004.html",
+          "date": "2027-01-01"
+        },
         {
           "title": "Nigeria: How Military Rescued Many Abductees Before Christmas, Kill Scores of Terrorists",
           "outlet": "AllAfrica (conflict)",
@@ -95,12 +102,6 @@
           "outlet": "AllAfrica (conflict)",
           "url": "https://allafrica.com/stories/202612310018.html",
           "date": "2026-12-31"
-        },
-        {
-          "title": "Nigeria: Troops Arrest Two Suspects Over Killing of 17-Year-Old in Plateau",
-          "outlet": "AllAfrica (conflict)",
-          "url": "https://allafrica.com/stories/202612300137.html",
-          "date": "2026-12-30"
         }
       ]
     },
@@ -201,19 +202,49 @@
       ]
     },
     {
+      "place": "Ukraine",
+      "status": "tracked",
+      "conflict": "Ukraine",
+      "items": 39,
+      "outlets": 10,
+      "fighting": 24,
+      "rising": false,
+      "newest": "2027-01-01",
+      "headlines": [
+        {
+          "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTEc1TXZoSDM2OG5rY19icDBsQXhTdVJBVVpTa2ROTnp2NTl6d1JySDQtMjFuckxPdzVPMUtuUkRaNFQ0NlY0aWpNNTh4WmVYY3dKUXdOMURjenZZbWE2ZU5ERUNaQ0RGOUhnTFdmTGNyNTNvRzJrY2pnRGRmNVdDTFBvanBteXdhNVk3UG5lblQwTTcybXhQWkt0b3pnRTF6N25lQQ?oc=5",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "Ukraine reports six civilians killed during new year truce with Russia",
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "Moscow violates New Year ceasefire over 5,000 times as Russian attacks kill at least 6, injure 15 across Ukraine over past day",
+          "outlet": "Kyiv Independent",
+          "url": "https://kyivindependent.com/moscow-violates-new-year-ceasefire-over-5-000-times-as-russian-attacks-kill-at-least-6-injure-15-across-ukraine-over-past-day/",
+          "date": "2027-01-01"
+        }
+      ]
+    },
+    {
       "place": "Cuba",
       "status": "tracked",
       "conflict": "Cuba",
-      "items": 24,
-      "outlets": 10,
+      "items": 23,
+      "outlets": 8,
       "fighting": 19,
       "rising": false,
       "newest": "2027-01-01",
       "headlines": [
         {
-          "title": "Betting on the Cuba strike: What we know",
-          "outlet": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know?traffic_source=rss",
+          "title": "Burkina Faso activists express solidarity with Cuba following US military strikes",
+          "outlet": "Africanews",
+          "url": "http://www.africanews.com/2026/12/31/burkina-faso-activists-express-solidarity-with-cuba-following-us-military-strikes/",
           "date": "2027-01-01"
         },
         {
@@ -231,42 +262,12 @@
       ]
     },
     {
-      "place": "Ukraine",
-      "status": "tracked",
-      "conflict": "Ukraine",
-      "items": 31,
-      "outlets": 10,
-      "fighting": 18,
-      "rising": false,
-      "newest": "2026-12-31",
-      "headlines": [
-        {
-          "title": "Russian FPV drone kills 33-year-old civic activist fighting on Ukraine's front line",
-          "outlet": "Kyiv Independent",
-          "url": "https://kyivindependent.com/russian-fpv-drone-kills-33-year-old-civic-activist-fighting-on-ukraines-front-line/",
-          "date": "2026-12-31"
-        },
-        {
-          "title": "Child killed, 2 other people injured in Kharkiv as Russia violates New Year's ceasefire",
-          "outlet": "Kyiv Independent",
-          "url": "https://kyivindependent.com/child-killed-2-other-people-injured-in-kharkiv-as-russia-violates-new-years-ceasefire/",
-          "date": "2026-12-31"
-        },
-        {
-          "title": "Russia, Ukraine exchange deadly strikes hours before truce",
-          "outlet": "Dawn",
-          "url": "https://www.dawn.com/news/2054918/russia-ukraine-exchange-deadly-strikes-hours-before-truce",
-          "date": "2026-12-31"
-        }
-      ]
-    },
-    {
       "place": "Sudan",
       "status": "tracked",
       "conflict": "Sudan",
-      "items": 6,
+      "items": 7,
       "outlets": 6,
-      "fighting": 5,
+      "fighting": 4,
       "rising": false,
       "newest": "2027-01-01",
       "headlines": [
@@ -277,15 +278,15 @@
           "date": "2027-01-01"
         },
         {
-          "title": "UN condemns drone strike that killed Al Jazeera cameraman in Sudan",
-          "outlet": "Al Jazeera",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan?traffic_source=rss",
-          "date": "2026-12-31"
-        },
-        {
           "title": "Al Jazeera Journalist Killed in Strikes on Sudan Hotel",
           "outlet": "The New York Times",
           "url": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+          "outlet": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
           "date": "2026-12-31"
         }
       ]
@@ -296,16 +297,10 @@
       "conflict": "E. DR Congo",
       "items": 4,
       "outlets": 4,
-      "fighting": 3,
+      "fighting": 2,
       "rising": false,
       "newest": "2027-01-01",
       "headlines": [
-        {
-          "title": "DR Congo, rebel alliance announce ‘humanitarian pause’ in fighting",
-          "outlet": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting?traffic_source=rss",
-          "date": "2026-12-31"
-        },
         {
           "title": "Congo and rebel groups agree to one-month fighting pause for delivery of humanitarian aid",
           "outlet": "Associated Press",
@@ -313,10 +308,64 @@
           "date": "2026-12-31"
         },
         {
-          "title": "Congo and rebel groups agree to one-month fighting pause for delivery of humanitarian aid",
-          "outlet": "Toronto Star",
-          "url": "https://www.thestar.com/news/world/africa/congo-and-rebel-groups-agree-to-one-month-ceasefire-for-delivery-of-humanitarian-aid/article_d013fe1c-2701-5707-86b3-15b9e47eaa65.html",
+          "title": "Congo and Rwanda-backed rebels announce one-month pause in fighting in east",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWlMxQXEtZ25raEZzd1d6Uy14T200Y3ZSNnVSZnNqWUJvTmFPdm0tc2JSa09iR2pnek1LaTRneHlpdzUxdVIyWThhS1JEQlFKeTdnTEVHYjQtUnFUcmZsQjMxOWMyOUo4MWwzN1hRaDJtUFFxU2NXd013M3JQaE83bldfeUxLTndad2lBZ0ZKTGt4Vm1ZaVBfdzN5NWpVUVRZaDFPSXB4RE9YcnUxdExsTmYyM3c?oc=5",
           "date": "2026-12-31"
+        },
+        {
+          "title": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
+          "outlet": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOREF5RHBBc3hPUXpBbmZoWXpuWnp6YVQtb21zLUU5WUtzdWg2cndkQnJuOW1GUEZCdVNQNERTejFUYWdHVld5Yk1XUjlUT29XYjhnc1dpZDFEa1phVFEwaE5zQmpnSHNFRkRZd2U1dEdtUlFKRFhqU2tKUk5OVE90TlRnYw?oc=5",
+          "date": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "place": "Gaza",
+      "status": "tracked",
+      "conflict": "Gaza",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
+      "rising": false,
+      "newest": "2027-01-01",
+      "headlines": [
+        {
+          "title": "Israeli Strikes Kill 14 People in Gaza, Health Officials Say",
+          "outlet": "The New York Times",
+          "url": "https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "As world welcomes New Year, Israel kills 18 in Gaza including children",
+          "outlet": "Middle East Eye",
+          "url": "https://www.middleeasteye.net/news/israel-kills-10-gaza-including-children-world-welcomes-new-year",
+          "date": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "place": "Israel",
+      "status": "tracked",
+      "conflict": "Gaza",
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
+      "rising": false,
+      "newest": "2027-01-01",
+      "headlines": [
+        {
+          "title": "As world welcomes New Year, Israel kills 18 in Gaza including children",
+          "outlet": "Middle East Eye",
+          "url": "https://www.middleeasteye.net/news/israel-kills-10-gaza-including-children-world-welcomes-new-year",
+          "date": "2027-01-01"
+        },
+        {
+          "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
+          "outlet": "The Guardian",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSlRZd0cwTm9lRFNKVUI2cDY4ZnYtQ3EtLXFDR09YdnFYRy1kSjdHUHRYVG1kYW5qdWNmVXMwSUFMNnBsUC1BT2g0TF81RHBEdGVHa2dBYjNzaDljdXhiX19UYk0xS1NLUHNfSldwanM3ak9rTnp4M0lhMld1SjIwaGRoNVZCOVBkWFJ3YUxSUGtDaDdMR0FWd1RBd21BTVQyX3JrdWlaSXMtTEMzT29xQ2tDSGJUcnRsemllUThRY1AzUQ?oc=5",
+          "date": "2026-12-27"
         }
       ]
     },
@@ -324,9 +373,9 @@
       "place": "Pakistan",
       "status": "tracked",
       "conflict": "Kashmir",
-      "items": 3,
-      "outlets": 3,
-      "fighting": 3,
+      "items": 2,
+      "outlets": 2,
+      "fighting": 2,
       "rising": false,
       "newest": "2026-12-31",
       "headlines": [
@@ -341,36 +390,6 @@
           "outlet": "Reuters",
           "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNa3p3Y0wzY29XWTRCY1A5dWZTX19lNmw2WXhuUk5tN2hRNlB1R1lLVTExMlR5ZnhvTzhYNXNOMVhVdWxPbEN4WmdiU0NJZVJkbUE1RG5oN2drNkZhVjctcnYteVgyeVNQc1RNUUZyY3FKd29DeU1lbXB5bXJwZG5VanNiSXZWZDlEVnhQb0daVTZCOXB1Uy15R2ZzbUVUTnRHR2Fpd1gzcGRvRF9oVkJ1OVNZODJBRDlZQkVJd2hn?oc=5",
           "date": "2026-12-31"
-        },
-        {
-          "title": "Militants target Pakistani troops in flashpoint southwest province and leave 18 soldiers dead",
-          "outlet": "Toronto Star",
-          "url": "https://www.thestar.com/news/world/asia/pakistan-says-over-4-800-militants-killed-in-past-year-including-22-in-most-recent-fighting/article_b915d050-561b-5549-9501-21f7049c902a.html",
-          "date": "2026-12-31"
-        }
-      ]
-    },
-    {
-      "place": "Israel",
-      "status": "tracked",
-      "conflict": "Gaza",
-      "items": 2,
-      "outlets": 2,
-      "fighting": 2,
-      "rising": false,
-      "newest": "2026-12-27",
-      "headlines": [
-        {
-          "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
-          "outlet": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSlRZd0cwTm9lRFNKVUI2cDY4ZnYtQ3EtLXFDR09YdnFYRy1kSjdHUHRYVG1kYW5qdWNmVXMwSUFMNnBsUC1BT2g0TF81RHBEdGVHa2dBYjNzaDljdXhiX19UYk0xS1NLUHNfSldwanM3ak9rTnp4M0lhMld1SjIwaGRoNVZCOVBkWFJ3YUxSUGtDaDdMR0FWd1RBd21BTVQyX3JrdWlaSXMtTEMzT29xQ2tDSGJUcnRsemllUThRY1AzUQ?oc=5",
-          "date": "2026-12-27"
-        },
-        {
-          "title": "Clashes Erupt at Major Pro-Netanyahu Rally Against Israel’s New Government",
-          "outlet": "The New York Times",
-          "url": "https://www.nytimes.com/2026/12/26/world/middleeast/israel-protests-netanyahu-eisenkot.html",
-          "date": "2026-12-27"
         }
       ]
     }
