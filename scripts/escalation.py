@@ -306,12 +306,46 @@ def renewed_between(c, history, today):
 WAR_DAYS, WAR_DEATHS = 3, 25          # sustained and deadly: fighting on 3 days of the last 14, at least 25 reported dead
 
 
+def ended_in_law(c):
+    """The armed conflict War WATCH lists for this card has ended -> its end label, otherwise None."""
+    ref = c.get("reference") or {}
+    if ref.get("status") != "ended" or ref.get("incomplete"):
+        return None
+    ends = [r.get("end") for r in ref.get("conflicts") or [] if not r.get("separate") and r.get("end")]
+    return "; ".join(dict.fromkeys(ends)) or "ended"
+
+
+def ended_in_law(c):
+    """The armed conflict War WATCH lists for this card has ended -> its end label, otherwise None."""
+    ref = c.get("reference") or {}
+    if ref.get("status") != "ended" or ref.get("incomplete"):
+        return None
+    ends = [r.get("end") for r in ref.get("conflicts") or [] if not r.get("separate") and r.get("end")]
+    return "; ".join(dict.fromkeys(ends)) or "ended"
+
+
 def promote(c, f):
     """A followed flashpoint with sustained, deadly fighting is an Active war; it steps back when the fighting stops.
     One strike is not a war. Reference-only entries are judged by UCDP counts instead (scripts/activity.py)."""
     if c.get("live", True) is False:
         return
-    if c.get("tier") == "flash" and f["active14"] >= WAR_DAYS and f["deaths14"] >= WAR_DEATHS:
+    sustained = f["active14"] >= WAR_DAYS and f["deaths14"] >= WAR_DEATHS
+    ended = ended_in_law(c)
+    c.pop("situation_note", None)
+    # A war that has ended is not shown as active again because of the political and security crisis after it.
+    # Only new sustained, deadly fighting does that. The legal classification itself is never changed here.
+    if ended and not sustained:
+        if c.get("tier") == "war":
+            if c.get("auto_tier"):
+                c["tier"] = c.pop("auto_tier")
+            else:
+                c["tier"], c["legal_hold"] = "flash", "war"
+        c["situation_note"] = (f"War WATCH lists the armed conflict as ended ({ended}). The political and security situation "
+                               "is followed separately and does not change that.")
+        return
+    if c.get("legal_hold"):
+        c["tier"] = c.pop("legal_hold")
+    if c.get("tier") == "flash" and sustained:
         c["auto_tier"], c["tier"] = "flash", "war"
     elif c.get("tier") == "war" and c.get("auto_tier") and f["violent_30"] < 2:
         c["tier"] = c.pop("auto_tier")

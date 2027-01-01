@@ -458,7 +458,7 @@ class Reference(unittest.TestCase):
         lin = copy.deepcopy(WW["lineages"]["986"])
         lin["timeline"] = [e for e in lin["timeline"] if e["kind"] != "first_hostilities"] + [
             {"date": "2010-01-01", "precision": "year", "approx": False, "kind": "first_hostilities", "label": "Hostilities begin",
-             "quote": "q", "basis": "text", "verified": "rule", "source_id": "c-ukr"}]
+             "quote": "Hostilities began in 2010.", "basis": "text", "verified": "rule", "source_id": "c-ukr"}]
         ww2 = {"meta": WW["meta"], "lineages": {"986": lin}}
         r = w.build_reference(conflict(when="Since 2014"), ww2, RULE, TODAY)
         d = {x["field"]: x["text"] for x in r["disagreements"]}

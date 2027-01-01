@@ -1400,9 +1400,12 @@ def disagreements(conflict, confs, status, reviewed, timeline=None):
     timeline = timeline or []
     out = []
     when = f" (reviewed {reviewed})" if reviewed else ""
-    if status == "ended" and conflict.get("tier") == "war":
-        out.append({"field": "status", "text": f"War WATCH lists this as ended{when}, but the live reports on this page describe an "
-                    "active war. For the current state the newest Tier 1 reports apply; both are shown."})
+    seen = (conflict.get("escalation") or {}).get("evidence")
+    # the same bar as escalation.promote: without new sustained, deadly fighting that step takes the war dot away
+    steps_down = isinstance(seen, dict) and (seen.get("violent_days_14", 0) < 3 or seen.get("deaths_14", 0) < 25)
+    if status == "ended" and conflict.get("tier") == "war" and not steps_down:
+        out.append({"field": "status", "text": f"War WATCH lists this armed conflict as ended{when}, while newer reports describe "
+                    "active fighting. The legal classification and the current fighting are reported separately."})
     tc, score = conflict.get("tier_changed"), (conflict.get("escalation") or {}).get("score")
     if (isinstance(tc, dict) and tc.get("to") in ("flash", "watch") and conflict.get("live") is not False
             and isinstance(score, (int, float)) and score >= 60):
@@ -1475,6 +1478,8 @@ def build_reference(conflict, ww, rule, today=None):
                 timeline.append(event)
             elif not event["owner"]:
                 review.append(event)
+    import warwatch_timeline as wt         # entries stored earlier get today's stricter labels as well
+    timeline, review = wt.recheck(timeline, today), wt.recheck(review, today)
     rev = [p["updated"] for p in pages if p.get("updated")] or [(v.get("page") or {}).get("updated") for l in lins
                                                                   for v in l["versions"].values() if (v.get("page") or {}).get("updated")]
     reviewed = max(rev) if rev else None
@@ -1535,6 +1540,10 @@ def _selected_events(lins, today, rule=None):
         for t in lc.validated_events(lin, rule):
             if not t["owner"] or not lc.boundary(t.get("date"), today) or t.get("precision") != "day" or t.get("basis") != "text" or t["kind"] == "other":
                 continue
+            import warwatch_timeline as wt
+            t = wt.check_milestone(t, today)          # the event stays; a label its sentence does not support does not
+            if t["kind"] == "other":
+                t = dict(t, label=None)
             if any(x["owner"] == t["owner"] and x["date"] == t["date"] and similarity(x["text"], t["quote"])[0] >= SIMILARITY_THRESHOLD for x in evs):
                 continue
             evs.append({"owner": t["owner"], "date": t["date"], "text": t["quote"], "label": t.get("label"), "heading": t.get("heading", ""),
@@ -1569,6 +1578,8 @@ def apply(conflicts, history, today=None, ww_path=OUT_PATH, cfg_path=MAP_PATH, d
         for e in prior.values():
             if not e.get("owner"):
                 e["ownership_review"] = True
+        import warwatch_timeline as wt
+        stats["relabelled"] = sum(wt.retitle(e, today, _cut) for e in prior.values())
         refs = {}
         for c in conflicts:
             rule = rules.get(c.get("id"))
@@ -1590,6 +1601,7 @@ def apply(conflicts, history, today=None, ww_path=OUT_PATH, cfg_path=MAP_PATH, d
                     if evidence_key(e) not in seen:
                         ref["review"].append(dict(e, archived=True))
                         seen.add(evidence_key(e))
+                ref["review"] = wt.recheck(ref["review"], today)
             refs[c["id"]] = ref
             if not ref:
                 continue

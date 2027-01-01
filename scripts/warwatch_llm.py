@@ -14,6 +14,7 @@ free tiers, so every call is budgeted (MAX_ROUNDS) and paced; whatever the budge
 judged (rule labels / human review), never guessed.
 
 `update` is imported lazily because it insists on API keys in the environment; tests pass a fake `ask`."""
+import os
 import json
 import re
 import time
@@ -93,6 +94,7 @@ def _results(res):
 
 def _default_ask(log):
     """-> ask(prompt) -> [(family, result), ...] with one entry per model that answered."""
+    os.environ.setdefault("TAVILY_API_KEY", "not-needed")   # the judge searches nothing; the weekly job has no key
     import update                              # lazy: needs the API keys of the daily job in the environment
 
     def ask(prompt):

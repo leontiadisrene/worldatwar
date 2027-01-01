@@ -265,6 +265,102 @@ def version_diff_entries(versions):
     return out
 
 
+# --------------------------------------------------------------------------- explicit evidence
+# A milestone (began / ended / occupation) is only what the sentence itself says about its own date. A year next to a
+# cue word is not enough: anything else stays a "Dated development", which claims nothing.
+_NOUN = (r"(?:armed conflicts?|conflicts?|hostilities|fighting|clashes|war|insurgency|rebellion|uprising|"
+         r"armed confrontations?|NIACs?|IACs?)")
+_RENEWED = re.compile(r"\b(again|renew\w+|resum\w+|re-?erupt\w*|re-?ignit\w*|resurg\w+|flared up|another round)\b", re.I)
+_ONSET = re.compile(r"\b(?:began|begun|broke out|erupted|started|commenced|emerged|outbreak|took up arms|"
+                    r"first (?:armed )?(?:clashes|hostilities|attacks))\b[^.;]{0,40}$", re.I)
+_NOUN_SINCE = re.compile(rf"\b{_NOUN}\b[^.;]*\b(?:since|from at least)\b[^.;]{{0,20}}$", re.I)
+_LEADING_SINCE = re.compile(r"\bsince(?: early| mid| late)? *$", re.I)
+_ENDED = re.compile(rf"(?:\bEnded(?: early| mid| late| in| on)? *$|\b{_NOUN}\b[^.;]{{0,80}}\b(?:ended|ends|came to an end|"
+                    rf"terminated|ceased)\b[^.;]{{0,30}}$)", re.I)
+_UNTIL = re.compile(r"\b(?:ended|until)\b[^.;]{0,25}$", re.I)
+_NOT_AN_END = re.compile(r"mandate|extended until|reporting period|\bfrom (?:\d{1,2} )?[A-Z]?[a-z]* ?\d{4} (?:to|until)\b", re.I)
+_SOMETHING_ELSE_ENDED = re.compile(r"\b(?:period|mandate|mission|deployment|operation|review|term)\b[^.;]{0,25}"
+                                   r"\b(?:ended|ends|until)\b[^.;]{0,25}$", re.I)
+_CEASE_WORDS = re.compile(r"cease-?fire|truce|armistice|peace (?:agreement|accord|deal)", re.I)
+_FIGHT_WORDS = re.compile(r"\b(hostilities|fighting|clashes|offensive|invasion|invaded|strikes?|shelling|attacks?|"
+                          r"assaults?|raids?|bombard\w*|armed violence)\b", re.I)
+_INTENSIFIES = re.compile(r"\b(escalat\w*|intensif\w*|surge\w*|strikes?|clashes|skirmish\w*|offensive|assaults?|"
+                          r"bombard\w*|shelling|attacks?)\b", re.I)
+_DEESCALATION = re.compile(r"\bde-?escalat\w*", re.I)
+_POLITICAL = re.compile(r"\bpolitical (?:crisis|unrest|turmoil|tensions?|instability)\b", re.I)
+_PLACE = re.compile(r"\b(territor\w+|regions?|areas?|parts?|provinces?|cit(?:y|ies)|towns?|districts?|lands?|oblasts?|"
+                    r"peninsula|zone|Crimea|Golan|Strip|south\w*|north\w*|eastern|western)\b", re.I)
+_HOLDS = re.compile(r"\b(occup\w+|seiz\w+ control|took control|effective control)\b", re.I)
+_LEFT = re.compile(r"\b(ended|withdr[ae]w\w*|regain\w*|retook|recaptur\w+|restor\w+|liberat\w+|expelled|until)\b", re.I)
+UNCONFIRMED = "Dated development"
+
+
+def check_milestone(e, today):
+    """The same entry, relabelled when its sentence does not explicitly say what the label claims."""
+    kind, quote = e.get("kind"), str(e.get("quote") or "")
+    if e.get("basis") in ("data", "version-diff") or kind not in ("first_hostilities", "end", "occupation_start",
+                                                                 "occupation_end", "escalation"):
+        return e
+    hit = next((m for m in mentions(quote, today) if m["iso"] == e.get("date")), None)
+    before = quote[:hit["start"]] if hit else ""
+    after = quote[hit["end"]:hit["end"] + 60] if hit else ""
+    trusted = e.get("basis") == "heading" or e.get("verified") == "models"
+    other = dict(e, kind="other", to_type=None, label=UNCONFIRMED)
+    if kind == "first_hostilities":
+        if _RENEWED.search(quote):
+            return dict(e, kind="escalation", label="Fighting resumes (not a new conflict)")
+        said = (_ONSET.search(before) or _NOUN_SINCE.search(before)
+                or (_LEADING_SINCE.search(before) and re.search(rf"^[^.;]{{0,80}}\b{_NOUN}\b", after, re.I)))
+        return e if trusted or said else other
+    if kind == "end":
+        stated = _ENDED.search(before) or (_UNTIL.search(before) and re.search(rf"\b{_NOUN}\b", before, re.I)
+                                           and not _NOT_AN_END.search(quote))
+        if stated and not _SOMETHING_ELSE_ENDED.search(before):
+            return e
+        if _CEASE_WORDS.search(quote) and hit:
+            return dict(e, kind="ceasefire", label="Ceasefire reference")
+        return other
+    if kind == "escalation":
+        calming = _DEESCALATION.search(quote) and not _INTENSIFIES.search(_DEESCALATION.sub(" ", quote))
+        if calming or (_POLITICAL.search(quote) and not _FIGHT_WORDS.search(quote)):
+            return other
+        return e
+    if not _PLACE.search(quote):                       # captured soldiers are not an occupation: it needs ground
+        return other
+    if kind == "occupation_start":
+        if not _HOLDS.search(quote) or re.search(r"\bcontinu\w+ to occupy\b", quote, re.I):
+            return other
+        dated = re.search(r"\b(?:since|from|in|beginning|as of)\b[^.;]{0,20}$", before, re.I)
+        return e if dated or e.get("basis") == "heading" else other
+    return e if _LEFT.search(quote) else other
+
+
+# label prefixes of events already written to the history, including one used by an earlier version
+_TITLE_KINDS = {"Hostilities begin": "first_hostilities", "Conflict ends": "end", "Ceasefire or end": "end",
+                "Occupation begins": "occupation_start", "Occupation ends": "occupation_end",
+                "Escalation (not a new conflict)": "escalation"}
+
+
+def retitle(event, today, cut):
+    """Correct or remove the label at the front of a stored history title when its text does not say it."""
+    label, sep, _ = str(event.get("title") or "").partition(": ")
+    if not sep or label not in _TITLE_KINDS:
+        return False
+    text = str(event.get("description") or "")
+    got = check_milestone({"kind": _TITLE_KINDS[label], "date": event.get("date"), "quote": text, "basis": "text"}, today)
+    if got.get("kind") == _TITLE_KINDS[label] and label != "Ceasefire or end":
+        return False
+    event["title"] = cut(text if got.get("kind") == "other" else f"{got.get('label') or label_for(got['kind'])}: {text}", 90)
+    return True
+
+
+def recheck(entries, today):
+    """Apply check_milestone to stored entries too, and drop an archived copy of a statement that is still listed."""
+    live = {(e.get("date"), e.get("quote"), e.get("basis")) for e in entries if not e.get("archived")}
+    return [check_milestone(e, today) for e in entries
+            if not (e.get("archived") and (e.get("date"), e.get("quote"), e.get("basis")) in live)]
+
+
 # --------------------------------------------------------------------------- assembling
 
 
@@ -326,6 +422,7 @@ def build_timeline(sections_list, versions, today, judge=None, log=print, review
             log(f"  timeline judge unavailable ({str(e)[:120]}); keeping rule labels")
     for c in cands:
         c["label"] = label_for(c["kind"], c.get("to_type"))
+    cands = [check_milestone(c, today) for c in cands]
     current = next((v for v in versions if v.get("latest")), versions[-1] if versions else {})
     data = end_label_entries(current.get("conflicts", []), today) + version_diff_entries(versions)
     for d in data:

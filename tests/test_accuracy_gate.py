@@ -1,4 +1,5 @@
 """Event kinds, death counting and the UCDP status check."""
+import copy
 import json
 import os
 import sys
@@ -204,3 +205,182 @@ def test_tavily_own_meter_is_respected_and_a_month_never_passes_the_limit(monkey
                 usage["paid"][i] += 1
     assert 930 <= usage["credits_used"] <= 950, usage["credits_used"]
     assert max(usage["paid"].values()) - min(usage["paid"].values()) <= 1
+
+
+# ---------------------------------------------------------------- card lines (What / When / How) follow the news
+for _k in ("GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "TAVILY_API_KEY"):
+    os.environ.setdefault(_k, "test")
+import update            # noqa: E402
+import card_refresh      # noqa: E402
+
+CARD_DAY = date(2026, 12, 31)
+CUBA = {"id": "cuba", "name": "Cuba", "who": "United States vs Cuba", "what": "US threatens invasion citing alleged Cuban military buildup",
+        "when": "2024 (threats announced); no combat yet", "how": "Threats of invasion; US warship positioned near Cuba; diplomatic statements"}
+CARD_TABLE = {"cuba": ["cuba", "cuban", "havana"], "iran": ["iran", "hormuz", "houthi"], "sudan": ["sudan", "khartoum"]}
+CUBA_REPORTS = [
+    {"title": "US launches military strike against Cuba", "url": "https://www.aljazeera.com/news/2026/12/28/a",
+     "content": "The United States military has attacked Cuba, hitting a military facility and a naval shipyard in Havana.",
+     "published_date": "Mon, 28 Dec 2026 09:00:00 GMT"},
+    {"title": "U.S. military launches strikes against Cuba following weeks of anticipated action", "url": "https://apnews.com/article/b",
+     "content": "US forces hit warehouse units in Havana that housed Cuban drones.", "published_date": "Mon, 28 Dec 2026 07:00:00 GMT"},
+    {"title": "Cuba hopes international pressure will prevent further US attacks", "url": "https://www.bbc.co.uk/news/articles/c",
+     "content": "Cuba severed diplomatic relations after the airstrikes on Havana.", "published_date": "Wed, 30 Dec 2026 10:00:00 GMT"},
+]
+GOOD = {"what": "US strikes on Havana after accusing Cuba of a military buildup; Cuba severed diplomatic relations",
+        "when": "Threats from 2024; US airstrikes on Havana December 28, 2026",
+        "how": "US airstrikes on a military facility and naval shipyard in Havana"}
+
+
+def _card_conflicts():
+    return [copy.deepcopy(CUBA), {"id": "iran", "name": "Iran"}, {"id": "sudan", "name": "Sudan"},
+            {"id": "ww_yemen", "name": "Yemen", "live": False}, {"id": "ww_south", "name": "South Sudan", "live": False}]
+
+
+def _card_fake(proposal, verdict=None, log=None):
+    def ask(role, prompt, taken):
+        if log is not None:
+            log.append((role, set(taken)))
+        taken.add("qwen" if role == "B" else "llama")
+        if role == "B":
+            return proposal, "x"
+        if verdict is None:
+            raise RuntimeError("quota spent")
+        return verdict, "y"
+    return ask
+
+
+def _proposal(lines=GOOD, **kw):
+    return dict({"same_conflict": True, "outdated": True, "reports": {k: [1, 2, 3] for k in ("what", "when", "how", "latest")}}, **lines, **kw)
+
+
+def _verdict(names=("what", "when", "how"), reports=(1, 2, 3), ok=True):
+    return {"same_conflict": True, "lines": {n: {"ok": ok, "reports": list(reports)} for n in names}}
+
+
+def _cuba_check(proposal, verdict, reports=CUBA_REPORTS, log=None):
+    conflicts = _card_conflicts()
+    c = conflicts[0]
+    ev = card_refresh.evidence_for(c, reports, conflicts, CARD_TABLE, update, CARD_DAY)
+    return c, card_refresh.check_card(c, ev, card_refresh.confirmed_kinds(ev), CARD_DAY, _card_fake(proposal, verdict, log))
+
+
+def test_card_is_rewritten_when_outlets_and_two_models_agree():
+    log = []
+    c, (lines, _) = _cuba_check(_proposal(), _verdict(), log=log)
+    assert lines == ["how", "what", "when"] and c["when"] == GOOD["when"]
+    assert c["card"]["before"]["when"] == CUBA["when"] and c["card"]["updated"] == "2026-12-31"
+    assert len(c["card"]["sources"]) == 3
+    assert log == [("B", set()), ("A", {"qwen"})]                      # the second model is another family
+
+
+def test_card_stays_when_the_second_model_does_not_confirm():
+    c, (lines, note) = _cuba_check(_proposal(), _verdict(ok=False))
+    assert not lines and c["when"] == CUBA["when"] and note.startswith("rejected")
+    c, (lines, _) = _cuba_check(_proposal(), dict(_verdict(), same_conflict=False))
+    assert not lines and c["what"] == CUBA["what"]
+    c, (lines, _) = _cuba_check(_proposal(), _verdict(reports=[1]))     # it could only point to one outlet
+    assert not lines
+
+
+def test_card_rejects_what_no_report_says():
+    for bad in ({"when": "US airstrikes on Havana December 14, 2026"},           # invented date
+                {"how": "US airstrikes and a Marine landing near Santiago"},     # invented names
+                {"what": "Unprovoked US aggression against Cuba"},               # loaded wording
+                {"how": "US airstrikes on Havana left 2024 injured"}):           # casualty figures
+        c, (lines, note) = _cuba_check(_proposal(bad), _verdict(tuple(bad)))
+        assert not lines, (bad, note)
+
+
+def test_card_needs_two_outlets_and_the_same_conflict():
+    conflicts = _card_conflicts()
+    one = card_refresh.evidence_for(conflicts[0], CUBA_REPORTS[:1], conflicts, CARD_TABLE, update, CARD_DAY)
+    assert card_refresh.confirmed_kinds(one) == []
+    wire = [dict(CUBA_REPORTS[0]), dict(CUBA_REPORTS[0], url="https://apnews.com/article/z")]   # one story, reprinted
+    assert card_refresh.confirmed_kinds(card_refresh.evidence_for(conflicts[0], wire, conflicts, CARD_TABLE, update, CARD_DAY)) == []
+    name = card_refresh.names_conflict
+    by = {c["id"]: c for c in conflicts}
+    assert not name("Houthis attack Yemen port", by["iran"], conflicts, CARD_TABLE)          # belongs to Yemen
+    assert name("Iran and Yemen's Houthis attack shipping", by["iran"], conflicts, CARD_TABLE)
+    assert not name("South Sudan army attacks town", by["sudan"], conflicts, CARD_TABLE)
+    assert name("Sudan drone strike kills dozens", by["sudan"], conflicts, CARD_TABLE)
+    assert not name("US launches strike on Venezuela boat", by["cuba"], conflicts, CARD_TABLE)
+    assert not name("Yemen urges restraint over US airstrikes on Cuba", by["cuba"], conflicts, CARD_TABLE)   # a comment
+    assert not name("Yemen sends help after US airstrikes on Cuba", by["ww_yemen"], conflicts, CARD_TABLE)
+    assert name("Sudanese army shells market", by["sudan"], conflicts, CARD_TABLE)
+    assert not name("South Sudanese troops clash", by["sudan"], conflicts, CARD_TABLE)
+
+
+def test_card_check_timing():
+    conflicts = _card_conflicts()
+    c = conflicts[0]
+    ev = card_refresh.evidence_for(c, CUBA_REPORTS, conflicts, CARD_TABLE, update, CARD_DAY)
+    assert card_refresh.due(c, ev, ["fighting"], CARD_DAY)[0] == 0      # "no combat yet" against strikes: first in line
+    c["card"] = {"checked": "2026-12-31", "seen": "2026-12-30", "kinds": ["fighting"]}
+    assert card_refresh.due(c, ev, ["fighting"], CARD_DAY) is None      # once a day at most
+    calm = dict(c, when="Since 2024", what="US strikes on Havana", how="Airstrikes")
+    calm["card"] = {"checked": "2026-12-28", "seen": "2026-12-28", "kinds": ["fighting"]}
+    assert card_refresh.due(calm, ev, ["fighting"], CARD_DAY) is None                  # nothing new in kind, checked 3 days ago
+    assert card_refresh.due(calm, ev, ["ceasefire", "fighting"], CARD_DAY) is not None  # a ceasefire appears: checked at once
+
+
+def test_card_models_unavailable_leaves_it_for_the_next_run():
+    conflicts = _card_conflicts()
+    try:
+        c, _ = _cuba_check(_proposal(), None)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("should have raised")
+    saved = update.run_researcher
+    update.run_researcher = _card_fake(_proposal(), None)
+    try:
+        assert card_refresh.run(conflicts, {"cuba": CUBA_REPORTS}, update, None, CARD_TABLE, CARD_DAY, radar_path="/nonexistent") == 0
+    finally:
+        update.run_researcher = saved
+    assert conflicts[0]["when"] == CUBA["when"] and "card" not in conflicts[0]
+
+
+def test_reference_entry_keeps_war_watch_lines_and_gets_a_latest_line():
+    conflicts = _card_conflicts()
+    c = conflicts[3]
+    c.update(what="Non-international armed conflict (legal classification by War WATCH)", how="Background text.", when="War WATCH: 2015")
+    reports = [{"title": "Saudi air strikes hit Yemen port", "url": "https://www.bbc.co.uk/news/1", "content": "Strikes on Mukalla.",
+                "published_date": "Tue, 29 Dec 2026 09:00:00 GMT"},
+               {"title": "Yemen: air strikes on Mukalla port reported", "url": "https://www.aljazeera.com/news/2", "content": "",
+                "published_date": "Tue, 29 Dec 2026 11:00:00 GMT"}]
+    ev = card_refresh.evidence_for(c, reports, conflicts, {}, update, CARD_DAY)
+    text = "Air strikes hit Mukalla port in Yemen on December 29, 2026"
+    lines, note = card_refresh.check_card(c, ev, card_refresh.confirmed_kinds(ev), CARD_DAY,
+                                          _card_fake(_proposal({"latest": text}), _verdict(("latest",), (1, 2))))
+    assert lines == ["latest"], note
+    assert c["card"]["latest"] == text and c["how"] == "Background text." and c["when"] == "War WATCH: 2015"
+
+
+def _ended_card(**extra):
+    return dict({"id": "v", "name": "Venezuela", "tier": "war", "reference": {"status": "ended", "conflicts": [
+        {"title": "US vs Venezuela", "status": "ended", "end": "Ended January 2026"}]}}, **extra)
+
+
+def _hits(days, deaths):
+    return [{"date": date(2027, 1, d).isoformat(), "conflict": "Venezuela", "title": f"Air strikes kill {deaths} in Caracas district {d}",
+             "description": ""} for d in days]
+
+
+def test_an_ended_war_is_not_shown_as_active_because_of_the_crisis_after_it():
+    today = date(2027, 1, 10)
+    c = _ended_card()
+    unrest = [{"date": "2027-01-08", "conflict": "Venezuela", "title": "Protesters clash with police over minimum wage", "description": ""}]
+    escalation.promote(c, escalation.features(unrest, "Venezuela", today))
+    assert c["tier"] == "flash" and "Ended January 2026" in c["situation_note"]
+    assert c["reference"]["status"] == "ended"                   # the legal classification is never rewritten
+    escalation.promote(c, escalation.features(_hits([5, 7, 9], 12), "Venezuela", today))
+    assert c["tier"] == "war" and "situation_note" not in c      # new sustained, deadly fighting is still shown
+    ongoing = _ended_card(reference={"status": "ongoing"})
+    escalation.promote(ongoing, escalation.features(unrest, "Venezuela", today))
+    assert ongoing["tier"] == "war"
+
+
+def test_political_unrest_is_not_fighting():
+    for title in ["Protesters clash with police over minimum wage", "Government supporters attacked the opposition rally"]:
+        assert event_kind.kind(title) == "politics", title
+    assert event_kind.kind("Troops open fire as protesters clash with police, five dead") == "fighting"

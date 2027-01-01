@@ -247,5 +247,53 @@ class Geography(unittest.TestCase):
         self.assertEqual(set(self.g.codes_in_text("Israel and the United States vs Iran")), {"376", "840", "364"})
 
 
+class StrictLabels(unittest.TestCase):
+    """A milestone is shown only when its own sentence says it, whatever the keyword rules or models proposed."""
+    def got(self, kind, quote, iso, precision="day", **extra):
+        e = dict({"date": iso, "precision": precision, "kind": kind, "basis": "text", "quote": quote,
+                  "label": tl.label_for(kind)}, **extra)
+        return tl.check_milestone(e, TODAY)["kind"]
+
+    def test_the_end_of_a_period_is_not_the_end_of_a_war(self):
+        for quote in ("From 1 July 2024 to 30 June 2025, at least 2,245 civilians were killed in the fighting.",
+                      "The mission's mandate was extended until 30 June 2025 amid the conflict.",
+                      "The conflict was assessed for the reporting period that ended on 30 June 2025."):
+            self.assertNotEqual(self.got("end", quote, "2025-06-30"), "end", quote)
+
+    def test_an_end_needs_explicit_words(self):
+        self.assertEqual(self.got("end", "Hostilities between the two groups ended on 30 June 2025.", "2025-06-30"), "end")
+
+    def test_a_ceasefire_is_not_the_end(self):
+        self.assertEqual(self.got("end", "The parties agreed a ceasefire on 30 June 2025.", "2025-06-30"), "ceasefire")
+
+    def test_renewed_fighting_is_not_the_first_fighting(self):
+        for quote in ("Heavy fighting erupted again in early December 2025 before a further ceasefire.",
+                      "Hostilities resumed in December 2025."):
+            self.assertEqual(self.got("first_hostilities", quote, "2025-12-01", "month"), "escalation", quote)
+
+    def test_a_real_start_is_still_a_start(self):
+        self.assertEqual(self.got("first_hostilities", "The armed conflict began in December 2025.", "2025-12-01", "month"),
+                         "first_hostilities")
+
+    def test_captured_soldiers_are_not_an_occupation(self):
+        self.assertEqual(self.got("occupation_start", "Thailand has held the eighteen captured soldiers since December 2025.",
+                                  "2025-12-01", "month"), "other")
+
+    def test_political_crisis_and_calming_are_not_escalation(self):
+        for quote in ("The leak on 18 June 2025 intensified political unrest in the capital.",
+                      "An agreement on 18 June 2025 opened a period of de-escalation of hostilities."):
+            self.assertEqual(self.got("escalation", quote, "2025-06-18"), "other", quote)
+        self.assertEqual(self.got("escalation", "Further strikes followed on 18 June 2025, prompting calls for de-escalation.",
+                                  "2025-06-18"), "escalation")
+
+    def test_stored_history_titles_are_corrected(self):
+        cut = lambda text, n: text[:n]
+        e = {"date": "2025-06-30", "title": "Ceasefire or end: Mission mandate extended until 30 June 2025",
+             "description": "Mission mandate extended until 30 June 2025"}
+        self.assertTrue(tl.retitle(e, TODAY, cut))
+        self.assertEqual(e["title"], "Mission mandate extended until 30 June 2025")
+        self.assertFalse(tl.retitle(e, TODAY, cut))
+
+
 if __name__ == "__main__":
     unittest.main()

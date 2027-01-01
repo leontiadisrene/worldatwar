@@ -68,7 +68,7 @@ def fake_model_factory(mode):
             cf = {"status": "not_in_force", "evidence_ids": ids_collapse}
         else:
             cf = {"status": "unclear", "evidence_ids": []}
-        out = {"current": "Test paragraph.", "sources": [{"label": "x", "url": u} for u in urls], "events": [],
+        out = {"current": "Test paragraph.", "sources": [{"label": "x", "url": u} for u in urls], "events": mode.get("events", []),
                "perspective": {"dominant_frame": "x", "divergence": "low"},
                "escalation": mode.get("esc", {"score": 50, "note": "n"}), "confidence": "medium"}
         if cf:
@@ -111,6 +111,28 @@ class EndToEnd(unittest.TestCase):
     def load(self):
         with open("data/conflicts.json") as f:
             return {c["id"]: c for c in json.load(f)}
+
+    def test_an_event_is_logged_only_when_a_report_says_it(self):
+        day = iso_days_ago(1)[:10]
+        self.mode["events"] = [
+            {"date": day, "date_quote": "yesterday", "title": "Israeli strikes kill three aid workers",
+             "description": "Israeli strikes killed three aid workers."},
+            {"date": day, "date_quote": "yesterday", "title": "Militants overrun Rafah airport",
+             "description": "Militants overran the airport, leaving 900 dead."}]
+        saved = update.claim_check._page
+        update.claim_check._page = lambda url, u: ""          # no page downloads in tests
+        try:
+            update.main()
+        finally:
+            update.claim_check._page = saved
+        with open("data/history.json") as f:
+            logged = [e for e in json.load(f) if e["conflict_id"] == "gaza"]
+        self.assertEqual([e["title"] for e in logged], ["Israeli strikes kill three aid workers"])
+        self.assertTrue(logged[0]["support"][0]["url"].startswith("https://"))
+        with open("data/held_events.json") as f:
+            held = [e for e in json.load(f) if e["conflict_id"] == "gaza"]
+        self.assertEqual([e["title"] for e in held], ["Militants overrun Rafah airport"])
+        self.assertTrue(held[0]["reason"])
 
     def test_full_run_then_partial_outage(self):
         update.main()

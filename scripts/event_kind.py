@@ -69,6 +69,14 @@ CIVIL = _r(r"\b(?:teachers?|workers?|doctors?|nurses?|unions?|pilots?|hunger|pub
            r"\bshooting (?:at|in) (?:a |an |the )?(?:[\w-]+ ){0,3}?(?:school|temple|church|mall|nightclub|university|campus|store|supermarket|gurdwara)\b")
 
 
+# Political unrest (protests, stones at a campaign) is part of the political situation, not of an armed conflict.
+UNREST = _r(r"\b(?:protest(?:er)?s?|demonstrators?|rally|supporters)\b.{0,40}\b(?:clash\w*|attack\w*|scuffl\w*)\b|"
+            r"\b(?:clash\w*|scuffl\w*)\b.{0,40}\b(?:protest(?:er)?s?|demonstrators?)\b|"
+            r"\bstones? (?:were )?(?:thrown|hurled)\b")
+ARMED = _r(r"\b(?:kill\w*|dead|deaths?|gunfire|gunmen|shot|shoot\w*|open(?:ed)? fire|bomb\w*|air ?strikes?|missiles?|"
+           r"drones?|troops|militants|rebels|jihadists|insurgents)\b")
+
+
 def clean(text):
     return _DASH.sub("-", str(text or ""))
 
@@ -82,6 +90,8 @@ def kind(title, description=""):
         return "unrelated"          # e.g. "Avalanche hits Army post": the army is there, but nobody attacked it
     if CIVIL.search(t) and not WEAPON.search(t):
         return "unrelated"
+    if UNREST.search(f"{t}. {d}") and not ARMED.search(f"{t} {d}"):
+        return "politics"
     if STRONG.search(t):
         return "fighting"
     if OPINION.search(t):

@@ -223,6 +223,8 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
   .row:last-child{margin-bottom:0;}
   .label{margin:0 0 3px;font-size:12.5px;color:var(--muted);}
   .value{margin:0;font-size:14px;line-height:1.55;}
+  .card-note{margin:0 0 14px;font-size:12.5px;line-height:1.5;color:var(--muted);}
+  .card-note a{color:inherit;text-decoration:underline;}
   .facts{margin-bottom:16px;padding-bottom:4px;}
 
   .last-update{font-size:13px;color:var(--muted);margin:0 0 14px;font-variant-numeric:tabular-nums;letter-spacing:0.01em;}
@@ -494,7 +496,10 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
           <div class="row"><p class="label">What</p><p class="value" id="what"></p></div>
           <div class="row"><p class="label">When</p><p class="value" id="when"></p></div>
           <div class="row"><p class="label">How</p><p class="value" id="how"></p></div>
+          <div class="row" id="latest-row" style="display:none;"><p class="label">Latest</p><p class="value" id="latest"></p></div>
         </div>
+        <p class="card-note" id="legal-note" style="display:none;"></p>
+        <p class="card-note" id="card-note" style="display:none;"></p>
 
         <div class="perspective-block" id="perspective-block" style="display:none;">
           <div class="perspective-head">
@@ -1280,6 +1285,32 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     return c.what + (stale ? ' (Older background line: fighting has been reported since.)' : '');
   }
 
+  // Says when the lines above were last changed by newer reports, and links them.
+  function renderCardNote(c){
+    var card = c.card || {};
+    var legal = document.getElementById('legal-note');
+    legal.textContent = c.situation_note || '';
+    legal.style.display = c.situation_note ? '' : 'none';
+    var row = document.getElementById('latest-row'), note = document.getElementById('card-note');
+    row.style.display = card.latest ? '' : 'none';
+    document.getElementById('latest').textContent = card.latest || '';
+    note.textContent = '';
+    note.style.display = card.updated && card.sources && card.sources.length ? '' : 'none';
+    if (note.style.display === 'none') return;
+    var t = new Date(card.updated + 'T00:00:00Z');
+    note.appendChild(document.createTextNode((card.latest ? 'Latest line added ' : 'Lines updated ')
+      + t.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}) + ' from: '));
+    card.sources.forEach(function(s, i){
+      var a = document.createElement('a');
+      if (/^https?:\/\//i.test(s.url || '')) a.href = s.url;
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = String(s.label || '').split(':')[0] || 'source';
+      a.title = s.label || '';
+      if (i) note.appendChild(document.createTextNode(' \u00b7 '));
+      note.appendChild(a);
+    });
+  }
+
   function displayWhen(c){
     if (c.live !== false || !c.reference) return countedDays(c.when);
     return (c.reference.conflicts || []).filter(function(r){ return !r.separate; }).map(function(r){
@@ -1667,6 +1698,7 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
     document.getElementById('what').textContent = backgroundText(conflict);
     document.getElementById('when').textContent = displayWhen(conflict);
     document.getElementById('how').textContent = conflict.how;
+    renderCardNote(conflict);
 
     // --- Perspective block (above Sources) ---
     var pBlock = document.getElementById('perspective-block');
@@ -2049,6 +2081,20 @@ try{ if (localStorage.getItem('conflict-map-theme') === 'light'){
       }
       var wwT = wwTag(e, 'ww-tag');
       if (wwT) item.appendChild(wwT);
+      if (Array.isArray(e.support) && e.support.length){
+        var checkedEl = document.createElement('p');
+        checkedEl.className = 'ww-tag';
+        checkedEl.appendChild(document.createTextNode('Checked against: '));
+        e.support.forEach(function(x, i){
+          var a = document.createElement('a');
+          if (/^https?:\/\//i.test(x.url || '')) a.href = x.url;
+          a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = x.outlet || 'source';
+          if (i) checkedEl.appendChild(document.createTextNode(' \u00b7 '));
+          checkedEl.appendChild(a);
+        });
+        item.appendChild(checkedEl);
+      }
 
       container.appendChild(item);
     });

@@ -46,6 +46,8 @@ import rss_sources                 # scripts/rss_sources.py: news feeds for Tier
 import candidates                  # scripts/candidates.py: free research of possible new wars; free-search conflicts
 import event_kind                  # scripts/event_kind.py: fighting / military / politics / unrelated (rules, free)
 import activity                    # scripts/activity.py: UCDP monthly counts for reference-only entries (free)
+import card_refresh                # scripts/card_refresh.py: keeps What / When / How true to the news (free)
+import claim_check                 # scripts/claim_check.py: separate reading for the two researchers; claim check (free)
 
 TAVILY    = os.environ["TAVILY_API_KEY"]
 GROQ      = os.environ["GROQ_API_KEY"]
@@ -1325,13 +1327,20 @@ EVENT NEUTRALITY & SAME-INCIDENT RULES:
   Judge "escalation" only on fighting and military action: statements, votes, vetoes, sanctions or talks do not count.
 """
 
+def legal_line(conflict):
+    """Keeps an ended war and the crisis that followed it apart in what the researchers write."""
+    ended = escalation.ended_in_law(conflict)
+    return (f"\nThe armed conflict here is legally listed as ENDED ({ended}). Describe later political and security "
+            "developments as their own situation, never as that war continuing." if ended else "")
+
+
 def research_prompt(conflict, results, recent_events, previous_escalation, cf_block="", snippet=350):
     ctx = "\n".join(
         f"- {x['title']} — {x.get('content','')[:snippet]} ({x['url']})"
         for x in results
     )
     return f"""Today is {date.today().isoformat()}.
-Conflict: {conflict['name']} (tier: {conflict['tier']}). Parties: {conflict.get('who', '')}.
+Conflict: {conflict['name']} (tier: {conflict['tier']}). Parties: {conflict.get('who', '')}.{legal_line(conflict)}
 Exclude events about other disputes in the same place. Omit uncertain associations.
 
 Verified search results from the last 10 days:
@@ -1441,7 +1450,7 @@ def build_perspective(final, a, b, results, today):
             "compared": shown[:6], "checked": today.isoformat()}
 
 # ---------- structural comparison ----------
-def compare(a, b):
+def compare(a, b, separate=False):
     flags = []
     ca, cb = a.get("confidence"), b.get("confidence")
     if ca == "high" and cb == "low" or ca == "low" and cb == "high":
@@ -1451,8 +1460,15 @@ def compare(a, b):
     if ea and eb:
         da = {e["date"] for e in ea}
         db = {e["date"] for e in eb}
-        if da != db and not (da & db):
+        if da != db and not (da & db) and not separate:   # different reports naturally give different events
             flags.append("event-date mismatch")
+    if separate:                          # two readings that contradict each other are what separate evidence is for
+        part = lambda x, k: x.get(k) if isinstance(x.get(k), dict) else {}
+        if {part(a, "ceasefire").get("status"), part(b, "ceasefire").get("status")} == {"in_force", "not_in_force"}:
+            flags.append("ceasefire mismatch")
+        bands = [str(part(x, "escalation").get("state") or "").lower() for x in (a, b)]
+        if all(s in escalation.STATES for s in bands) and abs(escalation.STATES.index(bands[0]) - escalation.STATES.index(bands[1])) >= 2:
+            flags.append("escalation mismatch")
     return flags
 
 # ---------- validation ----------
@@ -1569,6 +1585,8 @@ def main():
     researcher_counts = {"A": defaultdict(int), "B": defaultdict(int)}
     run_started = time.monotonic()
     fresh_escalation = {}    # conflict id -> parsed model checklists of THIS run
+    gathered = {}            # conflict id -> the reports read this run (for the card check)
+    held, opinions = [], []  # events the claim check kept off the page; events waiting for a second model's view
     # News feeds for Tier 1 outlets Tavily cannot return (see scripts/rss_sources.py). Off with RSS_FEEDS=0; any
     # failure here only means "no feed items this run".
     rss_feeds, rss_keywords = None, {}
@@ -1607,15 +1625,24 @@ def main():
             if results is None:                        # not this conflict's turn: free search + news feeds
                 results = candidates.ddg_results(f"{c['name']} war fighting attack", tier_of)
 
+            # A second, differently worded free search plus the news feeds: what researcher B reads (see claim_check.split)
+            primary = results
+            second = []
             rss_added = 0
             if rss_feeds is not None:
-                have = {(x.get("url") or "").split("?")[0].rstrip("/") for x in results}
+                have = {(x.get("url") or "").split("?")[0].rstrip("/") for x in primary}
                 for x in rss_sources.items_for(c, rss_feeds, rss_keywords):
                     if x["url"].split("?")[0].rstrip("/") in have:
                         continue
                     TIER_OVERRIDES[x["url"]] = x["tier_override"]
-                    results.append(x)
+                    second.append(x)
                     rss_added += 1
+            set_a, set_b, separate = claim_check.split(primary, second)
+            if not separate:                               # the feeds alone are too thin: one more free search for B
+                second = candidates.ddg_results(f"{c['name']} latest ceasefire clashes casualties", tier_of) + second
+                set_a, set_b, separate = claim_check.split(primary, second)
+            results = candidates.merge_results(primary, second)
+            c["separate_evidence"] = separate
 
             if not results:
                 print(f"SKIP {c['name']}: no search results")
@@ -1624,6 +1651,13 @@ def main():
             # Tier 1 first (stable, so Tavily's own order is kept inside a tier): the prompts list the results in
             # this order and the models read the strongest sources first. Nothing is added or removed.
             results.sort(key=lambda x: tier_of(x.get("url")) or 9)
+            if separate:
+                set_a.sort(key=lambda x: tier_of(x.get("url")) or 9)
+                set_b.sort(key=lambda x: tier_of(x.get("url")) or 9)
+                print(f"  [sources] {c['name']}: researcher A reads {len(set_a)} report(s), B reads {len(set_b)} different one(s)")
+            else:
+                set_a = set_b = results
+            gathered[c["id"]] = results
             print(f"  [sources] {c['name']}: results {tier_mix(results)}" + (f" (incl. {rss_added} from news feeds)" if rss_added else ""))
 
             tavily_urls = [x['url'] for x in results if x.get('url')]
@@ -1674,16 +1708,18 @@ def main():
                 cf_evid = cfi.extract_evidence(results, cf_texts, datetime.now(timezone.utc).date(), tier_of,
                                                 subject=(cf_entry or {}).get("subject"))
                 cf_block = cfi.prompt_block(cf_evid)
-            prompt = research_prompt(c, results, recent, prev_escalation, cf_block)
-            shrink_research = make_shrinker(
-                lambda rs, sn: research_prompt(c, rs, recent, prev_escalation, cf_block, snippet=sn), results)
+            def ask_with(rs):
+                return (research_prompt(c, rs, recent, prev_escalation, cf_block),
+                        make_shrinker(lambda r, sn: research_prompt(c, r, recent, prev_escalation, cf_block, snippet=sn), rs))
+            prompt_a, shrink_a = ask_with(set_a)
+            prompt_b, shrink_b = ask_with(set_b)
 
             # Researchers A and B come from different model families (see run_researcher). If Cloudflare is
             # out of daily quota, A is Gemini (or Groq gpt-oss) instead; the label below names who answered.
             taken = set()
             a, a_src = None, None
             try:
-                a, a_src = run_researcher("A", prompt, taken, shrink=shrink_research)
+                a, a_src = run_researcher("A", prompt_a, taken, shrink=shrink_a)
                 researcher_counts["A"][a_src] += 1
                 time.sleep(1.0)
             except Exception as e:
@@ -1691,7 +1727,7 @@ def main():
 
             b, b_src = None, None
             try:
-                b, b_src = run_researcher("B", prompt, taken, shrink=shrink_research)
+                b, b_src = run_researcher("B", prompt_b, taken, shrink=shrink_b)
                 researcher_counts["B"][b_src] += 1
                 time.sleep(8.0)
             except Exception as e:
@@ -1702,13 +1738,14 @@ def main():
                 print(f"SKIP {c['name']}: both researchers failed")
                 continue
 
+            writer = FAMILY.get(a_src)                       # the model family that wrote what is published
             if a is None:
-                final, verified = b, f"{b_src}-only"
+                final, verified, writer = b, f"{b_src}-only", FAMILY.get(b_src)
             elif b is None:
                 final, verified = a, f"{a_src}-only"
             else:
                 pair = f"{a_src}+{b_src}"
-                flags = compare(a, b)
+                flags = compare(a, b, separate)
                 if flags:
                     print(f"  review {c['name']}: {flags}")
                     try:
@@ -1723,6 +1760,7 @@ def main():
                         )
                         time.sleep(8.0)
                         verified = f"{pair}+{rev_src}-review"
+                        writer = "gpt-oss" if rev_src == "groq" else FAMILY.get(rev_src)
                     except Exception as e:
                         print(f"  reviewer failed for {c['name']}: {e}; using A")
                         final, verified = a, f"{pair} (no review)"
@@ -1736,8 +1774,13 @@ def main():
             live = [s for s in final.get("sources", [])
                     if isinstance(s, dict) and s.get("url")
                     and url_valid(s["url"], tavily_urls)]
+            # a working link is not enough: a report whose headline is about another card cannot back this one
+            by_url = {str(x.get("url") or "").split("?")[0].rstrip("/"): x for x in results}
+            hits = [(s, by_url.get(s["url"].split("?")[0].rstrip("/"))) for s in live]
+            live = [s for s, x in hits if not x or not claim_check.about_other(
+                str(x.get("title") or ""), c, conflicts, rss_keywords, str(x.get("content") or ""))]
             if len(live) < 2:
-                print(f"SKIP {c['name']}: fewer than 2 live sources")
+                print(f"SKIP {c['name']}: fewer than 2 live sources about this conflict")
                 continue
 
             live.sort(key=lambda s: tier_of(s.get("url")) or 9)    # best tier first, so the cut to 4 keeps Tier 1/2
@@ -1749,7 +1792,13 @@ def main():
                 print(f"  confidence adjusted for {c['name']}: "
                       f"{raw_confidence} → {adjusted_conf} ({adjust_reason})")
 
-            c["current"]    = final["current"]
+            # figures in the summary must be in something the models were given
+            read = " ".join([f"{x.get('title') or ''} {x.get('content') or ''}" for x in results]
+                            + [str(recent), cf_block, str(c.get("current") or ""), str(c.get("who") or ""), str(c.get("what") or "")])
+            summary = claim_check.backed_sentences(final["current"], read)
+            if summary != str(final["current"]).strip():
+                print(f"  claim check {c['name']}: removed a summary sentence with a figure no report gives")
+            c["current"]    = summary or c.get("current") or ""
             c["sources"]    = live[:4]
             c["confidence"] = adjusted_conf
             c["verified_by"] = verified
@@ -1796,7 +1845,12 @@ def main():
 
             ok += 1
 
-            for ev in final.get("events", []):
+            # With separate reading, an event only the other researcher found is considered too (two outlets needed).
+            proposed = [(e, writer, False) for e in final.get("events", []) or []]
+            if separate:
+                proposed += [(e, FAMILY.get(src), True) for part, src in ((a, a_src), (b, b_src))
+                             if part is not None and part is not final for e in part.get("events", []) or []]
+            for ev, ev_writer, one_side in proposed:
                 if not isinstance(ev, dict): continue
                 if "date" not in ev or "title" not in ev: continue
                 if not re.match(r'^\d{4}-\d{2}-\d{2}$', str(ev.get("date", ""))):
@@ -1926,19 +1980,44 @@ def main():
                     print(f"  dup skipped for {c['name']}: {ev['title'][:60]}")
                     continue
 
+                proof = claim_check.check(candidate, c, conflicts, rss_keywords, results, sys.modules[__name__], need_two=one_side)
+                if not proof["ok"]:
+                    claim_check.hold(held, candidate, proof["reason"])
+                    print(f"  claim check held {c['name']}: {ev['title'][:60]} ({proof['reason']})")
+                    continue
+                claim_check.attach(candidate, proof)
+                opinions.append((candidate, proof["excerpt"], ev_writer))
                 seen.add(eid)
                 history.append(candidate)
 
             extra = backstop_event(c, fresh, live, url_to_pub_date, history, datetime.now(timezone.utc).date())
             if extra and extra["id"] not in seen and not is_duplicate_event(extra, history):
-                seen.add(extra["id"])
-                history.append(extra)
-                print(f"  logged the incident the models cited for {c['name']}: {extra['title'][:60]} ({extra['date']})")
+                proof = claim_check.check(extra, c, conflicts, rss_keywords, results, sys.modules[__name__])
+                if proof["ok"]:
+                    claim_check.attach(extra, proof)
+                    opinions.append((extra, proof["excerpt"], writer))
+                    seen.add(extra["id"])
+                    history.append(extra)
+                    print(f"  logged the incident the models cited for {c['name']}: {extra['title'][:60]} ({extra['date']})")
+                else:
+                    claim_check.hold(held, extra, proof["reason"])
 
             print(f"OK {c['name']} ({depth}, {len(live)} src, {c['confidence']})")
 
         except Exception as e:
             print(f"FAIL {c['name']}: {e}")
+
+    # A model that did not write the event reads the report next to it and may veto it. Never blocks the run.
+    if opinions and time.monotonic() - run_started < RUN_SOFT_DEADLINE_S + 5 * 60:
+        def second_model(prompt, written_by):
+            return run_researcher("A" if written_by != "llama" else "B", prompt, {written_by} if written_by else set())[0]
+        vetoed = claim_check.second_opinion(opinions, second_model)
+        for e, _, _ in opinions:
+            if e["id"] in vetoed:
+                claim_check.hold(held, e, "a second model says the report does not say this")
+                print(f"  claim check vetoed {e['conflict']}: {e['title'][:60]}")
+        history = [e for e in history if e.get("id") not in vetoed]
+    claim_check.save_held(held)
 
     history, pruned2 = prune_history_duplicates(history)
     if pruned2:
@@ -1986,6 +2065,10 @@ def main():
         print(f"UCDP status check: {activity.apply(conflicts)} dot(s) changed")
     except Exception as e:
         print(f"WARN UCDP status check skipped (dots left as they were): {e}")
+
+    # Card lines (What / When / How): changed only when several outlets report something newer and two models of
+    # different families agree (scripts/card_refresh.py). No search credits. Never blocks the run.
+    print(f"Card check: {card_refresh.run(conflicts, gathered, sys.modules[__name__], rss_feeds, rss_keywords, datetime.now(timezone.utc).date(), started=run_started)} card(s) updated")
 
     history.sort(key=lambda h: h["date"], reverse=True)
     c_changed = save_if_changed("data/conflicts.json", conflicts)

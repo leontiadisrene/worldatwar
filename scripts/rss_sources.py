@@ -273,7 +273,7 @@ def as_result(it):
         content = "[German-language source] " + content
     return {"title": title, "url": it["link"], "content": content,
             "published_date": email.utils.format_datetime(it["published"]),
-            "origin": "rss", "outlet": o["name"], "tier_override": o.get("tier", 1)}
+            "origin": "rss", "outlet": o["name"], "domain": o.get("domain"), "tier_override": o.get("tier", 1)}
 
 
 def items_for(conflict, feeds, keyword_table):
