@@ -22,14 +22,14 @@
     "kind": "politics"
   },
   {
-    "id": "b4ed00b73d8d",
+    "id": "00f8b4a4f91d",
     "date": "2026-12-31",
     "conflict": "Sudan",
-    "conflict_id": "sudan",
     "tier": "war",
-    "title": "Drone Strike on Hotel",
-    "description": "A drone strike on a hotel in Gedaref killed Al Jazeera cameraman Eltayib Hassan and two other civilians.",
-    "source": "auto",
+    "title": "Drone strike on Gedaref hotel kills Al Jazeera cameraman and civilians",
+    "description": "Al Jazeera reported that a drone hit a hotel in Gedaref, killing cameraman Eltayib Hassan and two other civilians. The UN rights chief called for an investigation, while local authorities confirmed the casualties.",
+    "source": "merged",
+    "conflict_id": "sudan",
     "kind": "fighting"
   },
   {
@@ -108,28 +108,6 @@
     "description": "At least 65 people are feared dead in an avalanche that buried a remote Himalayan village in Indian-controlled Kashmir.",
     "source": "auto",
     "kind": "unrelated"
-  },
-  {
-    "id": "e5192e8a3ea3",
-    "date": "2026-12-31",
-    "conflict": "Sudan",
-    "conflict_id": "sudan",
-    "tier": "war",
-    "title": "Drone strike on hotel in Gedaref kills journalist and civilians",
-    "description": "A drone strike hit a hotel in Gedaref, killing Al Jazeera cameraman Eltayib Hassan and several other civilians. The UN rights chief called for an investigation.",
-    "source": "auto",
-    "support": [
-      {
-        "url": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
-        "outlet": "nytimes"
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
-        "outlet": "bbc"
-      }
-    ],
-    "outlets": 2,
-    "kind": "fighting"
   },
   {
     "id": "d4d711aee342",
@@ -323,6 +301,32 @@
     "kind": "politics"
   },
   {
+    "id": "e8c8c84d3b3e",
+    "date": "2026-12-30",
+    "conflict": "Ukraine",
+    "conflict_id": "ukraine",
+    "tier": "war",
+    "title": "New Year Ceasefire Violations",
+    "description": "Ukraine reported that Russian attacks killed six people in violation of the New Year ceasefire, while both sides exchanged accusations of breaking the truce.",
+    "source": "auto",
+    "support": [
+      {
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPeHo2MG1QazdsWnhhbjhfU2w1LTFTNmxieGVIdjNYMTNBZEtHcTliSzJGNEpKTlFlRnNYR21ULWwyVGRLa2t0Rzk3aUtxV3AwckJlTWMzRDRIUU5IcnNYeE1VRk0yZG5ycmJxa05GUlIwSXNXUzFnMWdacTNZMDF0VmhLOGxRVmx0US1JZmdKaE44NXlDbkk4WGpEczlNcFNpY1lUc2FpemNxeWx6Tld1UGlB?oc=5",
+        "outlet": "theguardian"
+      },
+      {
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTEc1TXZoSDM2OG5rY19icDBsQXhTdVJBVVpTa2ROTnp2NTl6d1JySDQtMjFuckxPdzVPMUtuUkRaNFQ0NlY0aWpNNTh4WmVYY3dKUXdOMURjenZZbWE2ZU5ERUNaQ0RGOUhnTFdmTGNyNTNvRzJrY2pnRGRmNVdDTFBvanBteXdhNVk3UG5lblQwTTcybXhQWkt0b3pnRTF6N25lQQ?oc=5",
+        "outlet": "apnews"
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+        "outlet": "bbc"
+      }
+    ],
+    "outlets": 8,
+    "kind": "military"
+  },
+  {
     "id": "5362afeb62ba",
     "date": "2026-12-29",
     "conflict": "Iran",
@@ -492,52 +496,59 @@
     "kind": "fighting"
   },
   {
-    "id": "d3d9d74ee998",
+    "id": "288738b919e6",
     "date": "2026-12-29",
     "conflict": "Cuba",
-    "conflict_id": "cuba",
     "tier": "flash",
-    "title": "Trump hints at possible ground troops",
-    "description": "President Donald Trump said on Sunday that the United States does not rule out deploying ground forces to Cuba following recent air strikes, according to statements reported by the German outlet Welt.",
+    "title": "Trump hints at ground troops to Cuba; Cuba open to dialogue after strikes",
+    "description": "German outlet Welt quoted President Trump saying the U.S. does not rule out deploying ground forces to Cuba after recent air strikes. Cuban officials, cited by AP and Al Jazeera, said they are ready for serious talks with the United States despite the heightened military presence.",
+    "source": "merged",
+    "conflict_id": "cuba",
+    "kind": "fighting"
+  },
+  {
+    "id": "569bf9891ce8",
+    "date": "2026-12-29",
+    "conflict": "Sudan",
+    "conflict_id": "sudan",
+    "tier": "war",
+    "title": "Gedaref displacement surge",
+    "description": "Thousands of Sudanese fled Gedaref state as fighting broke out in the region in late December, forcing families to abandon elderly relatives. This marks a new front in the conflict, as Gedaref was previously a refuge for those escaping other areas.",
     "source": "auto",
     "support": [
       {
-        "url": "https://www.afp.com/en/trump-hails-extremely-good-cuba-talks-world-warns-against-more-strikes",
-        "outlet": "afp"
+        "url": "https://news.un.org/en/news",
+        "outlet": "un"
       },
       {
-        "url": "https://www.aljazeera.com/amp/news/2026/12/28/trump-says-us-launched-strike-against-cuba",
-        "outlet": "aljazeera"
+        "url": "http://www.africanews.com/2027/01/01/sudanese-forced-to-abandon-their-elderly-as-they-flee-fighting-in-gedaref/",
+        "outlet": "africanews"
+      },
+      {
+        "url": "https://allafrica.com/stories/202612280022.html",
+        "outlet": "allafrica"
       }
     ],
-    "outlets": 2,
+    "outlets": 4,
     "kind": "military"
   },
   {
-    "id": "baaf2c43c773",
+    "id": "a06b9fe7a264",
     "date": "2026-12-29",
-    "conflict": "Cuba",
-    "conflict_id": "cuba",
+    "conflict": "Korean peninsula",
+    "conflict_id": "korea",
     "tier": "flash",
-    "title": "Cuba signals willingness for dialogue",
-    "description": "Cuban officials indicated on Sunday that they are ready for serious talks with the United States after the recent strikes, while noting an increased U.S. military presence in Havana, as reported by AP and Al Jazeera.",
+    "title": "Kim Jong-un vowed North Korea will deploy more long-range missiles following the U.S. strike on Cuba.",
+    "description": "Kim Jong-un vowed North Korea will deploy more long-range missiles following the U.S. strike on Cuba.",
     "source": "auto",
     "support": [
       {
-        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPY084bEZ4R3hsTnpLOHVBZ0RKVV91WHZkYXdkQnVTMjRVZ0lmajFESVJGVlo4SS1ZWTQySmU1LUlxYzdCZ19YMGhJalpEU1d2ZEMyME1XRlNWMFRnRF9lc0xoTWNjQlliYjhQYmxCUEFjRWFlMVdqVUIyR29hUFlEaThBOXNIQ08wNHllbDZ0ZmhpTHhONVE?oc=5",
-        "outlet": "apnews"
-      },
-      {
-        "url": "https://www.afp.com/en/trump-hails-extremely-good-cuba-talks-world-warns-against-more-strikes",
-        "outlet": "afp"
-      },
-      {
-        "url": "https://www.aljazeera.com/amp/news/2026/12/28/trump-says-us-launched-strike-against-cuba",
-        "outlet": "aljazeera"
+        "url": "https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html",
+        "outlet": "nytimes"
       }
     ],
-    "outlets": 3,
-    "kind": "politics"
+    "outlets": 1,
+    "kind": "fighting"
   },
   {
     "id": "ab46c4f03481",
@@ -705,12 +716,12 @@
     "kind": "politics"
   },
   {
-    "id": "78424303669f",
+    "id": "5f46cd01617a",
     "date": "2026-12-27",
     "conflict": "Sudan",
     "tier": "war",
-    "title": "Gallabat clash leads Sudan to label Ethiopia aggressor",
-    "description": "Sudan’s army said RSF fighters crossed from Ethiopia and attacked Gallabat, prompting Khartoum to declare Ethiopia an aggressor state for allowing the incursion.",
+    "title": "Sudan declares Ethiopia aggressor after RSF cross‑border attack",
+    "description": "Sudan’s army said RSF fighters entered from Ethiopia and attacked Gallabat, prompting the foreign minister to label Ethiopia an aggressor state for allowing the incursion.",
     "source": "merged",
     "conflict_id": "sudan",
     "kind": "fighting"
@@ -824,32 +835,6 @@
     "description": "The Ebola outbreak in the Democratic Republic of Congo has surpassed 14,000 cases, with over 7,000 deaths, as violence in the eastern part of the country hampers response efforts.",
     "source": "auto",
     "kind": "unrelated"
-  },
-  {
-    "id": "f32e23fcffa9",
-    "date": "2026-12-27",
-    "conflict": "Sudan",
-    "conflict_id": "sudan",
-    "tier": "war",
-    "title": "Sudan declares Ethiopia an aggressor state",
-    "description": "Sudan’s foreign minister announced that Ethiopia was an aggressor after accusing it of allowing RSF fighters to launch cross‑border attacks.",
-    "source": "auto",
-    "support": [
-      {
-        "url": "https://www.aljazeera.com/where/sudan",
-        "outlet": "aljazeera"
-      },
-      {
-        "url": "https://www.africanews.com/2026/12/28/sudan-declares-ethiopia-an-aggressor-state-as-thousands-flee-border-clashes",
-        "outlet": "africanews"
-      },
-      {
-        "url": "https://allafrica.com/stories/202612280219.html",
-        "outlet": "allafrica"
-      }
-    ],
-    "outlets": 5,
-    "kind": "politics"
   },
   {
     "id": "58fe3bba2cce",
@@ -1043,12 +1028,12 @@
     "kind": "politics"
   },
   {
-    "id": "6deaa1380e1f",
+    "id": "d74ddd82e161",
     "date": "2026-12-25",
     "conflict": "Sudan",
     "tier": "war",
-    "title": "RSF incursions from Ethiopia spark border clashes near Gallabat",
-    "description": "Sudanese forces reported RSF fighters entering from Ethiopia and engaging in clashes near the border towns of Gallabat and Gedaref, resulting in drone strikes that killed three attackers and displaced civilians.",
+    "title": "Drone strikes in Gedaref kill three amid RSF incursion from Ethiopia",
+    "description": "Sudanese forces reported RSF fighters crossing from Ethiopia and being hit by drone strikes in Gedaref, killing three people, according to a hospital source and army statements.",
     "source": "merged",
     "conflict_id": "sudan",
     "kind": "fighting"
@@ -1184,58 +1169,6 @@
     "description": "According to The National Interest, there have been no new military incidents or diplomatic moves related to the Armenia‑Azerbaijan conflict in the past ten days.",
     "source": "auto",
     "kind": "politics"
-  },
-  {
-    "id": "cdc7e68b938f",
-    "date": "2026-12-25",
-    "conflict": "Sudan",
-    "conflict_id": "sudan",
-    "tier": "war",
-    "title": "Drone strikes in Gedaref kill three civilians",
-    "description": "Drone strikes in the eastern city of Gedaref killed three people, according to a hospital source, as the Sudanese army said RSF fighters had crossed from Ethiopia.",
-    "source": "auto",
-    "support": [
-      {
-        "url": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
-        "outlet": "nytimes"
-      },
-      {
-        "url": "https://allafrica.com/stories/202612280219.html",
-        "outlet": "allafrica"
-      },
-      {
-        "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of",
-        "outlet": "aljazeera"
-      }
-    ],
-    "outlets": 7,
-    "kind": "fighting"
-  },
-  {
-    "id": "454ba418fd9c",
-    "date": "2026-12-25",
-    "conflict": "Sudan",
-    "conflict_id": "sudan",
-    "tier": "war",
-    "title": "Drone strikes in Gedaref",
-    "description": "Drone strikes killed three people in Sudan's eastern city of Gedaref, as the army said paramilitary Rapid Support Forces fighters had crossed from neighbouring Ethiopia to attack its positions.",
-    "source": "auto",
-    "support": [
-      {
-        "url": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
-        "outlet": "nytimes"
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
-        "outlet": "bbc"
-      },
-      {
-        "url": "https://www.france24.com/en/live-news/20261225-three-dead-as-sudan-army-says-rsf-attacked-from-ethiopia",
-        "outlet": "france24"
-      }
-    ],
-    "outlets": 8,
-    "kind": "fighting"
   },
   {
     "id": "1dcea85f9a00",
