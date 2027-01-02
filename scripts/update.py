@@ -48,6 +48,7 @@ import event_kind                  # scripts/event_kind.py: fighting / military 
 import activity                    # scripts/activity.py: UCDP monthly counts for reference-only entries (free)
 import card_refresh                # scripts/card_refresh.py: keeps What / When / How true to the news (free)
 import claim_check                 # scripts/claim_check.py: separate reading for the two researchers; claim check (free)
+import day_words                   # scripts/day_words.py: weekdays become dates or are removed (free)
 
 TAVILY    = os.environ["TAVILY_API_KEY"]
 GROQ      = os.environ["GROQ_API_KEY"]
@@ -173,6 +174,35 @@ def _jaccard(a, b):
         return 0.0
     return len(a & b) / len(a | b)
 
+_FILLER = {"a", "an", "the", "in", "on", "of", "to", "and", "at", "by", "for", "with", "near", "from", "after", "over"}
+
+
+def _headline(event):
+    return [w for w in re.sub(r"[^\w\s]", " ", str(event.get("title") or "").lower()).split() if w not in _FILLER]
+
+
+_DENIAL = re.compile(r"\b(?:no|not|den(?:y|ies|ied|ial)|reject(?:s|ed)?|refus\w+|dismiss\w*|false|halt(?:s|ed)?)\b", re.I)
+
+
+def _counts(event):
+    words = re.findall(r"\d[\d,]*|[a-z]+", str(event.get("title") or "").lower())
+    return {n for n in map(escalation._to_number, words) if n}
+
+
+def _contradicts(a, b):
+    """Headlines that look alike but say different things. These are never merged: both stay visible."""
+    if bool(_DENIAL.search(str(a.get("title") or ""))) != bool(_DENIAL.search(str(b.get("title") or ""))):
+        return True                                       # 'agrees ceasefire' / 'rejects ceasefire'
+    p, q = _headline(a), _headline(b)
+    if p and q and p[0] != q[0] and sorted(p) == sorted(q):
+        return True                                       # 'Russia strikes Ukraine' / 'Ukraine strikes Russia'
+    m, n = _counts(a), _counts(b)
+    if m - n and n - m:
+        low, high = sorted((max(m - n), max(n - m)))
+        return high > 2 * low                             # '5 killed' / '50 killed'; a toll going 5 -> 7 still merges
+    return False
+
+
 def _is_duplicate_pair(a, b):
     if a.get("source") == "warwatch" or b.get("source") == "warwatch":
         return False  # War WATCH deduplicates by owner and source in its own pass
@@ -186,7 +216,7 @@ def _is_duplicate_pair(a, b):
         db = date.fromisoformat(b.get('date', ''))
     except (ValueError, TypeError):
         return False
-    if abs((da - db).days) > 2:
+    if abs((da - db).days) > 2 or _contradicts(a, b):
         return False
     ta = _tokens(a.get('title', ''))
     tb = _tokens(b.get('title', ''))
@@ -195,6 +225,11 @@ def _is_duplicate_pair(a, b):
     da_toks = _tokens(a.get('description', ''))
     db_toks = _tokens(b.get('description', ''))
     if da_toks and db_toks and _jaccard(da_toks, db_toks) >= 0.70:
+        return True
+    # Same day and one headline is the other with details added at the end ('Drone strikes in Gedaref' /
+    # '... kill three civilians'). Anything put in front or in the middle ('No ...', 'Ukraine denies ...') keeps both.
+    short, long_ = sorted((_headline(a), _headline(b)), key=len)
+    if da == db and len(short) >= 3 and long_[:len(short)] == short:
         return True
     return False
 
@@ -211,9 +246,12 @@ def prune_history_duplicates(history):
     kept = []
     kept_indices = set()
     for orig_idx, entry in indexed:
-        if not any(_is_duplicate_pair(entry, k) for k in kept):
+        twin = next((k for k in kept if _is_duplicate_pair(entry, k)), None)
+        if twin is None:
             kept.append(entry)
             kept_indices.add(orig_idx)
+        elif entry.get("support") and not twin.get("support"):      # do not lose the checked source links
+            twin.update({k: entry[k] for k in ("support", "outlets") if k in entry})
     removed = len(history) - len(kept)
     return [e for i, e in enumerate(history) if i in kept_indices], removed
 
@@ -440,6 +478,14 @@ def apply_merges(history, merges):
             merged["time_verified"] = best["time_verified"]
             if best.get('timezone'):
                 merged["timezone"] = best["timezone"]
+
+        links = {}                          # the merged entry keeps the reports its parts were checked against
+        for e in [best] + entries:
+            for s in e.get("support") or []:
+                links.setdefault(s.get("outlet"), s)
+        if links:
+            merged["support"] = list(links.values())[:3]
+            merged["outlets"] = max([len(links)] + [int(e.get("outlets") or 0) for e in entries])
 
         print(f"  merged {len(indices)} entries → \"{final_title[:70]}\"")
         history[indices[0]] = merged
@@ -1325,6 +1371,8 @@ EVENT NEUTRALITY & SAME-INCIDENT RULES:
 - CONFLICT ONLY: "current" and "events" are about the armed conflict itself.
   Leave out disasters, weather, disease, accidents, sport and market news.
   Judge "escalation" only on fighting and military action: statements, votes, vetoes, sanctions or talks do not count.
+- In "current", never write a weekday, "today" or "yesterday". Give a date such as "28 December" only if a
+  result or a recorded event states it; otherwise leave the time out.
 """
 
 def legal_line(conflict):
@@ -1798,7 +1846,9 @@ def main():
             summary = claim_check.backed_sentences(final["current"], read)
             if summary != str(final["current"]).strip():
                 print(f"  claim check {c['name']}: removed a summary sentence with a figure no report gives")
-            c["current"]    = summary or c.get("current") or ""
+            # a kept older summary is only cleaned: today's reports must not date last week's weekday
+            c["current"]    = day_words.dated(summary or c.get("current") or "", results if summary else [],
+                                              datetime.now(timezone.utc).date(), sys.modules[__name__])
             c["sources"]    = live[:4]
             c["confidence"] = adjusted_conf
             c["verified_by"] = verified

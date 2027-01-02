@@ -23,6 +23,7 @@ from datetime import datetime, timezone, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import day_words  # noqa: E402
 import rss_sources  # noqa: E402
 
 CANDIDATES_FILE = "data/candidates.json"
@@ -108,7 +109,8 @@ def research_place(place, results, u, radar_row=None):
     good_src = any((u.tier_of(s["url"]) or 9) <= 2 for s in live)
     real_fighting = esc.get("state") in ("elevated", "high", "critical")
     ready = len(live) >= 2 and good_src and real_fighting and a is not None and b is not None
-    return {"place": place, "status": "ready" if ready else "weak", "current": str(final["current"])[:600],
+    summary = day_words.dated(str(final["current"]), results, datetime.now(timezone.utc).date(), u)
+    return {"place": place, "status": "ready" if ready else "weak", "current": summary[:600],
             "sources": live[:4], "confidence": conf, "state": esc.get("state"), "verified_by": verified,
             "researched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "reports": (radar_row or {}).get("items"), "outlets": (radar_row or {}).get("outlets")}

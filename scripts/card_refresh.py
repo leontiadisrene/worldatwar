@@ -12,6 +12,7 @@ import time
 from datetime import date
 
 import candidates
+import day_words
 import event_kind
 import rss_sources
 
@@ -193,7 +194,7 @@ def writer_prompt(c, ev, today):
 Reports:
 {_listing(ev)}
 
-This is a background entry. In one neutral sentence (max {LATEST_MAX} characters), with the date, say what these reports
+This is a background entry. In one neutral sentence (max {LATEST_MAX} characters), with the date (not a weekday), say what these reports
 say has happened recently in THIS conflict. Use only the reports. No casualty figures.
 "same_conflict" is false if the reports are about another conflict or other parties.
 Return ONLY JSON: {{"same_conflict": true, "outdated": true, "latest": "...", "reports": {{"latest": [1, 2]}}}}""")
@@ -207,6 +208,7 @@ Rules:
 - Change a line only if it is out of date. Otherwise return it exactly as it is.
 - Every change must be stated by reports from at least two different outlets.
 - Keep the start dates and history on the card that are still right, and add the new development.
+- Never write a weekday, "today" or "yesterday".
 - Neutral wording. No casualty figures. Do not say something is ongoing or over unless the reports say so.
 - Max characters: what {LINES['what']}, when {LINES['when']}, how {LINES['how']}.
 "same_conflict" is false if the reports are about another conflict or other parties.
@@ -301,7 +303,7 @@ def check_card(c, ev, kinds, today, ask):
     changes = {}
     if proposal.get("same_conflict") is True and proposal.get("outdated") is True:
         for name in (("latest",) if reference else LINES):
-            new = _clean(proposal.get(name))
+            new = day_words.dated(_clean(proposal.get(name)), [], today)     # card lines stay on: no weekdays
             old = card.get("latest") if name == "latest" else c.get(name)
             if new and new != _clean(old) and not (name == "what" and WAR_WATCH_MARK in str(old)):
                 changes[name] = new
@@ -352,6 +354,39 @@ def check_card(c, ev, kinds, today, ask):
     return sorted(accepted), "not changed: " + "; ".join(why) if why else ""
 
 
+# ------------------------------------------------------------------ statements that fighting has made false
+# "no combat yet" is untrue once two outlets report fighting. Removing it adds nothing, so no model is asked.
+NOT_YET = re.compile(r"\s*[;,]?\s*\bno (?:combat|fighting|hostilities)(?: has (?:begun|started|occurred))? (?:yet|so far)\b"
+                     r"(?=\s*(?:[;,.)]|$))", re.I)       # only a whole statement, never part of a longer one
+# hand-written wording that was wrong from the start; replaced once, only while the line is still exactly this
+WRONG_LINES = {("cuba", "when", "2024 (threats announced); no combat yet"):
+               "Threats from January 2026; US military strikes from December 28, 2026"}
+
+
+def drop_false(c, ev, kinds, today):
+    """-> names of the lines corrected. The card shows the reports of the fighting as its sources."""
+    if "fighting" not in kinds or "ceasefire" in kinds:      # after a truce "no fighting so far" may well be true
+        return []
+    fixed = {}
+    for name in LINES:
+        old = str(c.get(name) or "")
+        new = WRONG_LINES.get((c.get("id"), name, old)) or NOT_YET.sub("", old).strip(" ;,")
+        if new and new != old:
+            fixed[name] = new
+    if not fixed:
+        return []
+    card = c.setdefault("card", {})
+    card["before"] = dict(card.get("before") or {}, **{name: c.get(name) for name in fixed})
+    c.update(fixed)
+    pick, outlets = [], set()
+    for e in sorted(ev, key=lambda e: e["tier"]):
+        if e["outlet"] not in outlets:
+            outlets.add(e["outlet"])
+            pick.append({"label": f"{e['name']}: {e['title']}"[:160], "url": e["url"]})
+    card.update(updated=today.isoformat(), sources=pick[:3])
+    return sorted(fixed)
+
+
 # ------------------------------------------------------------------ the run
 def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="data/radar.json"):
     """gathered: conflict id -> the reports this run already read. -> number of cards changed. Never raises."""
@@ -386,6 +421,11 @@ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="d
             else:
                 ev = evidence_for(c, gathered.get(c.get("id")), conflicts, table, u, today)
             kinds = confirmed_kinds(ev)
+            if c.get("live") is not False:
+                wrong = drop_false(c, ev, kinds, today)
+                if wrong:
+                    changed += 1
+                    print(f"  [card] {c['name']}: removed wording that fighting has made false ({', '.join(wrong)})")
             rank = due(c, ev, kinds, today)
             if rank is not None:
                 queue.append((rank, len(queue), c, ev, kinds))

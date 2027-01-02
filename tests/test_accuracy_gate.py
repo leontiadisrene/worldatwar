@@ -212,6 +212,7 @@ for _k in ("GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "TAVILY_API_KEY"):
     os.environ.setdefault(_k, "test")
 import update            # noqa: E402
 import card_refresh      # noqa: E402
+import day_words         # noqa: E402
 
 CARD_DAY = date(2026, 12, 31)
 CUBA = {"id": "cuba", "name": "Cuba", "who": "United States vs Cuba", "what": "US threatens invasion citing alleged Cuban military buildup",
@@ -334,10 +335,12 @@ def test_card_models_unavailable_leaves_it_for_the_next_run():
     saved = update.run_researcher
     update.run_researcher = _card_fake(_proposal(), None)
     try:
-        assert card_refresh.run(conflicts, {"cuba": CUBA_REPORTS}, update, None, CARD_TABLE, CARD_DAY, radar_path="/nonexistent") == 0
+        card_refresh.run(conflicts, {"cuba": CUBA_REPORTS}, update, None, CARD_TABLE, CARD_DAY, radar_path="/nonexistent")
     finally:
         update.run_researcher = saved
-    assert conflicts[0]["when"] == CUBA["when"] and "card" not in conflicts[0]
+    # nothing is rewritten without the models, and the card is not marked as checked; only the false "no combat yet" goes
+    assert conflicts[0]["what"] == CUBA["what"] and conflicts[0]["how"] == CUBA["how"]
+    assert "no combat" not in conflicts[0]["when"] and "checked" not in conflicts[0]["card"]
 
 
 def test_reference_entry_keeps_war_watch_lines_and_gets_a_latest_line():
@@ -384,3 +387,98 @@ def test_political_unrest_is_not_fighting():
     for title in ["Protesters clash with police over minimum wage", "Government supporters attacked the opposition rally"]:
         assert event_kind.kind(title) == "politics", title
     assert event_kind.kind("Troops open fire as protesters clash with police, five dead") == "fighting"
+
+
+def test_no_combat_yet_is_removed_once_fighting_is_confirmed():
+    ev = [{"outlet": "apnews", "tier": 1, "name": "AP", "title": "Strikes hit Havana", "url": "https://apnews.com/x"}]
+    card = {"id": "cuba", "name": "Cuba", "when": "2024 (threats announced); no combat yet", "what": "Threats", "how": "Strikes"}
+    quiet = dict(card)
+    assert card_refresh.drop_false(quiet, ev, [], date(2027, 1, 2)) == [] and quiet == card
+    assert card_refresh.drop_false(card, ev, ["fighting"], date(2027, 1, 2)) == ["when"]
+    assert card["when"] == "Threats from January 2026; US military strikes from December 28, 2026"
+    assert card["card"]["before"]["when"].startswith("2024") and card["card"]["sources"][0]["url"] == "https://apnews.com/x"
+    other = {"id": "x", "name": "X", "when": "Since 2025; no fighting yet", "what": "No ground combat", "how": ""}
+    card_refresh.drop_false(other, ev, ["fighting"], date(2027, 1, 2))
+    assert other["when"] == "Since 2025" and other["what"] == "No ground combat"
+    longer = {"id": "y", "name": "Y", "when": "Truce in May; no fighting so far this year", "what": "", "how": ""}
+    assert card_refresh.drop_false(longer, ev, ["fighting"], date(2027, 1, 2)) == []
+    truce = {"id": "z", "name": "Z", "when": "Truce; no fighting so far", "what": "", "how": ""}
+    assert card_refresh.drop_false(truce, ev, ["fighting", "ceasefire"], date(2027, 1, 2)) == []
+
+
+def test_a_same_day_event_told_twice_is_logged_once():
+    def same(a, b):
+        return update._is_duplicate_pair({"date": "2026-12-25", "conflict": "Sudan", "title": a},
+                                         {"date": "2026-12-25", "conflict": "Sudan", "title": b})
+    assert same("Drone strikes in Gedaref", "Drone strikes in Gedaref kill three civilians")
+    assert not same("Russian strikes on Ukraine", "Ukraine strikes Russian drone factory")
+    assert not same("Russian strikes on Kyiv", "Officials deny reports of any Russian strikes on Kyiv overnight")
+    assert not same("Drone strikes in Gedaref", "Drone strikes in Nyala kill three civilians")
+
+
+def test_removing_a_duplicate_keeps_the_source_links():
+    old = {"date": "2026-12-25", "conflict": "Sudan", "title": "Drone strikes in Gedaref"}
+    new = dict(old, title="Drone strikes in Gedaref kill three civilians", support=[{"url": "u", "outlet": "bbc"}], outlets=1)
+    kept, removed = update.prune_history_duplicates([old, new])
+    assert removed == 1 and kept[0]["support"][0]["outlet"] == "bbc"
+
+
+def test_a_merged_event_keeps_its_source_links():
+    a = {"id": "a", "date": "2026-12-25", "conflict": "Sudan", "title": "A", "description": "x",
+         "support": [{"url": "https://x.com/1", "outlet": "bbc"}], "outlets": 1}
+    b = dict(a, id="b", title="B", support=[{"url": "https://y.com/2", "outlet": "nytimes"}])
+    out = update.apply_merges([a, b], [{"indices": [0, 1], "title": "C", "description": "y"}])
+    assert [s["outlet"] for s in out[0]["support"]] == ["bbc", "nytimes"] and out[0]["outlets"] == 2
+
+
+# the article-check tests live in their own file; imported so that the GitHub test job runs them too
+from test_claim_check import Claims, SecondOpinion, SeparateReading  # noqa: E402,F401
+
+
+def _dated(text, *reports):
+    items = [{"title": "", "content": body, "published_date": when} for body, when in reports]
+    return day_words.dated(text, items, date(2027, 1, 2), update)
+
+
+THU, FRI = "Thu, 31 Dec 2026 12:00:00 GMT", "Fri, 01 Jan 2027 12:00:00 GMT"
+CUBA_SENTENCE = "The Trump administration launched a strike on Havana on Thursday, saying it was targeting weaponry."
+
+
+def test_a_weekday_becomes_a_date_only_when_a_report_says_it_about_the_same_thing():
+    assert "on 31 December 2026" in _dated(CUBA_SENTENCE, ("The Trump administration launched a strike on Havana on Thursday.", THU))
+    # the report's Thursday belongs to what officials SAID, not to the strike: never turned into the strike's date
+    other = ("Officials said Thursday the Trump administration strike on Havana targeted no weaponry.", THU)
+    assert _dated(CUBA_SENTENCE, other) == "The Trump administration launched a strike on Havana, saying it was targeting weaponry."
+    assert "December" not in _dated(CUBA_SENTENCE)                       # nothing read: the phrase goes, the sentence stays
+
+
+def test_reports_that_disagree_leave_no_date():
+    a = ("The Trump administration launched a strike on Havana on Thursday.", THU)
+    b = ("The Trump administration launched a strike on Havana on Thursday.", "Thu, 24 Dec 2026 12:00:00 GMT")
+    assert "December" not in _dated(CUBA_SENTENCE, a, b)
+
+
+def test_weekday_wording_that_must_stay_or_go_cleanly():
+    for kept in ("The truce holds until Monday.", "Clashes broke out after Friday prayers.",
+                 "The Good Friday talks resumed.", "The truce began on Wednesday, 23\u202fDecember.",
+                 "Strikes hit on Friday and Saturday.", "Talks run from Monday to Wednesday."):
+        assert _dated(kept) == kept
+    assert _dated("It fired missiles on Wednesday and again on Thursday, a first.") == "It fired missiles, a first."
+    assert _dated("It fired missiles, most recently on Wednesday, raising alerts.") == "It fired missiles, raising alerts."
+    assert _dated("Strikes killed a dozen overnight into Friday.") == "Strikes killed a dozen overnight."
+    assert _dated("On Friday, Russia hit Kyiv.") == "Russia hit Kyiv."
+    assert _dated("After Thursday's strike, Cuba protested.") == "After the strike, Cuba protested."
+    assert _dated("Talks will be held on Monday.") == "Talks will be held."
+    assert _dated("The attack, on Friday, killed two.") == "The attack killed two."
+
+
+def test_headlines_that_say_different_things_are_never_merged():
+    def same(a, b):
+        return update._is_duplicate_pair({"date": "2026-12-20", "conflict": "X", "title": a},
+                                         {"date": "2026-12-20", "conflict": "X", "title": b})
+    assert not same("Israel agrees ceasefire in Gaza", "Israel rejects ceasefire in Gaza")
+    assert not same("Russian strikes on Kyiv", "Ukraine denies Russian strikes on Kyiv")
+    assert not same("Russia strikes Ukraine energy grid", "Ukraine strikes Russia energy grid")
+    assert not same("Strike kills 5 in Gaza city", "Strike kills 50 in Gaza city")
+    assert same("Strike kills 5 in Gaza city", "Strike kills 7 in Gaza city")                  # a toll being updated
+    assert same("AES summit pledges defence of alliance", "AES summit pledges alliance defence")
