@@ -1,7 +1,7 @@
 {
-  "updated": "2027-01-01T19:59:07+00:00",
+  "updated": "2027-01-02T06:41:53+00:00",
   "window_days": 7,
-  "feeds_ok": 21,
+  "feeds_ok": 22,
   "feeds_failed": [
     "https://sudantribune.com/feed/",
     "https://www.theguardian.com/world/africa/rss",
@@ -9,19 +9,18 @@
     "https://www.theguardian.com/world/asia/rss",
     "https://www.theguardian.com/world/middleeast/rss",
     "https://www.theguardian.com/world/rss",
-    "https://www.theguardian.com/world/ukraine/rss",
-    "https://www.thestar.com/search/?f=rss&t=article&c=news/world&l=50&s=start_time&sd=desc"
+    "https://www.theguardian.com/world/ukraine/rss"
   ],
-  "reports_read": 1045,
+  "reports_read": 1136,
   "note": "Headlines from news feeds only; unverified. A lead list, not part of the map.",
   "places": [
     {
       "place": "Finland",
       "status": "new",
       "conflict": null,
-      "items": 4,
-      "outlets": 4,
-      "fighting": 2,
+      "items": 3,
+      "outlets": 3,
+      "fighting": 1,
       "rising": false,
       "newest": "2026-12-29",
       "headlines": [
@@ -32,15 +31,15 @@
           "date": "2026-12-29"
         },
         {
-          "title": "Nato to bolster defences after suspected Russian missile shot down over Finland",
-          "outlet": "The Guardian",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNTUzRzNXYjJ3ajVRRkVwZ0o3SEo4Yi0xOWxKVEFUbUllUGt4dDY2VkV0c21RcFpZclAxOHFxNElKTGVsRUdGRlhDVDEyRmtOVl9adlFJRVZXa3R6QlNhcF9rZDBjLUpyTVlXTkNDd2M1MU1lR1F2ZVg5Si1GRF9DVkxveTNCZmZXUEJDWGNFT3FoUkxyaW5VTVRyU1RtWDBaV0I4d3RSZ01qdHpCMlpFeVZMTWFiY28?oc=5",
-          "date": "2026-12-25"
-        },
-        {
           "title": "Putin Apologized For Missile Over Finland. Here’s What We Know",
           "outlet": "The New York Times",
           "url": "https://www.nytimes.com/2026/12/29/world/europe/finland-russia-missile-putin-apology.html",
+          "date": "2026-12-29"
+        },
+        {
+          "title": "Finland buys $85 million anti-drone radar system after airspace incursions",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbFJVTmJzMFhvc0N5WktfN0U2dWZSdnNQRFdVM0ItbVFka180bGs5NlZqcERmZ1hxcUFHT1cxUFRwUEZmbkJqM0lwMndWa3V3UzdHZ0JDN0ZrYjFGMUhyTXl6MlpXaTVyZ1pxaGtoeGc1MHBUUUVHZU1ILTQ4Qnh1TFJ3RjJDRE5SUVlzUFh4ekZOQmFNY3JOY2JBUmMzV01mR1VUczBEMmY2U1dWQThweEtWXzhTVlljWndYNlJzcllSNXkxV1BmSXJLTFhUa0ZaLUE?oc=5",
           "date": "2026-12-29"
         }
       ]
@@ -49,9 +48,9 @@
       "place": "Yemen",
       "status": "reference",
       "conflict": "Yemen",
-      "items": 9,
+      "items": 8,
       "outlets": 4,
-      "fighting": 9,
+      "fighting": 8,
       "rising": false,
       "newest": "2027-01-01",
       "headlines": [
@@ -109,11 +108,11 @@
       "place": "Lebanon",
       "status": "reference",
       "conflict": "Lebanon",
-      "items": 3,
-      "outlets": 3,
+      "items": 2,
+      "outlets": 2,
       "fighting": 2,
       "rising": false,
-      "newest": "2027-01-01",
+      "newest": "2026-12-27",
       "headlines": [
         {
           "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
@@ -126,12 +125,6 @@
           "outlet": "BBC",
           "url": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
           "date": "2026-12-27"
-        },
-        {
-          "title": "UN peacekeepers begin withdrawing from southern Lebanon after nearly 50 years despite continued Israeli occupation",
-          "outlet": "Middle East Eye",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/un-peacekeepers-begin-withdrawing-southern-lebanon-after-nearly-50-years",
-          "date": "2027-01-01"
         }
       ]
     },
@@ -184,26 +177,62 @@
       ]
     },
     {
-      "place": "Syria",
-      "status": "reference",
-      "conflict": "Syria",
-      "items": 2,
-      "outlets": 2,
-      "fighting": 1,
+      "place": "Cuba",
+      "status": "tracked",
+      "conflict": "Cuba",
+      "items": 23,
+      "outlets": 9,
+      "fighting": 18,
       "rising": false,
       "newest": "2027-01-01",
       "headlines": [
         {
-          "title": "Israeli shelling damages water pumping station in southern Syria",
-          "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYzFYVU8ydXNlbDFCb190YnVzaHFtcXJqMG90OEZFaXJ0RzNwRmhaNzNPWVRDRExUdFFnMUM5ZTlWcmJsaGlNZExQVlQ1QWtxR3JKYXFaeHp3VEdLdmxFWkZhVkcwdEVpUkc2bVBWWDVyVW5Tcjl5d2g3emRyTE5SWGF5MVZ3RjB2djY2c28xcmtsaFdQY0IyNXg3SjJBcGE1VFluMnFXRE9pQjdiRGxMVEdkTDZIdw?oc=5",
-          "date": "2026-12-27"
+          "title": "In Havana's bombed shipyard, collapsed roofs and crushed appliances are scattered across the scene",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZktGYUM1bVZ4R21jZFRqSUVtUG5oeXVUei1lNUZLbVBKRTJYYmpvWVZ0Mk12eGNoWDYzbVBKQWwtNktrRnVNSURQQTlTX0RjOWxzODJxV3JEQ1gyMkExTjlTZ012NHNRMUY3d1FyN3NVVVR4M2k3MTFYLTU2aGlvNElTMi1RN1o3dFBRdw?oc=5",
+          "date": "2027-01-01"
         },
         {
-          "title": "Israeli forces open fire in southern Syria’s Quneitra",
-          "outlet": "Middle East Eye",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-forces-open-fire-southern-syrias-quneitra",
+          "title": "Collapsed roofs, crushed appliances, rubble: Cuba reveals warehouses bombed by the U.S.",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNdWdXak4ybmx0S0hEQXIwR2VwUFJMdVBfSnl0UjlUX193c0dNVzFiMm9DWDRwdG1rOTJYMkUwX2lRUW9ObmVUTE5BVG5XeDJCN0U0NWE4S0c1b1BCWU5ZTUJob1RVRDZfRXJ4SWg5dk1oZ0hUMlFsbWVScWQtd0JUeWtiV2tNLVVWTjQ4WFREcTU3UEpUYmVfMjFXc2JYbzFRdmlYaWdQdGVsNFFvdFZPTDFSZ1MxaTNPUk5LdG5Sc1JaNTItdDk0QmRNUDBoTHhhYUhYc3p4b3M?oc=5",
           "date": "2027-01-01"
+        },
+        {
+          "title": "US intel agencies brief Congress but provide no evidence Cuba was planning an imminent drone attack",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPenA2ZWFpbl9CdGVVMmwtRThvWHFvamxySTB1aExOZVBqVXFvakx3Rk1fN2dNaHVIM21pMzlDanZjNWhhM3MzdFlFU0s4MFZQeUVkc1RDdEEtbUMwaTV1Vm1CNmtfZ21BamxQcjRJSXVvRU44Q1U1OElYVmN1ZEFMSWZUUklZU3lSX0hGYg?oc=5",
+          "date": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "place": "Iran",
+      "status": "tracked",
+      "conflict": "Iran",
+      "items": 18,
+      "outlets": 9,
+      "fighting": 18,
+      "rising": false,
+      "newest": "2027-01-02",
+      "headlines": [
+        {
+          "title": "Democrats pledge congressional push against new US-Israeli attacks on Iran",
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/2/democrats-pledge-congressional-push-against-new-us-israeli-attacks-on-iran?traffic_source=rss",
+          "date": "2027-01-02"
+        },
+        {
+          "title": "US, Israel strike Iran in major escalation of 10-month-old war",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
+          "date": "2027-01-02"
+        },
+        {
+          "title": "The Latest: Iran war reignited with new strikes from US and Israel",
+          "outlet": "Toronto Star",
+          "url": "https://www.thestar.com/news/world/middle-east/the-latest-iran-war-reignited-with-new-strikes-from-us-and-israel/article_69163c30-602b-5b5e-844a-261d58eed684.html",
+          "date": "2027-01-02"
         }
       ]
     },
@@ -211,9 +240,9 @@
       "place": "Ukraine",
       "status": "tracked",
       "conflict": "Ukraine",
-      "items": 31,
-      "outlets": 9,
-      "fighting": 20,
+      "items": 27,
+      "outlets": 11,
+      "fighting": 15,
       "rising": false,
       "newest": "2027-01-01",
       "headlines": [
@@ -238,32 +267,32 @@
       ]
     },
     {
-      "place": "Cuba",
+      "place": "Israel",
       "status": "tracked",
-      "conflict": "Cuba",
-      "items": 20,
-      "outlets": 8,
-      "fighting": 16,
+      "conflict": "Gaza",
+      "items": 10,
+      "outlets": 7,
+      "fighting": 10,
       "rising": false,
-      "newest": "2027-01-01",
+      "newest": "2027-01-02",
       "headlines": [
         {
-          "title": "US intel agencies brief Congress but provide no evidence Cuba was planning an imminent drone attack",
-          "outlet": "Associated Press",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPenA2ZWFpbl9CdGVVMmwtRThvWHFvamxySTB1aExOZVBqVXFvakx3Rk1fN2dNaHVIM21pMzlDanZjNWhhM3MzdFlFU0s4MFZQeUVkc1RDdEEtbUMwaTV1Vm1CNmtfZ21BamxQcjRJSXVvRU44Q1U1OElYVmN1ZEFMSWZUUklZU3lSX0hGYg?oc=5",
-          "date": "2027-01-01"
+          "title": "US, Israel strike Iran in major escalation of 10-month-old war",
+          "outlet": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
+          "date": "2027-01-02"
         },
         {
-          "title": "Burkina Faso activists express solidarity with Cuba following US military strikes",
-          "outlet": "Africanews",
-          "url": "http://www.africanews.com/2026/12/31/burkina-faso-activists-express-solidarity-with-cuba-following-us-military-strikes/",
-          "date": "2027-01-01"
+          "title": "The Latest: Iran war reignited with new strikes from US and Israel",
+          "outlet": "Toronto Star",
+          "url": "https://www.thestar.com/news/world/middle-east/the-latest-iran-war-reignited-with-new-strikes-from-us-and-israel/article_69163c30-602b-5b5e-844a-261d58eed684.html",
+          "date": "2027-01-02"
         },
         {
-          "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-          "outlet": "BBC",
-          "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-31"
+          "title": "US and Israel attack Iran again: What we know so far",
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far?traffic_source=rss",
+          "date": "2027-01-02"
         }
       ]
     },
@@ -301,9 +330,9 @@
       "place": "Congo",
       "status": "tracked",
       "conflict": "E. DR Congo",
-      "items": 5,
-      "outlets": 5,
-      "fighting": 3,
+      "items": 6,
+      "outlets": 6,
+      "fighting": 4,
       "rising": false,
       "newest": "2027-01-01",
       "headlines": [
@@ -320,9 +349,39 @@
           "date": "2026-12-31"
         },
         {
-          "title": "Congo and Rwanda-backed rebels announce one-month pause in fighting in east",
+          "title": "Congo and rebel groups agree to one-month fighting pause for delivery of humanitarian aid",
+          "outlet": "Toronto Star",
+          "url": "https://www.thestar.com/news/world/africa/congo-and-rebel-groups-agree-to-one-month-ceasefire-for-delivery-of-humanitarian-aid/article_d013fe1c-2701-5707-86b3-15b9e47eaa65.html",
+          "date": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "place": "Pakistan",
+      "status": "tracked",
+      "conflict": "Kashmir",
+      "items": 3,
+      "outlets": 3,
+      "fighting": 3,
+      "rising": false,
+      "newest": "2026-12-31",
+      "headlines": [
+        {
+          "title": "Militants target Pakistani troops in flashpoint southwest province and leave 18 soldiers dead",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRzdTQ1Yxa054M3lJZHpuMmhCZzhheHNKcXhjZ1pMWEtKYXpYdWc3Rzk5U2Ryem5feDNhWjZjNHFUMWRITE9pN1FGUjBleHpCa0l4R0xSeWtHTjNhalJqcXkwVVo5Tk00TmktbUFuaTNYTWNYY0RxN0hBSnNRVExwSTVaZXlRLVZZbVM4QVZEVVRRYVNWQXFjU29DYlFHZ0t0d0FJMXhyRVNlR2tlWTd2aEFqZ3daOExHX2JRUU1R?oc=5",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "Pakistan says 45 militants, 23 soldiers killed in two separate clashes",
           "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWlMxQXEtZ25raEZzd1d6Uy14T200Y3ZSNnVSZnNqWUJvTmFPdm0tc2JSa09iR2pnek1LaTRneHlpdzUxdVIyWThhS1JEQlFKeTdnTEVHYjQtUnFUcmZsQjMxOWMyOUo4MWwzN1hRaDJtUFFxU2NXd013M3JQaE83bldfeUxLTndad2lBZ0ZKTGt4Vm1ZaVBfdzN5NWpVUVRZaDFPSXB4RE9YcnUxdExsTmYyM3c?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNa3p3Y0wzY29XWTRCY1A5dWZTX19lNmw2WXhuUk5tN2hRNlB1R1lLVTExMlR5ZnhvTzhYNXNOMVhVdWxPbEN4WmdiU0NJZVJkbUE1RG5oN2drNkZhVjctcnYteVgyeVNQc1RNUUZyY3FKd29DeU1lbXB5bXJwZG5VanNiSXZWZDlEVnhQb0daVTZCOXB1Uy15R2ZzbUVUTnRHR2Fpd1gzcGRvRF9oVkJ1OVNZODJBRDlZQkVJd2hn?oc=5",
+          "date": "2026-12-31"
+        },
+        {
+          "title": "Militants target Pakistani troops in flashpoint southwest province and leave 18 soldiers dead",
+          "outlet": "Toronto Star",
+          "url": "https://www.thestar.com/news/world/asia/pakistan-says-over-4-800-militants-killed-in-past-year-including-22-in-most-recent-fighting/article_b915d050-561b-5549-9501-21f7049c902a.html",
           "date": "2026-12-31"
         }
       ]
@@ -338,39 +397,15 @@
       "newest": "2027-01-01",
       "headlines": [
         {
-          "title": "Israeli drone strike kills Palestinian in Gaza’s Deir al-Balah",
-          "outlet": "Middle East Eye",
-          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-drone-strike-kills-palestinian-gazas-deir-al-balah",
-          "date": "2027-01-01"
-        },
-        {
           "title": "Israeli Strikes Kill 18 People in Gaza, Health Officials Say",
           "outlet": "The New York Times",
           "url": "https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html",
           "date": "2027-01-01"
-        }
-      ]
-    },
-    {
-      "place": "Pakistan",
-      "status": "tracked",
-      "conflict": "Kashmir",
-      "items": 2,
-      "outlets": 2,
-      "fighting": 2,
-      "rising": false,
-      "newest": "2026-12-31",
-      "headlines": [
-        {
-          "title": "Militants target Pakistani troops in flashpoint southwest province and leave 18 soldiers dead",
-          "outlet": "Associated Press",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRzdTQ1Yxa054M3lJZHpuMmhCZzhheHNKcXhjZ1pMWEtKYXpYdWc3Rzk5U2Ryem5feDNhWjZjNHFUMWRITE9pN1FGUjBleHpCa0l4R0xSeWtHTjNhalJqcXkwVVo5Tk00TmktbUFuaTNYTWNYY0RxN0hBSnNRVExwSTVaZXlRLVZZbVM4QVZEVVRRYVNWQXFjU29DYlFHZ0t0d0FJMXhyRVNlR2tlWTd2aEFqZ3daOExHX2JRUU1R?oc=5",
-          "date": "2026-12-31"
         },
         {
-          "title": "Pakistan says 45 militants, 23 soldiers killed in two separate clashes",
-          "outlet": "Reuters",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNa3p3Y0wzY29XWTRCY1A5dWZTX19lNmw2WXhuUk5tN2hRNlB1R1lLVTExMlR5ZnhvTzhYNXNOMVhVdWxPbEN4WmdiU0NJZVJkbUE1RG5oN2drNkZhVjctcnYteVgyeVNQc1RNUUZyY3FKd29DeU1lbXB5bXJwZG5VanNiSXZWZDlEVnhQb0daVTZCOXB1Uy15R2ZzbUVUTnRHR2Fpd1gzcGRvRF9oVkJ1OVNZODJBRDlZQkVJd2hn?oc=5",
+          "title": "Funerals for Palestinians killed in Israeli airstrike in Gaza",
+          "outlet": "Associated Press",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVVNHRThNZ25TQnprNWdjRnYyRjk3YUc2S3J1QS1FLW0zMmNOX29qdzNjelFvbG96R2p6WGFFUG9PNDhMcGItSVRKeUhoWDJqczloaDNpVFJDM1ZiYWdadllGWVRoYXI2c1hianR4cEp0VW5SNWZWTjJPN2c1TzlfNzFnazNmeTUwMnNYT3pPaGhLalBvUEdXZDVmS01lWjBwcldKUURfcnkzbjFVWlI3SVdxSlJCUlFqaW9Z?oc=5",
           "date": "2026-12-31"
         }
       ]
