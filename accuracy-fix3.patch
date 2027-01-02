@@ -1,0 +1,464 @@
+diff --git a/scripts/attack_days.py b/scripts/attack_days.py
+new file mode 100644
+index 0000000..701a8c7
+--- /dev/null
++++ b/scripts/attack_days.py
+@@ -0,0 +1,134 @@
++"""Did the attacks stop after the first day, or did they go on?
++
++The event log cannot answer this: a later article about one strike is often logged under the article's date. So a day
++counts only when two outlets each have a sentence that names the place, reports an attack AND dates it to that day.
++Looking back ("after Monday's strike"), reactions, threats and denials do not count.
++
++The card's wording follows the confirmed days; no model chooses it:
++  "strikes on D"               no other day is confirmed (true whether or not more follows)
++  "strikes from D, latest D2"  attacks confirmed on more than one day; D is the earliest, D2 the newest
++Free: no model, no search."""
++
++import re
++from datetime import date, timedelta
++
++import day_words
++
++MONTHS = day_words.MONTHS
++RECENT = 45          # a start older than this that was never tracked is history: left as written
++KEEP = 14            # confirmed days remembered per card (the first one and the newest)
++
++_MONTH = (r"(Jan(?:uary|\.)?|Feb(?:ruary|\.)?|Mar(?:ch|\.)?|Apr(?:il|\.)?|May|June?|July?|Aug(?:ust|\.)?|"
++          r"Sep(?:tember|t\.|\.)?|Oct(?:ober|\.)?|Nov(?:ember|\.)?|Dec(?:ember|\.)?)")
++EXPLICIT = re.compile(rf"\bon\s+(?:{_MONTH}\s+(\d{{1,2}})\b|(\d{{1,2}})\s+{_MONTH})", re.I)
++ATTACK = re.compile(r"\b(?:struck|strikes?|airstrikes?|attack(?:s|ed)?|bomb(?:s|ed|ing|ings)?|shell(?:ed|ing)|"
++                    r"raid(?:s|ed)?|hit|fired)\b", re.I)
++# the sentence is about an earlier, possible or denied attack, not a new one
++NOT_NEW = re.compile(
++    r"\b(?:no|not|if|might|could|would|will|after|since|following|earlier|(?-i:may)|plan(?:s|ned|ning)?|"
++    r"(?:condemn|critici[sz]|denounc|react|respond|discuss|detain|protest|investigat|anniversar|aftermath|response|"
++    r"defend|mourn|inspect|treat|reopen|repair|tour(?:s|ed)?\b|footage|video|image|photo|meet|vot(?:e|ed|es|ing)\b|"
++    r"threat|warn|vow|expect|fear|den(?:y|ies|ied))\w*|last (?:week|month))\b", re.I)
++# the date must hang on the attack itself, not on whatever else happened that day
++_VERB = r"(?:struck|bombed|hit|attacked|shelled|raided|pounded|targeted|fired)"
++_NOUN = r"(?:airstrikes?|strikes?|attacks?|raids?|shelling|bombing|barrage)"
++DID = re.compile(rf"\b(?:{_VERB}|(?:launched|carried out|conducted|unleashed)\b[^,.;]{{0,40}}?\b{_NOUN})\b(?P<gap>[^,.;]{{0,60}})$", re.I)
++TOLL = re.compile(rf"\b(?:killed|wounded|injured|dead)\b[^.;]{{0,60}}\b{_NOUN}\b[^,.;]{{0,40}}$", re.I)
++NAMED = re.compile(rf"\b{_NOUN}\b(?P<gap>[^,.;]{{0,40}})$", re.I)
++THEN = re.compile(r"\s*,?\s*(?:has |have )?(?:killed|hit|struck|wounded|targeted|destroyed)\b", re.I)
++FIRST = re.compile(rf"\s*,?(?P<gap>[^.;]{{0,60}}?)\b{_VERB}\b", re.I)          # "On Friday, jets struck"
++OTHER = re.compile(r"\b(?:was|were|is|are|been|being|has|have|had|show\w*|taken|said|says|visit\w*|held|met|gathered|"
++                   r"released|published|spoke|reported|confirmed|described)\b", re.I)
++NOW = re.compile(r"\b(overnight|today|this morning|yesterday)\b", re.I)
++GOOD_LEADS = {"on", "early", "late", "early on", "late on", "overnight into", "overnight on", "in the early hours of"}
++LINE = re.compile(r"\b((?:air)?strikes?|attacks|bombings?)\s+(on|from|since)\s+((?:%s) \d{1,2}, \d{4})"
++                  r"(?:, latest ((?:%s) \d{1,2}, \d{4}))?" % ("|".join(MONTHS), "|".join(MONTHS)))
++
++
++def _parse(text):
++    month, day, year = re.match(r"(\w+) (\d+), (\d+)", text).groups()
++    return date(int(year), MONTHS.index(month) + 1, int(day))
++
++
++def _write(d):
++    return f"{MONTHS[d.month - 1]} {d.day}, {d.year}"
++
++
++def _attached(before, after):
++    """Is the date between `before` and `after` the date of the attack itself?"""
++    if TOLL.search(before):                                               # "5 were killed in strikes on Gaza <day>"
++        return True
++    did = DID.search(before)
++    if did and not OTHER.search(did["gap"]):
++        # "the yard hit by strikes <day>" dates whatever was done to the yard; "was hit by" is the attack
++        return not did["gap"].startswith(" by ") or bool(re.search(r"\b(?:was|were|been)\s+$", before[:did.start()]))
++    named = NAMED.search(before)
++    if named and not OTHER.search(named["gap"]) and THEN.match(after):    # "strikes on Kyiv <day> killed"
++        return True
++    first = FIRST.match(after)
++    return not before.strip() and bool(first) and not OTHER.search(first["gap"])
++
++
++def _days_in(sentence, published):
++    """-> the days this sentence puts an attack on."""
++    if not ATTACK.search(sentence) or NOT_NEW.search(sentence):
++        return set()
++    dated_by = lambda m: _attached(sentence[:m.start()], sentence[m.end():])
++    found, has_date = set(), False
++    for m in day_words.PHRASE.finditer(sentence):
++        has_date = True
++        lead = " ".join((m["lead"] or "").lower().split())
++        if m["own"] or m["rel"] or (lead not in GOOD_LEADS and not m["part"]) or not dated_by(m):
++            continue
++        back = (published.weekday() - day_words.DAYS.index(m["day"].lower())) % 7
++        if back != 6:
++            found.add(published - timedelta(days=back))
++    for m in EXPLICIT.finditer(sentence):
++        has_date = True
++        name, number = (m[1], m[2]) if m[1] else (m[4], m[3])
++        month = next(i for i, full in enumerate(MONTHS, 1) if full.lower().startswith(name.lower()[:3]))
++        try:
++            d = date(published.year, month, int(number))
++            d = d if d <= published else d.replace(year=d.year - 1)
++        except ValueError:
++            continue
++        if dated_by(m):
++            found.add(d)
++    if not has_date:
++        for m in NOW.finditer(sentence):
++            if dated_by(m):
++                found.add(published - timedelta(days=1 if m[1].lower() == "yesterday" else 0))
++    return {d for d in found if 0 <= (published - d).days <= 14}       # older dates are history
++
++
++def confirmed(reports, names, today, independent):
++    """-> {day: the reports that date an attack to it}, only days that two outlets give (one of them Tier 1 or 2)."""
++    days = {}
++    for r in reports:
++        published = date.fromisoformat(r["date"])
++        text = f"{r['title']}. {r.get('body') or r.get('content') or ''}"
++        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\"'\u201c])|\n+", text):       # not at "Dec. 28"
++            if names.search(s):
++                for d in _days_in(s, published):
++                    if d <= today and r not in days.setdefault(d, []):
++                        days[d].append(r)
++    return {d: rs for d, rs in days.items() if independent(rs) >= 2 and any(r["tier"] <= 2 for r in rs)}
++
++
++def word_line(line, card, days, today):
++    """-> the "When" line rewritten to match the confirmed days, or the line unchanged. Updates the card's memory."""
++    m = LINE.search(line or "")
++    if not m:
++        return line
++    stated = _parse(m[3])
++    kept = {date.fromisoformat(d) for d in card.get("attack_days") or []}
++    if not kept and (today - stated).days > RECENT:
++        return line
++    kept |= set(days)
++    if kept:
++        ordered = sorted(kept)
++        card["attack_days"] = [d.isoformat() for d in (ordered if len(ordered) <= KEEP else ordered[:1] + ordered[1 - KEEP:])]
++    known = kept | {stated} | ({_parse(m[4])} if m[4] else set())
++    first, last = min(known), max(known)
++    phrase = f"{m[1]} on {_write(first)}" if first == last else f"{m[1]} from {_write(first)}, latest {_write(last)}"
++    return line[:m.start()] + phrase + line[m.end():]
+diff --git a/scripts/card_refresh.py b/scripts/card_refresh.py
+index 8b2c1d7..ea220f5 100644
+--- a/scripts/card_refresh.py
++++ b/scripts/card_refresh.py
+@@ -11,6 +11,7 @@ import re
+ import time
+ from datetime import date
+ 
++import attack_days
+ import candidates
+ import day_words
+ import event_kind
+@@ -111,6 +112,7 @@ def evidence_for(c, items, conflicts, table, u, today):
+         key = url.split("?")[0].rstrip("/")
+         if not url.startswith("http") or key in seen or tier is None or not d or not 0 <= (today - d).days <= MAX_AGE_DAYS:
+             continue
++        body = str(x.get("content") or "")[:1500]      # read for dates only (attack_days)
+         content = str(x.get("content") or "")[:300]
+         if not names_conflict(title, c, conflicts, table, content):
+             continue
+@@ -121,7 +123,7 @@ def evidence_for(c, items, conflicts, table, u, today):
+         else:
+             continue
+         seen.add(key)
+-        out.append({"title": title, "url": url, "content": content, "date": d.isoformat(), "tier": tier,
++        out.append({"title": title, "url": url, "content": content, "body": body, "date": d.isoformat(), "tier": tier,
+                     "outlet": outlet_key(x), "kind": kind,
+                     "name": re.sub(r"\s*\(.*?\)", "", str(x.get("outlet") or "")) or re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", url)})
+     out.sort(key=lambda e: e["date"], reverse=True)
+@@ -153,6 +155,19 @@ def confirmed_kinds(ev):
+ 
+ 
+ # ------------------------------------------------------------------ when is a card checked
++FOUGHT = re.compile(r"\b(air ?strikes?|strikes?|struck|attacked|attacks|clash\w*|fighting|offensive|shell(?:ed|ing)|"
++                    r"bomb(?:ed|ing|ings)|combat)\b", re.I)
++
++
++# only "nothing has happened yet" wording: a "pause" or "lull" after fighting can be perfectly true
++NOT_BEGUN = re.compile(r"\b(no (?:combat|fighting|hostilities|armed)|not yet established|threats? of|threatens? (?:invasion|to))\b", re.I)
++
++
++def unanswered(c):
++    """A line that still reads as if nothing had happened, with no word of any fighting in it."""
++    return any(NOT_BEGUN.search(s) and not FOUGHT.search(NOT_BEGUN.sub(" ", s)) for s in (str(c.get(k) or "") for k in LINES))
++
++
+ def contradicts(c, kinds):
+     return "fighting" in kinds and bool(QUIET.search(" ".join(str(c.get(k) or "") for k in LINES)))
+ 
+@@ -168,6 +183,8 @@ def due(c, ev, kinds, today):
+         return (0 if contradicts(c, kinds) and not reference else 1, "")
+     if checked == today.isoformat():
+         return None
++    if not reference and "fighting" in kinds and unanswered(c):
++        return (0, checked)              # asked again every day until the card says what happened; no newer report needed
+     newest = max(e["date"] for e in ev)
+     age = (today - date.fromisoformat(checked)).days
+     new_kind = bool(set(kinds) - set(card.get("kinds") or []))
+@@ -206,9 +223,11 @@ Is a line on the card now wrong or out of date because of something these report
+ Rules:
+ - Use only these reports and the card. No outside knowledge. Use no name, number or date that is not written there.
+ - Change a line only if it is out of date. Otherwise return it exactly as it is.
++- A line that speaks only of threats, or says nothing has happened yet, is out of date once these reports show fighting.
+ - Every change must be stated by reports from at least two different outlets.
+ - Keep the start dates and history on the card that are still right, and add the new development.
+ - Never write a weekday, "today" or "yesterday".
++- Date new attacks as "strikes on December 28, 2026" (full date). The site adds "latest ..." itself if more follow.
+ - Neutral wording. No casualty figures. Do not say something is ongoing or over unless the reports say so.
+ - Max characters: what {LINES['what']}, when {LINES['when']}, how {LINES['how']}.
+ "same_conflict" is false if the reports are about another conflict or other parties.
+@@ -360,7 +379,7 @@ NOT_YET = re.compile(r"\s*[;,]?\s*\bno (?:combat|fighting|hostilities)(?: has (?
+                      r"(?=\s*(?:[;,.)]|$))", re.I)       # only a whole statement, never part of a longer one
+ # hand-written wording that was wrong from the start; replaced once, only while the line is still exactly this
+ WRONG_LINES = {("cuba", "when", "2024 (threats announced); no combat yet"):
+-               "Threats from January 2026; US military strikes from December 28, 2026"}
++               "Threats from January 2026; US military strikes on December 28, 2026"}
+ 
+ 
+ def drop_false(c, ev, kinds, today):
+@@ -387,6 +406,33 @@ def drop_false(c, ev, kinds, today):
+     return sorted(fixed)
+ 
+ 
++# ------------------------------------------------------------------ one day of attacks, or a continuing campaign?
++def follow_attacks(c, ev, table, today):
++    """Word "When" after the days on which attacks are confirmed (scripts/attack_days.py). -> True if it changed."""
++    old = str(c.get("when") or "")
++    if not attack_days.LINE.search(old):
++        return False
++    words = (table.get(c.get("id")) if isinstance(table, dict) else None) or _name_parts(c.get("name"))
++    days = attack_days.confirmed([e for e in ev if e["kind"] == "fighting"], _phrase([w.lower() for w in words]),
++                                 today, independent)
++    card = dict(c.get("card") or {})
++    new = attack_days.word_line(old, card, days, today)
++    if days:
++        print(f"  [card] {c['name']}: attack days two outlets date: {', '.join(d.isoformat() for d in sorted(days))}")
++    changed = new != old and len(new) <= LINES["when"]
++    if changed:
++        c["when"] = new
++        card["before"] = dict(card.get("before") or {}, when=old)
++        card["updated"] = today.isoformat()
++        pick = {r["outlet"]: {"label": f"{r['name']}: {r['title']}"[:160], "url": r["url"]}
++                for d in sorted(days) for r in days[d]}
++        if pick:
++            card["sources"] = list(pick.values())[-3:]
++    if card:
++        c["card"] = card
++    return changed
++
++
+ # ------------------------------------------------------------------ the run
+ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="data/radar.json"):
+     """gathered: conflict id -> the reports this run already read. -> number of cards changed. Never raises."""
+@@ -402,7 +448,7 @@ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="d
+         except (OSError, ValueError, TypeError):
+             pass
+         late = lambda: started is not None and time.monotonic() - started > u.RUN_SOFT_DEADLINE_S + EXTRA_SECONDS
+-        queue = []
++        queue, read = [], []
+         for c in conflicts:
+             card = c.get("card") or {}
+             if card.get("latest") and (today - date.fromisoformat(card["updated"])).days > LATEST_KEEP_DAYS:
+@@ -421,6 +467,8 @@ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="d
+             else:
+                 ev = evidence_for(c, gathered.get(c.get("id")), conflicts, table, u, today)
+             kinds = confirmed_kinds(ev)
++            if c.get("live") is not False:
++                read.append((c, ev))
+             if c.get("live") is not False:
+                 wrong = drop_false(c, ev, kinds, today)
+                 if wrong:
+@@ -447,6 +495,10 @@ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="d
+                     print(f"  [card]   {name}: {c['card']['latest'] if name == 'latest' else c[name]}")
+             else:
+                 print(f"  [card] {c['name']}: {note}")
++        for c, ev in read:                      # last, so a line a model has just written is checked too
++            if follow_attacks(c, ev, table, today):
++                changed += 1
++                print(f"  [card] {c['name']}: when -> {c['when']}")
+     except Exception as e:
+         print(f"WARN card check skipped: {e}")
+     return changed
+diff --git a/scripts/escalation.py b/scripts/escalation.py
+index 49dca9d..fd2e431 100644
+--- a/scripts/escalation.py
++++ b/scripts/escalation.py
+@@ -42,6 +42,7 @@ BANDS = [("frozen", 0, 20, 10), ("simmering", 21, 40, 30), ("elevated", 41, 60,
+          ("high", 61, 80, 70), ("critical", 81, 100, 90)]
+ STATES = [b[0] for b in BANDS]
+ POSITION_SHIFT = {"low": -6, "mid": 0, "high": 6}
++SINGLE_GAP = 20     # one model alone, further than this from the event log, does not move a level
+ 
+ # ---------------------------------------------------------------- tunable constants (one place)
+ HALF_LIFE_DAYS = 7.0          # a violent day this many days ago counts half
+@@ -393,7 +394,9 @@ def basis_text(f, c, ai, score, lo, hi, reasons, agree):
+     cf_state, cf_viol = _ceasefire(c)
+     if cf_state == "yes":
+         parts.append("ceasefire in force" + (" with violations" if cf_viol else ""))
+-    if ai is not None and ai != score:
++    if agree == "held":
++        parts.append("only one model rated it, far from the event log, so that rating was not used")
++    elif ai is not None and ai != score:
+         why = [r for k, r in reasons if k in ("ceasefire", "tier")]
+         if not why:
+             why = [f"the event log supports at most {hi}"] if score >= hi and ai > hi else \
+@@ -437,6 +440,11 @@ def settle(c, history, today, fresh=None, smooth=True):
+         state, position = old.get("state") or (band_of(ai) if ai is not None else None), old.get("position") or "mid"
+         ai_note, ai_ev = old.get("ai_note") or old.get("note") or "", old.get("ai_evidence") or {}
+ 
++    # One voice far from the log is not used: the level stays, or rises only as far as the log itself does.
++    if agree == "single" and ai is not None and prev is not None and abs(ai - E) > SINGLE_GAP:
++        ai, agree = int(max(prev, E) if ai > E else prev), "held"
++        state, position = band_of(ai), "mid"
++
+     lo, hi, reasons = corridor(c, f, E)
+     target = E if ai is None else max(lo, min(hi, int(ai)))
+     score = target
+diff --git a/scripts/update.py b/scripts/update.py
+index e44c010..67cb58a 100644
+--- a/scripts/update.py
++++ b/scripts/update.py
+@@ -1892,6 +1892,11 @@ def main():
+                     fresh.append(got)
+             if fresh:
+                 fresh_escalation[c["id"]] = fresh
++            if a is not None and b is not None:          # diagnostic: which model's rating is missing, and what it sent
++                for part, src in ((a, a_src), (b, b_src)):
++                    sent = part.get("escalation") if isinstance(part, dict) else None
++                    if not escalation.parse_checklist(sent):
++                        print(f"  rating: no usable one from {src} for {c['name']}: {json.dumps(sent, ensure_ascii=False)[:120]}")
+ 
+             ok += 1
+ 
+@@ -2099,7 +2104,7 @@ def main():
+                 print(f"World scan ran: {radar.get('reports_read')} recent reports read, {len(radar['places'])} place(s) listed; "
+                       f"{radar.get('feeds_ok')} feed(s) answered, {len(radar.get('feeds_failed') or [])} failed")
+                 for u in radar.get("feeds_failed") or []:
+-                    print(f"  [radar] feed failed: {u[:100]}")
++                    print(f"  [radar] feed failed: {u[:100]} ({rss_feeds.status.get(u, '')[6:90]})")
+                 for r in radar["places"][:8]:
+                     print(f"  [radar] {r['place']}: {r['status']}, {r['items']} reports from {r['outlets']} outlet(s)"
+                           f"{', RISING' if r['rising'] else ''}")
+diff --git a/tests/test_accuracy_gate.py b/tests/test_accuracy_gate.py
+index 8abbff5..1fb53fc 100644
+--- a/tests/test_accuracy_gate.py
++++ b/tests/test_accuracy_gate.py
+@@ -213,6 +213,7 @@ for _k in ("GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "TAVILY_API_KEY"):
+ import update            # noqa: E402
+ import card_refresh      # noqa: E402
+ import day_words         # noqa: E402
++import attack_days       # noqa: E402
+ 
+ CARD_DAY = date(2026, 12, 31)
+ CUBA = {"id": "cuba", "name": "Cuba", "who": "United States vs Cuba", "what": "US threatens invasion citing alleged Cuban military buildup",
+@@ -395,7 +396,7 @@ def test_no_combat_yet_is_removed_once_fighting_is_confirmed():
+     quiet = dict(card)
+     assert card_refresh.drop_false(quiet, ev, [], date(2027, 1, 2)) == [] and quiet == card
+     assert card_refresh.drop_false(card, ev, ["fighting"], date(2027, 1, 2)) == ["when"]
+-    assert card["when"] == "Threats from January 2026; US military strikes from December 28, 2026"
++    assert card["when"] == "Threats from January 2026; US military strikes on December 28, 2026"
+     assert card["card"]["before"]["when"].startswith("2024") and card["card"]["sources"][0]["url"] == "https://apnews.com/x"
+     other = {"id": "x", "name": "X", "when": "Since 2025; no fighting yet", "what": "No ground combat", "how": ""}
+     card_refresh.drop_false(other, ev, ["fighting"], date(2027, 1, 2))
+@@ -482,3 +483,100 @@ def test_headlines_that_say_different_things_are_never_merged():
+     assert not same("Strike kills 5 in Gaza city", "Strike kills 50 in Gaza city")
+     assert same("Strike kills 5 in Gaza city", "Strike kills 7 in Gaza city")                  # a toll being updated
+     assert same("AES summit pledges defence of alliance", "AES summit pledges alliance defence")
++
++
++def test_a_card_that_still_ignores_the_fighting_is_asked_again_every_day():
++    ev = [{"date": "2027-01-01"}]
++    card = {"checked": "2027-01-01", "seen": "2027-01-01", "kinds": ["fighting"]}
++    stale = {"id": "x", "what": "US threatens invasion citing a buildup", "how": "", "when": "", "card": card}
++    assert card_refresh.due(stale, ev, ["fighting"], date(2027, 1, 2))[0] == 0      # no newer report needed
++    assert card_refresh.due(stale, ev, ["fighting"], date(2027, 1, 1)) is None      # once a day at most
++    done = dict(stale, what="US military strikes after months of threats of invasion",
++                how="Threats of invasion; US military strikes")
++    assert card_refresh.due(done, ev, ["fighting"], date(2027, 1, 2)) is None       # answered: back to normal
++    assert card_refresh.due(stale, ev, ["ceasefire"], date(2027, 1, 2)) is None
++    assert not card_refresh.unanswered({"what": "A war, now in an uneasy pause"})
++
++
++def _settled(level, prev, E_events=(), fresh=True):
++    c = {"id": "x", "name": "X", "tier": "war",
++         "escalation": {"score": prev, "ai": level, "agree": "single", "method": escalation.METHOD}}
++    new = [escalation.parse_checklist({"score": level})] if fresh else None
++    return escalation.settle(c, list(E_events), date(2027, 1, 2), fresh=new)[0]
++
++
++def test_one_model_far_from_the_log_does_not_move_a_level():
++    war = [{"date": f"2026-12-{d}", "conflict": "X", "title": "Airstrikes kill 20", "description": "Airstrikes killed 20."}
++           for d in range(20, 32)]
++    for fresh in (True, False):                                   # also a bad rating that is already stored
++        rec = _settled(50, 71, war, fresh)
++        assert rec["score"] == 71 and rec["agree"] == "held" and "was not used" in rec["basis"]
++    assert _settled(90, 35)["score"] == 35                        # nothing in the log: one voice cannot raise it
++    assert _settled(15, 30)["agree"] == "single"                  # close to the log: used as before
++
++
++def _cuba_when(*sentences, when="US military strikes from December 28, 2026", today=date(2027, 1, 5), memory=None, outlets=2):
++    ev = [{"title": "Cuba", "body": text, "content": "", "date": day, "tier": 1, "kind": "fighting", "outlet": o,
++           "name": o, "url": "https://x/" + o}
++          for day, text in sentences for o in ("bbc", "apnews")[:outlets]]
++    for i, e in enumerate(ev):
++        e["title"] = f"Cuba report {e['outlet']} {e['date']} " + e["outlet"] * 5
++    c = {"id": "cuba", "name": "Cuba", "when": when, "card": {"attack_days": memory} if memory else {}}
++    card_refresh.follow_attacks(c, ev, {"cuba": ["cuba", "havana"]}, today)
++    return c["when"]
++
++
++ONCE = "US military strikes on December 28, 2026"
++
++
++def test_one_strike_retold_later_is_not_a_continuing_campaign():
++    assert _cuba_when(
++        ("2026-12-31", "An activist in Havana was detained hours after the strike on Thursday."),
++        ("2026-12-31", "Cuba condemned the US attack on Havana on Wednesday."),
++        ("2026-12-31", "Officials in Havana said on Thursday that the strikes destroyed a shipyard."),
++        ("2026-12-31", "Havana is clearing debris from Thursday's strike."),
++        ("2026-12-31", "The shipyard in Havana hit by the Dec. 28 strikes is still closed."),
++        ("2026-12-31", "Trump warned that new strikes on Cuba could come on Thursday."),
++        ("2027-01-02", "US forces struck Havana on Monday, the Pentagon confirmed."),              # Monday = the 28th
++        ("2026-12-31", "Satellite images of Havana taken on Thursday show the strike hit the yard."),
++        ("2026-12-31", "Engineers toured the Havana yard hit by US strikes on Thursday."),
++        ("2026-12-31", "The council in Havana sat over the strikes on Thursday."),
++        ("2026-12-31", "Rubio defended the strikes on Havana on Wednesday.")) == ONCE
++
++
++def test_a_later_attack_dated_by_two_outlets_makes_it_continuing():
++    second = ("2027-01-03", "US forces struck a second site near Havana early on Sunday.")
++    assert _cuba_when(second) == "US military strikes from December 28, 2026, latest January 3, 2027"
++    assert _cuba_when(second, outlets=1) == ONCE                                  # one outlet is not enough
++    explicit = ("2027-01-03", "Jets bombed the port of Havana on Jan. 2 in a fresh wave.")
++    assert _cuba_when(explicit).endswith("latest January 2, 2027")
++
++
++def test_a_stated_day_that_was_not_the_start_is_corrected_and_remembered():
++    earlier = ("2026-12-28", "US forces struck a Cuba radar site near Havana on Saturday.")
++    assert _cuba_when(earlier) == "US military strikes from December 26, 2026, latest December 28, 2026"
++    remembered = ["2026-12-28", "2027-01-03"]                                     # the reports have aged out
++    assert _cuba_when(memory=remembered, today=date(2027, 2, 20)).endswith("latest January 3, 2027")
++    old = "Russian strikes since February 24, 2022"
++    assert _cuba_when(when=old) == old                                            # history is left as written
++
++
++def test_the_usual_ways_of_reporting_a_new_attack_are_read():
++    names = card_refresh._phrase(["havana", "gaza", "kyiv"])
++    for text in ("At least five people were killed in strikes on Gaza on Friday.",
++                 "Strikes on Kyiv early on Friday killed three people.",
++                 "Russia hit Kyiv with drones overnight.",
++                 "On Friday, jets struck Havana again.",
++                 "The US launched new strikes on Havana on Friday.",
++                 "The port of Havana was hit by air strikes on Friday."):
++        r = [{"date": "2027-01-01", "title": "", "body": text, "outlet": o, "tier": 1} for o in ("a", "b")]
++        assert list(attack_days.confirmed(r, names, date(2027, 1, 2), lambda x: len(x))) == [date(2027, 1, 1)], text
++
++
++def test_the_card_run_words_when_from_what_the_reports_date(capsys):
++    c = {"id": "cuba", "name": "Cuba", "what": "US military strikes on Cuba", "how": "Air strikes",
++         "when": "US military strikes from December 28, 2026",
++         "card": {"checked": "2027-01-02", "seen": "2027-01-02"}}
++    card_refresh.run([c], {}, update, None, {"cuba": ["cuba"]}, date(2027, 1, 2), radar_path="missing.json")
++    assert c["when"] == "US military strikes on December 28, 2026"
++    assert "WARN" not in capsys.readouterr().out          # run() swallows errors: make sure none happened
