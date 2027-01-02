@@ -1,0 +1,508 @@
+diff --git a/scripts/candidates.py b/scripts/candidates.py
+index 856dda3..5e080d3 100644
+--- a/scripts/candidates.py
++++ b/scripts/candidates.py
+@@ -23,6 +23,7 @@ from datetime import datetime, timezone, timedelta
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, HERE)
++import day_words  # noqa: E402
+ import rss_sources  # noqa: E402
+ 
+ CANDIDATES_FILE = "data/candidates.json"
+@@ -108,7 +109,8 @@ def research_place(place, results, u, radar_row=None):
+     good_src = any((u.tier_of(s["url"]) or 9) <= 2 for s in live)
+     real_fighting = esc.get("state") in ("elevated", "high", "critical")
+     ready = len(live) >= 2 and good_src and real_fighting and a is not None and b is not None
+-    return {"place": place, "status": "ready" if ready else "weak", "current": str(final["current"])[:600],
++    summary = day_words.dated(str(final["current"]), results, datetime.now(timezone.utc).date(), u)
++    return {"place": place, "status": "ready" if ready else "weak", "current": summary[:600],
+             "sources": live[:4], "confidence": conf, "state": esc.get("state"), "verified_by": verified,
+             "researched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "reports": (radar_row or {}).get("items"), "outlets": (radar_row or {}).get("outlets")}
+diff --git a/scripts/card_refresh.py b/scripts/card_refresh.py
+index 386a334..8b2c1d7 100644
+--- a/scripts/card_refresh.py
++++ b/scripts/card_refresh.py
+@@ -12,6 +12,7 @@ import time
+ from datetime import date
+ 
+ import candidates
++import day_words
+ import event_kind
+ import rss_sources
+ 
+@@ -193,7 +194,7 @@ def writer_prompt(c, ev, today):
+ Reports:
+ {_listing(ev)}
+ 
+-This is a background entry. In one neutral sentence (max {LATEST_MAX} characters), with the date, say what these reports
++This is a background entry. In one neutral sentence (max {LATEST_MAX} characters), with the date (not a weekday), say what these reports
+ say has happened recently in THIS conflict. Use only the reports. No casualty figures.
+ "same_conflict" is false if the reports are about another conflict or other parties.
+ Return ONLY JSON: {{"same_conflict": true, "outdated": true, "latest": "...", "reports": {{"latest": [1, 2]}}}}""")
+@@ -207,6 +208,7 @@ Rules:
+ - Change a line only if it is out of date. Otherwise return it exactly as it is.
+ - Every change must be stated by reports from at least two different outlets.
+ - Keep the start dates and history on the card that are still right, and add the new development.
++- Never write a weekday, "today" or "yesterday".
+ - Neutral wording. No casualty figures. Do not say something is ongoing or over unless the reports say so.
+ - Max characters: what {LINES['what']}, when {LINES['when']}, how {LINES['how']}.
+ "same_conflict" is false if the reports are about another conflict or other parties.
+@@ -301,7 +303,7 @@ def check_card(c, ev, kinds, today, ask):
+     changes = {}
+     if proposal.get("same_conflict") is True and proposal.get("outdated") is True:
+         for name in (("latest",) if reference else LINES):
+-            new = _clean(proposal.get(name))
++            new = day_words.dated(_clean(proposal.get(name)), [], today)     # card lines stay on: no weekdays
+             old = card.get("latest") if name == "latest" else c.get(name)
+             if new and new != _clean(old) and not (name == "what" and WAR_WATCH_MARK in str(old)):
+                 changes[name] = new
+@@ -352,6 +354,39 @@ def check_card(c, ev, kinds, today, ask):
+     return sorted(accepted), "not changed: " + "; ".join(why) if why else ""
+ 
+ 
++# ------------------------------------------------------------------ statements that fighting has made false
++# "no combat yet" is untrue once two outlets report fighting. Removing it adds nothing, so no model is asked.
++NOT_YET = re.compile(r"\s*[;,]?\s*\bno (?:combat|fighting|hostilities)(?: has (?:begun|started|occurred))? (?:yet|so far)\b"
++                     r"(?=\s*(?:[;,.)]|$))", re.I)       # only a whole statement, never part of a longer one
++# hand-written wording that was wrong from the start; replaced once, only while the line is still exactly this
++WRONG_LINES = {("cuba", "when", "2024 (threats announced); no combat yet"):
++               "Threats from January 2026; US military strikes from December 28, 2026"}
++
++
++def drop_false(c, ev, kinds, today):
++    """-> names of the lines corrected. The card shows the reports of the fighting as its sources."""
++    if "fighting" not in kinds or "ceasefire" in kinds:      # after a truce "no fighting so far" may well be true
++        return []
++    fixed = {}
++    for name in LINES:
++        old = str(c.get(name) or "")
++        new = WRONG_LINES.get((c.get("id"), name, old)) or NOT_YET.sub("", old).strip(" ;,")
++        if new and new != old:
++            fixed[name] = new
++    if not fixed:
++        return []
++    card = c.setdefault("card", {})
++    card["before"] = dict(card.get("before") or {}, **{name: c.get(name) for name in fixed})
++    c.update(fixed)
++    pick, outlets = [], set()
++    for e in sorted(ev, key=lambda e: e["tier"]):
++        if e["outlet"] not in outlets:
++            outlets.add(e["outlet"])
++            pick.append({"label": f"{e['name']}: {e['title']}"[:160], "url": e["url"]})
++    card.update(updated=today.isoformat(), sources=pick[:3])
++    return sorted(fixed)
++
++
+ # ------------------------------------------------------------------ the run
+ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="data/radar.json"):
+     """gathered: conflict id -> the reports this run already read. -> number of cards changed. Never raises."""
+@@ -386,6 +421,11 @@ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="d
+             else:
+                 ev = evidence_for(c, gathered.get(c.get("id")), conflicts, table, u, today)
+             kinds = confirmed_kinds(ev)
++            if c.get("live") is not False:
++                wrong = drop_false(c, ev, kinds, today)
++                if wrong:
++                    changed += 1
++                    print(f"  [card] {c['name']}: removed wording that fighting has made false ({', '.join(wrong)})")
+             rank = due(c, ev, kinds, today)
+             if rank is not None:
+                 queue.append((rank, len(queue), c, ev, kinds))
+diff --git a/scripts/day_words.py b/scripts/day_words.py
+new file mode 100644
+index 0000000..3936ba0
+--- /dev/null
++++ b/scripts/day_words.py
+@@ -0,0 +1,146 @@
++"""Weekdays go stale ("on Thursday" stays on a card for days) and a model can hang one on the wrong act.
++
++A weekday becomes a date only when a report uses the same weekday after the same word, about the same subject, and every
++such report gives the same date. Otherwise only the weekday phrase is removed; the sentence stays. "since/until/by
++Friday" is left as written when it cannot be dated, because removing it would change the meaning. Free: no model, no
++search."""
++
++import re
++from datetime import date, timedelta
++
++DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
++MONTHS = ("January February March April May June July August September October November December").split()
++BOUNDARY = {"since", "until", "till", "into", "by", "before", "after", "from"}
++# \s everywhere: summaries often carry non-breaking spaces ("23 December")
++PHRASE = re.compile(
++    r"(?P<more>\s*,?\s*\b(?:and\s+again|most\s+recently)\s+)?"
++    r"(?P<lead>\b(?:overnight\s+into|overnight\s+on|in\s+the\s+early\s+hours\s+of|early\s+on|late\s+on|early|late|on|since|"
++    r"until|till|into|by|before|after|from)\s+)?"
++    r"(?P<rel>\b(?:last|this|next)\s+)?"
++    r"(?<!Good )(?<!Black )(?<!Bloody )(?<!Easter )(?<!Palm )(?<!Ash )(?<!Holy )"
++    r"\b(?P<day>(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)\b(?P<own>['\u2019]s\b)?"
++    r"(?P<part>\s+(?:morning|afternoon|evening|night)\b)?", re.I)
++# already carries its date, or is a name and not a time
++LEAVE = re.compile(r",?\s+(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:%s)|(?:%s)\s+\d)|,?\s+(?:prayers?|mosque|sermon|agreement)\b"
++                   % ("|".join(MONTHS), "|".join(MONTHS)), re.I)
++# "Friday and Saturday", "Monday to Wednesday", "Thursday into Friday": cutting one half would garble both
++_ANY = r"(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day"
++PAIR_AFTER = re.compile(rf"\s*(?:and|or|to|through|into|-|\u2013)\s+(?:on\s+)?{_ANY}\b", re.I)
++PAIR_BEFORE = re.compile(rf"{_ANY}(?:\s+(?:morning|night))?\s*(?:and|or|to|through|into|-|\u2013)\s*$", re.I)
++SAID = re.compile(r"\b(?:said|says|announced|reported|confirmed|told|warned|claimed|added|stated) $", re.I)
++AHEAD = re.compile(r"\b(?:will|would|expected|scheduled|set to|due to|plans?|planned|upcoming)\b", re.I)
++COMMON = set("that with from after before this have been were their they over into said says about also amid against "
++             "more than which while when where".split()) | set(DAYS) | {m.lower() for m in MONTHS}
++
++
++def _sentences(text):
++    return [s for s in re.split(r"(?<=[.!?])\s+|\n+", str(text or "").strip()) if s]
++
++
++def _subject(sentence):
++    return {w[:6] for w in re.findall(r"[a-z]{4,}", sentence.lower()) if w not in COMMON}
++
++
++def _anchor(sentence, m):
++    """The word the weekday hangs on: 'strike on Havana on Thursday' -> havana, 'officials said Thursday' -> said."""
++    before = re.findall(r"[a-z]+", sentence[:m.start()].lower())
++    if before:
++        return before[-1][:6]
++    return "^" + (re.findall(r"[a-z]+", sentence[m.end():].lower()) or [""])[0][:6]
++
++
++def _day_of(x, u):
++    try:
++        if x.get("date"):
++            return date.fromisoformat(str(x["date"])[:10])
++        d = u.parse_pub_date(x.get("published_date") or x.get("published") or "")
++        return d.date() if d else u.extract_date_from_url(str(x.get("url") or ""))
++    except (ValueError, TypeError, AttributeError):
++        return None
++
++
++def _resolve(sentence, m, reports, today):
++    """The date this weekday means, or None when the reports do not settle it."""
++    if (m["rel"] or "").strip().lower() == "next" or AHEAD.search(sentence[:m.start()]):
++        return None
++    want, anchor, subject, found = m["day"].lower(), _anchor(sentence, m), _subject(sentence), set()
++    for published, text in reports:
++        for s in _sentences(text):
++            for n in PHRASE.finditer(s):
++                if n["day"].lower() != want or _anchor(s, n) != anchor or AHEAD.search(s) or len(subject & _subject(s)) < 3:
++                    continue
++                back = (published.weekday() - DAYS.index(want)) % 7
++                found.add(None if back == 6 else published - timedelta(days=back))   # 6: could be tomorrow elsewhere
++    d = found.pop() if len(found) == 1 else None
++    return d if d and d <= today else None
++
++
++def _rewrite(sentence, m, d, today):
++    """-> the text that replaces the match, or None to leave it as written."""
++    word = " ".join((m["lead"] or "").lower().split())
++    lead, part = (word + " " if word else ""), (m["part"] or "").strip().lower()
++    when = f"{d.day} {MONTHS[d.month - 1]}" + (f" {d.year}" if d.year != today.year else "") if d else ""
++    if m["own"]:                                                  # "Thursday's strike"
++        start = "" if sentence[:m.start()].lower().endswith("the ") and not lead else "the "
++        return lead + start + (when + " " if when else "")
++    if not d:
++        if word in BOUNDARY:
++            return None
++        return "overnight" if word.startswith("overnight") else ""
++    if part:
++        return (lead if word in BOUNDARY else "on ") + f"the {part} of {when}"
++    if word in ("", "on"):
++        return f"on {when}"
++    if word in ("early", "late"):
++        return f"{word} on {when}"
++    return lead + when
++
++
++def _fix(sentence, reports, today):
++    pos = 0
++    while True:
++        m = PHRASE.search(sentence, pos)
++        if not m:
++            return sentence
++        pos = m.end()
++        timed = m["lead"] or m["rel"] or m["own"] or m["part"] or SAID.search(sentence[:m.start()])
++        before, after = sentence[:m.start()], sentence[m.end():]
++        if not timed or LEAVE.match(after) or PAIR_AFTER.match(after) or PAIR_BEFORE.search(before):
++            continue
++        d = _resolve(sentence, m, reports, today)
++        new = _rewrite(sentence, m, d, today)
++        if new is None:
++            continue
++        if d:                                                     # "and again", "most recently" go only with the day
++            new = (m["more"] or "") + new
++        head, tail = sentence[:m.start()], sentence[m.end():]
++        if m["own"]:
++            tail = tail.lstrip()
++        if not head:
++            tail = tail if new else re.sub(r"^[,\s]+", "", tail)
++            if new:
++                new = new[0].upper() + new[1:]
++            else:
++                tail = tail[:1].upper() + tail[1:]
++        elif not new:
++            head = head.rstrip()
++            if tail[:1] not in ("", ",", ".", ";", ":", " ", "!", "?", ")"):
++                head += " "
++            if head.endswith(",") and tail.startswith(","):          # ", on Friday," goes with both commas
++                head, tail = head[:-1], tail[1:]
++            elif head.endswith("(") and tail.startswith(")"):
++                head, tail = head[:-1].rstrip(), tail[1:]
++        pos = len(head) + len(new)
++        sentence = head + new + tail
++
++
++def dated(text, items, today, u=None):
++    """`text` with weekdays turned into dates where `items` (the reports read) settle them, and removed where not."""
++    if not PHRASE.search(str(text or "")):
++        return text
++    reports = []
++    for x in items or []:
++        published = _day_of(x, u)
++        if published:
++            reports.append((published, f"{x.get('title') or ''}. {x.get('content') or ''}"))
++    return " ".join(_fix(s, reports, today) for s in _sentences(text))
+diff --git a/scripts/update.py b/scripts/update.py
+index be55c28..e44c010 100644
+--- a/scripts/update.py
++++ b/scripts/update.py
+@@ -48,6 +48,7 @@ import event_kind                  # scripts/event_kind.py: fighting / military
+ import activity                    # scripts/activity.py: UCDP monthly counts for reference-only entries (free)
+ import card_refresh                # scripts/card_refresh.py: keeps What / When / How true to the news (free)
+ import claim_check                 # scripts/claim_check.py: separate reading for the two researchers; claim check (free)
++import day_words                   # scripts/day_words.py: weekdays become dates or are removed (free)
+ 
+ TAVILY    = os.environ["TAVILY_API_KEY"]
+ GROQ      = os.environ["GROQ_API_KEY"]
+@@ -173,6 +174,35 @@ def _jaccard(a, b):
+         return 0.0
+     return len(a & b) / len(a | b)
+ 
++_FILLER = {"a", "an", "the", "in", "on", "of", "to", "and", "at", "by", "for", "with", "near", "from", "after", "over"}
++
++
++def _headline(event):
++    return [w for w in re.sub(r"[^\w\s]", " ", str(event.get("title") or "").lower()).split() if w not in _FILLER]
++
++
++_DENIAL = re.compile(r"\b(?:no|not|den(?:y|ies|ied|ial)|reject(?:s|ed)?|refus\w+|dismiss\w*|false|halt(?:s|ed)?)\b", re.I)
++
++
++def _counts(event):
++    words = re.findall(r"\d[\d,]*|[a-z]+", str(event.get("title") or "").lower())
++    return {n for n in map(escalation._to_number, words) if n}
++
++
++def _contradicts(a, b):
++    """Headlines that look alike but say different things. These are never merged: both stay visible."""
++    if bool(_DENIAL.search(str(a.get("title") or ""))) != bool(_DENIAL.search(str(b.get("title") or ""))):
++        return True                                       # 'agrees ceasefire' / 'rejects ceasefire'
++    p, q = _headline(a), _headline(b)
++    if p and q and p[0] != q[0] and sorted(p) == sorted(q):
++        return True                                       # 'Russia strikes Ukraine' / 'Ukraine strikes Russia'
++    m, n = _counts(a), _counts(b)
++    if m - n and n - m:
++        low, high = sorted((max(m - n), max(n - m)))
++        return high > 2 * low                             # '5 killed' / '50 killed'; a toll going 5 -> 7 still merges
++    return False
++
++
+ def _is_duplicate_pair(a, b):
+     if a.get("source") == "warwatch" or b.get("source") == "warwatch":
+         return False  # War WATCH deduplicates by owner and source in its own pass
+@@ -186,7 +216,7 @@ def _is_duplicate_pair(a, b):
+         db = date.fromisoformat(b.get('date', ''))
+     except (ValueError, TypeError):
+         return False
+-    if abs((da - db).days) > 2:
++    if abs((da - db).days) > 2 or _contradicts(a, b):
+         return False
+     ta = _tokens(a.get('title', ''))
+     tb = _tokens(b.get('title', ''))
+@@ -196,6 +226,11 @@ def _is_duplicate_pair(a, b):
+     db_toks = _tokens(b.get('description', ''))
+     if da_toks and db_toks and _jaccard(da_toks, db_toks) >= 0.70:
+         return True
++    # Same day and one headline is the other with details added at the end ('Drone strikes in Gedaref' /
++    # '... kill three civilians'). Anything put in front or in the middle ('No ...', 'Ukraine denies ...') keeps both.
++    short, long_ = sorted((_headline(a), _headline(b)), key=len)
++    if da == db and len(short) >= 3 and long_[:len(short)] == short:
++        return True
+     return False
+ 
+ def is_duplicate_event(new_ev, existing_history):
+@@ -211,9 +246,12 @@ def prune_history_duplicates(history):
+     kept = []
+     kept_indices = set()
+     for orig_idx, entry in indexed:
+-        if not any(_is_duplicate_pair(entry, k) for k in kept):
++        twin = next((k for k in kept if _is_duplicate_pair(entry, k)), None)
++        if twin is None:
+             kept.append(entry)
+             kept_indices.add(orig_idx)
++        elif entry.get("support") and not twin.get("support"):      # do not lose the checked source links
++            twin.update({k: entry[k] for k in ("support", "outlets") if k in entry})
+     removed = len(history) - len(kept)
+     return [e for i, e in enumerate(history) if i in kept_indices], removed
+ 
+@@ -441,6 +479,14 @@ def apply_merges(history, merges):
+             if best.get('timezone'):
+                 merged["timezone"] = best["timezone"]
+ 
++        links = {}                          # the merged entry keeps the reports its parts were checked against
++        for e in [best] + entries:
++            for s in e.get("support") or []:
++                links.setdefault(s.get("outlet"), s)
++        if links:
++            merged["support"] = list(links.values())[:3]
++            merged["outlets"] = max([len(links)] + [int(e.get("outlets") or 0) for e in entries])
++
+         print(f"  merged {len(indices)} entries → \"{final_title[:70]}\"")
+         history[indices[0]] = merged
+         for idx in indices[1:]:
+@@ -1325,6 +1371,8 @@ EVENT NEUTRALITY & SAME-INCIDENT RULES:
+ - CONFLICT ONLY: "current" and "events" are about the armed conflict itself.
+   Leave out disasters, weather, disease, accidents, sport and market news.
+   Judge "escalation" only on fighting and military action: statements, votes, vetoes, sanctions or talks do not count.
++- In "current", never write a weekday, "today" or "yesterday". Give a date such as "28 December" only if a
++  result or a recorded event states it; otherwise leave the time out.
+ """
+ 
+ def legal_line(conflict):
+@@ -1798,7 +1846,9 @@ def main():
+             summary = claim_check.backed_sentences(final["current"], read)
+             if summary != str(final["current"]).strip():
+                 print(f"  claim check {c['name']}: removed a summary sentence with a figure no report gives")
+-            c["current"]    = summary or c.get("current") or ""
++            # a kept older summary is only cleaned: today's reports must not date last week's weekday
++            c["current"]    = day_words.dated(summary or c.get("current") or "", results if summary else [],
++                                              datetime.now(timezone.utc).date(), sys.modules[__name__])
+             c["sources"]    = live[:4]
+             c["confidence"] = adjusted_conf
+             c["verified_by"] = verified
+diff --git a/tests/test_accuracy_gate.py b/tests/test_accuracy_gate.py
+index 45ca057..8abbff5 100644
+--- a/tests/test_accuracy_gate.py
++++ b/tests/test_accuracy_gate.py
+@@ -212,6 +212,7 @@ for _k in ("GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "TAVILY_API_KEY"):
+     os.environ.setdefault(_k, "test")
+ import update            # noqa: E402
+ import card_refresh      # noqa: E402
++import day_words         # noqa: E402
+ 
+ CARD_DAY = date(2026, 12, 31)
+ CUBA = {"id": "cuba", "name": "Cuba", "who": "United States vs Cuba", "what": "US threatens invasion citing alleged Cuban military buildup",
+@@ -334,10 +335,12 @@ def test_card_models_unavailable_leaves_it_for_the_next_run():
+     saved = update.run_researcher
+     update.run_researcher = _card_fake(_proposal(), None)
+     try:
+-        assert card_refresh.run(conflicts, {"cuba": CUBA_REPORTS}, update, None, CARD_TABLE, CARD_DAY, radar_path="/nonexistent") == 0
++        card_refresh.run(conflicts, {"cuba": CUBA_REPORTS}, update, None, CARD_TABLE, CARD_DAY, radar_path="/nonexistent")
+     finally:
+         update.run_researcher = saved
+-    assert conflicts[0]["when"] == CUBA["when"] and "card" not in conflicts[0]
++    # nothing is rewritten without the models, and the card is not marked as checked; only the false "no combat yet" goes
++    assert conflicts[0]["what"] == CUBA["what"] and conflicts[0]["how"] == CUBA["how"]
++    assert "no combat" not in conflicts[0]["when"] and "checked" not in conflicts[0]["card"]
+ 
+ 
+ def test_reference_entry_keeps_war_watch_lines_and_gets_a_latest_line():
+@@ -384,3 +387,98 @@ def test_political_unrest_is_not_fighting():
+     for title in ["Protesters clash with police over minimum wage", "Government supporters attacked the opposition rally"]:
+         assert event_kind.kind(title) == "politics", title
+     assert event_kind.kind("Troops open fire as protesters clash with police, five dead") == "fighting"
++
++
++def test_no_combat_yet_is_removed_once_fighting_is_confirmed():
++    ev = [{"outlet": "apnews", "tier": 1, "name": "AP", "title": "Strikes hit Havana", "url": "https://apnews.com/x"}]
++    card = {"id": "cuba", "name": "Cuba", "when": "2024 (threats announced); no combat yet", "what": "Threats", "how": "Strikes"}
++    quiet = dict(card)
++    assert card_refresh.drop_false(quiet, ev, [], date(2027, 1, 2)) == [] and quiet == card
++    assert card_refresh.drop_false(card, ev, ["fighting"], date(2027, 1, 2)) == ["when"]
++    assert card["when"] == "Threats from January 2026; US military strikes from December 28, 2026"
++    assert card["card"]["before"]["when"].startswith("2024") and card["card"]["sources"][0]["url"] == "https://apnews.com/x"
++    other = {"id": "x", "name": "X", "when": "Since 2025; no fighting yet", "what": "No ground combat", "how": ""}
++    card_refresh.drop_false(other, ev, ["fighting"], date(2027, 1, 2))
++    assert other["when"] == "Since 2025" and other["what"] == "No ground combat"
++    longer = {"id": "y", "name": "Y", "when": "Truce in May; no fighting so far this year", "what": "", "how": ""}
++    assert card_refresh.drop_false(longer, ev, ["fighting"], date(2027, 1, 2)) == []
++    truce = {"id": "z", "name": "Z", "when": "Truce; no fighting so far", "what": "", "how": ""}
++    assert card_refresh.drop_false(truce, ev, ["fighting", "ceasefire"], date(2027, 1, 2)) == []
++
++
++def test_a_same_day_event_told_twice_is_logged_once():
++    def same(a, b):
++        return update._is_duplicate_pair({"date": "2026-12-25", "conflict": "Sudan", "title": a},
++                                         {"date": "2026-12-25", "conflict": "Sudan", "title": b})
++    assert same("Drone strikes in Gedaref", "Drone strikes in Gedaref kill three civilians")
++    assert not same("Russian strikes on Ukraine", "Ukraine strikes Russian drone factory")
++    assert not same("Russian strikes on Kyiv", "Officials deny reports of any Russian strikes on Kyiv overnight")
++    assert not same("Drone strikes in Gedaref", "Drone strikes in Nyala kill three civilians")
++
++
++def test_removing_a_duplicate_keeps_the_source_links():
++    old = {"date": "2026-12-25", "conflict": "Sudan", "title": "Drone strikes in Gedaref"}
++    new = dict(old, title="Drone strikes in Gedaref kill three civilians", support=[{"url": "u", "outlet": "bbc"}], outlets=1)
++    kept, removed = update.prune_history_duplicates([old, new])
++    assert removed == 1 and kept[0]["support"][0]["outlet"] == "bbc"
++
++
++def test_a_merged_event_keeps_its_source_links():
++    a = {"id": "a", "date": "2026-12-25", "conflict": "Sudan", "title": "A", "description": "x",
++         "support": [{"url": "https://x.com/1", "outlet": "bbc"}], "outlets": 1}
++    b = dict(a, id="b", title="B", support=[{"url": "https://y.com/2", "outlet": "nytimes"}])
++    out = update.apply_merges([a, b], [{"indices": [0, 1], "title": "C", "description": "y"}])
++    assert [s["outlet"] for s in out[0]["support"]] == ["bbc", "nytimes"] and out[0]["outlets"] == 2
++
++
++# the article-check tests live in their own file; imported so that the GitHub test job runs them too
++from test_claim_check import Claims, SecondOpinion, SeparateReading  # noqa: E402,F401
++
++
++def _dated(text, *reports):
++    items = [{"title": "", "content": body, "published_date": when} for body, when in reports]
++    return day_words.dated(text, items, date(2027, 1, 2), update)
++
++
++THU, FRI = "Thu, 31 Dec 2026 12:00:00 GMT", "Fri, 01 Jan 2027 12:00:00 GMT"
++CUBA_SENTENCE = "The Trump administration launched a strike on Havana on Thursday, saying it was targeting weaponry."
++
++
++def test_a_weekday_becomes_a_date_only_when_a_report_says_it_about_the_same_thing():
++    assert "on 31 December 2026" in _dated(CUBA_SENTENCE, ("The Trump administration launched a strike on Havana on Thursday.", THU))
++    # the report's Thursday belongs to what officials SAID, not to the strike: never turned into the strike's date
++    other = ("Officials said Thursday the Trump administration strike on Havana targeted no weaponry.", THU)
++    assert _dated(CUBA_SENTENCE, other) == "The Trump administration launched a strike on Havana, saying it was targeting weaponry."
++    assert "December" not in _dated(CUBA_SENTENCE)                       # nothing read: the phrase goes, the sentence stays
++
++
++def test_reports_that_disagree_leave_no_date():
++    a = ("The Trump administration launched a strike on Havana on Thursday.", THU)
++    b = ("The Trump administration launched a strike on Havana on Thursday.", "Thu, 24 Dec 2026 12:00:00 GMT")
++    assert "December" not in _dated(CUBA_SENTENCE, a, b)
++
++
++def test_weekday_wording_that_must_stay_or_go_cleanly():
++    for kept in ("The truce holds until Monday.", "Clashes broke out after Friday prayers.",
++                 "The Good Friday talks resumed.", "The truce began on Wednesday, 23\u202fDecember.",
++                 "Strikes hit on Friday and Saturday.", "Talks run from Monday to Wednesday."):
++        assert _dated(kept) == kept
++    assert _dated("It fired missiles on Wednesday and again on Thursday, a first.") == "It fired missiles, a first."
++    assert _dated("It fired missiles, most recently on Wednesday, raising alerts.") == "It fired missiles, raising alerts."
++    assert _dated("Strikes killed a dozen overnight into Friday.") == "Strikes killed a dozen overnight."
++    assert _dated("On Friday, Russia hit Kyiv.") == "Russia hit Kyiv."
++    assert _dated("After Thursday's strike, Cuba protested.") == "After the strike, Cuba protested."
++    assert _dated("Talks will be held on Monday.") == "Talks will be held."
++    assert _dated("The attack, on Friday, killed two.") == "The attack killed two."
++
++
++def test_headlines_that_say_different_things_are_never_merged():
++    def same(a, b):
++        return update._is_duplicate_pair({"date": "2026-12-20", "conflict": "X", "title": a},
++                                         {"date": "2026-12-20", "conflict": "X", "title": b})
++    assert not same("Israel agrees ceasefire in Gaza", "Israel rejects ceasefire in Gaza")
++    assert not same("Russian strikes on Kyiv", "Ukraine denies Russian strikes on Kyiv")
++    assert not same("Russia strikes Ukraine energy grid", "Ukraine strikes Russia energy grid")
++    assert not same("Strike kills 5 in Gaza city", "Strike kills 50 in Gaza city")
++    assert same("Strike kills 5 in Gaza city", "Strike kills 7 in Gaza city")                  # a toll being updated
++    assert same("AES summit pledges defence of alliance", "AES summit pledges alliance defence")
