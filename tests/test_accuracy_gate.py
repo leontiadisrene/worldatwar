@@ -213,6 +213,7 @@ for _k in ("GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "TAVILY_API_KEY"):
 import update            # noqa: E402
 import card_refresh      # noqa: E402
 import day_words         # noqa: E402
+import attack_days       # noqa: E402
 
 CARD_DAY = date(2026, 12, 31)
 CUBA = {"id": "cuba", "name": "Cuba", "who": "United States vs Cuba", "what": "US threatens invasion citing alleged Cuban military buildup",
@@ -395,7 +396,7 @@ def test_no_combat_yet_is_removed_once_fighting_is_confirmed():
     quiet = dict(card)
     assert card_refresh.drop_false(quiet, ev, [], date(2027, 1, 2)) == [] and quiet == card
     assert card_refresh.drop_false(card, ev, ["fighting"], date(2027, 1, 2)) == ["when"]
-    assert card["when"] == "Threats from January 2026; US military strikes from December 28, 2026"
+    assert card["when"] == "Threats from January 2026; US military strikes on December 28, 2026"
     assert card["card"]["before"]["when"].startswith("2024") and card["card"]["sources"][0]["url"] == "https://apnews.com/x"
     other = {"id": "x", "name": "X", "when": "Since 2025; no fighting yet", "what": "No ground combat", "how": ""}
     card_refresh.drop_false(other, ev, ["fighting"], date(2027, 1, 2))
@@ -482,3 +483,100 @@ def test_headlines_that_say_different_things_are_never_merged():
     assert not same("Strike kills 5 in Gaza city", "Strike kills 50 in Gaza city")
     assert same("Strike kills 5 in Gaza city", "Strike kills 7 in Gaza city")                  # a toll being updated
     assert same("AES summit pledges defence of alliance", "AES summit pledges alliance defence")
+
+
+def test_a_card_that_still_ignores_the_fighting_is_asked_again_every_day():
+    ev = [{"date": "2027-01-01"}]
+    card = {"checked": "2027-01-01", "seen": "2027-01-01", "kinds": ["fighting"]}
+    stale = {"id": "x", "what": "US threatens invasion citing a buildup", "how": "", "when": "", "card": card}
+    assert card_refresh.due(stale, ev, ["fighting"], date(2027, 1, 2))[0] == 0      # no newer report needed
+    assert card_refresh.due(stale, ev, ["fighting"], date(2027, 1, 1)) is None      # once a day at most
+    done = dict(stale, what="US military strikes after months of threats of invasion",
+                how="Threats of invasion; US military strikes")
+    assert card_refresh.due(done, ev, ["fighting"], date(2027, 1, 2)) is None       # answered: back to normal
+    assert card_refresh.due(stale, ev, ["ceasefire"], date(2027, 1, 2)) is None
+    assert not card_refresh.unanswered({"what": "A war, now in an uneasy pause"})
+
+
+def _settled(level, prev, E_events=(), fresh=True):
+    c = {"id": "x", "name": "X", "tier": "war",
+         "escalation": {"score": prev, "ai": level, "agree": "single", "method": escalation.METHOD}}
+    new = [escalation.parse_checklist({"score": level})] if fresh else None
+    return escalation.settle(c, list(E_events), date(2027, 1, 2), fresh=new)[0]
+
+
+def test_one_model_far_from_the_log_does_not_move_a_level():
+    war = [{"date": f"2026-12-{d}", "conflict": "X", "title": "Airstrikes kill 20", "description": "Airstrikes killed 20."}
+           for d in range(20, 32)]
+    for fresh in (True, False):                                   # also a bad rating that is already stored
+        rec = _settled(50, 71, war, fresh)
+        assert rec["score"] == 71 and rec["agree"] == "held" and "was not used" in rec["basis"]
+    assert _settled(90, 35)["score"] == 35                        # nothing in the log: one voice cannot raise it
+    assert _settled(15, 30)["agree"] == "single"                  # close to the log: used as before
+
+
+def _cuba_when(*sentences, when="US military strikes from December 28, 2026", today=date(2027, 1, 5), memory=None, outlets=2):
+    ev = [{"title": "Cuba", "body": text, "content": "", "date": day, "tier": 1, "kind": "fighting", "outlet": o,
+           "name": o, "url": "https://x/" + o}
+          for day, text in sentences for o in ("bbc", "apnews")[:outlets]]
+    for i, e in enumerate(ev):
+        e["title"] = f"Cuba report {e['outlet']} {e['date']} " + e["outlet"] * 5
+    c = {"id": "cuba", "name": "Cuba", "when": when, "card": {"attack_days": memory} if memory else {}}
+    card_refresh.follow_attacks(c, ev, {"cuba": ["cuba", "havana"]}, today)
+    return c["when"]
+
+
+ONCE = "US military strikes on December 28, 2026"
+
+
+def test_one_strike_retold_later_is_not_a_continuing_campaign():
+    assert _cuba_when(
+        ("2026-12-31", "An activist in Havana was detained hours after the strike on Thursday."),
+        ("2026-12-31", "Cuba condemned the US attack on Havana on Wednesday."),
+        ("2026-12-31", "Officials in Havana said on Thursday that the strikes destroyed a shipyard."),
+        ("2026-12-31", "Havana is clearing debris from Thursday's strike."),
+        ("2026-12-31", "The shipyard in Havana hit by the Dec. 28 strikes is still closed."),
+        ("2026-12-31", "Trump warned that new strikes on Cuba could come on Thursday."),
+        ("2027-01-02", "US forces struck Havana on Monday, the Pentagon confirmed."),              # Monday = the 28th
+        ("2026-12-31", "Satellite images of Havana taken on Thursday show the strike hit the yard."),
+        ("2026-12-31", "Engineers toured the Havana yard hit by US strikes on Thursday."),
+        ("2026-12-31", "The council in Havana sat over the strikes on Thursday."),
+        ("2026-12-31", "Rubio defended the strikes on Havana on Wednesday.")) == ONCE
+
+
+def test_a_later_attack_dated_by_two_outlets_makes_it_continuing():
+    second = ("2027-01-03", "US forces struck a second site near Havana early on Sunday.")
+    assert _cuba_when(second) == "US military strikes from December 28, 2026, latest January 3, 2027"
+    assert _cuba_when(second, outlets=1) == ONCE                                  # one outlet is not enough
+    explicit = ("2027-01-03", "Jets bombed the port of Havana on Jan. 2 in a fresh wave.")
+    assert _cuba_when(explicit).endswith("latest January 2, 2027")
+
+
+def test_a_stated_day_that_was_not_the_start_is_corrected_and_remembered():
+    earlier = ("2026-12-28", "US forces struck a Cuba radar site near Havana on Saturday.")
+    assert _cuba_when(earlier) == "US military strikes from December 26, 2026, latest December 28, 2026"
+    remembered = ["2026-12-28", "2027-01-03"]                                     # the reports have aged out
+    assert _cuba_when(memory=remembered, today=date(2027, 2, 20)).endswith("latest January 3, 2027")
+    old = "Russian strikes since February 24, 2022"
+    assert _cuba_when(when=old) == old                                            # history is left as written
+
+
+def test_the_usual_ways_of_reporting_a_new_attack_are_read():
+    names = card_refresh._phrase(["havana", "gaza", "kyiv"])
+    for text in ("At least five people were killed in strikes on Gaza on Friday.",
+                 "Strikes on Kyiv early on Friday killed three people.",
+                 "Russia hit Kyiv with drones overnight.",
+                 "On Friday, jets struck Havana again.",
+                 "The US launched new strikes on Havana on Friday.",
+                 "The port of Havana was hit by air strikes on Friday."):
+        r = [{"date": "2027-01-01", "title": "", "body": text, "outlet": o, "tier": 1} for o in ("a", "b")]
+        assert list(attack_days.confirmed(r, names, date(2027, 1, 2), lambda x: len(x))) == [date(2027, 1, 1)], text
+
+
+def test_the_card_run_words_when_from_what_the_reports_date(capsys):
+    c = {"id": "cuba", "name": "Cuba", "what": "US military strikes on Cuba", "how": "Air strikes",
+         "when": "US military strikes from December 28, 2026",
+         "card": {"checked": "2027-01-02", "seen": "2027-01-02"}}
+    card_refresh.run([c], {}, update, None, {"cuba": ["cuba"]}, date(2027, 1, 2), radar_path="missing.json")
+    assert c["when"] == "US military strikes on December 28, 2026"
+    assert "WARN" not in capsys.readouterr().out          # run() swallows errors: make sure none happened

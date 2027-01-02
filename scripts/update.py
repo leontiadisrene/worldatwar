@@ -1892,6 +1892,11 @@ def main():
                     fresh.append(got)
             if fresh:
                 fresh_escalation[c["id"]] = fresh
+            if a is not None and b is not None:          # diagnostic: which model's rating is missing, and what it sent
+                for part, src in ((a, a_src), (b, b_src)):
+                    sent = part.get("escalation") if isinstance(part, dict) else None
+                    if not escalation.parse_checklist(sent):
+                        print(f"  rating: no usable one from {src} for {c['name']}: {json.dumps(sent, ensure_ascii=False)[:120]}")
 
             ok += 1
 
@@ -2099,7 +2104,7 @@ def main():
                 print(f"World scan ran: {radar.get('reports_read')} recent reports read, {len(radar['places'])} place(s) listed; "
                       f"{radar.get('feeds_ok')} feed(s) answered, {len(radar.get('feeds_failed') or [])} failed")
                 for u in radar.get("feeds_failed") or []:
-                    print(f"  [radar] feed failed: {u[:100]}")
+                    print(f"  [radar] feed failed: {u[:100]} ({rss_feeds.status.get(u, '')[6:90]})")
                 for r in radar["places"][:8]:
                     print(f"  [radar] {r['place']}: {r['status']}, {r['items']} reports from {r['outlets']} outlet(s)"
                           f"{', RISING' if r['rising'] else ''}")

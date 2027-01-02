@@ -11,6 +11,7 @@ import re
 import time
 from datetime import date
 
+import attack_days
 import candidates
 import day_words
 import event_kind
@@ -111,6 +112,7 @@ def evidence_for(c, items, conflicts, table, u, today):
         key = url.split("?")[0].rstrip("/")
         if not url.startswith("http") or key in seen or tier is None or not d or not 0 <= (today - d).days <= MAX_AGE_DAYS:
             continue
+        body = str(x.get("content") or "")[:1500]      # read for dates only (attack_days)
         content = str(x.get("content") or "")[:300]
         if not names_conflict(title, c, conflicts, table, content):
             continue
@@ -121,7 +123,7 @@ def evidence_for(c, items, conflicts, table, u, today):
         else:
             continue
         seen.add(key)
-        out.append({"title": title, "url": url, "content": content, "date": d.isoformat(), "tier": tier,
+        out.append({"title": title, "url": url, "content": content, "body": body, "date": d.isoformat(), "tier": tier,
                     "outlet": outlet_key(x), "kind": kind,
                     "name": re.sub(r"\s*\(.*?\)", "", str(x.get("outlet") or "")) or re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", url)})
     out.sort(key=lambda e: e["date"], reverse=True)
@@ -153,6 +155,19 @@ def confirmed_kinds(ev):
 
 
 # ------------------------------------------------------------------ when is a card checked
+FOUGHT = re.compile(r"\b(air ?strikes?|strikes?|struck|attacked|attacks|clash\w*|fighting|offensive|shell(?:ed|ing)|"
+                    r"bomb(?:ed|ing|ings)|combat)\b", re.I)
+
+
+# only "nothing has happened yet" wording: a "pause" or "lull" after fighting can be perfectly true
+NOT_BEGUN = re.compile(r"\b(no (?:combat|fighting|hostilities|armed)|not yet established|threats? of|threatens? (?:invasion|to))\b", re.I)
+
+
+def unanswered(c):
+    """A line that still reads as if nothing had happened, with no word of any fighting in it."""
+    return any(NOT_BEGUN.search(s) and not FOUGHT.search(NOT_BEGUN.sub(" ", s)) for s in (str(c.get(k) or "") for k in LINES))
+
+
 def contradicts(c, kinds):
     return "fighting" in kinds and bool(QUIET.search(" ".join(str(c.get(k) or "") for k in LINES)))
 
@@ -168,6 +183,8 @@ def due(c, ev, kinds, today):
         return (0 if contradicts(c, kinds) and not reference else 1, "")
     if checked == today.isoformat():
         return None
+    if not reference and "fighting" in kinds and unanswered(c):
+        return (0, checked)              # asked again every day until the card says what happened; no newer report needed
     newest = max(e["date"] for e in ev)
     age = (today - date.fromisoformat(checked)).days
     new_kind = bool(set(kinds) - set(card.get("kinds") or []))
@@ -206,9 +223,11 @@ Is a line on the card now wrong or out of date because of something these report
 Rules:
 - Use only these reports and the card. No outside knowledge. Use no name, number or date that is not written there.
 - Change a line only if it is out of date. Otherwise return it exactly as it is.
+- A line that speaks only of threats, or says nothing has happened yet, is out of date once these reports show fighting.
 - Every change must be stated by reports from at least two different outlets.
 - Keep the start dates and history on the card that are still right, and add the new development.
 - Never write a weekday, "today" or "yesterday".
+- Date new attacks as "strikes on December 28, 2026" (full date). The site adds "latest ..." itself if more follow.
 - Neutral wording. No casualty figures. Do not say something is ongoing or over unless the reports say so.
 - Max characters: what {LINES['what']}, when {LINES['when']}, how {LINES['how']}.
 "same_conflict" is false if the reports are about another conflict or other parties.
@@ -360,7 +379,7 @@ NOT_YET = re.compile(r"\s*[;,]?\s*\bno (?:combat|fighting|hostilities)(?: has (?
                      r"(?=\s*(?:[;,.)]|$))", re.I)       # only a whole statement, never part of a longer one
 # hand-written wording that was wrong from the start; replaced once, only while the line is still exactly this
 WRONG_LINES = {("cuba", "when", "2024 (threats announced); no combat yet"):
-               "Threats from January 2026; US military strikes from December 28, 2026"}
+               "Threats from January 2026; US military strikes on December 28, 2026"}
 
 
 def drop_false(c, ev, kinds, today):
@@ -387,6 +406,33 @@ def drop_false(c, ev, kinds, today):
     return sorted(fixed)
 
 
+# ------------------------------------------------------------------ one day of attacks, or a continuing campaign?
+def follow_attacks(c, ev, table, today):
+    """Word "When" after the days on which attacks are confirmed (scripts/attack_days.py). -> True if it changed."""
+    old = str(c.get("when") or "")
+    if not attack_days.LINE.search(old):
+        return False
+    words = (table.get(c.get("id")) if isinstance(table, dict) else None) or _name_parts(c.get("name"))
+    days = attack_days.confirmed([e for e in ev if e["kind"] == "fighting"], _phrase([w.lower() for w in words]),
+                                 today, independent)
+    card = dict(c.get("card") or {})
+    new = attack_days.word_line(old, card, days, today)
+    if days:
+        print(f"  [card] {c['name']}: attack days two outlets date: {', '.join(d.isoformat() for d in sorted(days))}")
+    changed = new != old and len(new) <= LINES["when"]
+    if changed:
+        c["when"] = new
+        card["before"] = dict(card.get("before") or {}, when=old)
+        card["updated"] = today.isoformat()
+        pick = {r["outlet"]: {"label": f"{r['name']}: {r['title']}"[:160], "url": r["url"]}
+                for d in sorted(days) for r in days[d]}
+        if pick:
+            card["sources"] = list(pick.values())[-3:]
+    if card:
+        c["card"] = card
+    return changed
+
+
 # ------------------------------------------------------------------ the run
 def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="data/radar.json"):
     """gathered: conflict id -> the reports this run already read. -> number of cards changed. Never raises."""
@@ -402,7 +448,7 @@ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="d
         except (OSError, ValueError, TypeError):
             pass
         late = lambda: started is not None and time.monotonic() - started > u.RUN_SOFT_DEADLINE_S + EXTRA_SECONDS
-        queue = []
+        queue, read = [], []
         for c in conflicts:
             card = c.get("card") or {}
             if card.get("latest") and (today - date.fromisoformat(card["updated"])).days > LATEST_KEEP_DAYS:
@@ -421,6 +467,8 @@ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="d
             else:
                 ev = evidence_for(c, gathered.get(c.get("id")), conflicts, table, u, today)
             kinds = confirmed_kinds(ev)
+            if c.get("live") is not False:
+                read.append((c, ev))
             if c.get("live") is not False:
                 wrong = drop_false(c, ev, kinds, today)
                 if wrong:
@@ -447,6 +495,10 @@ def run(conflicts, gathered, u, feeds, table, today, started=None, radar_path="d
                     print(f"  [card]   {name}: {c['card']['latest'] if name == 'latest' else c[name]}")
             else:
                 print(f"  [card] {c['name']}: {note}")
+        for c, ev in read:                      # last, so a line a model has just written is checked too
+            if follow_attacks(c, ev, table, today):
+                changed += 1
+                print(f"  [card] {c['name']}: when -> {c['when']}")
     except Exception as e:
         print(f"WARN card check skipped: {e}")
     return changed

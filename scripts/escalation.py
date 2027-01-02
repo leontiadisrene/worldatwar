@@ -42,6 +42,7 @@ BANDS = [("frozen", 0, 20, 10), ("simmering", 21, 40, 30), ("elevated", 41, 60, 
          ("high", 61, 80, 70), ("critical", 81, 100, 90)]
 STATES = [b[0] for b in BANDS]
 POSITION_SHIFT = {"low": -6, "mid": 0, "high": 6}
+SINGLE_GAP = 20     # one model alone, further than this from the event log, does not move a level
 
 # ---------------------------------------------------------------- tunable constants (one place)
 HALF_LIFE_DAYS = 7.0          # a violent day this many days ago counts half
@@ -393,7 +394,9 @@ def basis_text(f, c, ai, score, lo, hi, reasons, agree):
     cf_state, cf_viol = _ceasefire(c)
     if cf_state == "yes":
         parts.append("ceasefire in force" + (" with violations" if cf_viol else ""))
-    if ai is not None and ai != score:
+    if agree == "held":
+        parts.append("only one model rated it, far from the event log, so that rating was not used")
+    elif ai is not None and ai != score:
         why = [r for k, r in reasons if k in ("ceasefire", "tier")]
         if not why:
             why = [f"the event log supports at most {hi}"] if score >= hi and ai > hi else \
@@ -436,6 +439,11 @@ def settle(c, history, today, fresh=None, smooth=True):
         ai = old.get("ai") if isinstance(old.get("ai"), (int, float)) else (old.get("score") if isinstance(old.get("score"), (int, float)) else None)
         state, position = old.get("state") or (band_of(ai) if ai is not None else None), old.get("position") or "mid"
         ai_note, ai_ev = old.get("ai_note") or old.get("note") or "", old.get("ai_evidence") or {}
+
+    # One voice far from the log is not used: the level stays, or rises only as far as the log itself does.
+    if agree == "single" and ai is not None and prev is not None and abs(ai - E) > SINGLE_GAP:
+        ai, agree = int(max(prev, E) if ai > E else prev), "held"
+        state, position = band_of(ai), "mid"
 
     lo, hi, reasons = corridor(c, f, E)
     target = E if ai is None else max(lo, min(hi, int(ai)))
